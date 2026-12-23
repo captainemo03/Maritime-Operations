@@ -562,7 +562,7 @@ const EVENTS = [
    edu:'Kısmi dolu tanklarda çalkantı yükü artar. Membran tanklı LNG gemilerinde izin verilen doluluk aralıkları bu yüzden sınırlıdır.' },
  { id:'heat', n:'Aşırı sıcak dalgası', leg:'sea', p:2, bf:2, fam:['ozel'],
    at:(la,lo,m)=> Math.abs(la)<32,
-   w:{wave:.7,wind:2,fog:.15,rain:0,cloud:.1},
+   w:{wave:.7,wind:2,fog:.15,rain:0,cloud:.1,fx:'sicak'},
    d:'Hava 43 °C ve neredeyse rüzgârsız. Havalandırma ve soğutma sistemleri sınırda çalışıyor.',
    o:[ {t:'Rüzgâr alacak rotaya dön, yedek üniteyi çalıştır', d:.4,c:9e3,f:.4,r:.02}, {t:'Havalandırmayı artır, rotayı koru', d:.1,c:5e3,f:.3,r:.1}, {t:'Devam et', d:0,c:0,f:0,r:.35} ],
    bad:{d:.5,c:300e3,k:4,rep:-9,inc:0,t:'Sıcaklık sınırı aşıldı, yük sahibi hasar talebinde bulundu.'},
@@ -577,7 +577,7 @@ const EVENTS = [
    edu:'Sektörün BMP rehberi yüksek hız, manevra, jiletli tel ve güvenli kale (citadel) önerir. 2026’nın ilk dokuz ayında dünyada 51 olay bildirildi. Sekiz geminin tamamını Somalili korsanlar kaçırdı, 90 denizci rehin alındı.' },
  { id:'drone', n:'Savaş bölgesinde füze tehdidi', leg:'sea', p:3, bf:3,
    at:(la,lo)=> box(la,lo,11,21,37,47),
-   w:{wave:1.1,wind:3,fog:.25,rain:0,cloud:.3},
+   w:{wave:1.1,wind:3,fog:.12,rain:0,cloud:.3,fx:'fuze'},
    d:'Deniz güvenlik merkezi, 30 mil ötede bir ticaret gemisinin vurulduğunu bildirdi.',
    o:[ {t:'Bölgeden çekil, eskortlu konvoyu bekle', d:2.4,c:8e3,f:.4,r:.02}, {t:'Gece, karartmayla ve kıyıdan uzak geç', d:.2,c:0,f:.3,r:.13}, {t:'Programı bozma, gündüz geç', d:0,c:0,f:0,r:.32} ],
    bad:{d:9,c:1.6e6,k:18,rep:-10,inc:1,t:'Gemi isabet aldı. Yangın söndürüldü, mürettebat sağ. Onarım limanına çekiliyor.'},
@@ -585,7 +585,7 @@ const EVENTS = [
  // liman olayları
  { id:'psc', n:'Liman devleti denetimi', leg:'port', p:0, bf:2,
    at:()=>false,
-   w:{wave:.5,wind:2,fog:.05,rain:0,cloud:.3},
+   w:{wave:.5,wind:2,fog:.05,rain:0,cloud:.3,fx:'denetim'},
    d:'Denetçiler gemiye çıktı. Yangın kapıları, can filikası ve acil durum jeneratörüne bakıyorlar. Birkaç eksik yazıldı.',
    o:[ {t:'Eksikleri limanda hemen gider', d:.8,c:32e3,f:0,r:.03}, {t:'Geçici onarım yap, süre iste', d:.3,c:9e3,f:0,r:.2}, {t:'Bulgulara itiraz et', d:.1,c:0,f:0,r:.5} ],
    bad:{d:4.5,c:170e3,k:0,rep:-8,inc:1,t:'Gemi tutuldu. Eksikler giderilip yeniden denetlenene kadar kalkış izni verilmedi.'},
@@ -768,7 +768,7 @@ const EVENTS = [
    edu:"Sloshing loads grow in partly filled tanks. That is why membrane LNG ships have limited filling ranges." },
  { id:'heat', n:"Extreme heat wave", leg:'sea', p:2, bf:2, fam:['ozel'],
    at:(la,lo,m)=> Math.abs(la)<32,
-   w:{wave:.7,wind:2,fog:.15,rain:0,cloud:.1},
+   w:{wave:.7,wind:2,fog:.15,rain:0,cloud:.1,fx:'sicak'},
    d:"The air is at 43 °C with almost no wind. Ventilation and cooling systems are at their limit.",
    o:[ {t:"Turn to a course with wind and start the backup unit", d:.4,c:9e3,f:.4,r:.02}, {t:"Increase ventilation and keep your course", d:.1,c:5e3,f:.3,r:.1}, {t:"Carry on", d:0,c:0,f:0,r:.35} ],
    bad:{d:.5,c:300e3,k:4,rep:-9,inc:0,t:"The temperature limit was exceeded and the cargo owner claimed damages."},
@@ -783,7 +783,7 @@ const EVENTS = [
    edu:"The industry BMP guide recommends high speed, manoeuvres, razor wire and a citadel. 51 incidents were reported worldwide in the first nine months of 2026. All eight hijacked ships were taken by Somali pirates and 90 seafarers were held hostage." },
  { id:'drone', n:"Missile threat in a war zone", leg:'sea', p:3, bf:3,
    at:(la,lo)=> box(la,lo,11,21,37,47),
-   w:{wave:1.1,wind:3,fog:.25,rain:0,cloud:.3},
+   w:{wave:1.1,wind:3,fog:.12,rain:0,cloud:.3,fx:'fuze'},
    d:"The maritime security centre reports that a merchant ship was hit 30 miles away.",
    o:[ {t:"Leave the area and wait for an escorted convoy", d:2.4,c:8e3,f:.4,r:.02}, {t:"Pass at night, blacked out and far from the coast", d:.2,c:0,f:.3,r:.13}, {t:"Keep the schedule and pass by day", d:0,c:0,f:0,r:.32} ],
    bad:{d:9,c:1.6e6,k:18,rep:-10,inc:1,t:"The ship was hit. The fire is out and the crew is safe. It is being towed to a repair port."},
@@ -791,7 +791,7 @@ const EVENTS = [
  // liman olayları
  { id:'psc', n:"Port state control inspection", leg:'port', p:0, bf:2,
    at:()=>false,
-   w:{wave:.5,wind:2,fog:.05,rain:0,cloud:.3},
+   w:{wave:.5,wind:2,fog:.05,rain:0,cloud:.3,fx:'denetim'},
    d:"The inspectors are on board, checking fire doors, the lifeboat and the emergency generator. They noted a few deficiencies.",
    o:[ {t:"Fix the deficiencies in port at once", d:.8,c:32e3,f:0,r:.03}, {t:"Make temporary repairs and ask for time", d:.3,c:9e3,f:0,r:.2}, {t:"Object to the findings", d:.1,c:0,f:0,r:.5} ],
    bad:{d:4.5,c:170e3,k:0,rep:-8,inc:1,t:"The ship was detained. It could not sail until the deficiencies were fixed and inspected again."},
@@ -2844,11 +2844,11 @@ const Scene3D = (() => {
     { const hx=(x,y)=>half(x,y/D), dk=canvasTex(64,256,(c,w,h)=>{ c.clearRect(0,0,w,h); c.fillStyle='#fff'; c.font='700 34px "Barlow Condensed", "Arial Narrow", sans-serif'; c.textAlign='center'; for (let i=0;i<6;i++) c.fillText(String(Math.round(Tm)+2-i),w/2,36+i*42); }), pm=canvasTex(128,128,(c,w,h)=>{ c.clearRect(0,0,w,h); c.strokeStyle=c.fillStyle='#fff'; c.lineWidth=7; c.beginPath(); c.arc(42,64,30,0,7); c.stroke(); c.fillRect(2,60,80,8); c.fillRect(98,26,6,76); for (const y of [26,44,60,78,96]) c.fillRect(98,y,24,6); }), M=t=>new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6,polygonOffset:true,polygonOffsetFactor:-4}), dm=M(dk), lm=M(pm), an=mat('#1d2326',{roughness:.7}), u=clamp((D-Tm)*.3,.7,2.4), rf=6*u*.55;
       const put=(m,x,y,w,h,s,o=.14)=>{ const q=new T.Mesh(new T.PlaneGeometry(w,h),m), z=hx(x,y), sl=Math.atan2(hx(x+2,y)-hx(x-2,y),4); q.position.set(rake(x,y/D),y,s*(z+o)); q.rotation.order='YXZ'; q.rotation.y=s>0?-sl:Math.PI+sl; g.add(q); };
       for (const s of [1,-1]) { put(dm,L*.4,Tm-rf*.1,rf*.25,rf,s,.3); put(dm,-L*.3,Tm-rf*.1,rf*.25,rf,s,.2); put(lm,L*.09,Tm,u*2.2,u*2.2,s);
-        const ax2=L*.435, ay=Tm+(D-Tm)*.62, z=hx(ax2,ay), sl=Math.atan2(hx(ax2+2,ay)-hx(ax2-2,ay),4), A=new T.Group(); box(A,an,0,0,0,u*.35,u*2,u*.3); box(A,an,0,-u*.9,0,u*1.7,u*.45,u*.4); for (const e of [1,-1]) box(A,an,e*u*.75,-u*.5,0,u*.3,u*.9,u*.35); A.position.set(rake(ax2,ay/D),ay,s*(z+.25)); A.rotation.y=s>0?-sl:sl; g.add(A); }
+        const ax2=L*.435, ay=Tm+(D-Tm)*.62, z=hx(ax2,ay), sl=Math.atan2(hx(ax2+2,ay)-hx(ax2-2,ay),4), A=new T.Group(); box(A,an,0,0,0,u*.35,u*2,u*.3); box(A,an,0,-u*.9,0,u*1.7,u*.45,u*.4); for (const e of [1,-1]) box(A,an,e*u*.75,-u*.5,0,u*.3,u*.9,u*.35); A.position.set(rake(ax2,ay/D),ay,s*(z+.25)); A.rotation.y=s>0?-sl:sl; g.add(A); if (s>0) S.cap=A; }
     }
     const pt=new T.PointLight('#ffd9a0',0,120,1.6); pt.position.set(ax+16,by+3,0); g.add(pt);
     const lights=[]; for (const [c,x,y,z] of [['#ff3b30',ax+3,by,-B*.52],['#33d17a',ax+3,by,B*.52],['#ffffff',L*.44,y0+14,0],['#ffffff',ax+1,by+10,0]]){ const m=new T.Mesh(new T.SphereGeometry(.6,8,8),new T.MeshBasicMaterial({color:c})); m.position.set(x,y,z); g.add(m); lights.push(m); }
-    Object.assign(S,{load,hatch,zone,holdX:hatch?Array.from({length:d.holds},(_,i)=>xs+step*(i+.5)):null,d,L,B,Tm,D,rad,covers,piles,cranes,pt,lights,by,ax,g});
+    Object.assign(S,{cap:S.cap,load,hatch,zone,holdX:hatch?Array.from({length:d.holds},(_,i)=>xs+step*(i+.5)):null,d,L,B,Tm,D,rad,covers,piles,cranes,pt,lights,by,ax,g});
     return g;
   }
 
@@ -2869,7 +2869,7 @@ const Scene3D = (() => {
     set('car',g=>{ const l=[]; for(let i=0;i<46;i++) for(let r=0;r<12;r++) l.push([-230+i*8,5.1,-64-r*5]); stack(g,l,[4.4,1.5,1.9]); });
     set('pax',g=>{ const w=mat('#fff',{map:winTex(512,128,'#e9ece8','#2a6478',24,4)}); box(g,w,0,14,-84,170,20,26); box(g,mat('#d23a26'),0,25,-84,176,2,30); for(let i=0;i<14;i++){ cyl(g,mat('#7a5a3a'),-150+i*23,8,-58,.5,.35,8,6); const p=new T.Mesh(new T.ConeGeometry(4,3,7),mat('#3f7a4a')); p.position.set(-150+i*23,13,-58); g.add(p); } });
     for (let i=0;i<5;i++) box(g,mat(['#a7b3b0','#8a5a44','#a7b3b0','#c4b99a','#6f8790'][i]),330+(i%2)*46,14,-90-i*28,42,20,24);
-    const land=X.land=mat('#5f6d4d',{roughness:1}), hg=new T.IcosahedronGeometry(1,6), hp=hg.attributes.position; X.hills=[]; for (let i=0;i<hp.count;i++){ const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i), k=1+.09*Math.sin(x*7+z*3)+.07*Math.sin(z*9-y*5)+.05*Math.sin(x*15+z*13); hp.setXYZ(i,x*k,y*k,z*k); } hg.deleteAttribute('normal'); { const m=new Map(), n=new Float32Array(hp.count*3); hg.computeVertexNormals(); const q=hg.attributes.normal, key=i=>[hp.getX(i),hp.getY(i),hp.getZ(i)].map(v=>v.toFixed(3)).join(); for (let i=0;i<hp.count;i++){ const k=key(i), v=m.get(k)||[0,0,0]; v[0]+=q.getX(i); v[1]+=q.getY(i); v[2]+=q.getZ(i); m.set(k,v); } for (let i=0;i<hp.count;i++) n.set(new V3(...m.get(key(i))).normalize().toArray(),i*3); hg.setAttribute('normal',new T.BufferAttribute(n,3)); } box(g,land,0,-4,-560,2600,14,900);
+    const land=X.land=mat('#5f6d4d',{roughness:1}), hg=X.tepe=new T.IcosahedronGeometry(1,6), hp=hg.attributes.position; X.hills=[]; for (let i=0;i<hp.count;i++){ const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i), k=1+.09*Math.sin(x*7+z*3)+.07*Math.sin(z*9-y*5)+.05*Math.sin(x*15+z*13); hp.setXYZ(i,x*k,y*k,z*k); } hg.deleteAttribute('normal'); { const m=new Map(), n=new Float32Array(hp.count*3); hg.computeVertexNormals(); const q=hg.attributes.normal, key=i=>[hp.getX(i),hp.getY(i),hp.getZ(i)].map(v=>v.toFixed(3)).join(); for (let i=0;i<hp.count;i++){ const k=key(i), v=m.get(k)||[0,0,0]; v[0]+=q.getX(i); v[1]+=q.getY(i); v[2]+=q.getZ(i); m.set(k,v); } for (let i=0;i<hp.count;i++) n.set(new V3(...m.get(key(i))).normalize().toArray(),i*3); hg.setAttribute('normal',new T.BufferAttribute(n,3)); } box(g,land,0,-4,-560,2600,14,900);
     for (let i=0;i<16;i++){ const h=new T.Mesh(hg,land); const r=120+((i*73)%90); h.scale.set(r*1.7,r*.55,r); h.position.set(-1100+i*145,0,-520-((i*137)%260)); g.add(h); X.hills.push([h,r*.55]); }
     // canlı elleçleme: tahıl akışı, askıda yük, yükleme kolları, araçlar, yolcular
     FX.grain=pts(260,'#c9a24d',2.6,.95); FX.grain.userData.v=Array.from({length:260},()=>Math.random()); g.add(FX.grain);
@@ -3230,11 +3230,11 @@ const Scene3D = (() => {
     { const hx=(x,y)=>half(x,y/D), dk=canvasTex(64,256,(c,w,h)=>{ c.clearRect(0,0,w,h); c.fillStyle='#fff'; c.font='700 34px "Barlow Condensed", "Arial Narrow", sans-serif'; c.textAlign='center'; for (let i=0;i<6;i++) c.fillText(String(Math.round(Tm)+2-i),w/2,36+i*42); }), pm=canvasTex(128,128,(c,w,h)=>{ c.clearRect(0,0,w,h); c.strokeStyle=c.fillStyle='#fff'; c.lineWidth=7; c.beginPath(); c.arc(42,64,30,0,7); c.stroke(); c.fillRect(2,60,80,8); c.fillRect(98,26,6,76); for (const y of [26,44,60,78,96]) c.fillRect(98,y,24,6); }), M=t=>new T.MeshStandardMaterial({map:t,transparent:true,roughness:.6,polygonOffset:true,polygonOffsetFactor:-4}), dm=M(dk), lm=M(pm), an=mat('#1d2326',{roughness:.7}), u=clamp((D-Tm)*.3,.7,2.4), rf=6*u*.55;
       const put=(m,x,y,w,h,s,o=.14)=>{ const q=new T.Mesh(new T.PlaneGeometry(w,h),m), z=hx(x,y), sl=Math.atan2(hx(x+2,y)-hx(x-2,y),4); q.position.set(rake(x,y/D),y,s*(z+o)); q.rotation.order='YXZ'; q.rotation.y=s>0?-sl:Math.PI+sl; g.add(q); };
       for (const s of [1,-1]) { put(dm,L*.4,Tm-rf*.1,rf*.25,rf,s,.3); put(dm,-L*.3,Tm-rf*.1,rf*.25,rf,s,.2); put(lm,L*.09,Tm,u*2.2,u*2.2,s);
-        const ax2=L*.435, ay=Tm+(D-Tm)*.62, z=hx(ax2,ay), sl=Math.atan2(hx(ax2+2,ay)-hx(ax2-2,ay),4), A=new T.Group(); box(A,an,0,0,0,u*.35,u*2,u*.3); box(A,an,0,-u*.9,0,u*1.7,u*.45,u*.4); for (const e of [1,-1]) box(A,an,e*u*.75,-u*.5,0,u*.3,u*.9,u*.35); A.position.set(rake(ax2,ay/D),ay,s*(z+.25)); A.rotation.y=s>0?-sl:sl; g.add(A); }
+        const ax2=L*.435, ay=Tm+(D-Tm)*.62, z=hx(ax2,ay), sl=Math.atan2(hx(ax2+2,ay)-hx(ax2-2,ay),4), A=new T.Group(); box(A,an,0,0,0,u*.35,u*2,u*.3); box(A,an,0,-u*.9,0,u*1.7,u*.45,u*.4); for (const e of [1,-1]) box(A,an,e*u*.75,-u*.5,0,u*.3,u*.9,u*.35); A.position.set(rake(ax2,ay/D),ay,s*(z+.25)); A.rotation.y=s>0?-sl:sl; g.add(A); if (s>0) S.cap=A; }
     }
     const pt=new T.PointLight('#ffd9a0',0,120,1.6); pt.position.set(ax+16,by+3,0); g.add(pt);
     const lights=[]; for (const [c,x,y,z] of [['#ff3b30',ax+3,by,-B*.52],['#33d17a',ax+3,by,B*.52],['#ffffff',L*.44,y0+14,0],['#ffffff',ax+1,by+10,0]]){ const m=new T.Mesh(new T.SphereGeometry(.6,8,8),new T.MeshBasicMaterial({color:c})); m.position.set(x,y,z); g.add(m); lights.push(m); }
-    Object.assign(S,{load,hatch,zone,holdX:hatch?Array.from({length:d.holds},(_,i)=>xs+step*(i+.5)):null,d,L,B,Tm,D,rad,covers,piles,cranes,pt,lights,by,ax,g});
+    Object.assign(S,{cap:S.cap,load,hatch,zone,holdX:hatch?Array.from({length:d.holds},(_,i)=>xs+step*(i+.5)):null,d,L,B,Tm,D,rad,covers,piles,cranes,pt,lights,by,ax,g});
     return g;
   }
 
@@ -3255,7 +3255,7 @@ const Scene3D = (() => {
     set('car',g=>{ const l=[]; for(let i=0;i<46;i++) for(let r=0;r<12;r++) l.push([-230+i*8,5.1,-64-r*5]); stack(g,l,[4.4,1.5,1.9]); });
     set('pax',g=>{ const w=mat('#fff',{map:winTex(512,128,'#e9ece8','#2a6478',24,4)}); box(g,w,0,14,-84,170,20,26); box(g,mat('#d23a26'),0,25,-84,176,2,30); for(let i=0;i<14;i++){ cyl(g,mat('#7a5a3a'),-150+i*23,8,-58,.5,.35,8,6); const p=new T.Mesh(new T.ConeGeometry(4,3,7),mat('#3f7a4a')); p.position.set(-150+i*23,13,-58); g.add(p); } });
     for (let i=0;i<5;i++) box(g,mat(['#a7b3b0','#8a5a44','#a7b3b0','#c4b99a','#6f8790'][i]),330+(i%2)*46,14,-90-i*28,42,20,24);
-    const land=X.land=mat('#5f6d4d',{roughness:1}), hg=new T.IcosahedronGeometry(1,6), hp=hg.attributes.position; X.hills=[]; for (let i=0;i<hp.count;i++){ const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i), k=1+.09*Math.sin(x*7+z*3)+.07*Math.sin(z*9-y*5)+.05*Math.sin(x*15+z*13); hp.setXYZ(i,x*k,y*k,z*k); } hg.deleteAttribute('normal'); { const m=new Map(), n=new Float32Array(hp.count*3); hg.computeVertexNormals(); const q=hg.attributes.normal, key=i=>[hp.getX(i),hp.getY(i),hp.getZ(i)].map(v=>v.toFixed(3)).join(); for (let i=0;i<hp.count;i++){ const k=key(i), v=m.get(k)||[0,0,0]; v[0]+=q.getX(i); v[1]+=q.getY(i); v[2]+=q.getZ(i); m.set(k,v); } for (let i=0;i<hp.count;i++) n.set(new V3(...m.get(key(i))).normalize().toArray(),i*3); hg.setAttribute('normal',new T.BufferAttribute(n,3)); } box(g,land,0,-4,-560,2600,14,900);
+    const land=X.land=mat('#5f6d4d',{roughness:1}), hg=X.tepe=new T.IcosahedronGeometry(1,6), hp=hg.attributes.position; X.hills=[]; for (let i=0;i<hp.count;i++){ const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i), k=1+.09*Math.sin(x*7+z*3)+.07*Math.sin(z*9-y*5)+.05*Math.sin(x*15+z*13); hp.setXYZ(i,x*k,y*k,z*k); } hg.deleteAttribute('normal'); { const m=new Map(), n=new Float32Array(hp.count*3); hg.computeVertexNormals(); const q=hg.attributes.normal, key=i=>[hp.getX(i),hp.getY(i),hp.getZ(i)].map(v=>v.toFixed(3)).join(); for (let i=0;i<hp.count;i++){ const k=key(i), v=m.get(k)||[0,0,0]; v[0]+=q.getX(i); v[1]+=q.getY(i); v[2]+=q.getZ(i); m.set(k,v); } for (let i=0;i<hp.count;i++) n.set(new V3(...m.get(key(i))).normalize().toArray(),i*3); hg.setAttribute('normal',new T.BufferAttribute(n,3)); } box(g,land,0,-4,-560,2600,14,900);
     for (let i=0;i<16;i++){ const h=new T.Mesh(hg,land); const r=120+((i*73)%90); h.scale.set(r*1.7,r*.55,r); h.position.set(-1100+i*145,0,-520-((i*137)%260)); g.add(h); X.hills.push([h,r*.55]); }
     // canlı elleçleme: tahıl akışı, askıda yük, yükleme kolları, araçlar, yolcular
     FX.grain=pts(260,'#c9a24d',2.6,.95); FX.grain.userData.v=Array.from({length:260},()=>Math.random()); g.add(FX.grain);
@@ -3476,7 +3476,7 @@ const Scene3D = (() => {
 
   /* ---------- Panama havuzu ---------- */
   function panama(){
-    const S=C.S, g=new T.Group(), H=8.6, hw=S.B/2+3.4, CL=S.L+40, top=H+2.4, r=rng('gatun'), con=mat('#b9b8ad',{roughness:.95}), grass=mat('#5f8a48',{roughness:1}), jungle=mat('#2f6238',{roughness:1,flatShading:true});
+    const S=C.S, g=new T.Group(), H=8.6, hw=S.B/2+3.4, CL=S.L+40, top=H+2.4, r=rng('gatun'), con=mat('#b9b8ad',{roughness:.95}), grass=mat('#5f8a48',{roughness:1}), jungle=mat('#2f6238',{roughness:1});
     const water=mat('#1f7072',{roughness:.12,metalness:.25});
     for(const s of[1,-1]){ box(g,con,0,top-15,s*(hw+7),CL+60,30,14); box(g,grass,0,top-16,s*(hw+14+800),7000,30,1600); // yaklaşma kanalı kenarı
       for(const e of[1,-1]) box(g,con,e*(CL/2+30+1500),top-15.2,s*(hw+16),3000,30,4); }
@@ -3487,7 +3487,7 @@ const Scene3D = (() => {
     const gates=[]; for(const e of[-1,1]) for(const s of[1,-1]){ const q=new T.Group(); q.position.set(e*CL/2,0,s*(hw+1)); const len=hw*1.09+1; box(q,mat('#5d6f6c'),0,(top-14)/2,-s*len/2,1.8,top+14,len); for(let k=0;k<5;k++) box(q,mat('#7d8f8b'),1.2,top-2-k*4,-s*len/2,.6,.6,len); box(q,mat('#e2a522'),0,top+1,-s*len/2,.3,1.2,len); q.userData={s,e}; g.add(q); gates.push(q); }
     const ml=[]; for(const x of[-.36,.36]) for(const s of[1,-1]){ const q=new T.Group(); const w=mat('#dfe4e2',{metalness:.4,roughness:.4}); box(q,w,0,1.8,0,9,2.6,2.6); for(const k of[-3.2,3.2]) box(q,mat('#2d6f8f'),k,3.6,0,2.4,1.6,2.4); q.userData={x:x*S.L,s}; C.sea.add(q); q.userData.l=line(C.sea,'#1b1f20',[new V3(),new V3()]); ml.push(q); }
     box(g,mat('#efece0'),40,top+6,hw+38,46,12,16); box(g,mat('#a8452f'),40,top+13,hw+38,52,2,22); box(g,mat('#efece0'),40,top+17,hw+38,12,7,10); box(g,mat('#a8452f'),40,top+21,hw+38,15,1.6,13);
-    const tr1=[]; for(let i=0;i<1500;i++) tr1.push([-1900+r()*3800,top+4,(i%2?1:-1)*(hw+(i%2?95:150)+Math.pow(r(),.8)*640),5+r()*6,6+r()*9,5+r()*6]); inst(g,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1,flatShading:true}),tr1,['#2f6238','#3b7440','#27552f','#4c8446']); const hl=[]; for(let i=0;i<24;i++) hl.push([-2300+r()*4600,0,(i%2?1:-1)*(900+r()*500),260+r()*200,70+r()*70,180]); inst(g,new T.IcosahedronGeometry(1,1),jungle,hl);
+    const tr1=[]; for(let i=0;i<2600;i++){ const q=(i%2?1:-1)*(hw+(i%2?210:150)+Math.pow(r(),.75)*640), x=-1500+r()*3000, w=5+r()*6; if(Math.abs(q)<hw+230&&Math.sin(x*.02)+Math.sin(x*.047+q*.03)<.2) continue; tr1.push([x,top+3+w*.35,q,w,5+r()*7,w,r()*6]); } inst(g,new T.IcosahedronGeometry(1,2),mat('#fff',{roughness:1}),tr1,['#2f6238','#3b7440','#27552f','#4c8446','#35693a']); { box(g,mat('#6f7270',{roughness:1}),0,top-.9,hw+74,3000,.5,9); box(g,mat('#6f7270',{roughness:1}),130,top-.9,hw+44,8,.5,56); const ar=[], bl=[], br=[]; for(let i=0;i<26;i++) ar.push([-420+i*34+r()*14,top+.3,hw+(i%2?71.8:76.2),4.4,1.6,2]); inst(g,BOX,mat('#fff',{roughness:.4}),ar,['#d23a26','#f2f2ee','#2a5d8f','#e0b030','#8a9296']); for(let i=0;i<11;i++){ const x=-330+i*66+r()*20, h=5+r()*4, z=hw+100+r()*26; bl.push([x,top-1+h/2,z,20+r()*14,h,12]); br.push([x,top-.6+h,z,37,1,15]); } inst(g,BOX,mat('#fff'),bl,['#efece0','#e8d9bd','#dfe6e4']); inst(g,BOX,mat('#a8452f'),br); const pl=[],tg=[]; for(let i=0;i<70;i++){ const s=i%2?1:-1, x=-900+r()*1800, h=11+r()*6, z=s*(hw+(s>0?84:112)+r()*(s>0?70:30)); if(s>0&&Math.abs(x-40)<60) continue; tg.push([x,top+h/2,z,.5,h,.5]); for(let k=0;k<5;k++) pl.push([x+Math.cos(k*1.257)*2.3,top+h-.3,z-Math.sin(k*1.257)*2.3,3.2,.5,.9,k*1.257]); } inst(g,new T.CylinderGeometry(.8,1.2,1,6),mat('#8a6a48'),tg); inst(g,new T.IcosahedronGeometry(1,1),mat('#4d8a45',{roughness:1}),pl); } const hl=[]; for(let i=0;i<24;i++) hl.push([-2300+r()*4600,0,(i%2?1:-1)*(900+r()*500),260+r()*200,70+r()*70,180]); inst(g,X.tepe.clone(),jungle,hl);
     const lm=[]; for(let i=0;i<12;i++) for(const s of[1,-1]) lm.push([-CL/2+i*CL/11,top+7,s*(hw+12),.4,14,.4]); inst(g,BOX,mat('#dfe4e2'),lm);
     const bub=pts(200,'#eafcfb',5,.6); C.sea.add(bub); const bv=Array.from({length:200},()=>[Math.random(),Math.random()*2-1,Math.random()*2-1]);
     return { g, ex:[...ml,...ml.map(q=>q.userData.l),bub], cam:{e:.42,r:300,a:.7}, spd:.3, step(p,dt){
@@ -3522,7 +3522,7 @@ const Scene3D = (() => {
     const n=64, ch=new T.InstancedMesh(new T.TorusGeometry(1,.34,6,10),mat("#9aa3a6",{metalness:.3}),n); ch.frustumCulled=false; C.sea.add(ch);
     const others=[[430,-330,'bulk','#2f5d49',200,32,.5],[-520,-420,'tank','#23282b',250,42,.42],[260,520,'cont','#7a2a22',220,32,.55],[-760,300,'bulk','#1f3f66',190,30,.48],[980,120,'tank','#5a2b20',180,30,.5]].map(([x,z,k,c,L,B,a])=>{ const q=boat(L,B,c,k); q.userData={x,z,a}; C.sea.add(q); return q; });
     const sp=pts(90,'#f2fbfb',5,.8); C.sea.add(sp);
-    return { g, ex:[an,ch,sp,...others], cam:{e:.1,r:130,a:.62,x:C.S.L*.4}, spd:0, step(p){ const x0=S.L*.46, y0=S.g.position.y+S.D*.86, z0=S.B*.36+1, k=sm(.04,.2,p), ax=x0+k*14+sm(.2,.8,p)*62, ay=lerp(y0-3,-26,k); an.position.set(ax,ay,z0+k*3); an.visible=ay>-20;
+    return { g, ex:[an,ch,sp,...others], cam:{e:.1,r:130,a:.62,x:C.S.L*.4}, spd:0, end(){ if(S.cap) S.cap.visible=true; }, step(p){ S.cap.visible=p<.04; const a0=S.cap.position, x0=a0.x, y0=S.g.position.y+a0.y+1, z0=a0.z+.6, k=sm(.04,.2,p), ax=x0+k*14+sm(.2,.8,p)*62, ay=lerp(y0-3,-26,k); an.position.set(ax,ay,z0+k*3); an.visible=ay>-20;
         for(let i=0;i<n;i++){ const u=i/(n-1); ch.setMatrixAt(i,M4.compose(P0.set(lerp(x0,ax,u),lerp(y0,ay,u)-Math.sin(u*3.14)*5*sm(.2,.7,p),lerp(z0,z0+k*3,u)),Q.setFromEuler(new T.Euler(i%2?1.57:0,0,Math.atan2(ay-y0,ax-x0))),new V3(1.3,.8,.9))); } ch.instanceMatrix.needsUpdate=true;
         const s=(p-.11)/.09, a=sp.geometry.attributes.position; sp.visible=s>0&&s<1; if(sp.visible){ for(let i=0;i<90;i++) a.setXYZ(i,x0+5+Math.cos(i*2.4)*s*(3+i%9),Math.sin(s*3.14)*(4+i%13),z0+2+Math.sin(i*2.4)*s*(3+i%9)); a.needsUpdate=true; }
         others.forEach(q=>{ const u=q.userData; bob(q,u.x,u.z,1.4); q.rotation.y=u.a-.45+Math.sin(C.time*.05+u.x)*.05; }); } };
@@ -3633,7 +3633,7 @@ const Scene3D = (() => {
 
   /* ---------- Panama havuzu ---------- */
   function panama(){
-    const S=C.S, g=new T.Group(), H=8.6, hw=S.B/2+3.4, CL=S.L+40, top=H+2.4, r=rng('gatun'), con=mat('#b9b8ad',{roughness:.95}), grass=mat('#5f8a48',{roughness:1}), jungle=mat('#2f6238',{roughness:1,flatShading:true});
+    const S=C.S, g=new T.Group(), H=8.6, hw=S.B/2+3.4, CL=S.L+40, top=H+2.4, r=rng('gatun'), con=mat('#b9b8ad',{roughness:.95}), grass=mat('#5f8a48',{roughness:1}), jungle=mat('#2f6238',{roughness:1});
     const water=mat('#1f7072',{roughness:.12,metalness:.25});
     for(const s of[1,-1]){ box(g,con,0,top-15,s*(hw+7),CL+60,30,14); box(g,grass,0,top-16,s*(hw+14+800),7000,30,1600); // yaklaşma kanalı kenarı
       for(const e of[1,-1]) box(g,con,e*(CL/2+30+1500),top-15.2,s*(hw+16),3000,30,4); }
@@ -3644,7 +3644,7 @@ const Scene3D = (() => {
     const gates=[]; for(const e of[-1,1]) for(const s of[1,-1]){ const q=new T.Group(); q.position.set(e*CL/2,0,s*(hw+1)); const len=hw*1.09+1; box(q,mat('#5d6f6c'),0,(top-14)/2,-s*len/2,1.8,top+14,len); for(let k=0;k<5;k++) box(q,mat('#7d8f8b'),1.2,top-2-k*4,-s*len/2,.6,.6,len); box(q,mat('#e2a522'),0,top+1,-s*len/2,.3,1.2,len); q.userData={s,e}; g.add(q); gates.push(q); }
     const ml=[]; for(const x of[-.36,.36]) for(const s of[1,-1]){ const q=new T.Group(); const w=mat('#dfe4e2',{metalness:.4,roughness:.4}); box(q,w,0,1.8,0,9,2.6,2.6); for(const k of[-3.2,3.2]) box(q,mat('#2d6f8f'),k,3.6,0,2.4,1.6,2.4); q.userData={x:x*S.L,s}; C.sea.add(q); q.userData.l=line(C.sea,'#1b1f20',[new V3(),new V3()]); ml.push(q); }
     box(g,mat('#efece0'),40,top+6,hw+38,46,12,16); box(g,mat('#a8452f'),40,top+13,hw+38,52,2,22); box(g,mat('#efece0'),40,top+17,hw+38,12,7,10); box(g,mat('#a8452f'),40,top+21,hw+38,15,1.6,13);
-    const tr1=[]; for(let i=0;i<1500;i++) tr1.push([-1900+r()*3800,top+4,(i%2?1:-1)*(hw+(i%2?95:150)+Math.pow(r(),.8)*640),5+r()*6,6+r()*9,5+r()*6]); inst(g,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1,flatShading:true}),tr1,['#2f6238','#3b7440','#27552f','#4c8446']); const hl=[]; for(let i=0;i<24;i++) hl.push([-2300+r()*4600,0,(i%2?1:-1)*(900+r()*500),260+r()*200,70+r()*70,180]); inst(g,new T.IcosahedronGeometry(1,1),jungle,hl);
+    const tr1=[]; for(let i=0;i<2600;i++){ const q=(i%2?1:-1)*(hw+(i%2?210:150)+Math.pow(r(),.75)*640), x=-1500+r()*3000, w=5+r()*6; if(Math.abs(q)<hw+230&&Math.sin(x*.02)+Math.sin(x*.047+q*.03)<.2) continue; tr1.push([x,top+3+w*.35,q,w,5+r()*7,w,r()*6]); } inst(g,new T.IcosahedronGeometry(1,2),mat('#fff',{roughness:1}),tr1,['#2f6238','#3b7440','#27552f','#4c8446','#35693a']); { box(g,mat('#6f7270',{roughness:1}),0,top-.9,hw+74,3000,.5,9); box(g,mat('#6f7270',{roughness:1}),130,top-.9,hw+44,8,.5,56); const ar=[], bl=[], br=[]; for(let i=0;i<26;i++) ar.push([-420+i*34+r()*14,top+.3,hw+(i%2?71.8:76.2),4.4,1.6,2]); inst(g,BOX,mat('#fff',{roughness:.4}),ar,['#d23a26','#f2f2ee','#2a5d8f','#e0b030','#8a9296']); for(let i=0;i<11;i++){ const x=-330+i*66+r()*20, h=5+r()*4, z=hw+100+r()*26; bl.push([x,top-1+h/2,z,20+r()*14,h,12]); br.push([x,top-.6+h,z,37,1,15]); } inst(g,BOX,mat('#fff'),bl,['#efece0','#e8d9bd','#dfe6e4']); inst(g,BOX,mat('#a8452f'),br); const pl=[],tg=[]; for(let i=0;i<70;i++){ const s=i%2?1:-1, x=-900+r()*1800, h=11+r()*6, z=s*(hw+(s>0?84:112)+r()*(s>0?70:30)); if(s>0&&Math.abs(x-40)<60) continue; tg.push([x,top+h/2,z,.5,h,.5]); for(let k=0;k<5;k++) pl.push([x+Math.cos(k*1.257)*2.3,top+h-.3,z-Math.sin(k*1.257)*2.3,3.2,.5,.9,k*1.257]); } inst(g,new T.CylinderGeometry(.8,1.2,1,6),mat('#8a6a48'),tg); inst(g,new T.IcosahedronGeometry(1,1),mat('#4d8a45',{roughness:1}),pl); } const hl=[]; for(let i=0;i<24;i++) hl.push([-2300+r()*4600,0,(i%2?1:-1)*(900+r()*500),260+r()*200,70+r()*70,180]); inst(g,X.tepe.clone(),jungle,hl);
     const lm=[]; for(let i=0;i<12;i++) for(const s of[1,-1]) lm.push([-CL/2+i*CL/11,top+7,s*(hw+12),.4,14,.4]); inst(g,BOX,mat('#dfe4e2'),lm);
     const bub=pts(200,'#eafcfb',5,.6); C.sea.add(bub); const bv=Array.from({length:200},()=>[Math.random(),Math.random()*2-1,Math.random()*2-1]);
     return { g, ex:[...ml,...ml.map(q=>q.userData.l),bub], cam:{e:.42,r:300,a:.7}, spd:.3, step(p,dt){
@@ -3679,7 +3679,7 @@ const Scene3D = (() => {
     const n=64, ch=new T.InstancedMesh(new T.TorusGeometry(1,.34,6,10),mat("#9aa3a6",{metalness:.3}),n); ch.frustumCulled=false; C.sea.add(ch);
     const others=[[430,-330,'bulk','#2f5d49',200,32,.5],[-520,-420,'tank','#23282b',250,42,.42],[260,520,'cont','#7a2a22',220,32,.55],[-760,300,'bulk','#1f3f66',190,30,.48],[980,120,'tank','#5a2b20',180,30,.5]].map(([x,z,k,c,L,B,a])=>{ const q=boat(L,B,c,k); q.userData={x,z,a}; C.sea.add(q); return q; });
     const sp=pts(90,'#f2fbfb',5,.8); C.sea.add(sp);
-    return { g, ex:[an,ch,sp,...others], cam:{e:.1,r:130,a:.62,x:C.S.L*.4}, spd:0, step(p){ const x0=S.L*.46, y0=S.g.position.y+S.D*.86, z0=S.B*.36+1, k=sm(.04,.2,p), ax=x0+k*14+sm(.2,.8,p)*62, ay=lerp(y0-3,-26,k); an.position.set(ax,ay,z0+k*3); an.visible=ay>-20;
+    return { g, ex:[an,ch,sp,...others], cam:{e:.1,r:130,a:.62,x:C.S.L*.4}, spd:0, end(){ if(S.cap) S.cap.visible=true; }, step(p){ S.cap.visible=p<.04; const a0=S.cap.position, x0=a0.x, y0=S.g.position.y+a0.y+1, z0=a0.z+.6, k=sm(.04,.2,p), ax=x0+k*14+sm(.2,.8,p)*62, ay=lerp(y0-3,-26,k); an.position.set(ax,ay,z0+k*3); an.visible=ay>-20;
         for(let i=0;i<n;i++){ const u=i/(n-1); ch.setMatrixAt(i,M4.compose(P0.set(lerp(x0,ax,u),lerp(y0,ay,u)-Math.sin(u*3.14)*5*sm(.2,.7,p),lerp(z0,z0+k*3,u)),Q.setFromEuler(new T.Euler(i%2?1.57:0,0,Math.atan2(ay-y0,ax-x0))),new V3(1.3,.8,.9))); } ch.instanceMatrix.needsUpdate=true;
         const s=(p-.11)/.09, a=sp.geometry.attributes.position; sp.visible=s>0&&s<1; if(sp.visible){ for(let i=0;i<90;i++) a.setXYZ(i,x0+5+Math.cos(i*2.4)*s*(3+i%9),Math.sin(s*3.14)*(4+i%13),z0+2+Math.sin(i*2.4)*s*(3+i%9)); a.needsUpdate=true; }
         others.forEach(q=>{ const u=q.userData; bob(q,u.x,u.z,1.4); q.rotation.y=u.a-.45+Math.sin(C.time*.05+u.x)*.05; }); } };
@@ -3781,7 +3781,8 @@ const Scene3D = (() => {
     if (ok&&(tT-=dt)<0){ tT=rnd(5,12); if (traf.length<(X.near>.2?5:3)) add(0); }
     if (tn>0){ tn-=dt; tgt.wdir=tn>0?.32*Math.sin(Math.min(1,(9-tn)/3)*1.57)*(tn<3?tn/3:1):0; traf.forEach(q=>{ if (q.u.hold) q.u.z+=(q.u.z<0?-1:1)*7*dt; }); }
     const own=cur.spd*11*(calm?.4:1), m=calm?.4:1; for (let i=traf.length-1;i>=0;i--){ const {g,u}=traf[i]; u.x+=(Math.cos(u.a)*u.v*m-own)*dt; u.z-=Math.sin(u.a)*u.v*m*dt; if (Math.abs(u.x)>1500||Math.abs(u.z)>1100){ drop(traf[i]); traf.splice(i,1); continue; }
-      const L=SZ[u.k], small=L<40, h=height(clamp(u.x,-900,900),clamp(u.z,-900,900)); g.position.set(u.x,h*(small?.8:.25),u.z); g.rotation.set(Math.sin(C.time*(small?1.5:.6)+u.ph)*cur.wave*(small?.045:.01)+(g.userData.heel||0),u.a,Math.sin(C.time*(small?1.9:.5)+u.ph)*cur.wave*(small?.03:.006)); g.userData.l.forEach(q=>q.visible=night>.35); g.userData.w.material.opacity=.7*(1-night*.7); } }
+      const L=SZ[u.k], small=L<40, h=height(clamp(u.x,-900,900),clamp(u.z,-900,900)); g.position.set(u.x,h*(small?.8:.25),u.z); g.visible=small||u.hold||Math.hypot(C.cam.position.x-u.x,C.cam.position.z-u.z)>L*.5+60; // kamerayı kapatmasın
+      g.rotation.set(Math.sin(C.time*(small?1.5:.6)+u.ph)*cur.wave*(small?.045:.01)+(g.userData.heel||0),u.a,Math.sin(C.time*(small?1.9:.5)+u.ph)*cur.wave*(small?.03:.006)); g.userData.l.forEach(q=>q.visible=night>.35); g.userData.w.material.opacity=.7*(1-night*.7); } }
 
   /* ---------- Fenerler ve şamandıralar ---------- */
   function beacon(g,c,x,y,z,per,r=1.6){ const q=glow(c,r), h=new T.Sprite(new T.SpriteMaterial({map:halo(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending})); q.position.set(x,y,z); h.position.set(x,y,z); h.scale.setScalar(r*13); g.add(q,h); LT.push({q,h,per,ph:rnd(0,per),g}); }
@@ -3891,7 +3892,8 @@ const Scene3D = (() => {
     if (ok&&(tT-=dt)<0){ tT=rnd(5,12); if (traf.length<(X.near>.2?5:3)) add(0); }
     if (tn>0){ tn-=dt; tgt.wdir=tn>0?.32*Math.sin(Math.min(1,(9-tn)/3)*1.57)*(tn<3?tn/3:1):0; traf.forEach(q=>{ if (q.u.hold) q.u.z+=(q.u.z<0?-1:1)*7*dt; }); }
     const own=cur.spd*11*(calm?.4:1), m=calm?.4:1; for (let i=traf.length-1;i>=0;i--){ const {g,u}=traf[i]; u.x+=(Math.cos(u.a)*u.v*m-own)*dt; u.z-=Math.sin(u.a)*u.v*m*dt; if (Math.abs(u.x)>1500||Math.abs(u.z)>1100){ drop(traf[i]); traf.splice(i,1); continue; }
-      const L=SZ[u.k], small=L<40, h=height(clamp(u.x,-900,900),clamp(u.z,-900,900)); g.position.set(u.x,h*(small?.8:.25),u.z); g.rotation.set(Math.sin(C.time*(small?1.5:.6)+u.ph)*cur.wave*(small?.045:.01)+(g.userData.heel||0),u.a,Math.sin(C.time*(small?1.9:.5)+u.ph)*cur.wave*(small?.03:.006)); g.userData.l.forEach(q=>q.visible=night>.35); g.userData.w.material.opacity=.7*(1-night*.7); } }
+      const L=SZ[u.k], small=L<40, h=height(clamp(u.x,-900,900),clamp(u.z,-900,900)); g.position.set(u.x,h*(small?.8:.25),u.z); g.visible=small||u.hold||Math.hypot(C.cam.position.x-u.x,C.cam.position.z-u.z)>L*.5+60; // kamerayı kapatmasın
+      g.rotation.set(Math.sin(C.time*(small?1.5:.6)+u.ph)*cur.wave*(small?.045:.01)+(g.userData.heel||0),u.a,Math.sin(C.time*(small?1.9:.5)+u.ph)*cur.wave*(small?.03:.006)); g.userData.l.forEach(q=>q.visible=night>.35); g.userData.w.material.opacity=.7*(1-night*.7); } }
 
   /* ---------- Fenerler ve şamandıralar ---------- */
   function beacon(g,c,x,y,z,per,r=1.6){ const q=glow(c,r), h=new T.Sprite(new T.SpriteMaterial({map:halo(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending})); q.position.set(x,y,z); h.position.set(x,y,z); h.scale.setScalar(r*13); g.add(q,h); LT.push({q,h,per,ph:rnd(0,per),g}); }
@@ -4181,7 +4183,21 @@ const Scene3D = (() => {
     const hit=clamp((t-8.2)/3.2,0,1); Lz.o[1].visible=hit>0&&hit<1; if (Lz.o[1].visible){ const a=Lz.o[1].geometry.attributes.position; for (let i=0;i<160;i++){ const s=i%2?1:-1, q=(hit*1.4+(i%7)*.05)%1; a.setXYZ(i,x-L*.48+(i%40)*L*.012,1+Math.sin(q*3.14)*(9+i%17),s*(S.B/2+q*(16+i%22))); } a.needsUpdate=true; }
     Lz.o[2].visible=t<6; if (t<6){ const a=Lz.o[2].geometry.attributes.position; for (let i=0;i<120;i++) a.setXYZ(i,top+L*.48+Math.sin(i*5+t)*22,58-((t*9+i*1.7)%52),Math.cos(i*7)*S.B*1.1); a.needsUpdate=true; }
     Lz.ppl.forEach((q,i)=>{ q.position.y=11+Math.abs(Math.sin(C.time*(3+i%4)+i))*(t>3&&t<14?1.5:.25); }); C.orbit.lx=lerp(L*.72,0,clamp((t-3)/9,0,1)); }
-  const base=X.step; X.step=(dt,n,dk)=>{ C.dt=dt; base(dt,n,dk); if (D&&C.S?.L){ { const el=C.canvas||document.querySelector('#gl'), w=el.clientWidth, h=el.clientHeight, on=document.querySelector('#app').dataset.screen==='start'&&w>900; if (on){ C.cam.setViewOffset(w,h,-w*.3,0,w,h); shifted=1; } } lv+=(D.t-lv)*(1-Math.exp(-dt*1.1)); D.st(); } stepLaunch(dt); };
+  // Olay ekleri: savaş bölgesi, aşırı sıcak, liman denetimi
+  let ef=null; const f0=X.fx, sky=(p,f)=>put(p,f);
+  const olay={
+    fuze(){ const v=X.boat(190,30,'#2b3a55','bulk'), sm=cloud(120,'#1f2427',60,.6), fl=cloud(50,'#ff8a2a',30,.8,1), tr=cloud(90,'#eef2f1',9,.75), sp=cloud(90,'#f4fbfb',12,.85), m=new T.Group(); sm.userData.v=.07; fl.userData.v=.9; box(m,mat('#e8ecea'),0,0,0,9,1.1,1.1); box(m,mat('#5b6569'),-3.6,0,0,1.6,.3,4); const hot=cloud(1,'#ffb347',18,1,1); v.rotation.y=.5; sea().add(v,m);
+      return { o:[v,sm,fl,tr,sp,m,hot], t:0, st(dt){ this.t+=dt; const vx=-230, vz=-520; float(v,vx,vz,-2); v.rotation.x=.12; put(sm,(i,u)=>[vx-70-u*260+Math.sin(i*7)*(6+u*26),14+u*170,vz+Math.cos(i*5)*(6+u*30)]); put(fl,(i,u)=>[vx-70+Math.sin(i*5)*12*(1-u),12+u*24,vz+Math.cos(i*3)*9*(1-u)]);
+        // füze alçaktan gelir, geminin açığına düşer
+        const T0=(this.t%11)/5.2, at=u=>[lerp(700,-150,u),u<.8?lerp(74,34,u/.8):lerp(34,-2,(u-.8)/.2),lerp(-900,-210,u)], on=T0<1; m.visible=hot.visible=on; if (on){ const a=at(T0), b=at(T0+.01); m.position.set(...a); m.rotation.order='YXZ'; m.rotation.y=Math.atan2(-(b[2]-a[2]),b[0]-a[0]); m.rotation.z=Math.atan2(b[1]-a[1],Math.hypot(b[0]-a[0],b[2]-a[2])); put(hot,()=>[a[0]+4,a[1],a[2]-3]); }
+        { const p=tr.geometry.attributes.position; for (let i=0;i<90;i++){ const u=Math.min(1,T0)-i*.0055-(T0>1?(T0-1)*.2:0); const a=u>0?at(Math.min(u,1)):[0,-60,0]; p.setXYZ(i,a[0],a[1]+Math.sin(i*3)*i*.03,a[2]); } p.needsUpdate=true; tr.material.opacity=T0<1?.75:Math.max(0,.75-(T0-1)*1.6); }
+        const s=(T0-1)/.45; sp.visible=s>0&&s<1; if (sp.visible) sky(sp,i=>[-150+Math.sin(i*2.4)*s*(8+i%14),Math.sin(s*3.14)*(12+i%46),-210+Math.cos(i*2.4)*s*(8+i%14)]); } }; },
+    sicak(){ const w=cloud(150,'#eefafa',6,.7), st=cloud(50,'#ffffff',26,.16); w.userData.v=.75; st.userData.v=.12; return { o:[w,st], st(){ const S=C.S, y=S.g.position.y+S.D+3; put(w,(i,u)=>{ const k=i%3, x0=S.L*(-.18+k*.2), a=C.time*.7+k*2+(i%5)*.05; return [x0+Math.cos(a)*u*30,y+Math.sin(u*3.14)*11,Math.sin(a)*u*S.B*.42]; }); put(st,(i,u)=>[Math.sin(i*9)*S.L*.34,y+u*22,Math.cos(i*4)*S.B*.3]); } }; },
+    denetim(){ const b=X.boat(17,5.4,'#17456b','x'), P=new T.Group(); b.children.slice(1).forEach(q=>q.visible=false); box(b,mat('#f2f5f3'),-1,5,0,7,3.4,4); box(b,mat('#17232a'),-1,5.6,0,7.2,1.1,4.1); box(b,mat('#f0b429'),0,2.6,0,14,.5,5.7); const pp=[0,1,2].map(i=>{ const g=new T.Group(), q=new T.Mesh(new T.CapsuleGeometry(.72,1.9,5,10),mat(i?'#d7e53a':'#17456b')); q.position.y=1.7; g.add(q); const h=new T.Mesh(new T.SphereGeometry(.55,10,8),mat('#fff')); h.position.y=3.75; g.add(h); box(g,mat('#c9a36b'),.8,2.2,.5,.2,.9,.7); P.add(g); return g; }); sea().add(b,P);
+      return { o:[b,P], st(){ const S=C.S, y=S.g.position.y+S.D; float(b,S.ax+34,S.B/2+8,-1.5); pp.forEach((g,i)=>{ const u=Math.sin(C.time*.16-i*.1), v=Math.cos(C.time*.16-i*.1); g.position.set(S.ax+S.L*.36+u*S.L*.2-i*2.4,y+Math.abs(Math.sin(C.time*4+i))*.18,S.B*.4); g.rotation.y=v>0?0:Math.PI; }); } }; },
+  };
+  X.fx=fx=>{ f0?.(fx); if (ef?.k===fx) return; if (ef){ ef.o.forEach(q=>{ sea().remove(q); q.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); }); }); ef=null; } if (olay[fx]&&C.S?.L){ ef=olay[fx](); ef.k=fx; } };
+  const base=X.step; X.step=(dt,n,dk)=>{ C.dt=dt; base(dt,n,dk); if (ef&&C.S?.L) ef.st(dt); if (D&&C.S?.L){ { const el=C.canvas||document.querySelector('#gl'), w=el.clientWidth, h=el.clientHeight, on=document.querySelector('#app').dataset.screen==='start'&&w>900; if (on){ C.cam.setViewOffset(w,h,-w*.3,0,w,h); shifted=1; } } lv+=(D.t-lv)*(1-Math.exp(-dt*1.1)); D.st(); } stepLaunch(dt); };
 })();
 </script><script type="text/plain" data-l="en">// Acil durum sahneleri: yangın, yara alma, denize adam düşmesi, gemiyi terk, makine arızası.
 (() => {
@@ -4220,7 +4236,21 @@ const Scene3D = (() => {
     const hit=clamp((t-8.2)/3.2,0,1); Lz.o[1].visible=hit>0&&hit<1; if (Lz.o[1].visible){ const a=Lz.o[1].geometry.attributes.position; for (let i=0;i<160;i++){ const s=i%2?1:-1, q=(hit*1.4+(i%7)*.05)%1; a.setXYZ(i,x-L*.48+(i%40)*L*.012,1+Math.sin(q*3.14)*(9+i%17),s*(S.B/2+q*(16+i%22))); } a.needsUpdate=true; }
     Lz.o[2].visible=t<6; if (t<6){ const a=Lz.o[2].geometry.attributes.position; for (let i=0;i<120;i++) a.setXYZ(i,top+L*.48+Math.sin(i*5+t)*22,58-((t*9+i*1.7)%52),Math.cos(i*7)*S.B*1.1); a.needsUpdate=true; }
     Lz.ppl.forEach((q,i)=>{ q.position.y=11+Math.abs(Math.sin(C.time*(3+i%4)+i))*(t>3&&t<14?1.5:.25); }); C.orbit.lx=lerp(L*.72,0,clamp((t-3)/9,0,1)); }
-  const base=X.step; X.step=(dt,n,dk)=>{ C.dt=dt; base(dt,n,dk); if (D&&C.S?.L){ { const el=C.canvas||document.querySelector('#gl'), w=el.clientWidth, h=el.clientHeight, on=document.querySelector('#app').dataset.screen==='start'&&w>900; if (on){ C.cam.setViewOffset(w,h,-w*.3,0,w,h); shifted=1; } } lv+=(D.t-lv)*(1-Math.exp(-dt*1.1)); D.st(); } stepLaunch(dt); };
+  // Olay ekleri: savaş bölgesi, aşırı sıcak, liman denetimi
+  let ef=null; const f0=X.fx, sky=(p,f)=>put(p,f);
+  const olay={
+    fuze(){ const v=X.boat(190,30,'#2b3a55','bulk'), sm=cloud(120,'#1f2427',60,.6), fl=cloud(50,'#ff8a2a',30,.8,1), tr=cloud(90,'#eef2f1',9,.75), sp=cloud(90,'#f4fbfb',12,.85), m=new T.Group(); sm.userData.v=.07; fl.userData.v=.9; box(m,mat('#e8ecea'),0,0,0,9,1.1,1.1); box(m,mat('#5b6569'),-3.6,0,0,1.6,.3,4); const hot=cloud(1,'#ffb347',18,1,1); v.rotation.y=.5; sea().add(v,m);
+      return { o:[v,sm,fl,tr,sp,m,hot], t:0, st(dt){ this.t+=dt; const vx=-230, vz=-520; float(v,vx,vz,-2); v.rotation.x=.12; put(sm,(i,u)=>[vx-70-u*260+Math.sin(i*7)*(6+u*26),14+u*170,vz+Math.cos(i*5)*(6+u*30)]); put(fl,(i,u)=>[vx-70+Math.sin(i*5)*12*(1-u),12+u*24,vz+Math.cos(i*3)*9*(1-u)]);
+        // füze alçaktan gelir, geminin açığına düşer
+        const T0=(this.t%11)/5.2, at=u=>[lerp(700,-150,u),u<.8?lerp(74,34,u/.8):lerp(34,-2,(u-.8)/.2),lerp(-900,-210,u)], on=T0<1; m.visible=hot.visible=on; if (on){ const a=at(T0), b=at(T0+.01); m.position.set(...a); m.rotation.order='YXZ'; m.rotation.y=Math.atan2(-(b[2]-a[2]),b[0]-a[0]); m.rotation.z=Math.atan2(b[1]-a[1],Math.hypot(b[0]-a[0],b[2]-a[2])); put(hot,()=>[a[0]+4,a[1],a[2]-3]); }
+        { const p=tr.geometry.attributes.position; for (let i=0;i<90;i++){ const u=Math.min(1,T0)-i*.0055-(T0>1?(T0-1)*.2:0); const a=u>0?at(Math.min(u,1)):[0,-60,0]; p.setXYZ(i,a[0],a[1]+Math.sin(i*3)*i*.03,a[2]); } p.needsUpdate=true; tr.material.opacity=T0<1?.75:Math.max(0,.75-(T0-1)*1.6); }
+        const s=(T0-1)/.45; sp.visible=s>0&&s<1; if (sp.visible) sky(sp,i=>[-150+Math.sin(i*2.4)*s*(8+i%14),Math.sin(s*3.14)*(12+i%46),-210+Math.cos(i*2.4)*s*(8+i%14)]); } }; },
+    sicak(){ const w=cloud(150,'#eefafa',6,.7), st=cloud(50,'#ffffff',26,.16); w.userData.v=.75; st.userData.v=.12; return { o:[w,st], st(){ const S=C.S, y=S.g.position.y+S.D+3; put(w,(i,u)=>{ const k=i%3, x0=S.L*(-.18+k*.2), a=C.time*.7+k*2+(i%5)*.05; return [x0+Math.cos(a)*u*30,y+Math.sin(u*3.14)*11,Math.sin(a)*u*S.B*.42]; }); put(st,(i,u)=>[Math.sin(i*9)*S.L*.34,y+u*22,Math.cos(i*4)*S.B*.3]); } }; },
+    denetim(){ const b=X.boat(17,5.4,'#17456b','x'), P=new T.Group(); b.children.slice(1).forEach(q=>q.visible=false); box(b,mat('#f2f5f3'),-1,5,0,7,3.4,4); box(b,mat('#17232a'),-1,5.6,0,7.2,1.1,4.1); box(b,mat('#f0b429'),0,2.6,0,14,.5,5.7); const pp=[0,1,2].map(i=>{ const g=new T.Group(), q=new T.Mesh(new T.CapsuleGeometry(.72,1.9,5,10),mat(i?'#d7e53a':'#17456b')); q.position.y=1.7; g.add(q); const h=new T.Mesh(new T.SphereGeometry(.55,10,8),mat('#fff')); h.position.y=3.75; g.add(h); box(g,mat('#c9a36b'),.8,2.2,.5,.2,.9,.7); P.add(g); return g; }); sea().add(b,P);
+      return { o:[b,P], st(){ const S=C.S, y=S.g.position.y+S.D; float(b,S.ax+34,S.B/2+8,-1.5); pp.forEach((g,i)=>{ const u=Math.sin(C.time*.16-i*.1), v=Math.cos(C.time*.16-i*.1); g.position.set(S.ax+S.L*.36+u*S.L*.2-i*2.4,y+Math.abs(Math.sin(C.time*4+i))*.18,S.B*.4); g.rotation.y=v>0?0:Math.PI; }); } }; },
+  };
+  X.fx=fx=>{ f0?.(fx); if (ef?.k===fx) return; if (ef){ ef.o.forEach(q=>{ sea().remove(q); q.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); }); }); ef=null; } if (olay[fx]&&C.S?.L){ ef=olay[fx](); ef.k=fx; } };
+  const base=X.step; X.step=(dt,n,dk)=>{ C.dt=dt; base(dt,n,dk); if (ef&&C.S?.L) ef.st(dt); if (D&&C.S?.L){ { const el=C.canvas||document.querySelector('#gl'), w=el.clientWidth, h=el.clientHeight, on=document.querySelector('#app').dataset.screen==='start'&&w>900; if (on){ C.cam.setViewOffset(w,h,-w*.3,0,w,h); shifted=1; } } lv+=(D.t-lv)*(1-Math.exp(-dt*1.1)); D.st(); } stepLaunch(dt); };
 })();
 </script><script type="text/plain" data-l="tr">// Ses dünyası: bütün sesler tarayıcıda üretilir, dosya indirilmez. Sahnedeki hava, hız ve kameraya göre değişir.
 const Ses = (() => {

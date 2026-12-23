@@ -31,7 +31,8 @@
     if (ok&&(tT-=dt)<0){ tT=rnd(5,12); if (traf.length<(X.near>.2?5:3)) add(0); }
     if (tn>0){ tn-=dt; tgt.wdir=tn>0?.32*Math.sin(Math.min(1,(9-tn)/3)*1.57)*(tn<3?tn/3:1):0; traf.forEach(q=>{ if (q.u.hold) q.u.z+=(q.u.z<0?-1:1)*7*dt; }); }
     const own=cur.spd*11*(calm?.4:1), m=calm?.4:1; for (let i=traf.length-1;i>=0;i--){ const {g,u}=traf[i]; u.x+=(Math.cos(u.a)*u.v*m-own)*dt; u.z-=Math.sin(u.a)*u.v*m*dt; if (Math.abs(u.x)>1500||Math.abs(u.z)>1100){ drop(traf[i]); traf.splice(i,1); continue; }
-      const L=SZ[u.k], small=L<40, h=height(clamp(u.x,-900,900),clamp(u.z,-900,900)); g.position.set(u.x,h*(small?.8:.25),u.z); g.rotation.set(Math.sin(C.time*(small?1.5:.6)+u.ph)*cur.wave*(small?.045:.01)+(g.userData.heel||0),u.a,Math.sin(C.time*(small?1.9:.5)+u.ph)*cur.wave*(small?.03:.006)); g.userData.l.forEach(q=>q.visible=night>.35); g.userData.w.material.opacity=.7*(1-night*.7); } }
+      const L=SZ[u.k], small=L<40, h=height(clamp(u.x,-900,900),clamp(u.z,-900,900)); g.position.set(u.x,h*(small?.8:.25),u.z); g.visible=small||u.hold||Math.hypot(C.cam.position.x-u.x,C.cam.position.z-u.z)>L*.5+60; // kamerayı kapatmasın
+      g.rotation.set(Math.sin(C.time*(small?1.5:.6)+u.ph)*cur.wave*(small?.045:.01)+(g.userData.heel||0),u.a,Math.sin(C.time*(small?1.9:.5)+u.ph)*cur.wave*(small?.03:.006)); g.userData.l.forEach(q=>q.visible=night>.35); g.userData.w.material.opacity=.7*(1-night*.7); } }
 
   /* ---------- Fenerler ve şamandıralar ---------- */
   function beacon(g,c,x,y,z,per,r=1.6){ const q=glow(c,r), h=new T.Sprite(new T.SpriteMaterial({map:halo(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending})); q.position.set(x,y,z); h.position.set(x,y,z); h.scale.setScalar(r*13); g.add(q,h); LT.push({q,h,per,ph:rnd(0,per),g}); }
