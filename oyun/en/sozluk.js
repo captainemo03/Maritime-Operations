@@ -1,5 +1,9 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['Survey','Condition survey',"An independent expert inspects the whole ship. For a small fee you learn about hidden defects and the real condition."],
+ ["Condition",'Condition',"How well the ship is maintained, out of 100. As it falls, breakdowns and fuel use go up and the resale value goes down."],
+ ["Depreciation",'Depreciation',"The share of value a ship loses in each period as it ages. No cash leaves the company, but profit goes down."],
+ ['LDT','LDT',"The weight of the empty ship. Recycling yards pay the scrap price per tonne of this weight."],
  ['TCE','TCE',"The daily earnings of the voyage. Commission, fuel and port costs are taken off the freight and the rest is divided by the total days. It lets you compare different voyages."],
  ['Laycan','Laycan',"The range of dates when the ship must be ready to load. A ship that arrives early waits. The charterer can refuse a ship that arrives late."],
  ["Break-even",'Break-even',"The freight at which the voyage makes neither profit nor loss. If you agree below it, you cannot cover all of your daily running costs."],

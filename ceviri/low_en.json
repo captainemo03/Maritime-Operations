@@ -424,5 +424,14 @@
 "Hangi gemi ne kazandırdı?": "What did each ship earn?",
 "Oyunun başından beri seferlerin net geliri, aynı günlerin OPEX tutarı düşülmüş hâliyle. Kredi ve genel yönetim giderleri dahil değildir.": "Net voyage income since the start of the game, less OPEX for the same days. Loan and head office costs are not included.",
 "{6} sefer, {7} gün, günde {8}": "{6} voyages, {7} days, {8} a day",
-"(filoda değil)": "(not in the fleet)"
+"(filoda değil)": "(not in the fleet)",
+"Alım satım masası": "Sale and purchase desk",
+"İkinci el piyasadan bir gemi alın ve sonraki çeyreklerde aldığınızdan pahalıya satın.": "Buy a ship on the second-hand market and sell it for more than you paid in a later quarter.",
+"en iyi satış farkı {0}": "best resale margin {0}",
+"{0} {1} bedelle alındı": "{0} bought for {1}",
+"gemi alınmadı": "no ship bought",
+"Bağımsız bir uzmanın gemiyi baştan sona incelemesi. Küçük bir ücret karşılığında gizli kusurları ve gerçek kondisyonu gösterir.": "An independent expert inspects the whole ship. For a small fee you learn about hidden defects and the real condition.",
+"Geminin bakım durumu, 100 üzerinden. Düştükçe arıza ihtimali ve yakıt gideri artar, geminin satış değeri azalır.": "How well the ship is maintained, out of 100. As it falls, breakdowns and fuel use go up and the resale value goes down.",
+"Geminin yaşlandıkça kaybettiği değerin her döneme düşen payı. Kasadan para çıkmaz, ama kârı azaltır.": "The share of value a ship loses in each period as it ages. No cash leaves the company, but profit goes down.",
+"Geminin boş ağırlığı. Söküm tersaneleri hurda bedelini bu ağırlığın tonu üzerinden öder.": "The weight of the empty ship. Recycling yards pay the scrap price per tonne of this weight."
 }

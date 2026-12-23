@@ -1,5 +1,9 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['Survey','Condition survey','Bağımsız bir uzmanın gemiyi baştan sona incelemesi. Küçük bir ücret karşılığında gizli kusurları ve gerçek kondisyonu gösterir.'],
+ ['Kondisyon','Condition','Geminin bakım durumu, 100 üzerinden. Düştükçe arıza ihtimali ve yakıt gideri artar, geminin satış değeri azalır.'],
+ ['Amortisman','Depreciation','Geminin yaşlandıkça kaybettiği değerin her döneme düşen payı. Kasadan para çıkmaz, ama kârı azaltır.'],
+ ['LDT','LDT','Geminin boş ağırlığı. Söküm tersaneleri hurda bedelini bu ağırlığın tonu üzerinden öder.'],
  ['TCE','TCE','Seferin günlük kazancı. Navlundan komisyon, yakıt ve liman giderleri düşülür, kalan toplam gün sayısına bölünür. Farklı seferler bununla karşılaştırılır.'],
  ['Laycan','Laycan','Geminin yüklemeye hazır olması gereken tarih aralığı. Erken gelen gemi bekler. Geç kalan gemiyi kiracı reddedebilir.'],
  ['Başabaş','Break-even','Seferin ne kâr ne zarar ettiği navlun. Bunun altında anlaşırsanız günlük işletme giderini bile karşılayamazsınız.'],
