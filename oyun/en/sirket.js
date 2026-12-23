@@ -42,6 +42,8 @@ const shipFuels = s => ['vlsfo',...(s.up?.lng?['lng']:[]),...(s.up?.met?['met','
 const altP = m => m.alt || [Math.round(565*Math.pow(m.vlsfo/600,.55)), Math.round(m.mgo*.98), Math.round(m.mgo*1.75)];
 const fuelP = (m,k) => k==='lng'?altP(m)[0]:k==='met'?altP(m)[1]:k==='gmet'?altP(m)[2]:m.vlsfo; // $/eşdeğer ton
 const fuelTon = (m,k) => Math.round(fuelP(m,k)/FUEL[k].mass);
+// Rıhtım kuyruğu: her çeyrek beş altı limanda sıra oluşur, yarısı sonraki çeyreğe kısalarak taşar
+function addKuyruk(seed,market){ let old={}; market.forEach((m,i)=>{ const r=rng(seed,'kuyruk',i), k={}; for (const p in old) if (r()<.5&&old[p]>2) k[p]=old[p]-1; while (Object.keys(k).length<6){ const p=PORTS[Math.floor(r()*PORTS.length)].id; k[p]??=2+Math.floor(r()*4); } m.ku=old=k; }); return market; }
 function addAlt(seed,market){ market.forEach((m,i)=>{ if (m.alt) return; const r=rng(seed,'alt',i); m.alt=[565*Math.pow(m.vlsfo/600,.55)*(1+norm(r)*.09), m.mgo*.98*(1+norm(r)*.05), m.mgo*1.75*(1+norm(r)*.06)].map(Math.round); }); return market; }
 const yrOf = G => Math.min(3,Math.floor(Math.min(G.q,QUARTERS-1)/4));
 const voyCii = (c,x,yr) => x.nm>200 ? x.co2*1e6/(x.nm*SHIPS[c].dwt)/ciiRef(c,yr) : 1; // AER’nin izin verilen düzeye oranı

@@ -51,7 +51,7 @@ function applyShock(G,id,q,key){
 const scenShock = G => { const S=scenOf(G.scen), id=S?.sh[G.q]; return id&&applyShock(G,id,G.q,'s'+G.q) ? id : null; };
 // starya dışı bekleme: grev ve karantina sayılmaz, rıhtım kuyruğu sayılır (WIBON)
 const exDelay = (m,p) => m.wib?.[PORT[p].basin]?0:portDelay(m,p);
-const portDelay = (m,p) => m.own?.[p]?0:m.delay?.[PORT[p].basin]||0;
+const portDelay = (m,p) => m.own?.[p]?0:(m.delay?.[PORT[p].basin]||0)+(m.ku?.[p]||0);
 // korsanlık riski olan sular: Gine Körfezi, Aden ve Somali, Singapur Boğazı
 const hra = pts => { for (let i=0;i<=24;i++){ const [x,la]=along(pts,i/24), lo=wrap(x); if (box(la,lo,-4,7,-6,11)||box(la,lo,-5,16,43,62)||box(la,lo,-1,6,98,106)) return true; } return false; };
 const SEC = [{n:'Standart gözcülük',c:0,k:1},{n:'BMP tedbirleri: jiletli tel, yangın hortumu, ek gözcü',c:9e3,k:.45},{n:'Silahlı koruma ekibi ve BMP',c:52e3,k:.12}];
@@ -181,7 +181,7 @@ function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,
   const G={ v:2, company, seed, rounds, expert, pool, scen, shocks:[], coa:[], cases:[], ins:{ded:1,fdd:0}, err:[], q:0, market, cash:0, loan:0, start:fleet, rep:70, crew:1, wx:true, hedge:0, next:2,
     ships:fleet.map((c,i)=>newShip(c,SHIPNAMES[i],[9,6,8][i],homePort(c,i),0)), voyages:[], taken:{}, nego:{}, hist:[], log:[], calcPts:[0,0], qx:{} , sold:{}};
   G.ships.forEach(s=>s.book=shipValue(s,market[0])); const fv=G.ships.reduce((a,s)=>a+s.book,0); G.cash=Math.round(fv*.13/1e5)*1e5; G.loan=Math.round(fv*(S?.lv??.58)/1e5)*1e5; G.eq0=equity(G); scenShock(G);
-  if (ez) G.ez=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
+  if (ez) G.ez=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
   return G;
 }
 const mk = G => G.market[Math.min(G.q,QUARTERS-1)];

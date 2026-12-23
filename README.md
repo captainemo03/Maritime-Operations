@@ -45,6 +45,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Şirket kimliği: logo, baca ve gövde rengi, gemi adları. Hepsi 3D gemide görünür, bakımsız gemi paslanır
 - Gerçek piyasa verisi: kira, yakıt, karbon ve liman rakamları elle girilir, oda kurulunca bütün takımlara gider
 - Navlun vadelisi (FFA): gelecek çeyreğin kirasını bugünden sabitleme, çeyrek sonunda nakit uzlaşma
+- Rıhtım kuyrukları: her çeyrek değişen bekleme süreleri sefer hesabına girer
 - Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
 

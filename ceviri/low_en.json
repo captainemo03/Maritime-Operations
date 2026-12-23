@@ -456,5 +456,13 @@
 "Geminin kazancı = {0} × {1} = {2} $": "Ship’s earnings = {0} × {1} = ${2}",
 "Toplam = {0} $, yani günde {1} $. Piyasa ne olursa olsun sonuç satış fiyatına yakın kalır.": "Total = ${0}, or ${1} a day. Whatever the market does, the result stays close to the price sold.",
 "FFA ne işe yarar?": "What is an FFA for?",
-"Piyasanın düşeceğinden korkuyorsanız gelecek çeyreğin kirasını bugünden satarsınız. Kira düşerse farkı alırsınız, yükselirse ödersiniz.": "If you fear the market will fall, you sell next quarter’s hire today. If hire falls you receive the difference, if it rises you pay it."
+"Piyasanın düşeceğinden korkuyorsanız gelecek çeyreğin kirasını bugünden satarsınız. Kira düşerse farkı alırsınız, yükselirse ödersiniz.": "If you fear the market will fall, you sell next quarter’s hire today. If hire falls you receive the difference, if it rises you pay it.",
+"Rıhtım sırası: {0}. Bu süre staryadan sayılmaz, gemi boşuna bekler.": "Berth queue: {0}. This time does not count as laytime, so the ship waits at your cost.",
+"Rıhtım sırası {0} gün": "Berth queue {0} days",
+"Rıhtım kuyrukları": "Berth queues",
+"Bu limanlarda gemiler demirde sıra bekliyor. Bekleme seferi uzatır ve TCE’yi düşürür. Navlunu buna göre pazarlık edin ya da başka yük seçin.": "Ships are waiting at anchor in these ports. Waiting makes the voyage longer and lowers TCE. Negotiate the freight with this in mind or choose another cargo.",
+"Bekleme": "Waiting",
+"kendi rıhtımınız, sıra yok": "your own berth, no queue",
+"(önceki {0})": "(previous {0})",
+"{0} {1} gün": "{0} {1} days"
 }
