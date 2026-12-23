@@ -1,4 +1,7 @@
 {
+"Gemi laycan açılmadan {0} gün önce varıyor. Balastta {1} knot hızla gelirseniz yakıttan {2} kalır, günlük kazanç {3} artar.": "The ship arrives {0} days before the laycan opens. At {1} knots in ballast you save {2} on fuel and daily earnings rise by {3}.",
+"Bu hızı seç": "Use this speed",
+
 "Kiracının ilk teklifini olduğu gibi kabul ettiniz.": "You accepted the charterer's first offer as it stood.",
 
 "Kiracının sınırı {0} {1} düzeyindeydi. Bu rakamın altındaki teklifler kabul edilebilirdi.": "The charterer's limit was {0} {1}. An offer below that could have been accepted.",
