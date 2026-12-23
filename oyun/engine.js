@@ -365,7 +365,7 @@ function buyShip(G,c,ltv){
 function sellShip(G,id,pr){ const s=G.ships.find(x=>x.id===id), p=pr||shipValue(s,mk(G))*(G.crisis?.9:.98); if (s.avail>qEnd(G)||s.bb||owned(G).length<2) return 0;
   G.cash+=p; settle(G); G.qx.gain=(G.qx.gain||0)+p-s.book; G.ships=G.ships.filter(x=>x!==s);
   (G.qx.gone??=[]).push({cls:s.cls,from:Math.max(s.bought,G.q*DAYQ),to:clamp(s.avail,G.q*DAYQ,qEnd(G)),id}); return p; }
-const UP = { hull:{n:'Karina temizliği ve silikon boya',c:s=>280e3*scale(s.cls),d:5,t:'Kondisyon +15, yakıt azalır'}, esd:{n:'Enerji tasarruf donanımı',c:s=>700e3*scale(s.cls),d:9,t:'Sevk yakıtı %7 düşer'}, scr:{n:'Scrubber (egzoz yıkama)',c:s=>2.1e6*scale(s.cls),d:18,t:'Ucuz HSFO yakılabilir'},
+const UP = { hull:{n:'Havuz: karina temizliği ve yeni boya',c:s=>280e3*scale(s.cls),d:5,t:'Kondisyon +15, pas gider, yakıt azalır'}, esd:{n:'Enerji tasarruf donanımı',c:s=>700e3*scale(s.cls),d:9,t:'Sevk yakıtı %7 düşer'}, scr:{n:'Scrubber (egzoz yıkama)',c:s=>2.1e6*scale(s.cls),d:18,t:'Ucuz HSFO yakılabilir'},
   lng:{n:'LNG çift yakıt dönüşümü',c:s=>5.2e6*scale(s.cls),d:26,alt:1,t:'LNG yakılabilir. CO₂ yaklaşık %27 düşer, ECA’da MGO gerekmez'}, met:{n:'Metanol çift yakıt dönüşümü',c:s=>3.4e6*scale(s.cls),d:21,alt:1,t:'Metanol ve yeşil metanol yakılabilir'} };
 const upNo = (G,s,k) => { const u=UP[k]; return G.cash<u.c(s)||!!s.bb?.tc||(s.bb&&k!=='hull')||(k!=='hull'&&!!s.up[k])||s.avail>=qEnd(G)||(!!u.alt&&!!(s.up.lng||s.up.met)); };
 function upgrade(G,id,k){ const s=G.ships.find(x=>x.id===id), u=UP[k], c=u.c(s); if (upNo(G,s,k)) return false;

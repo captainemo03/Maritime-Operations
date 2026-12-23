@@ -62,6 +62,9 @@ const BRH=[null,'#164a7a','#8c2327','#1c6a5c','#26282c','#c25a16','#5a3a7a','#e9
 const LGN={harf:"Initial",yildiz:"Star",capa:"Anchor",dalga:"Wave",dumen:"Rudder",pusula:"Compass",marti:"Gull",serit:"Stripes"};
 const brLoad = () => { try { return JSON.parse(localStorage.getItem('navlun-kimlik'))||{}; } catch(e) { return {}; } };
 const shipSkin = s => ({ h:G?.br?.h||null, f:G?.br?.f||null, l:G?.br?.l||'harf', r:clamp((92-(s?.cond??88))/45,.02,1) });
+// Denizde karşılaşılan gemiler: tek kişilik oyunda rakipler, odada diğer takımlar
+const RKR = [['#7a1f2b','pusula'],['#1f5f9c','dalga'],['#26282c','capa'],['#1c6a5c','marti'],['#b5651d','serit']], renk = x => /^#[0-9a-f]{6}$/i.test(x||'')?x:null;
+const flotalar = () => R?R.teams.filter(t=>t.id!==R.net.me&&t.data?.n&&!t.data.b).slice(0,12).map((t,i)=>({n:String(t.data.n),h:renk(t.data.br?.h)||RKR[i%5][0],l:Object.hasOwn(LGN,t.data.br?.l)?t.data.br.l:RKR[i%5][1]})):G.rivals.map((x,i)=>({n:x.n,h:RKR[i][0],l:RKR[i][1],x:x.bust!=null||x.sold})).filter(x=>!x.x);
 const logoSvg = (id,co,sz=34) => { const l=id!=='harf'&&Scene3D.LOGO?.[id]; return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" aria-hidden="true">${l?.d?`<path d="${l.d}" ${l.s?`fill="none" stroke="currentColor" stroke-width="${l.s}" stroke-linecap="round" stroke-linejoin="round"`:'fill="currentColor"'}/>`:`<text x="50" y="80" text-anchor="middle" style="font:800 86px sans-serif;fill:currentColor">${esc((co||'Y')[0].toLocaleUpperCase('en-US'))}</text>`}</svg>`; };
 function kimView(){ const b=G.br||{}, sw=(k,L,cur)=>`<div class="dzc">${L.map(c=>`<button data-a="br" data-v="${k},${c||''}" aria-pressed="${(cur||null)===c}" aria-label="${CN[c]}" title="${CN[c]}" style="background:${c||'conic-gradient(#164a7a 0 33%,#8c2327 0 66%,#1c6a5c 0)'}"></button>`).join('')}</div>`;
   return `<h3>Logo</h3><div class="lgs">${Object.keys(LGN).map(k=>`<button data-a="br" data-v="l,${k}" aria-pressed="${(b.l||'harf')===k}" aria-label="${LGN[k]}">${logoSvg(k,G.company)}<small>${LGN[k]}</small></button>`).join('')}</div>
@@ -69,12 +72,13 @@ function kimView(){ const b=G.br||{}, sw=(k,L,cur)=>`<div class="dzc">${L.map(c=
   <h3>Ship names</h3>${G.ships.map((s,i)=>`<label class="gad">${cls(s).name}<span class="row"><input id="gad-${i}" maxlength="22" value="${esc(s.name)}" ${s.bb?'disabled':''}><button data-a="br-ad" data-v="${i}" ${s.bb?'disabled':''}>Change</button></span></label>`).join('')}`; }
 
 /* ---------- Sahne: seçilen gemi gösterilir ---------- */
-let alK=''; const alOn = () => app.dataset.screen==='game'&&G&&!sail&&!rp&&!R?.hot?.pass&&!waiting()&&!G.over&&!G.bust&&U.tab==='co'&&(U.co==='al'&&(U.lot||U.sat!=null||U.tes)||U.co==='kim');
-function alScene(){ if (!alOn()){ alK=''; return false; } hud.innerHTML=''; if (!Scene3D.ok) return false; const l=U.co==='al'&&U.lot&&!U.tes&&lotById(G,U.lot), s=l?l.s:U.co==='kim'?curShip():G.ships.find(x=>x.id===(U.tes||U.sat)), n=l?G.snp?.[l.id]||{}:null; if (!s) return false;
+let alK=''; const alOn = () => app.dataset.screen==='game'&&G&&!sail&&!rp&&!R?.hot?.pass&&!waiting()&&!G.over&&!G.bust&&U.tab==='co'&&(U.co==='al'&&(U.lot||U.sat!=null||U.tes)||U.co==='kim'||U.co==='gem');
+function alScene(){ if (!alOn()){ alK=''; return false; } hud.innerHTML=''; if (!Scene3D.ok) return false; const l=U.co==='al'&&U.lot&&!U.tes&&lotById(G,U.lot), s=l?l.s:U.co!=='al'?curShip():G.ships.find(x=>x.id===(U.tes||U.sat)), n=l?G.snp?.[l.id]||{}:null; if (!s) return false;
   const sk=l?{h:l.col,f:l.col,l:'harf',r:clamp((92-s.cond+(n.sv?l.hid:0))/45,.05,1)}:shipSkin(s), k=JSON.stringify([l?l.id:s.id,s.name,sk]); hud.innerHTML=`<div class="info"><b>${l?l.old:esc(s.name)}</b>${cls(s).name}</div>`; if (k===alK) return true; const first=!alK; alK=k;
   X3.set?.(null); X3.near=0; Scene3D.view('sea'); Scene3D.ship(s.cls,l?l.old.slice(3):G.company,l?l.old:s.name,s.dz,sk); const T={port:0,dep:0,spd:.3,laden:.05,fill:0,tod:.4}; Object.assign(Scene3D.tgt,T); Object.assign(Scene3D.cur,T); if (first){ Scene3D.weather({wave:.5,wind:2,cloud:.25},1); Scene3D.cam('dis'); Object.assign(Scene3D.orbit,{ta:1.15,te:.1,tr:Math.max(225,SHIPS[s.cls].loa*1.3),a:1.15,e:.1,r:SHIPS[s.cls].loa*1.5}); } return true; }
 
 const AL = {
+  'gem-g'(v){ U.ship=v; render(true); },
   'al-git'(){ U.tab='co'; U.co='al'; U.tes=null; U.lot=null; U.sat=null; render(); },
   al(v){ U.co='al'; U.lot=v; U.sat=null; render(); }, 'tes-op'(v){ U.tes=null; U.ship=v; U.tab='ops'; U.step='fleet'; render(); }, 'al-x'(){ U.tes=null; U.lot=null; U.sat=null; render(); }, 'sa-g'(v){ U.co='al'; U.sat=v; U.lot=null; render(); }, sa(v){ U.sat=v; U.lot=null; render(); },
   'al-i'(v){ const l=lotById(G,v); if (lotSurvey(G,l)) toast(l.hid?"The survey found a hidden defect":"The survey is clean"); save(); render(true); },

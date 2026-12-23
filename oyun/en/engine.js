@@ -365,7 +365,7 @@ function buyShip(G,c,ltv){
 function sellShip(G,id,pr){ const s=G.ships.find(x=>x.id===id), p=pr||shipValue(s,mk(G))*(G.crisis?.9:.98); if (s.avail>qEnd(G)||s.bb||owned(G).length<2) return 0;
   G.cash+=p; settle(G); G.qx.gain=(G.qx.gain||0)+p-s.book; G.ships=G.ships.filter(x=>x!==s);
   (G.qx.gone??=[]).push({cls:s.cls,from:Math.max(s.bought,G.q*DAYQ),to:clamp(s.avail,G.q*DAYQ,qEnd(G)),id}); return p; }
-const UP = { hull:{n:"Hull cleaning and silicone paint",c:s=>280e3*scale(s.cls),d:5,t:"Condition +15, lower fuel use"}, esd:{n:"Energy saving devices",c:s=>700e3*scale(s.cls),d:9,t:"Propulsion fuel falls by 7%"}, scr:{n:"Scrubber (exhaust gas cleaning)",c:s=>2.1e6*scale(s.cls),d:18,t:"Can burn cheap HSFO"},
+const UP = { hull:{n:"Dry dock: hull cleaning and fresh paint",c:s=>280e3*scale(s.cls),d:5,t:"Condition +15, rust gone, less fuel burnt"}, esd:{n:"Energy saving devices",c:s=>700e3*scale(s.cls),d:9,t:"Propulsion fuel falls by 7%"}, scr:{n:"Scrubber (exhaust gas cleaning)",c:s=>2.1e6*scale(s.cls),d:18,t:"Can burn cheap HSFO"},
   lng:{n:"LNG dual-fuel conversion",c:s=>5.2e6*scale(s.cls),d:26,alt:1,t:"Can burn LNG. CO₂ falls by about 27% and no MGO is needed in ECAs"}, met:{n:"Methanol dual-fuel conversion",c:s=>3.4e6*scale(s.cls),d:21,alt:1,t:"Can burn methanol and green methanol"} };
 const upNo = (G,s,k) => { const u=UP[k]; return G.cash<u.c(s)||!!s.bb?.tc||(s.bb&&k!=='hull')||(k!=='hull'&&!!s.up[k])||s.avail>=qEnd(G)||(!!u.alt&&!!(s.up.lng||s.up.met)); };
 function upgrade(G,id,k){ const s=G.ships.find(x=>x.id===id), u=UP[k], c=u.c(s); if (upNo(G,s,k)) return false;
