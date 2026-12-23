@@ -1,16 +1,30 @@
+SÖZ MV Kuzey Yıldızı
 data.js: MV Kuzey Yıldızı
+SÖZ MV Barbaros Rüzgârı
 data.js: MV Barbaros Rüzgârı
+SÖZ MV Ege Şafağı
 data.js: MV Ege Şafağı
+SÖZ MV Karadeniz İncisi
 data.js: MV Karadeniz İncisi
+SÖZ MV Martı
 data.js: MV Martı
+SÖZ MV İmbat
 data.js: MV İmbat
+SÖZ çekildi
 engine.js: çekildi
 izle.js REGEX /ı/g
+SÖZ cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
+      float dt=1./(1.+dist*.0035);float e=.6;v
 scene.js: precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,t
+SÖZ İmbat
 sirket.js: İmbat
+SÖZ Akıntı
 sirket.js: Akıntı
 telsiz.js REGEX /İ/g
 telsiz.js REGEX /ı/g
+SÖZ Türkçe
 ui.js: Türkçe
+SÖZ Ç
 ui.js: Ç
+SÖZ Rıza Keşiş
 yuz.js: Rıza Keşiş
