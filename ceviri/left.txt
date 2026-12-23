@@ -28,5 +28,6 @@ telsiz.js REGEX /ı/g
 SÖZ Türkçe
 ui.js: Türkçe
 ui.js: Ç
+ui.js REGEX /ı/g
 SÖZ Rıza Keşiş
 yuz.js: Rıza Keşiş
