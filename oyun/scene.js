@@ -23,7 +23,7 @@ const Scene3D = (() => {
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
     float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}`;
   const U = { t:{value:0}, off:{value:0}, amp:{value:1}, wind:{value:.3}, sun:{value:new V3(0,1,0)}, sunC:{value:col('#fff')}, top:{value:col('#3f8fc4')}, hor:{value:col('#cfe6ee')}, deep:{value:col('#06323d')}, shal:{value:col('#1c7f86')},
-    fogC:{value:col('#cfe6ee')}, fogD:{value:.0006}, big:{value:new V3(0,900,90)}, ship:{value:new V3(200,32,1)}, cloud:{value:.2}, aur:{value:0}, night:{value:0}, flash:{value:0}, spd:{value:1}, rot:{value:new T.Vector2(1,0)}, ph:{value:PH}, hulC:{value:col('#1f3f66')}, hul:{value:new T.Vector4(0,0,0,0)}, uw:{value:0}, cx:{value:new T.Vector2(-1e6,1e6)} };
+    fogC:{value:col('#cfe6ee')}, fogD:{value:.0006}, big:{value:new V3(0,900,90)}, ship:{value:new V3(200,32,1)}, cloud:{value:.2}, aur:{value:0}, night:{value:0}, flash:{value:0}, spd:{value:1}, rot:{value:new T.Vector2(1,0)}, ph:{value:PH}, hulC:{value:col('#1f3f66')}, hul:{value:new T.Vector4(0,0,0,0)}, seh:{value:new T.Vector2(0,0)}, uw:{value:0}, cx:{value:new T.Vector2(-1e6,1e6)} };
   function makeOcean(){
     const seg=160, ring=150, p=[], ix=[];
     for (let i=0;i<=ring;i++){ const r = i? 4*Math.pow(1.046,i)+i*1.6 : 0; for (let j=0;j<seg;j++){ const a=j/seg*Math.PI*2; p.push(Math.cos(a)*r,0,Math.sin(a)*r); } }
@@ -37,7 +37,7 @@ const Scene3D = (() => {
       ${w}
       float g=big.x*exp(-pow((p.x-big.y)/big.z,2.));h+=g;dx+=g*-2.*(p.x-big.y)/(big.z*big.z);
       q.y=h*fade;vH=h;vN=normalize(vec3(-dx*fade,1.,-dz*fade));vP=q;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
-      fragmentShader:`precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,top,hor,deep,shal,fogC,ship,big,hulC;uniform vec4 hul;varying vec3 vP;varying vec3 vN;varying float vH;${NOISE}
+      fragmentShader:`precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,top,hor,deep,shal,fogC,ship,big,hulC;uniform vec4 hul;uniform vec2 seh;varying vec3 vP;varying vec3 vN;varying float vH;${NOISE}
       void main(){if(vP.x<cx.x||vP.x>cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
       float dt=1./(1.+dist*.0035);float e=.6;vec2 r1=w*.09+vec2(t*.35,t*.12),r2=w*.31-vec2(t*.5,-t*.3);
       float n0=ns(r1)+.55*ns(r2);float nx=ns(r1+vec2(e*.3,0))+.55*ns(r2+vec2(e*.6,0));float nz=ns(r1+vec2(0,e*.3))+.55*ns(r2+vec2(0,e*.6));
@@ -51,6 +51,8 @@ const Scene3D = (() => {
           in2*=1.-in1;vec3 rc=(mix(vec3(.4,.09,.07),hulC,smoothstep(hul.x*.18-ed*.4,hul.x*.18+ed*.4,h.y))*in1+vec3(.86,.88,.85)*in2)/(in1+in2+.0001);sky=mix(sky,rc*mix(lit*(sun.z*sign(vP.z)>0.?.95:.6),.12,night),max(in1,in2)*.82);f=max(f,max(in1,in2)*.3*smoothstep(70.,0.,k));}}
       vec3 body=mix(deep,shal,clamp(.25+vH/(amp*2.6+1.2)*.55+pow(max(dot(-v.xz,sun.xz),0.),2.)*.2,0.,1.))*mix(lit,.16,night);
       vec3 c=mix(body,sky,f);
+      // şehir ışıklarının sudaki uzun izleri
+      if(seh.y>.01){vec3 rr=normalize(mix(reflect(-v,vec3(0.,1.,0.)),rd,.3));float k=(seh.x-vP.z)/rr.z;if(k>0.){vec3 h=vP+rr*k;float q=ns(vec2(h.x*.055,7.))*.65+ns(vec2(h.x*.16,19.))*.35;c+=mix(vec3(1.,.6,.24),vec3(1.,.86,.62),ns(vec2(h.x*.03,3.)))*smoothstep(.46,.8,q)*smoothstep(120.,6.,h.y)*seh.y*max(f,.07)*1.2;}}
       c+=sunC*pow(max(dot(rd,sun),0.),220.)*2.2*(1.-cloud)*(1.-night*.75);
       c+=sunC*pow(max(dot(rd,sun),0.),18.)*.12*(1.-cloud);
       float cr=smoothstep(.55,1.15,vH/(amp*1.15+.25))*smoothstep(.12,.6,wind);

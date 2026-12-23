@@ -2697,7 +2697,7 @@ const Scene3D = (() => {
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
     float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}`;
   const U = { t:{value:0}, off:{value:0}, amp:{value:1}, wind:{value:.3}, sun:{value:new V3(0,1,0)}, sunC:{value:col('#fff')}, top:{value:col('#3f8fc4')}, hor:{value:col('#cfe6ee')}, deep:{value:col('#06323d')}, shal:{value:col('#1c7f86')},
-    fogC:{value:col('#cfe6ee')}, fogD:{value:.0006}, big:{value:new V3(0,900,90)}, ship:{value:new V3(200,32,1)}, cloud:{value:.2}, aur:{value:0}, night:{value:0}, flash:{value:0}, spd:{value:1}, rot:{value:new T.Vector2(1,0)}, ph:{value:PH}, hulC:{value:col('#1f3f66')}, hul:{value:new T.Vector4(0,0,0,0)}, uw:{value:0}, cx:{value:new T.Vector2(-1e6,1e6)} };
+    fogC:{value:col('#cfe6ee')}, fogD:{value:.0006}, big:{value:new V3(0,900,90)}, ship:{value:new V3(200,32,1)}, cloud:{value:.2}, aur:{value:0}, night:{value:0}, flash:{value:0}, spd:{value:1}, rot:{value:new T.Vector2(1,0)}, ph:{value:PH}, hulC:{value:col('#1f3f66')}, hul:{value:new T.Vector4(0,0,0,0)}, seh:{value:new T.Vector2(0,0)}, uw:{value:0}, cx:{value:new T.Vector2(-1e6,1e6)} };
   function makeOcean(){
     const seg=160, ring=150, p=[], ix=[];
     for (let i=0;i<=ring;i++){ const r = i? 4*Math.pow(1.046,i)+i*1.6 : 0; for (let j=0;j<seg;j++){ const a=j/seg*Math.PI*2; p.push(Math.cos(a)*r,0,Math.sin(a)*r); } }
@@ -2711,7 +2711,7 @@ const Scene3D = (() => {
       ${w}
       float g=big.x*exp(-pow((p.x-big.y)/big.z,2.));h+=g;dx+=g*-2.*(p.x-big.y)/(big.z*big.z);
       q.y=h*fade;vH=h;vN=normalize(vec3(-dx*fade,1.,-dz*fade));vP=q;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
-      fragmentShader:`precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,top,hor,deep,shal,fogC,ship,big,hulC;uniform vec4 hul;varying vec3 vP;varying vec3 vN;varying float vH;${NOISE}
+      fragmentShader:`precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,top,hor,deep,shal,fogC,ship,big,hulC;uniform vec4 hul;uniform vec2 seh;varying vec3 vP;varying vec3 vN;varying float vH;${NOISE}
       void main(){if(vP.x<cx.x||vP.x>cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
       float dt=1./(1.+dist*.0035);float e=.6;vec2 r1=w*.09+vec2(t*.35,t*.12),r2=w*.31-vec2(t*.5,-t*.3);
       float n0=ns(r1)+.55*ns(r2);float nx=ns(r1+vec2(e*.3,0))+.55*ns(r2+vec2(e*.6,0));float nz=ns(r1+vec2(0,e*.3))+.55*ns(r2+vec2(0,e*.6));
@@ -2725,6 +2725,8 @@ const Scene3D = (() => {
           in2*=1.-in1;vec3 rc=(mix(vec3(.4,.09,.07),hulC,smoothstep(hul.x*.18-ed*.4,hul.x*.18+ed*.4,h.y))*in1+vec3(.86,.88,.85)*in2)/(in1+in2+.0001);sky=mix(sky,rc*mix(lit*(sun.z*sign(vP.z)>0.?.95:.6),.12,night),max(in1,in2)*.82);f=max(f,max(in1,in2)*.3*smoothstep(70.,0.,k));}}
       vec3 body=mix(deep,shal,clamp(.25+vH/(amp*2.6+1.2)*.55+pow(max(dot(-v.xz,sun.xz),0.),2.)*.2,0.,1.))*mix(lit,.16,night);
       vec3 c=mix(body,sky,f);
+      // şehir ışıklarının sudaki uzun izleri
+      if(seh.y>.01){vec3 rr=normalize(mix(reflect(-v,vec3(0.,1.,0.)),rd,.3));float k=(seh.x-vP.z)/rr.z;if(k>0.){vec3 h=vP+rr*k;float q=ns(vec2(h.x*.055,7.))*.65+ns(vec2(h.x*.16,19.))*.35;c+=mix(vec3(1.,.6,.24),vec3(1.,.86,.62),ns(vec2(h.x*.03,3.)))*smoothstep(.46,.8,q)*smoothstep(120.,6.,h.y)*seh.y*max(f,.07)*1.2;}}
       c+=sunC*pow(max(dot(rd,sun),0.),220.)*2.2*(1.-cloud)*(1.-night*.75);
       c+=sunC*pow(max(dot(rd,sun),0.),18.)*.12*(1.-cloud);
       float cr=smoothstep(.55,1.15,vH/(amp*1.15+.25))*smoothstep(.12,.6,wind);
@@ -3108,7 +3110,7 @@ const Scene3D = (() => {
     float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
     float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}`;
   const U = { t:{value:0}, off:{value:0}, amp:{value:1}, wind:{value:.3}, sun:{value:new V3(0,1,0)}, sunC:{value:col('#fff')}, top:{value:col('#3f8fc4')}, hor:{value:col('#cfe6ee')}, deep:{value:col('#06323d')}, shal:{value:col('#1c7f86')},
-    fogC:{value:col('#cfe6ee')}, fogD:{value:.0006}, big:{value:new V3(0,900,90)}, ship:{value:new V3(200,32,1)}, cloud:{value:.2}, aur:{value:0}, night:{value:0}, flash:{value:0}, spd:{value:1}, rot:{value:new T.Vector2(1,0)}, ph:{value:PH}, hulC:{value:col('#1f3f66')}, hul:{value:new T.Vector4(0,0,0,0)}, uw:{value:0}, cx:{value:new T.Vector2(-1e6,1e6)} };
+    fogC:{value:col('#cfe6ee')}, fogD:{value:.0006}, big:{value:new V3(0,900,90)}, ship:{value:new V3(200,32,1)}, cloud:{value:.2}, aur:{value:0}, night:{value:0}, flash:{value:0}, spd:{value:1}, rot:{value:new T.Vector2(1,0)}, ph:{value:PH}, hulC:{value:col('#1f3f66')}, hul:{value:new T.Vector4(0,0,0,0)}, seh:{value:new T.Vector2(0,0)}, uw:{value:0}, cx:{value:new T.Vector2(-1e6,1e6)} };
   function makeOcean(){
     const seg=160, ring=150, p=[], ix=[];
     for (let i=0;i<=ring;i++){ const r = i? 4*Math.pow(1.046,i)+i*1.6 : 0; for (let j=0;j<seg;j++){ const a=j/seg*Math.PI*2; p.push(Math.cos(a)*r,0,Math.sin(a)*r); } }
@@ -3122,7 +3124,7 @@ const Scene3D = (() => {
       ${w}
       float g=big.x*exp(-pow((p.x-big.y)/big.z,2.));h+=g;dx+=g*-2.*(p.x-big.y)/(big.z*big.z);
       q.y=h*fade;vH=h;vN=normalize(vec3(-dx*fade,1.,-dz*fade));vP=q;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`,
-      fragmentShader:`precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,top,hor,deep,shal,fogC,ship,big,hulC;uniform vec4 hul;varying vec3 vP;varying vec3 vN;varying float vH;${NOISE}
+      fragmentShader:`precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,top,hor,deep,shal,fogC,ship,big,hulC;uniform vec4 hul;uniform vec2 seh;varying vec3 vP;varying vec3 vN;varying float vH;${NOISE}
       void main(){if(vP.x<cx.x||vP.x>cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
       float dt=1./(1.+dist*.0035);float e=.6;vec2 r1=w*.09+vec2(t*.35,t*.12),r2=w*.31-vec2(t*.5,-t*.3);
       float n0=ns(r1)+.55*ns(r2);float nx=ns(r1+vec2(e*.3,0))+.55*ns(r2+vec2(e*.6,0));float nz=ns(r1+vec2(0,e*.3))+.55*ns(r2+vec2(0,e*.6));
@@ -3136,6 +3138,8 @@ const Scene3D = (() => {
           in2*=1.-in1;vec3 rc=(mix(vec3(.4,.09,.07),hulC,smoothstep(hul.x*.18-ed*.4,hul.x*.18+ed*.4,h.y))*in1+vec3(.86,.88,.85)*in2)/(in1+in2+.0001);sky=mix(sky,rc*mix(lit*(sun.z*sign(vP.z)>0.?.95:.6),.12,night),max(in1,in2)*.82);f=max(f,max(in1,in2)*.3*smoothstep(70.,0.,k));}}
       vec3 body=mix(deep,shal,clamp(.25+vH/(amp*2.6+1.2)*.55+pow(max(dot(-v.xz,sun.xz),0.),2.)*.2,0.,1.))*mix(lit,.16,night);
       vec3 c=mix(body,sky,f);
+      // şehir ışıklarının sudaki uzun izleri
+      if(seh.y>.01){vec3 rr=normalize(mix(reflect(-v,vec3(0.,1.,0.)),rd,.3));float k=(seh.x-vP.z)/rr.z;if(k>0.){vec3 h=vP+rr*k;float q=ns(vec2(h.x*.055,7.))*.65+ns(vec2(h.x*.16,19.))*.35;c+=mix(vec3(1.,.6,.24),vec3(1.,.86,.62),ns(vec2(h.x*.03,3.)))*smoothstep(.46,.8,q)*smoothstep(120.,6.,h.y)*seh.y*max(f,.07)*1.2;}}
       c+=sunC*pow(max(dot(rd,sun),0.),220.)*2.2*(1.-cloud)*(1.-night*.75);
       c+=sunC*pow(max(dot(rd,sun),0.),18.)*.12*(1.-cloud);
       float cr=smoothstep(.55,1.15,vH/(amp*1.15+.25))*smoothstep(.12,.6,wind);
@@ -3513,11 +3517,12 @@ const Scene3D = (() => {
       if(kind==='cont'){ const l=[]; for(let i=0;i<Math.floor(L*.76/14);i++) for(let r=0;r<Math.floor(B/2.7);r++) for(let k=0;k<3+(i*5+r)%2;k++) l.push([-L*.32+i*14,H+1.6+k*2.6,(r-(Math.floor(B/2.7)-1)/2)*2.6]); stack(g,l,[12.2,2.5,2.4]); }
       else if(kind==='tank'){ for(const z of[-1,1]) box(g,mat('#b5533f'),L*.04,H+1.5,z*B*.08,L*.74,.8,.8); box(g,mat('#c9cfcc'),0,H+1.6,0,1,1,B*.9); cyl(g,w,L*.03,H+6,0,.8,.7,11,8); box(g,mat('#e0a020'),L*.03+6,H+11.5,0,13,.8,.8); }
       else for(let i=0;i<5;i++){ box(g,mat('#a34a35'),-L*.24+i*L*.135,H+1.2,0,L*.1,2.2,B*.62); if(i&&L<200){ cyl(g,w,-L*.24+(i-.5)*L*.135,H+6,0,1.3,1.2,12,8); box(g,mat('#e0a020'),-L*.24+(i-.5)*L*.135+7,H+12.5,0,17,1.1,1.1); } } }
-    return C.bake(g);
+    WN.push(g.userData.win); if(WN.length>80) WN.shift(); return C.bake(g);
   }
-  X.boat=boat;
+  X.boat=boat; const WN=[];
   // gece yanan ışık öbeği: tek çizimde yüzlerce lamba
   function isik(g,list,c,size){ const q=pts(list.length,c,size,0), a=q.geometry.attributes.position; list.forEach((p,i)=>a.setXYZ(i,...p)); q.material.blending=T.AdditiveBlending; q.material.fog=false; q.visible=false; g.add(q); (g.userData.isik??=[]).push(q); return q; }
+  X.isik=isik; X.halogece=g=>{ const n=U.night.value; g.userData.isik?.forEach(q=>{ q.visible=n>.1; q.material.opacity=n; }); };
   function gece(k){ const n=U.night.value; k.g.userData.isik?.forEach(q=>{ q.visible=n>.1; q.material.opacity=n; }); k.ex?.forEach(q=>{ const w=q.userData.win; if(w) w.emissiveIntensity=n*1.1; }); }
   const bob=(q,x,z,k=1)=>{ q.position.set(x,height(clamp(x,-900,900),clamp(z,-900,900))*.3*k,z); q.rotation.z=Math.sin(C.time*.6+x)*.006*k; };
 
@@ -3626,7 +3631,7 @@ const Scene3D = (() => {
   function stepMan(){ const m=X.man; if(!m) return; const S=C.S, port=C.port; port.visible=true; port.rotation.y=m.psi; port.position.copy(P0.set(-m.x,0,17-m.z).applyAxisAngle(Y,m.psi));
     C.FX.tugs.forEach((q,i)=>{ if(!q.parent) C.sea.add(q); q.visible=true; const f=i?m.bow:m.st, x=(i?1:-1)*S.L*.33, z=S.B/2+13+(f<0?16:0)+Math.sin(C.time*2+i)*.5; q.position.set(x,height(x,z)*.6+1,z); q.rotation.y=1.57; }); X.rud=m.rud/57; }
   const seat={};
-  X.step=(dt)=>{ const S=C.S; if(!S?.L) return; if(K){ K.step(K.p,dt); gece(K); } if(!X.man&&C.port.rotation.y) C.port.rotation.y=0; stepMan(); stepSar(dt); stepWash(dt);
+  X.step=(dt)=>{ const S=C.S; if(!S?.L) return; { const n=U.night.value*1.1; for(const w of WN) if(w) w.emissiveIntensity=n; } if(K){ K.step(K.p,dt); gece(K); } if(!X.man&&C.port.rotation.y) C.port.rotation.y=0; stepMan(); stepSar(dt); stepWash(dt);
     if(S.rud) S.rud.rotation.y=lerp(S.rud.rotation.y,-(X.rud||Math.sin(C.time*.23)*.07),1-Math.exp(-dt*2)); if(X.man&&S.prop) S.prop.rotation.x+=dt*X.man.eng*3; };
 
   /* ---------- Kameralar ---------- */
@@ -3674,11 +3679,12 @@ const Scene3D = (() => {
       if(kind==='cont'){ const l=[]; for(let i=0;i<Math.floor(L*.76/14);i++) for(let r=0;r<Math.floor(B/2.7);r++) for(let k=0;k<3+(i*5+r)%2;k++) l.push([-L*.32+i*14,H+1.6+k*2.6,(r-(Math.floor(B/2.7)-1)/2)*2.6]); stack(g,l,[12.2,2.5,2.4]); }
       else if(kind==='tank'){ for(const z of[-1,1]) box(g,mat('#b5533f'),L*.04,H+1.5,z*B*.08,L*.74,.8,.8); box(g,mat('#c9cfcc'),0,H+1.6,0,1,1,B*.9); cyl(g,w,L*.03,H+6,0,.8,.7,11,8); box(g,mat('#e0a020'),L*.03+6,H+11.5,0,13,.8,.8); }
       else for(let i=0;i<5;i++){ box(g,mat('#a34a35'),-L*.24+i*L*.135,H+1.2,0,L*.1,2.2,B*.62); if(i&&L<200){ cyl(g,w,-L*.24+(i-.5)*L*.135,H+6,0,1.3,1.2,12,8); box(g,mat('#e0a020'),-L*.24+(i-.5)*L*.135+7,H+12.5,0,17,1.1,1.1); } } }
-    return C.bake(g);
+    WN.push(g.userData.win); if(WN.length>80) WN.shift(); return C.bake(g);
   }
-  X.boat=boat;
+  X.boat=boat; const WN=[];
   // gece yanan ışık öbeği: tek çizimde yüzlerce lamba
   function isik(g,list,c,size){ const q=pts(list.length,c,size,0), a=q.geometry.attributes.position; list.forEach((p,i)=>a.setXYZ(i,...p)); q.material.blending=T.AdditiveBlending; q.material.fog=false; q.visible=false; g.add(q); (g.userData.isik??=[]).push(q); return q; }
+  X.isik=isik; X.halogece=g=>{ const n=U.night.value; g.userData.isik?.forEach(q=>{ q.visible=n>.1; q.material.opacity=n; }); };
   function gece(k){ const n=U.night.value; k.g.userData.isik?.forEach(q=>{ q.visible=n>.1; q.material.opacity=n; }); k.ex?.forEach(q=>{ const w=q.userData.win; if(w) w.emissiveIntensity=n*1.1; }); }
   const bob=(q,x,z,k=1)=>{ q.position.set(x,height(clamp(x,-900,900),clamp(z,-900,900))*.3*k,z); q.rotation.z=Math.sin(C.time*.6+x)*.006*k; };
 
@@ -3787,7 +3793,7 @@ const Scene3D = (() => {
   function stepMan(){ const m=X.man; if(!m) return; const S=C.S, port=C.port; port.visible=true; port.rotation.y=m.psi; port.position.copy(P0.set(-m.x,0,17-m.z).applyAxisAngle(Y,m.psi));
     C.FX.tugs.forEach((q,i)=>{ if(!q.parent) C.sea.add(q); q.visible=true; const f=i?m.bow:m.st, x=(i?1:-1)*S.L*.33, z=S.B/2+13+(f<0?16:0)+Math.sin(C.time*2+i)*.5; q.position.set(x,height(x,z)*.6+1,z); q.rotation.y=1.57; }); X.rud=m.rud/57; }
   const seat={};
-  X.step=(dt)=>{ const S=C.S; if(!S?.L) return; if(K){ K.step(K.p,dt); gece(K); } if(!X.man&&C.port.rotation.y) C.port.rotation.y=0; stepMan(); stepSar(dt); stepWash(dt);
+  X.step=(dt)=>{ const S=C.S; if(!S?.L) return; { const n=U.night.value*1.1; for(const w of WN) if(w) w.emissiveIntensity=n; } if(K){ K.step(K.p,dt); gece(K); } if(!X.man&&C.port.rotation.y) C.port.rotation.y=0; stepMan(); stepSar(dt); stepWash(dt);
     if(S.rud) S.rud.rotation.y=lerp(S.rud.rotation.y,-(X.rud||Math.sin(C.time*.23)*.07),1-Math.exp(-dt*2)); if(X.man&&S.prop) S.prop.rotation.x+=dt*X.man.eng*3; };
 
   /* ---------- Kameralar ---------- */
@@ -4108,8 +4114,16 @@ const Scene3D = (() => {
     // yamaçlarda ve şehir kenarında ağaçlar (çöl ve kar limanları dışında)
     if (!['col','dub','nar','aus'].includes(k)){ const q=rng('agac',k), a=[], c=[], th=t.hill<=.02?0:420; for (let i=0;i<th;i++){ const [h]=X.hills[(q()*16)|0], u=q()*6.283, v=.12+q()*1.05, f=.97, w=5+q()*4, y=h.position.y+Math.cos(v)*h.scale.y*f; if (y<8) continue; (i%3?a:c).push([h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*f,y+w*.5,h.position.z+Math.sin(v)*Math.abs(Math.sin(u))*h.scale.z*f,w,w*(i%3?.9:2),w,u]); }
       for (let i=0;i<260;i++){ const w=3.4+q()*3; (i%4?a:c).push([-1050+q()*2100,4+w*.7,-150-q()*290,w,w*(i%4?1:2.1),w,q()*6]); } const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35']:['#48703c','#56803f','#3b6236']; inst(G,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),a,pal); inst(G,new T.ConeGeometry(.6,1,7),mat('#fff',{roughness:1}),c,['#2f5a34','#3a6a3c','#274d2f']); }
-    for (const e of t.ex) EX[e]?.(G,r); G.userData.need=1; };
-  function stepPlace(dt){ if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); }
+    const n0=G.children.length; for (const e of t.ex) EX[e]?.(G,r); lights(k,t,hs,n0); G.userData.need=1; };
+  // gece: simge yapılar aydınlatılır, evlerin pencereleri yanar, rüzgâr türbinlerinde kırmızı uyarı lambası olur
+  const LIT=new Set(['cami','cami2','kule','kale','kilise','kilise2','msb','inci','burc','tapinak','depo','ozgur','minare']); let lit=[];
+  function lights(k,t,hs,n0){ lit=[]; if (t.ex.some(e=>LIT.has(e))) G.children.slice(n0).forEach(q=>q.traverse(o=>{ const m=o.material; if (o.isMesh&&!o.isInstancedMesh&&m?.emissive&&!lit.includes(m)){ m.emissive.copy(m.color).multiply(new T.Color('#ffd9a0')); m.emissiveIntensity=0; lit.push(m); } }));
+    if (hs.length) X.isik(G,hs.filter((_,i)=>i%3).map(([x,y,z,,,d])=>[x+(x%3),y-.6,z+d*.62]),'#ffcf86',11);
+    const p=[], red=[]; if (t.ex.includes('msb')) for (let i=0;i<36;i++) p.push([60+Math.cos(i*.1745)*44,54+Math.sin(i*.1745)*44,-238]); if (t.ex.includes('burc')) for (let i=0;i<30;i++) p.push([-120,14+i*8,-290+Math.max(3,19-i*.55)]);
+    if (t.ex.includes('cami')) for (const [x,z,s] of [[-120,-250,1],[330,-300,.72]]) for (const [a,b] of [[-36,-36],[36,-36],[-36,36],[36,36]]) for (const h of [62,46]) p.push([x+a*s,10+h*s,z+(b+4)*s]);
+    for (const [e,n,x0] of [['yel',6,-560],['yel2',5,-470]]) if (t.ex.includes(e)) for (let i=0;i<n;i++) red.push([x0+i*185,103,-298-(i%3)*60]); if (t.ex.includes('baca')) for (let i=0;i<4;i++) red.push([380+i*34,99,-190]);
+    if (p.length) X.isik(G,p,'#ffe6b0',12); if (red.length) G.userData.red=X.isik(G,red,'#ff4a3a',26); }
+  function stepPlace(dt){ if (C.U) C.U.seh.value.set(C.port.position.z-190,C.port.visible&&G?C.U.night.value*Math.min(1,.3+(G.userData.city?.length||0)/110):0); if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); const n=C.U.night.value; X.halogece(G); if (G.userData.red) G.userData.red.material.opacity=n*(Math.sin(C.time*2.4)>-.2?1:.12); lit.forEach(m=>{ m.emissiveIntensity=n*.5; }); }
 
   /* ---------- Palamar ---------- */
   let rp=null; const A=new V3(), B=new V3(), UP=new V3(0,1,0), D=new V3();
@@ -4199,8 +4213,16 @@ const Scene3D = (() => {
     // yamaçlarda ve şehir kenarında ağaçlar (çöl ve kar limanları dışında)
     if (!['col','dub','nar','aus'].includes(k)){ const q=rng('agac',k), a=[], c=[], th=t.hill<=.02?0:420; for (let i=0;i<th;i++){ const [h]=X.hills[(q()*16)|0], u=q()*6.283, v=.12+q()*1.05, f=.97, w=5+q()*4, y=h.position.y+Math.cos(v)*h.scale.y*f; if (y<8) continue; (i%3?a:c).push([h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*f,y+w*.5,h.position.z+Math.sin(v)*Math.abs(Math.sin(u))*h.scale.z*f,w,w*(i%3?.9:2),w,u]); }
       for (let i=0;i<260;i++){ const w=3.4+q()*3; (i%4?a:c).push([-1050+q()*2100,4+w*.7,-150-q()*290,w,w*(i%4?1:2.1),w,q()*6]); } const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35']:['#48703c','#56803f','#3b6236']; inst(G,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),a,pal); inst(G,new T.ConeGeometry(.6,1,7),mat('#fff',{roughness:1}),c,['#2f5a34','#3a6a3c','#274d2f']); }
-    for (const e of t.ex) EX[e]?.(G,r); G.userData.need=1; };
-  function stepPlace(dt){ if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); }
+    const n0=G.children.length; for (const e of t.ex) EX[e]?.(G,r); lights(k,t,hs,n0); G.userData.need=1; };
+  // gece: simge yapılar aydınlatılır, evlerin pencereleri yanar, rüzgâr türbinlerinde kırmızı uyarı lambası olur
+  const LIT=new Set(['cami','cami2','kule','kale','kilise','kilise2','msb','inci','burc','tapinak','depo','ozgur','minare']); let lit=[];
+  function lights(k,t,hs,n0){ lit=[]; if (t.ex.some(e=>LIT.has(e))) G.children.slice(n0).forEach(q=>q.traverse(o=>{ const m=o.material; if (o.isMesh&&!o.isInstancedMesh&&m?.emissive&&!lit.includes(m)){ m.emissive.copy(m.color).multiply(new T.Color('#ffd9a0')); m.emissiveIntensity=0; lit.push(m); } }));
+    if (hs.length) X.isik(G,hs.filter((_,i)=>i%3).map(([x,y,z,,,d])=>[x+(x%3),y-.6,z+d*.62]),'#ffcf86',11);
+    const p=[], red=[]; if (t.ex.includes('msb')) for (let i=0;i<36;i++) p.push([60+Math.cos(i*.1745)*44,54+Math.sin(i*.1745)*44,-238]); if (t.ex.includes('burc')) for (let i=0;i<30;i++) p.push([-120,14+i*8,-290+Math.max(3,19-i*.55)]);
+    if (t.ex.includes('cami')) for (const [x,z,s] of [[-120,-250,1],[330,-300,.72]]) for (const [a,b] of [[-36,-36],[36,-36],[-36,36],[36,36]]) for (const h of [62,46]) p.push([x+a*s,10+h*s,z+(b+4)*s]);
+    for (const [e,n,x0] of [['yel',6,-560],['yel2',5,-470]]) if (t.ex.includes(e)) for (let i=0;i<n;i++) red.push([x0+i*185,103,-298-(i%3)*60]); if (t.ex.includes('baca')) for (let i=0;i<4;i++) red.push([380+i*34,99,-190]);
+    if (p.length) X.isik(G,p,'#ffe6b0',12); if (red.length) G.userData.red=X.isik(G,red,'#ff4a3a',26); }
+  function stepPlace(dt){ if (C.U) C.U.seh.value.set(C.port.position.z-190,C.port.visible&&G?C.U.night.value*Math.min(1,.3+(G.userData.city?.length||0)/110):0); if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); const n=C.U.night.value; X.halogece(G); if (G.userData.red) G.userData.red.material.opacity=n*(Math.sin(C.time*2.4)>-.2?1:.12); lit.forEach(m=>{ m.emissiveIntensity=n*.5; }); }
 
   /* ---------- Palamar ---------- */
   let rp=null; const A=new V3(), B=new V3(), UP=new V3(0,1,0), D=new V3();

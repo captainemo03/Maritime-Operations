@@ -68,8 +68,16 @@
     // yamaçlarda ve şehir kenarında ağaçlar (çöl ve kar limanları dışında)
     if (!['col','dub','nar','aus'].includes(k)){ const q=rng('agac',k), a=[], c=[], th=t.hill<=.02?0:420; for (let i=0;i<th;i++){ const [h]=X.hills[(q()*16)|0], u=q()*6.283, v=.12+q()*1.05, f=.97, w=5+q()*4, y=h.position.y+Math.cos(v)*h.scale.y*f; if (y<8) continue; (i%3?a:c).push([h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*f,y+w*.5,h.position.z+Math.sin(v)*Math.abs(Math.sin(u))*h.scale.z*f,w,w*(i%3?.9:2),w,u]); }
       for (let i=0;i<260;i++){ const w=3.4+q()*3; (i%4?a:c).push([-1050+q()*2100,4+w*.7,-150-q()*290,w,w*(i%4?1:2.1),w,q()*6]); } const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35']:['#48703c','#56803f','#3b6236']; inst(G,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),a,pal); inst(G,new T.ConeGeometry(.6,1,7),mat('#fff',{roughness:1}),c,['#2f5a34','#3a6a3c','#274d2f']); }
-    for (const e of t.ex) EX[e]?.(G,r); G.userData.need=1; };
-  function stepPlace(dt){ if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); }
+    const n0=G.children.length; for (const e of t.ex) EX[e]?.(G,r); lights(k,t,hs,n0); G.userData.need=1; };
+  // gece: simge yapılar aydınlatılır, evlerin pencereleri yanar, rüzgâr türbinlerinde kırmızı uyarı lambası olur
+  const LIT=new Set(['cami','cami2','kule','kale','kilise','kilise2','msb','inci','burc','tapinak','depo','ozgur','minare']); let lit=[];
+  function lights(k,t,hs,n0){ lit=[]; if (t.ex.some(e=>LIT.has(e))) G.children.slice(n0).forEach(q=>q.traverse(o=>{ const m=o.material; if (o.isMesh&&!o.isInstancedMesh&&m?.emissive&&!lit.includes(m)){ m.emissive.copy(m.color).multiply(new T.Color('#ffd9a0')); m.emissiveIntensity=0; lit.push(m); } }));
+    if (hs.length) X.isik(G,hs.filter((_,i)=>i%3).map(([x,y,z,,,d])=>[x+(x%3),y-.6,z+d*.62]),'#ffcf86',11);
+    const p=[], red=[]; if (t.ex.includes('msb')) for (let i=0;i<36;i++) p.push([60+Math.cos(i*.1745)*44,54+Math.sin(i*.1745)*44,-238]); if (t.ex.includes('burc')) for (let i=0;i<30;i++) p.push([-120,14+i*8,-290+Math.max(3,19-i*.55)]);
+    if (t.ex.includes('cami')) for (const [x,z,s] of [[-120,-250,1],[330,-300,.72]]) for (const [a,b] of [[-36,-36],[36,-36],[-36,36],[36,36]]) for (const h of [62,46]) p.push([x+a*s,10+h*s,z+(b+4)*s]);
+    for (const [e,n,x0] of [['yel',6,-560],['yel2',5,-470]]) if (t.ex.includes(e)) for (let i=0;i<n;i++) red.push([x0+i*185,103,-298-(i%3)*60]); if (t.ex.includes('baca')) for (let i=0;i<4;i++) red.push([380+i*34,99,-190]);
+    if (p.length) X.isik(G,p,'#ffe6b0',12); if (red.length) G.userData.red=X.isik(G,red,'#ff4a3a',26); }
+  function stepPlace(dt){ if (C.U) C.U.seh.value.set(C.port.position.z-190,C.port.visible&&G?C.U.night.value*Math.min(1,.3+(G.userData.city?.length||0)/110):0); if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); const n=C.U.night.value; X.halogece(G); if (G.userData.red) G.userData.red.material.opacity=n*(Math.sin(C.time*2.4)>-.2?1:.12); lit.forEach(m=>{ m.emissiveIntensity=n*.5; }); }
 
   /* ---------- Palamar ---------- */
   let rp=null; const A=new V3(), B=new V3(), UP=new V3(0,1,0), D=new V3();

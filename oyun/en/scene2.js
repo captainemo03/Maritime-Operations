@@ -17,11 +17,12 @@
       if(kind==='cont'){ const l=[]; for(let i=0;i<Math.floor(L*.76/14);i++) for(let r=0;r<Math.floor(B/2.7);r++) for(let k=0;k<3+(i*5+r)%2;k++) l.push([-L*.32+i*14,H+1.6+k*2.6,(r-(Math.floor(B/2.7)-1)/2)*2.6]); stack(g,l,[12.2,2.5,2.4]); }
       else if(kind==='tank'){ for(const z of[-1,1]) box(g,mat('#b5533f'),L*.04,H+1.5,z*B*.08,L*.74,.8,.8); box(g,mat('#c9cfcc'),0,H+1.6,0,1,1,B*.9); cyl(g,w,L*.03,H+6,0,.8,.7,11,8); box(g,mat('#e0a020'),L*.03+6,H+11.5,0,13,.8,.8); }
       else for(let i=0;i<5;i++){ box(g,mat('#a34a35'),-L*.24+i*L*.135,H+1.2,0,L*.1,2.2,B*.62); if(i&&L<200){ cyl(g,w,-L*.24+(i-.5)*L*.135,H+6,0,1.3,1.2,12,8); box(g,mat('#e0a020'),-L*.24+(i-.5)*L*.135+7,H+12.5,0,17,1.1,1.1); } } }
-    return C.bake(g);
+    WN.push(g.userData.win); if(WN.length>80) WN.shift(); return C.bake(g);
   }
-  X.boat=boat;
+  X.boat=boat; const WN=[];
   // gece yanan ışık öbeği: tek çizimde yüzlerce lamba
   function isik(g,list,c,size){ const q=pts(list.length,c,size,0), a=q.geometry.attributes.position; list.forEach((p,i)=>a.setXYZ(i,...p)); q.material.blending=T.AdditiveBlending; q.material.fog=false; q.visible=false; g.add(q); (g.userData.isik??=[]).push(q); return q; }
+  X.isik=isik; X.halogece=g=>{ const n=U.night.value; g.userData.isik?.forEach(q=>{ q.visible=n>.1; q.material.opacity=n; }); };
   function gece(k){ const n=U.night.value; k.g.userData.isik?.forEach(q=>{ q.visible=n>.1; q.material.opacity=n; }); k.ex?.forEach(q=>{ const w=q.userData.win; if(w) w.emissiveIntensity=n*1.1; }); }
   const bob=(q,x,z,k=1)=>{ q.position.set(x,height(clamp(x,-900,900),clamp(z,-900,900))*.3*k,z); q.rotation.z=Math.sin(C.time*.6+x)*.006*k; };
 
@@ -130,7 +131,7 @@
   function stepMan(){ const m=X.man; if(!m) return; const S=C.S, port=C.port; port.visible=true; port.rotation.y=m.psi; port.position.copy(P0.set(-m.x,0,17-m.z).applyAxisAngle(Y,m.psi));
     C.FX.tugs.forEach((q,i)=>{ if(!q.parent) C.sea.add(q); q.visible=true; const f=i?m.bow:m.st, x=(i?1:-1)*S.L*.33, z=S.B/2+13+(f<0?16:0)+Math.sin(C.time*2+i)*.5; q.position.set(x,height(x,z)*.6+1,z); q.rotation.y=1.57; }); X.rud=m.rud/57; }
   const seat={};
-  X.step=(dt)=>{ const S=C.S; if(!S?.L) return; if(K){ K.step(K.p,dt); gece(K); } if(!X.man&&C.port.rotation.y) C.port.rotation.y=0; stepMan(); stepSar(dt); stepWash(dt);
+  X.step=(dt)=>{ const S=C.S; if(!S?.L) return; { const n=U.night.value*1.1; for(const w of WN) if(w) w.emissiveIntensity=n; } if(K){ K.step(K.p,dt); gece(K); } if(!X.man&&C.port.rotation.y) C.port.rotation.y=0; stepMan(); stepSar(dt); stepWash(dt);
     if(S.rud) S.rud.rotation.y=lerp(S.rud.rotation.y,-(X.rud||Math.sin(C.time*.23)*.07),1-Math.exp(-dt*2)); if(X.man&&S.prop) S.prop.rotation.x+=dt*X.man.eng*3; };
 
   /* ---------- Kameralar ---------- */
