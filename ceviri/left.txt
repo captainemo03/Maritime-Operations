@@ -11,4 +11,5 @@ sirket.js: Akıntı
 telsiz.js REGEX /İ/g
 telsiz.js REGEX /ı/g
 ui.js: Türkçe
+ui.js: Ç
 yuz.js: Rıza Keşiş
