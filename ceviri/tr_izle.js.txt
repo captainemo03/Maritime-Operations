@@ -58,7 +58,7 @@ Tek geçişli plan bu gemide sınırların içinde kaldı ve 0,3 gün kazandırd
 Yükleme sırası
 Yükleme ilerlediği için sıra artık değişmez.
 Gemi kesiti
-Trim {9} m {10}, yatma {11}° {12}, GM {13} m.
+Trim {9} m{10}, yatma {11}°{12}, GM {13} m.
 Eğilme momenti
 %{0}
 başa

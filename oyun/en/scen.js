@@ -22,8 +22,8 @@ const scenOf = id => SCEN.find(s => s.id === id) || (id?.startsWith?.('X:') ? sc
 /* Krizler. dur: kaç çeyrek sürer (etki her çeyrek yarılanır, kapanmalar sürer). tc: gruba göre kira çarpanı */
 const SHOCKS = {
   storm:{ n:"Storm season", d:"One low after another is crossing the oceans. Heavy weather is twice as likely.", dur:1, storm:2.1 },
-  strikeN:{ n:"Port strike in northern Europe", d:"Workers walked out at North Sea and Baltic ports. Expect a 5-day delay at every port.", dur:1, delay:{ nwe:5, bal:5 } },
-  strikeM:{ n:"Port strike in the Mediterranean", d:"A 4-day queue has formed at Mediterranean and Black Sea ports.", dur:1, delay:{ med:4, blk:4 } },
+  strikeN:{ n:"Port strike in northern Europe", d:"Workers in North Sea and Baltic ports have stopped work. A delay of 5 days is expected at each port. Strike time does not count as laytime.", dur:1, delay:{ nwe:5, bal:5 } },
+  strikeM:{ n:"Port strike in the Mediterranean", d:"There is a 4-day queue in Mediterranean and Black Sea ports. Strike time does not count as laytime.", dur:1, delay:{ med:4, blk:4 } },
   fuel:{ n:"Big rise in fuel prices", d:"A refinery outage made ship fuel 40% more expensive. Recalculate your speed.", dur:2, b:1.4 },
   suez:{ n:"The Suez Canal is closed", d:"Transits have stopped. Routes now go around the Cape and the supply of ships is tighter.", dur:2, close:1, tc:{ def:1.12, cont:1.4, tank:1.2 } },
   panama:{ n:"Drought in Panama", d:"There is no water left in Gatun Lake. In the game the canal is closed for now.", dur:2, close:2, tc:{ def:1.05, gas:1.25, cont:1.15 } },
@@ -35,7 +35,7 @@ const SHOCKS = {
   psc:{ n:"Port inspection campaign", d:"Port states started strict inspections with a focus on fire safety. Badly maintained ships will be detained.", dur:1, psc:3 },
   // yalnızca senaryolarda
   ever:{ n:"Ever Given blocked the canal", d:"Ships heading for Suez wait six days.", dur:1, swait:6, hid:1 },
-  conges:{ n:"Port congestion", d:"The average queue at North American ports is 6 days.", dur:2, delay:{ use:4, nop:6, usg:3 }, hid:1 },
+  conges:{ n:"Port congestion", d:"The average queue in North American ports is 6 days. Waiting in the queue counts as laytime.", dur:2, wib:1, delay:{ use:4, nop:6, usg:3 }, hid:1 },
   crewq:{ n:"Quarantine", d:"Health checks at European and Asian ports take 2 days.", dur:2, delay:{ med:2, nwe:2, chn:2, jpk:2 }, hid:1 },
   redsea:{ n:"Red Sea crisis", d:"Suez is not considered safe. All ships sail around the Cape.", dur:4, close:1, hid:1 },
 };

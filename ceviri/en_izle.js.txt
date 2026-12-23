@@ -55,7 +55,7 @@
 58	Loading order
 59	Loading has started, so the order can no longer be changed.
 60	Cross-section of the ship
-61	Trim {9} m {10}, list {11}° {12}, GM {13} m.
+61	Trim {9} m{10}, list {11}°{12}, GM {13} m.
 62	Bending moment
 63	{0}%
 64	by the head

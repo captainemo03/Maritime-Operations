@@ -77,7 +77,7 @@ const Guide = (() => {
   const last = () => answered == null && i >= cur.length - 1;
   function mini(){ if (!ctx) return hide(); el.hidden = false; el.className = 'mini'; stage.append(el); document.body.classList.remove('talk'); el.innerHTML = `<button data-g="ask" aria-label="Kaptan Defne’ye sor">${art}<span>Kaptana sor</span></button>`; cur = null; clear(); stop(); }
   function say(scroll = true){
-    const L = cur[i], text = answered ?? L.t, m = mark(L.h); if (m && scroll && m.closest('#panel')) m.scrollIntoView({ block:'nearest' });
+    const L = cur[i], text = answered ?? L.t, m = mark(L.h); const pn = scroll && m?.closest('#panel'); if (pn) { const a = m.getBoundingClientRect(), b = pn.getBoundingClientRect(); if (a.top < b.top || a.top > b.bottom - (innerWidth < 861 ? 250 : 60)) m.scrollIntoView({ block: innerWidth < 861 ? 'start' : 'nearest' }); }
     el.hidden = false; el.className = 'open talk'; document.querySelector('#app').append(el); document.body.classList.add('talk');
     el.innerHTML = `<div class="fig">${art}</div><div class="bub"><header><b>Kaptan Defne</b>${voice ? `<button data-g="voice" aria-pressed="${on}">${on ? 'Sesi kapat' : 'Sesli anlat'}</button>` : ''}<button data-g="close">Kapat</button></header><p class="sr" role="status">${text}</p><p class="tx" aria-hidden="true"><span></span><span class="gh"></span></p><div class="row">${(answered == null && L.q || []).map((q,k) => `<button data-g="q" data-k="${k}">${q[0]}</button>`).join('')}<button class="pri" data-g="next">${last() ? 'Tamam' : 'Devam'}</button></div></div>`;
     const [a,b] = el.querySelectorAll('.tx span'); let n = matchMedia('(prefers-reduced-motion:reduce)').matches ? text.length : 0; clearInterval(timer);
@@ -97,9 +97,9 @@ const Guide = (() => {
     if (g === 'q') { answered = cur[i].q[b.dataset.k][1]; cur[i].q.splice(b.dataset.k,1); const keep = i; say(false); i = keep; }
     if (g === 'close') { const s = state(); if (s?.G.tut) s.G.tut.off = 1; mini(); }
     if (g === 'voice') { on = !on; if (!on) stop(); say(false); }
-    if (g === 'ask') { const s = state(); if (!s?.G) return; if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
+    if (g === 'ask') { const s = state(); if (!s?.G) return; if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle', s.tip?.()); } });
   let state = () => null;
-  function open(s,key){ cur = TALK[key](s); i = 0; answered = null; say(); }
+  function open(s,key,tip){ cur = key === 'idle' && tip ? [{ t:tip }] : TALK[key](s); if (tip && key !== 'idle') (cur[0].q ??= []).push(['Şimdi ne yapmalıyım?', tip]); i = 0; answered = null; say(); }
   return { hide, set state(f){ state = f; },
     sync(){ const s = state(); if (!s) return hide(); if (s.sh && !TALK[s.key]) TALK[s.key] = () => [{ t:`Kriz haberi geldi: ${SHOCKS[s.sh].n}. ${SHOCKS[s.sh].d}`, h:'.shock' },{ t:'Planlarınızı yeniden hesaplayın. Aynı haberi bütün rakipleriniz de aldı.' }]; const moved = s.key !== ctx; ctx = s.key; if (s.G.tut && !s.G.tut.off && TALK[s.key] && !s.G.tut[s.key]) { s.G.tut[s.key] = 1; s.save(); return open(s,s.key); } if (!cur || moved) mini(); else mark(cur[i].h); } };
 })();

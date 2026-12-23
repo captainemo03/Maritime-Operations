@@ -318,7 +318,10 @@ const Scene3D = (() => {
     const k=1-Math.exp(-dt*3.2); gc.lon=lerp(gc.lon,gc.tlon,k);gc.lat=lerp(gc.lat,gc.tlat,k);gc.r=lerp(gc.r,gc.tr,k);
     const r=gc.r*(W/H<1?1.35:1), p=ll(gc.lat,gc.lon,r); cam.fov=42; cam.near=5; cam.far=2500; cam.updateProjectionMatrix(); cam.position.copy(p); cam.up.set(0,1,0); cam.lookAt(0,0,0); G.sun.position.copy(ll(gc.lat+25,gc.lon-40,300));
     G.wx.children.forEach(q=>q.rotateZ(dt*.35*q.userData.d*(calm?0:1))); R.render(globe,cam);
-    const v=new V3(), used=[]; for(const l of labels){ v.copy(l.p); const vis=v.dot(cam.position)>100*100*1.02; v.project(cam); let x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H; for(const u of used) if(Math.abs(u[0]-x)<110&&Math.abs(u[1]-y)<24) y=u[1]+24; if(vis)used.push([x,y]); { const w=l.w||=l.e.offsetWidth; if(x+w+14>W&&x>w+20) x-=w+20; } l.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.style.opacity=vis?1:0; }
+    const v=new V3(), used=[]; for(const l of labels){ v.copy(l.p); const vis=v.dot(cam.position)>100*100*1.02; v.project(cam); let x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;
+      if(vis){ // etiketler birbirinin üstüne binmesin: sağ, sol, alt, üst sırayla denenir
+        const w=l.w||=l.e.offsetWidth, at=i=>[x-(i&1?w+20:0),y+[0,25,-25,50][i>>1]], bad=([a,b])=>a+w+14>W||a<0||used.some(u=>a<u[0]+u[2]+16&&u[0]<a+w+16&&Math.abs(b-u[1])<24);
+        let i=l.s||0; if(bad(at(i))){ i=0; while(i<8&&bad(at(i))) i++; if(i>7) i=0; l.s=i; } [x,y]=at(i); used.push([x,y,w]); } l.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.style.opacity=vis?1:0; }
   }
   const c1=new T.Color(), c2=new T.Color(); let nextBolt=0, flash=0;
   const DAY={top:col('#2f7fb8'),hor:col('#c9e4ec'),sun:col('#fff3da')}, DUSK={top:col('#3b5f92'),hor:col('#f2a477'),sun:col('#ff9a55')}, NIGHT={top:col('#040d18'),hor:col('#0e2836'),sun:col('#a9c4dc')}, STORM=col('#56646b'), SAND=col('#c79a5e'), ASH=col('#5a5350');

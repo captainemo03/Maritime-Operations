@@ -22,8 +22,8 @@ const scenOf = id => SCEN.find(s => s.id === id) || (id?.startsWith?.('X:') ? sc
 /* Krizler. dur: kaç çeyrek sürer (etki her çeyrek yarılanır, kapanmalar sürer). tc: gruba göre kira çarpanı */
 const SHOCKS = {
   storm:{ n:'Fırtına mevsimi', d:'Okyanuslarda alçak basınçlar art arda geliyor. Ağır hava olasılığı iki katına çıktı.', dur:1, storm:2.1 },
-  strikeN:{ n:'Kuzey Avrupa’da liman grevi', d:'Kuzey Denizi ve Baltık limanlarında işçiler iş bıraktı. Her limanda 5 gün gecikme bekleniyor.', dur:1, delay:{ nwe:5, bal:5 } },
-  strikeM:{ n:'Akdeniz’de liman grevi', d:'Akdeniz ve Karadeniz limanlarında 4 günlük kuyruk oluştu.', dur:1, delay:{ med:4, blk:4 } },
+  strikeN:{ n:'Kuzey Avrupa’da liman grevi', d:'Kuzey Denizi ve Baltık limanlarında işçiler iş bıraktı. Her limanda 5 gün gecikme bekleniyor. Grev süresi staryaya sayılmaz.', dur:1, delay:{ nwe:5, bal:5 } },
+  strikeM:{ n:'Akdeniz’de liman grevi', d:'Akdeniz ve Karadeniz limanlarında 4 günlük kuyruk oluştu. Grev süresi staryaya sayılmaz.', dur:1, delay:{ med:4, blk:4 } },
   fuel:{ n:'Yakıta büyük zam', d:'Rafineri kesintisi gemi yakıtını %40 pahalandırdı. Hızınızı yeniden hesaplayın.', dur:2, b:1.4 },
   suez:{ n:'Süveyş Kanalı kapandı', d:'Kanalda geçiş durdu. Rotalar Ümit Burnu’na döndü, gemi arzı daraldı.', dur:2, close:1, tc:{ def:1.12, cont:1.4, tank:1.2 } },
   panama:{ n:'Panama’da kuraklık', d:'Gatun Gölü’nde su kalmadı. Oyunda kanal geçici olarak kapalı.', dur:2, close:2, tc:{ def:1.05, gas:1.25, cont:1.15 } },
@@ -35,7 +35,7 @@ const SHOCKS = {
   psc:{ n:'Liman denetimi kampanyası', d:'Liman devletleri yangın güvenliğine odaklanan sıkı bir denetim başlattı. Bakımsız gemi tutulur.', dur:1, psc:3 },
   // yalnızca senaryolarda
   ever:{ n:'Ever Given kanalı tıkadı', d:'Süveyş’ten geçecek gemiler altı gün bekliyor.', dur:1, swait:6, hid:1 },
-  conges:{ n:'Liman tıkanıklığı', d:'Kuzey Amerika limanlarında ortalama 6 gün kuyruk var.', dur:2, delay:{ use:4, nop:6, usg:3 }, hid:1 },
+  conges:{ n:'Liman tıkanıklığı', d:'Kuzey Amerika limanlarında ortalama 6 gün kuyruk var. Kuyrukta bekleme staryadan sayılır.', dur:2, wib:1, delay:{ use:4, nop:6, usg:3 }, hid:1 },
   crewq:{ n:'Karantina', d:'Avrupa ve Asya limanlarında sağlık kontrolleri 2 gün sürüyor.', dur:2, delay:{ med:2, nwe:2, chn:2, jpk:2 }, hid:1 },
   redsea:{ n:'Kızıldeniz krizi', d:'Süveyş güvenli sayılmıyor. Bütün gemiler Ümit Burnu’ndan dolaşıyor.', dur:4, close:1, hid:1 },
 };

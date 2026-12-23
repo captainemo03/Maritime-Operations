@@ -44,11 +44,13 @@ function applyShock(G,id,q,key){
   const X=SHOCKS[id]; G.shocks??=[]; if (!X||G.shocks.some(s=>s.key===key)) return false; G.shocks.push({id,q,key});
   for (let k=0;k<X.dur&&q+k<QUARTERS;k++){ const m=G.market[q+k], f=x=>1+(x-1)*Math.pow(.5,k);
     if (X.tc) m.tc=m.tc.map((v,c)=>Math.round(v*f(X.tc[cat(c)]??X.tc.def)/50)*50); if (X.b) for (const z of ['vlsfo','hsfo','mgo']) m[z]=Math.round(m[z]*f(X.b)); if (X.b&&m.alt) m.alt=[m.alt[0]*Math.pow(f(X.b),.55),m.alt[1]*f(X.b),m.alt[2]*Math.pow(f(X.b),.4)].map(Math.round);
-    if (X.close) m.close=(m.close||0)|X.close; if (X.delay) m.delay={...m.delay,...X.delay}; if (X.war) m.war=Math.max(m.war,X.war*(k?.6:1)); for (const z of ['pir','storm','psc','ltv','ir','swait']) if (X[z]) m[z]=X[z]; (m.sh??=[]).push(id); }
+    if (X.close) m.close=(m.close||0)|X.close; if (X.delay) { m.delay={...m.delay,...X.delay}; if (X.wib) m.wib={...m.wib,...X.delay}; } if (X.war) m.war=Math.max(m.war,X.war*(k?.6:1)); for (const z of ['pir','storm','psc','ltv','ir','swait']) if (X[z]) m[z]=X[z]; (m.sh??=[]).push(id); }
   if (id==='credit') for (const v of G.voyages) if (v.tc&&v.end>qEnd(G)+1&&rng(G.seed,v.id,'kredi')()<.35){ const f=(qEnd(G)-v.start)/(v.end-v.start); for (const z in v.act) if (typeof v.act[z]==='number'&&z!=='tce') v.act[z]*=f; v.end=qEnd(G); const s=G.ships.find(x=>x.id===v.ship); if (s) s.avail=v.end; (G.notes??=[]).push(`${v.ship} gemisini uzun süreli tutan kiracı battı. Gemi çeyrek sonunda geri dönüyor.`); }
   G._c=null; return true;
 }
 const scenShock = G => { const S=scenOf(G.scen), id=S?.sh[G.q]; return id&&applyShock(G,id,G.q,'s'+G.q) ? id : null; };
+// starya dışı bekleme: grev ve karantina sayılmaz, rıhtım kuyruğu sayılır (WIBON)
+const exDelay = (m,p) => m.wib?.[PORT[p].basin]?0:portDelay(m,p);
 const portDelay = (m,p) => m.own?.[p]?0:m.delay?.[PORT[p].basin]||0;
 // korsanlık riski olan sular: Gine Körfezi, Aden ve Somali, Singapur Boğazı
 const hra = pts => { for (let i=0;i<=24;i++){ const [x,la]=along(pts,i/24), lo=wrap(x); if (box(la,lo,-4,7,-6,11)||box(la,lo,-5,16,43,62)||box(la,lo,-1,6,98,106)) return true; } return false; };
@@ -122,7 +124,7 @@ function calc(s, cg, terms, opt, m, act){
   const wr=x=>(x.fl&1?1:0)+(x.fl&8?1:0), war=(wr(b)+wr(l))*shipValue(s,m)*m.war/100;
   // navlun
   const gross=qty*terms.rate, comm=gross*(terms.comm+1.25)/100;
-  const allowed=qty/cg.lr+qty/cg.dr+1, used=dLoad+dDis-dl-dd-(A.excl||0), over=used-allowed;
+  const allowed=qty/cg.lr+qty/cg.dr+1, used=dLoad+dDis-(act?0:exDelay(m,cg.load)+exDelay(m,cg.disch))-(A.excl||0), over=used-allowed;
   const dem=act?(over>0?over*terms.dem:sh.desp?over*terms.dem/2:0):0;
   const sec=opt.sec?SEC[opt.sec].c*((hra(b.pts)?1:0)+(hra(l.pts)?1:0)):0, kr=opt.kr&&(hra(b.pts)||hra(l.pts))?KRP:0, other=9000+sec+kr+(A.cost||0);
   const costs=cSea+cPort+da+canal+war+ets+feu+other;
@@ -244,7 +246,7 @@ function seaRisk(pts,day){ // rota boyunca mevsime uygun olaylar
   return Object.values(f);
 }
 function planEvents(G,s,cg,c){
-  const r=rng(G.seed,cg.id,'ev'), ev=[], M=mk(G); const wx=(G.wx?.8:1)*(M.storm?1.5:1), ep=e=>e.p*(e.id==='pirate'?(M.pir||1)*((c.sec||0)>4e4?.6:1):M.storm&&e.bf>7?M.storm:1), eok=e=>e.id!=='drone'||M.war>.3;
+  const r=rng(G.seed,cg.id,'ev'), ev=[], M=mk(G); const wx=(G.wx?.8:1)*(M.storm?1.5:1), ep=e=>e.p*(e.id==='pirate'?(M.pir||1)*((c.sec||0)>4e4?.6:1):M.storm&&e.bf>7?M.storm:1), sr=rng(G.seed,cg.id,'sar')()<.22, eok=e=>e.id==='drone'?M.war>.3:e.id!=='sar'||sr;
   const legs=[['bal',c.b.pts,c.start,c.dBal],['lad',c.l.pts,c.start+c.dBal+c.wait+c.dLoad,c.dLad]];
   for (const [leg,pts,d0,dd] of legs){
     if (dd<1) continue;
@@ -269,7 +271,7 @@ function startVoyage(G,s,cg,terms,opt){
   const m=mk(G), est=calc(s,cg,terms,opt,m), r=rng(G.seed,cg.id,'act'); audit(G,s,cg,terms,opt,est);
   G.taken[cg.id]='biz';
   const v={ id:'v'+G.log.length+'-'+cg.id, ship:s.id, cls:s.cls, cg, terms, opt, q:G.q, est:strip(est), events:planEvents(G,s,cg,est), i:0, from:s.port, snap:{...s,up:{...s.up}}, m:{...m,news:0},
-    A:{ xBal:est.dBal*(r()*.07-.02), xLad:est.dLad*(r()*.07-.02), fBal:0, fLad:0, cost:0, claim:0, excl:portDelay(m,cg.load)+portDelay(m,cg.disch),
+    A:{ xBal:est.dBal*(r()*.07-.02), xLad:est.dLad*(r()*.07-.02), fBal:0, fLad:0, cost:0, claim:0, excl:exDelay(m,cg.load)+exDelay(m,cg.disch),
       load:portDelay(m,cg.load)+(est.dLoad-portDelay(m,cg.load))*(.88+r()*.5)+(r()<.3?r()*3:0), dis:portDelay(m,cg.disch)+(est.dDis-portDelay(m,cg.disch))*(.88+r()*.5)+(r()<.3?r()*3:0),
       vlsfo:m.vlsfo*(1+(norm(r)*.09+.01)*(1-G.hedge/100))+G.hedge/100*6 }, log:[], remark:r()<.4, strike:(s.mor??70)<25, cond:0, rep:0, inc:0, pts:{b:est.b.pts,l:est.l.pts}, st:'sail' };
   if (v.strike){ v.A.load+=3; (G.notes??=[]).push(`${s.name} mürettebatı düşük moral nedeniyle iş yavaşlattı. Yükleme üç gün uzadı.`); }

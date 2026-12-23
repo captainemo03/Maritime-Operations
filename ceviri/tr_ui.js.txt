@@ -296,7 +296,7 @@ Yükleme bitti. Gemi kalkmadan önce belgeler tamamlanır.
 Taşıyan
 Yolcu
 Kalkış, varış
-Şerhi ne yapacaksınız?
+Şerh için ne yapacaksınız?
 Şerhi belgeye yaz ve imzala
 Taşıyan korunur. Yükleten memnun olmaz, itibar biraz düşer.
 Garanti mektubu (LOI) al, temiz imzala
