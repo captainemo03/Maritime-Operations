@@ -88,6 +88,16 @@ const Scene3D = (() => {
   const box = (g,m,x,y,z,sx,sy,sz) => { const b=new T.Mesh(BOX,m); b.position.set(x,y,z); b.scale.set(sx,sy,sz); g.add(b); return b; };
   const BOX = new T.BoxGeometry(1,1,1);
   const cyl = (g,m,x,y,z,r0,r1,h,s=12) => { const b=new T.Mesh(new T.CylinderGeometry(r1,r0,h,s),m); b.position.set(x,y,z); g.add(b); return b; };
+  // Grubun içindeki hareketsiz düz renkli parçaları tek ağda birleştirir, çizim sayısını düşürür. keep: ayrı kalacak parçalar
+  const bakeM={};
+  function bake(g,keep=[]){ g.updateMatrixWorld(true); const inv=new T.Matrix4().copy(g.matrixWorld).invert(), A=new T.Matrix4(), K=new Map();
+    const walk=o=>{ if (keep.includes(o)) return; o.children.slice().forEach(walk); const m=o.material; if (o===g||!o.isMesh||o.isInstancedMesh||o.children.length||Array.isArray(m)||!m.isMeshStandardMaterial||m.map||m.transparent||!o.visible) return;
+      const own=m.emissive.getHex(), k=own?m.uuid:[+m.flatShading,m.side,+(m.metalness>.25),+(m.roughness>.85)].join(); (K.get(k)||K.set(k,{m,own,l:[]}).get(k)).l.push(o); };
+    walk(g); for (const [k,{m,own,l}] of K){ if (l.length<2) continue; const P=[],N=[],C=[];
+      for (const o of l){ const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone(); q.applyMatrix4(A.multiplyMatrices(inv,o.matrixWorld)); const p=q.attributes.position.array, n=q.attributes.normal.array, c=o.material.color; for (let i=0;i<p.length;i+=3){ P.push(p[i],p[i+1],p[i+2]); N.push(n[i],n[i+1],n[i+2]); if (!own) C.push(c.r,c.g,c.b); } q.dispose(); o.parent.remove(o); if (o.geometry!==BOX) o.geometry.dispose(); }
+      const G=new T.BufferGeometry(); G.setAttribute('position',new T.Float32BufferAttribute(P,3)); G.setAttribute('normal',new T.Float32BufferAttribute(N,3)); if (!own) G.setAttribute('color',new T.Float32BufferAttribute(C,3));
+      g.add(new T.Mesh(G,own?m:bakeM[k]??=mat('#fff',{vertexColors:true,flatShading:m.flatShading,side:m.side,metalness:m.metalness>.25?.35:.1,roughness:m.roughness>.85?1:.7}))); }
+    return g; }
   function canvasTex(w,h,f){ const c=document.createElement('canvas'); c.width=w; c.height=h; f(c.getContext('2d'),w,h); const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; t.anisotropy=4; return t; }
   let ship=null, S={}; const skiffs=[];
   const M4=new T.Matrix4(), Q0=new T.Quaternion(), P0=new V3(), S1=new V3(1,1,1), BOXC=['#b5412f','#1f5f9c','#2f7d59','#d9a12b','#e6e6e0','#6b4a8a','#c96a2a','#3b4a52'];
@@ -184,6 +194,8 @@ const Scene3D = (() => {
     }
     const pt=new T.PointLight('#ffd9a0',0,120,1.6); pt.position.set(ax+16,by+3,0); g.add(pt);
     const lights=[]; for (const [c,x,y,z] of [['#ff3b30',ax+3,by,-B*.52],['#33d17a',ax+3,by,B*.52],['#ffffff',L*.44,y0+14,0],['#ffffff',ax+1,by+10,0]]){ const m=new T.Mesh(new T.SphereGeometry(.6,8,8),new T.MeshBasicMaterial({color:c})); m.position.set(x,y,z); g.add(m); lights.push(m); }
+    bake(S.prop); cranes.forEach(c=>{ bake(c.userData.jib); bake(c,[c.userData.jib]); }); covers.flat().forEach(c=>bake(c));
+    if (!['heavy','pctc','roro'].includes(M3)) bake(g,[...covers.flat(),...piles,...cranes,S.prop,S.rud,mast]);
     Object.assign(S,{cap:S.cap,load,hatch,zone,holdX:hatch?Array.from({length:d.holds},(_,i)=>xs+step*(i+.5)):null,d,L,B,Tm,D,rad,covers,piles,cranes,pt,lights,by,ax,g});
     return g;
   }
@@ -192,9 +204,9 @@ const Scene3D = (() => {
   let port, loaders=[], sets={}, FX={};
   function makePort(){
     const g=new T.Group(), con=mat('#9b9d97',{roughness:.95}), asp=mat('#5d6361',{roughness:1}), yel=mat('#e2a522'), blu=mat('#2f6f8f'), sil=mat('#dcd9cd');
-    box(g,con,0,-3,-60,900,14,80); box(g,asp,0,4.1,-62,880,.3,60); for(let i=-20;i<21;i++) box(g,mat('#1f2224'),i*21,1,-19.5,3,7,1.2);
-    for (const x of [-60,45]){ const l=new T.Group(); l.position.set(x,4,-32); for(const a of[-8,8]) for(const z of[-8,8]) box(l,yel,a,14,z,1.4,28,1.4); box(l,yel,0,28,0,20,2.4,20); box(l,yel,0,34,6,3,3,70); box(l,yel,0,42,0,2,16,2); box(l,blu,0,31,-2,8,5,8); const sp=cyl(l,yel,0,25,34,1.2,1.2,18,10); l.userData.spout=sp; g.add(l); loaders.push(l); }
-    const G0=g, set=(k,f)=>{ const q=new T.Group(); f(q); G0.add(q); sets[k]=q; };
+    box(g,con,0,-3,-60,900,14,80); box(g,asp,0,4.1,-62,880,.3,60); for(let i=-20;i<21;i++) box(g,mat('#1f2224'),i*21,1,-19.5,3,7,1.2); bake(g);
+    for (const x of [-60,45]){ const l=new T.Group(); l.position.set(x,4,-32); for(const a of[-8,8]) for(const z of[-8,8]) box(l,yel,a,14,z,1.4,28,1.4); box(l,yel,0,28,0,20,2.4,20); box(l,yel,0,34,6,3,3,70); box(l,yel,0,42,0,2,16,2); box(l,blu,0,31,-2,8,5,8); const sp=cyl(l,yel,0,25,34,1.2,1.2,18,10); l.userData.spout=sp; bake(l,[sp]); g.add(l); loaders.push(l); }
+    const G0=g, set=(k,f)=>{ const q=new T.Group(); f(q); bake(q); G0.add(q); sets[k]=q; };
     set('bulk',g=>{
     for (let i=0;i<9;i++){ const a=cyl(g,sil,-260+i*24,24,-118,11,11,40,20); const b=new T.Mesh(new T.ConeGeometry(11.4,6,20),sil); b.position.set(-260+i*24,47,-118); g.add(b); }
     box(g,yel,-164,51,-118,216,3,4); const cb=box(g,yel,-50,40,-76,4,3,90); cb.rotation.x=-.2;
@@ -212,10 +224,10 @@ const Scene3D = (() => {
     FX.lift=loaders.map(()=>{ const q=new T.Group(); const c=box(q,mat('#b5412f'),0,0,0,12.2,2.5,2.4); const gr=box(q,mat('#2b3032'),0,2.2,0,4,1.6,4); for(const x of[-1.2,1.2]) box(q,mat('#222'),x,22,0,.14,40,.14); q.userData={c,gr}; g.add(q); return q; });
     FX.arms=[-6,0,6].map(x=>{ const a=new T.Group(); a.position.set(x,4,-21); cyl(a,mat('#e6e9e4'),0,8,0,1,.9,16); const u=new T.Group(); u.position.y=16; const p=cyl(u,mat('#e2a522'),0,0,9,.7,.7,18,8); p.rotation.x=Math.PI/2; a.add(u); a.userData.u=u; g.add(a); return a; });
     FX.drops=pts(48,'#ffd36b',3.4,.95); g.add(FX.drops);
-    FX.cars=Array.from({length:16},(_,i)=>{ const q=new T.Group(), m=mat(BOXC[i%8],{roughness:.35}); box(q,m,0,.8,0,1.9,.9,4.4); box(q,mat('#1c2b33'),0,1.55,-.2,1.7,.75,2.3); g.add(q); return q; });
-    FX.men=Array.from({length:44},(_,i)=>{ const q=new T.Group(); const b=new T.Mesh(new T.CapsuleGeometry(.42,1,4,8),mat(BOXC[i%8])); b.position.y=1.1; q.add(b); const h=new T.Mesh(new T.SphereGeometry(.34,8,8),mat('#d9a37c')); h.position.y=2.25; q.add(h); q.scale.setScalar(1.5); g.add(q); return q; });
-    FX.cows=Array.from({length:30},(_,i)=>{ const q=new T.Group(), m=mat(['#5b3a22','#8a5a34','#e8e2d6','#2b2320'][i%4]); box(q,m,0,1.3,0,.9,1.1,2.2); box(q,m,0,1.7,1.4,.6,.7,.8); for(const x of[-.3,.3]) for(const z of[-.8,.8]) box(q,m,x,.4,z,.2,.9,.2); g.add(q); return q; });
-    FX.gang=box(g,mat('#dfe3df'),0,0,0,4,.6,1); FX.tugs=[-1,1].map(s=>{ const q=new T.Group(); const h=box(q,mat('#c2311d'),0,1.2,0,24,4,9); box(q,mat('#23282b'),0,3.4,0,25,.7,9.6); box(q,mat('#eef0ea'),2,6.4,0,8,5,6); box(q,mat('#1c2b33'),2,8,0,8.2,1.4,6.2); cyl(q,mat('#f2b632'),-4,7,1.6,.9,.9,5); q.visible=false; return q; });
+    FX.cars=Array.from({length:16},(_,i)=>{ const q=new T.Group(), m=mat(BOXC[i%8],{roughness:.35}); box(q,m,0,.8,0,1.9,.9,4.4); box(q,mat('#1c2b33'),0,1.55,-.2,1.7,.75,2.3); bake(q); g.add(q); return q; });
+    FX.men=Array.from({length:44},(_,i)=>{ const q=new T.Group(); const b=new T.Mesh(new T.CapsuleGeometry(.42,1,4,8),mat(BOXC[i%8])); b.position.y=1.1; q.add(b); const h=new T.Mesh(new T.SphereGeometry(.34,8,8),mat('#d9a37c')); h.position.y=2.25; q.add(h); bake(q); q.scale.setScalar(1.5); g.add(q); return q; });
+    FX.cows=Array.from({length:30},(_,i)=>{ const q=new T.Group(), m=mat(['#5b3a22','#8a5a34','#e8e2d6','#2b2320'][i%4]); box(q,m,0,1.3,0,.9,1.1,2.2); box(q,m,0,1.7,1.4,.6,.7,.8); for(const x of[-.3,.3]) for(const z of[-.8,.8]) box(q,m,x,.4,z,.2,.9,.2); bake(q); g.add(q); return q; });
+    FX.gang=box(g,mat('#dfe3df'),0,0,0,4,.6,1); FX.tugs=[-1,1].map(s=>{ const q=new T.Group(); const h=box(q,mat('#c2311d'),0,1.2,0,24,4,9); box(q,mat('#23282b'),0,3.4,0,25,.7,9.6); box(q,mat('#eef0ea'),2,6.4,0,8,5,6); box(q,mat('#1c2b33'),2,8,0,8.2,1.4,6.2); cyl(q,mat('#f2b632'),-4,7,1.6,.9,.9,5); bake(q); q.visible=false; return q; });
     g.visible=false; return g;
   }
   // Elleçleme animasyonu: f doluluk 0..1, liman yerel koordinatları (z = 0 rıhtım hattına yakın)
@@ -374,7 +386,7 @@ const Scene3D = (() => {
     cam.near=1.5; cam.far=9000; cam.updateProjectionMatrix(); R.render(sea,cam);
   }
   return {
-    X, _:{get R(){return R;},get pr(){return pr;},T,V3,mat,box,cyl,pts,pipe,stack,canvasTex,winTex,BOX,BOXC,rnd,lerp,col,height,U,orbit,cur,tgt,calm,get sea(){return sea;},get cam(){return cam;},get S(){return S;},get port(){return port;},get FX(){return FX;},get time(){return time;}},
+    X, _:{get R(){return R;},get pr(){return pr;},T,V3,mat,box,cyl,pts,pipe,bake,stack,canvasTex,winTex,BOX,BOXC,rnd,lerp,col,height,U,orbit,cur,tgt,calm,get sea(){return sea;},get cam(){return cam;},get S(){return S;},get port(){return port;},get FX(){return FX;},get time(){return time;}},
     init, step, moveShip(lat,lon,follow){ const l=labels.find(x=>x.c==='ship'); if(l){l.p.copy(ll(lat,lon,101));l.d.position.copy(l.p);} if(follow){gc.tlat=clamp(lat,-50,55);gc.tlon=gc.lon+((lon-gc.lon)%360+540)%360-180;} },
     get ok(){return ok;}, set manual(v){manual=v;}, set onFrame(f){onFrame=f;}, cur, tgt, gc, orbit, showGlobe,
     view(v){ view=v; if(labelBox)labelBox.hidden=v!=='globe'; },
