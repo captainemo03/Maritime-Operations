@@ -1,4 +1,22 @@
 {
+"Kiracının ilk teklifini olduğu gibi kabul ettiniz.": "You accepted the charterer's first offer as it stood.",
+
+"Kiracının sınırı {0} {1} düzeyindeydi. Bu rakamın altındaki teklifler kabul edilebilirdi.": "The charterer's limit was {0} {1}. An offer below that could have been accepted.",
+"Kiracının sınırına çok yaklaştınız, masada neredeyse hiç para bırakmadınız.": "You came very close to the charterer's limit and left almost nothing on the table.",
+"Farkın yarısından fazlasını aldınız. Masada kalan yaklaşık {0}.": "You took more than half of the gap. About {0} was left on the table.",
+"Masada yaklaşık {0} kaldı. {1}": "About {0} was left on the table. {1}",
+"Hemen kabul etmeden önce bir iki karşı teklif deneyin.": "Try one or two counter-offers before accepting.",
+"Tekliflerinizi küçük adımlarla indirin, kiracı da yaklaşır.": "Come down in small steps and the charterer will move towards you.",
+"Pazarlık karnesi": "Negotiation review",
+"Alınan pay %{0}": "Share taken {0}%",
+"Kiracının açılışı {3}": "Charterer's opening {3}",
+"Kiracının sınırı {4}": "Charterer's limit {4}",
+"Kiracının açılışı {0}": "Charterer's opening {0}",
+"Kiracının sınırı {0}": "Charterer's limit {0}",
+"Aradaki farkın": "You took",
+"kadarını aldınız.": "of the gap.",
+"Kullanmadığınız doğru gerekçe: {0}.": "A valid argument you did not use: {0}.",
+
 "Art arda iki seferin TCE’si": "TCE of two voyages in a row",
 "İlk sefer {0} gün sürüyor ve günde {1} $ TCE bırakıyor. Gemi ardından {2} gün iş bekliyor, bu sürede günde {3} $ yakıt ve liman gideri var. İkinci sefer {4} gün, TCE günde {5} $. Bütün dönemin TCE’si günde kaç dolardır?": "The first voyage takes {0} days and earns a TCE of {1} $ a day. The ship then waits {2} days for work, spending {3} $ a day on fuel and port costs. The second voyage takes {4} days at a TCE of {5} $ a day. What is the TCE of the whole period in dollars a day?",
 "Seferlerin net geliri = {0} × {1} + {2} × {3} = {4} $": "Net income of the voyages = {0} × {1} + {2} × {3} = {4} $",

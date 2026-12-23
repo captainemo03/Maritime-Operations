@@ -56,6 +56,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Yakıt ikmal limanı seçimi: ucuz yakıtın kazancı ile sapma ve bekleme bedeli aynı ekranda karşılaştırılır
 - Navlun Postası: her çeyrek oyundaki gerçek rakamlardan yazılan bir sayfalık gazete
 - “Bu seferden sonra”: boşaltma limanından yetişilecek en iyi iş ve iki seferin birlikte TCE’si
+- Pazarlık karnesi: kiracının gerçek sınırı, masada kalan para ve kullanılmayan gerekçe
 - TCE köprüsü: sefer sonunda tahmin ile gerçek farkını süre, yakıt, sürastarya ve hasar adımlarıyla gösterir
 - Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
