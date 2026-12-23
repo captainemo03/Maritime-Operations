@@ -1,4 +1,11 @@
 {
+"Gecikmenin TCE’ye etkisi": "Effect of delay on TCE",
+"Bir sefer {0} gün ve günde {1} $ TCE ile planlandı. Liman {2} gün gecikti. Bunun {3} günü starya içinde kaldı, kalan günler için günde {4} $ sürastarya alındı. Limanda beklerken günde {5} $ yakıt yandı. Gerçekleşen TCE günde kaç dolardır?": "A voyage was planned at {0} days and a TCE of ${1} a day. The port was delayed by {2} days. Of these, {3} fell within laytime, and demurrage of ${4} a day was earned for the rest. Fuel burned while waiting cost ${5} a day. What is the actual TCE in dollars per day?",
+"Planlanan net gelir = {0} × {1} = {2} $": "Planned net income = {0} × {1} = ${2}",
+"Sürastarya = {0} × {1} = {2} $": "Demurrage = {0} × {1} = ${2}",
+"Bekleme yakıtı = {0} × {1} = {2} $": "Fuel while waiting = {0} × {1} = ${2}",
+"TCE = {0} ÷ ({1} + {2}) = {3} $/gün. Sürastarya, planlanan TCE’den düşükse gecikme her zaman kazancı azaltır.": "TCE = {0} ÷ ({1} + {2}) = ${3}/day. When demurrage is below the planned TCE, delay always cuts earnings.",
+
 "Klavye": "Keyboard",
 "Alt tuşuyla birlikte 1 ile 8 arasındaki rakamlar üstteki sekmeleri soldan sağa açar. Gemiyi elle yanaştırırken ok tuşları makineyi ve dümeni kullanır.": "Alt plus a number from 1 to 8 opens the tabs at the top, left to right. When you berth the ship by hand, the arrow keys work the engine and rudder.",
 
