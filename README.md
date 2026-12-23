@@ -33,6 +33,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
 - Öğle raporu: mevki, günlük yol, ortalama hız, yakıt, ETA ve laycan payı
+- Kuzey Denizi, Meksika Körfezi, Basra Körfezi ve Batı Afrika açıklarında petrol platformları, ılık denizde uçan balıklar
 - Kuzey ışıkları: yüksek enlemde, açık gecede
 - Klavye: Alt ile 1-8 sekmeleri açar
 - "Ya işler planladığınız gibi gitmezse?" kutusu: navlun, yakıt, gecikme, hava ve komisyon değişince günlük kazanç
