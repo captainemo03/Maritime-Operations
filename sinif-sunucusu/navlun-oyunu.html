@@ -2793,7 +2793,7 @@ const Scene3D = (() => {
     const rake=(x,v)=>{ const a=x/(L/2); return a>.62? x+(a-.62)/.38*(v-.5)*L*.035 : a<-.85 ? x-(v-.6)*L*.012*((-a-.85)/.15) : x; };
     const pos=[],uv=[],ix=[];
     for (const s of [1,-1]) for (let i=0;i<=N;i++){ const u=i/N, x=-L/2+L*(u<.8?u:.8+(1-Math.pow(1-(u-.8)/.2,1.6))*.2);
-      for (let j=0;j<=M;j++){ const v=j/M; let y=v*D; const a=x/(L/2); if (a<-.72) y=lerp(Math.min(D*.52,(-a-.72)/.28*D*.55),D,v); if (a>.8) y+=v*v*(a-.8)*12; pos.push(rake(x,v),y,s*half(x,Math.max(v,a<-.72?y/D:0))); uv.push(u,y/D); } }
+      for (let j=0;j<=M;j++){ const v=j/M; let y=v*D; const a=x/(L/2); if (a<-.72) y=lerp(Math.min(D*.52,(-a-.72)/.28*D*.55),D,v); if (a>.8) y+=v*v*(a-.8)*12; pos.push(rake(x,v),y,s*half(x,Math.max(v,a<-.72?y/D:0))); uv.push(u,j<4&&a<-.55?Math.min(y/D,Tm/D*.9):y/D); } }
     const st=(N+1)*(M+1);
     for (const k of [0,1]) for (let i=0;i<N;i++) for (let j=0;j<M;j++){ const a=k*st+i*(M+1)+j,b=a+1,c=a+M+1,e=c+1; k? ix.push(a,b,c,b,e,c) : ix.push(a,c,b,b,c,e); }
     // ayna kıç ve güverte
@@ -3179,7 +3179,7 @@ const Scene3D = (() => {
     const rake=(x,v)=>{ const a=x/(L/2); return a>.62? x+(a-.62)/.38*(v-.5)*L*.035 : a<-.85 ? x-(v-.6)*L*.012*((-a-.85)/.15) : x; };
     const pos=[],uv=[],ix=[];
     for (const s of [1,-1]) for (let i=0;i<=N;i++){ const u=i/N, x=-L/2+L*(u<.8?u:.8+(1-Math.pow(1-(u-.8)/.2,1.6))*.2);
-      for (let j=0;j<=M;j++){ const v=j/M; let y=v*D; const a=x/(L/2); if (a<-.72) y=lerp(Math.min(D*.52,(-a-.72)/.28*D*.55),D,v); if (a>.8) y+=v*v*(a-.8)*12; pos.push(rake(x,v),y,s*half(x,Math.max(v,a<-.72?y/D:0))); uv.push(u,y/D); } }
+      for (let j=0;j<=M;j++){ const v=j/M; let y=v*D; const a=x/(L/2); if (a<-.72) y=lerp(Math.min(D*.52,(-a-.72)/.28*D*.55),D,v); if (a>.8) y+=v*v*(a-.8)*12; pos.push(rake(x,v),y,s*half(x,Math.max(v,a<-.72?y/D:0))); uv.push(u,j<4&&a<-.55?Math.min(y/D,Tm/D*.9):y/D); } }
     const st=(N+1)*(M+1);
     for (const k of [0,1]) for (let i=0;i<N;i++) for (let j=0;j<M;j++){ const a=k*st+i*(M+1)+j,b=a+1,c=a+M+1,e=c+1; k? ix.push(a,b,c,b,e,c) : ix.push(a,c,b,b,c,e); }
     // ayna kıç ve güverte
