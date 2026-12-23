@@ -1986,6 +1986,7 @@ function startVoyage(G,s,cg,terms,opt){
     A:{ xBal:est.dBal*(r()*.07-.02), xLad:est.dLad*(r()*.07-.02), fBal:0, fLad:0, cost:0, claim:0, excl:exDelay(m,cg.load)+exDelay(m,cg.disch),
       load:portDelay(m,cg.load)+(est.dLoad-portDelay(m,cg.load))*(.88+r()*.5)+(r()<.3?r()*3:0), dis:portDelay(m,cg.disch)+(est.dDis-portDelay(m,cg.disch))*(.88+r()*.5)+(r()<.3?r()*3:0),
       vlsfo:m.vlsfo*(1+(norm(r)*.09+.01)*(1-G.hedge/100))+G.hedge/100*6 }, log:[], remark:r()<.4, strike:(s.mor??70)<25, cond:0, rep:0, inc:0, pts:{b:est.b.pts,l:est.l.pts}, st:'sail' };
+  if (est.bk) v.bkn=Math.round(est.tce-calc(s,cg,terms,{...opt,bk:undefined},m).tce);
   if (v.strike){ v.A.load+=3; (G.notes??=[]).push(`${s.name} mürettebatı düşük moral nedeniyle iş yavaşlattı. Yükleme üç gün uzadı.`); }
   G.active=v; return v;
 }
@@ -2460,6 +2461,7 @@ function startVoyage(G,s,cg,terms,opt){
     A:{ xBal:est.dBal*(r()*.07-.02), xLad:est.dLad*(r()*.07-.02), fBal:0, fLad:0, cost:0, claim:0, excl:exDelay(m,cg.load)+exDelay(m,cg.disch),
       load:portDelay(m,cg.load)+(est.dLoad-portDelay(m,cg.load))*(.88+r()*.5)+(r()<.3?r()*3:0), dis:portDelay(m,cg.disch)+(est.dDis-portDelay(m,cg.disch))*(.88+r()*.5)+(r()<.3?r()*3:0),
       vlsfo:m.vlsfo*(1+(norm(r)*.09+.01)*(1-G.hedge/100))+G.hedge/100*6 }, log:[], remark:r()<.4, strike:(s.mor??70)<25, cond:0, rep:0, inc:0, pts:{b:est.b.pts,l:est.l.pts}, st:'sail' };
+  if (est.bk) v.bkn=Math.round(est.tce-calc(s,cg,terms,{...opt,bk:undefined},m).tce);
   if (v.strike){ v.A.load+=3; (G.notes??=[]).push(`The crew of ${s.name} worked to rule because of low morale. Loading took three days longer.`); }
   G.active=v; return v;
 }
@@ -6313,6 +6315,7 @@ const MIS = [
   { id:'o5', l:2, n:'Telsiz operatörü', d:'Seferlerde gelen telsiz çağrılarından en az altısına doğru cevap verin.', s:{rounds:4,seed:'GOREV10',fl:0}, ok:G=>(G.vhf?.ok||0)>=6, pr:G=>`${G.vhf?.ok||0} / 6 doğru` },
   { id:'o6', l:2, n:'Evrak ustası', d:'Seferlerde imzaladığınız konşimentolardaki en az üç hatayı yakalayın.', s:{rounds:4,seed:'GOREV11',fl:0}, ok:G=>(G.evr?.ok||0)>=3, pr:G=>`${G.evr?.ok||0} / 3 hata yakalandı` },
   { id:'o7', l:2, n:'Alım satım masası', d:'İkinci el piyasadan bir gemi alın ve sonraki çeyreklerde aldığınızdan pahalıya satın.', s:{rounds:6,seed:'GOREV13',fl:0}, ok:G=>(G.flip||[]).some(x=>x[2]>x[1]), pr:G=>{ const f=G.flip||[], w=G.ships.find(s=>s.pp); return f.length?`en iyi satış farkı ${mln(Math.max(...f.map(x=>x[2]-x[1])),2)}`:w?`${w.name} ${mln(w.pp,2)} bedelle alındı`:'gemi alınmadı'; } },
+  { id:'o8', l:2, n:'Ucuz yakıtın izinde', d:'Üç seferde yakıtı, günlük kazancı artıran bir ikmal limanından alın.', s:{rounds:5,seed:'GOREV15',fl:0}, ok:G=>voysDone(G).filter(v=>v.bkn>0).length>2, pr:G=>`${voysDone(G).filter(v=>v.bkn>0).length} / 3 kazançlı ikmal` },
   { id:'u4', l:3, n:'Emniyet zabiti', d:'Dört acil durum tatbikatının hepsinden en az 70 alın. Tatbikatları seferde ya da Tatbikat sekmesinde yapabilirsiniz.', s:{rounds:4,seed:'GOREV12',fl:0}, ok:()=>Object.keys(TAT).every(k=>(eg.t?.[k]||0)>=70), pr:()=>`${Object.keys(TAT).filter(k=>(eg.t?.[k]||0)>=70).length} / 4 tatbikat` },
   { id:'u1', l:3, n:'2008 krizinden çıkış', d:'2008 senaryosunu batmadan ve tefeciye gitmeden, en az 40 puanla bitirin.', s:{sc:'2008'}, ok:G=>G.over&&!G.bust&&!G.sharkN&&myTotal(G)>=40, pr:G=>`puan ${n0(G.hist.length?myTotal(G):0)}` },
   { id:'u2', l:3, n:'Hesap ustası', d:'Uzman seviyesinde en az on iki sefer hesabı sorusunu çözün, %80’i doğru olsun.', s:{rounds:4,seed:'GOREV8',fl:1,x:1}, ok:G=>G.calcPts[1]>=12&&G.calcPts[0]/G.calcPts[1]>=.8, pr:G=>`${G.calcPts[0]} / ${G.calcPts[1]} doğru` },
@@ -6417,6 +6420,7 @@ const MIS = [
   { id:'o5', l:2, n:"Radio operator", d:"Answer at least six radio calls correctly during voyages.", s:{rounds:4,seed:'GOREV10',fl:0}, ok:G=>(G.vhf?.ok||0)>=6, pr:G=>`${G.vhf?.ok||0} / 6 correct` },
   { id:'o6', l:2, n:"Document expert", d:"Catch at least three errors in the bills of lading you sign during voyages.", s:{rounds:4,seed:'GOREV11',fl:0}, ok:G=>(G.evr?.ok||0)>=3, pr:G=>`${G.evr?.ok||0} / 3 errors caught` },
   { id:'o7', l:2, n:"Sale and purchase desk", d:"Buy a ship on the second-hand market and sell it for more than you paid in a later quarter.", s:{rounds:6,seed:'GOREV13',fl:0}, ok:G=>(G.flip||[]).some(x=>x[2]>x[1]), pr:G=>{ const f=G.flip||[], w=G.ships.find(s=>s.pp); return f.length?`best resale margin ${mln(Math.max(...f.map(x=>x[2]-x[1])),2)}`:w?`${w.name} bought for ${mln(w.pp,2)}`:"no ship bought"; } },
+  { id:'o8', l:2, n:"On the trail of cheap fuel", d:"On three voyages, take bunkers at a port that raises your daily earnings.", s:{rounds:5,seed:'GOREV15',fl:0}, ok:G=>voysDone(G).filter(v=>v.bkn>0).length>2, pr:G=>`${voysDone(G).filter(v=>v.bkn>0).length} / 3 profitable bunker calls` },
   { id:'u4', l:3, n:"Safety officer", d:"Score at least 70 in all four emergency drills. You can do them during a voyage or in the Drills tab.", s:{rounds:4,seed:'GOREV12',fl:0}, ok:()=>Object.keys(TAT).every(k=>(eg.t?.[k]||0)>=70), pr:()=>`${Object.keys(TAT).filter(k=>(eg.t?.[k]||0)>=70).length} / 4 drills` },
   { id:'u1', l:3, n:"Out of the 2008 crisis", d:"Finish the 2008 scenario with at least 40 points, without going bankrupt or using the loan shark.", s:{sc:'2008'}, ok:G=>G.over&&!G.bust&&!G.sharkN&&myTotal(G)>=40, pr:G=>`${n0(G.hist.length?myTotal(G):0)} points` },
   { id:'u2', l:3, n:"Calculation expert", d:"Solve at least twelve voyage calculation questions at Expert level and get 80% of them right.", s:{rounds:4,seed:'GOREV8',fl:1,x:1}, ok:G=>G.calcPts[1]>=12&&G.calcPts[0]/G.calcPts[1]>=.8, pr:G=>`${G.calcPts[0]} / ${G.calcPts[1]} correct` },
@@ -7291,12 +7295,14 @@ function help(){
 
 // anlatıcının hangi konuyu açacağını oyunun durumu belirler
 // "Kaptana sor": oyunun o anki durumuna göre sıradaki adım
+// kazandıran bir ikmal limanı varken seçilmediyse söyler
+function bkIp(s,t,m){ if(U.opt.bk||U.step!=='calc') return ''; const z=ikmalList(s,U.cg,U.opt,m).map(k=>({k,x:calc(s,U.cg,U.offer||U.cg.open,{...U.opt,bk:k.id},m)})).filter(z=>!z.x.late).sort((a,b)=>b.x.tce-a.x.tce)[0]; return z&&z.x.tce>t+100?` Yakıtı ${z.k.n} limanından alırsanız günlük kazanç ${usd(z.x.tce-t)} artar.`:''; }
 function nextTip(){
   if(!G||sail||G.over||G.bust||G.crisis) return null; const m=mk(G);
   if(U.tab==='ops'&&U.cg&&(U.step==='calc'||U.step==='nego')){
     if(G.expert) return 'Önce masrafları, sonra gün sayısını çıkarın. Navlun gelirinden masrafı düşüp güne bölünce TCE çıkar. Onu piyasadaki günlük kirayla karşılaştırın.';
     const s=curShip(), c=calc(s,U.cg,U.offer||U.cg.open,U.opt,m), b=m.tc[s.cls];
-    return c.late?'Bu gemi laycan süresine yetişmiyor. Hızı artırın ya da başka bir yük seçin.':c.tce<cls(s).opex?`Bu iş günde ${usd(c.tce)} bırakıyor, geminin günlük gideri ise ${usd(cls(s).opex)}. Navlunu yükseltin ya da başka yük arayın.`:c.tce<b*.95?`Bu iş günde ${usd(c.tce)} bırakıyor. Piyasa ${usd(b)} veriyor. Navlunu biraz yükseltmeyi ya da hızı düşürmeyi deneyin.`:`Bu iş günde ${usd(c.tce)} bırakıyor, piyasa ise ${usd(b)}. İyi bir iş, ${U.step==='calc'?'pazarlığa geçebilirsiniz':'fazla uzatmadan bağlayın'}.`; }
+    return (c.late?'Bu gemi laycan süresine yetişmiyor. Hızı artırın ya da başka bir yük seçin.':c.tce<cls(s).opex?`Bu iş günde ${usd(c.tce)} bırakıyor, geminin günlük gideri ise ${usd(cls(s).opex)}. Navlunu yükseltin ya da başka yük arayın.`:c.tce<b*.95?`Bu iş günde ${usd(c.tce)} bırakıyor. Piyasa ${usd(b)} veriyor. Navlunu biraz yükseltmeyi ya da hızı düşürmeyi deneyin.`:`Bu iş günde ${usd(c.tce)} bırakıyor, piyasa ise ${usd(b)}. İyi bir iş, ${U.step==='calc'?'pazarlığa geçebilirsiniz':'fazla uzatmadan bağlayın'}.`)+(c.late?'':bkIp(s,c.tce,m)); }
   const open=(G.cases||[]).filter(c=>c.st==='open').length, un=G.ships.filter(s=>qEnd(G)-s.avail>12);
   if(!un.length) return rkWait()?'Gemilerinizin hepsi dolu. Çeyreği kapatmadan önce Rakipler sekmesindeki hamleye yanıt verin.':open?'Gemilerinizin hepsi dolu. Çeyreği kapatmadan önce Hukuk sekmesindeki açık dosyaya bakın.':'Gemilerinizin hepsi dolu. Artık sağ üstten çeyreği kapatıp sonucu görebilirsiniz.';
   const s=un[0]; if(G.expert) return `${s.name} boşta. Operasyon sekmesinde bu gemiyi seçin ve yüklerden birinin hesabını yapın.`;
@@ -7844,12 +7850,14 @@ function help(){
 
 // anlatıcının hangi konuyu açacağını oyunun durumu belirler
 // "Kaptana sor": oyunun o anki durumuna göre sıradaki adım
+// kazandıran bir ikmal limanı varken seçilmediyse söyler
+function bkIp(s,t,m){ if(U.opt.bk||U.step!=='calc') return ''; const z=ikmalList(s,U.cg,U.opt,m).map(k=>({k,x:calc(s,U.cg,U.offer||U.cg.open,{...U.opt,bk:k.id},m)})).filter(z=>!z.x.late).sort((a,b)=>b.x.tce-a.x.tce)[0]; return z&&z.x.tce>t+100?` Bunkering at ${z.k.n} would add ${usd(z.x.tce-t)} to the daily earnings.`:''; }
 function nextTip(){
   if(!G||sail||G.over||G.bust||G.crisis) return null; const m=mk(G);
   if(U.tab==='ops'&&U.cg&&(U.step==='calc'||U.step==='nego')){
     if(G.expert) return "Work out the costs first, then the number of days. Take the costs from the freight and divide by the days to get the TCE. Compare it with the daily hire in the market.";
     const s=curShip(), c=calc(s,U.cg,U.offer||U.cg.open,U.opt,m), b=m.tc[s.cls];
-    return c.late?"This ship cannot make the laycan. Go faster or choose another cargo.":c.tce<cls(s).opex?`This job earns ${usd(c.tce)} a day, but the ship costs ${usd(cls(s).opex)} a day to run. Ask for a higher rate or look for another cargo.`:c.tce<b*.95?`This job earns ${usd(c.tce)} a day. The market pays ${usd(b)}. Try asking for a slightly higher rate or slowing down.`:`This job earns ${usd(c.tce)} a day and the market pays ${usd(b)}. It is a good job, ${U.step==='calc'?"you can move on to the negotiation":"fix it without dragging it out"}.`; }
+    return (c.late?"This ship cannot make the laycan. Go faster or choose another cargo.":c.tce<cls(s).opex?`This job earns ${usd(c.tce)} a day, but the ship costs ${usd(cls(s).opex)} a day to run. Ask for a higher rate or look for another cargo.`:c.tce<b*.95?`This job earns ${usd(c.tce)} a day. The market pays ${usd(b)}. Try asking for a slightly higher rate or slowing down.`:`This job earns ${usd(c.tce)} a day and the market pays ${usd(b)}. It is a good job, ${U.step==='calc'?"you can move on to the negotiation":"fix it without dragging it out"}.`)+(c.late?'':bkIp(s,c.tce,m)); }
   const open=(G.cases||[]).filter(c=>c.st==='open').length, un=G.ships.filter(s=>qEnd(G)-s.avail>12);
   if(!un.length) return rkWait()?"All your ships are busy. Before closing the quarter, answer the move in the Rivals tab.":open?"All your ships are employed. Look at the open case in the Legal tab before you close the quarter.":"All your ships are employed. You can now close the quarter at the top right and see the result.";
   const s=un[0]; if(G.expert) return `${s.name} is idle. Choose this ship in the Operations tab and calculate one of the cargoes.`;

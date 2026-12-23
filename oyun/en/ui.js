@@ -404,12 +404,14 @@ function help(){
 
 // anlatıcının hangi konuyu açacağını oyunun durumu belirler
 // "Kaptana sor": oyunun o anki durumuna göre sıradaki adım
+// kazandıran bir ikmal limanı varken seçilmediyse söyler
+function bkIp(s,t,m){ if(U.opt.bk||U.step!=='calc') return ''; const z=ikmalList(s,U.cg,U.opt,m).map(k=>({k,x:calc(s,U.cg,U.offer||U.cg.open,{...U.opt,bk:k.id},m)})).filter(z=>!z.x.late).sort((a,b)=>b.x.tce-a.x.tce)[0]; return z&&z.x.tce>t+100?` Bunkering at ${z.k.n} would add ${usd(z.x.tce-t)} to the daily earnings.`:''; }
 function nextTip(){
   if(!G||sail||G.over||G.bust||G.crisis) return null; const m=mk(G);
   if(U.tab==='ops'&&U.cg&&(U.step==='calc'||U.step==='nego')){
     if(G.expert) return "Work out the costs first, then the number of days. Take the costs from the freight and divide by the days to get the TCE. Compare it with the daily hire in the market.";
     const s=curShip(), c=calc(s,U.cg,U.offer||U.cg.open,U.opt,m), b=m.tc[s.cls];
-    return c.late?"This ship cannot make the laycan. Go faster or choose another cargo.":c.tce<cls(s).opex?`This job earns ${usd(c.tce)} a day, but the ship costs ${usd(cls(s).opex)} a day to run. Ask for a higher rate or look for another cargo.`:c.tce<b*.95?`This job earns ${usd(c.tce)} a day. The market pays ${usd(b)}. Try asking for a slightly higher rate or slowing down.`:`This job earns ${usd(c.tce)} a day and the market pays ${usd(b)}. It is a good job, ${U.step==='calc'?"you can move on to the negotiation":"fix it without dragging it out"}.`; }
+    return (c.late?"This ship cannot make the laycan. Go faster or choose another cargo.":c.tce<cls(s).opex?`This job earns ${usd(c.tce)} a day, but the ship costs ${usd(cls(s).opex)} a day to run. Ask for a higher rate or look for another cargo.`:c.tce<b*.95?`This job earns ${usd(c.tce)} a day. The market pays ${usd(b)}. Try asking for a slightly higher rate or slowing down.`:`This job earns ${usd(c.tce)} a day and the market pays ${usd(b)}. It is a good job, ${U.step==='calc'?"you can move on to the negotiation":"fix it without dragging it out"}.`)+(c.late?'':bkIp(s,c.tce,m)); }
   const open=(G.cases||[]).filter(c=>c.st==='open').length, un=G.ships.filter(s=>qEnd(G)-s.avail>12);
   if(!un.length) return rkWait()?"All your ships are busy. Before closing the quarter, answer the move in the Rivals tab.":open?"All your ships are employed. Look at the open case in the Legal tab before you close the quarter.":"All your ships are employed. You can now close the quarter at the top right and see the result.";
   const s=un[0]; if(G.expert) return `${s.name} is idle. Choose this ship in the Operations tab and calculate one of the cargoes.`;

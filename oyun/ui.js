@@ -400,12 +400,14 @@ function help(){
 
 // anlatıcının hangi konuyu açacağını oyunun durumu belirler
 // "Kaptana sor": oyunun o anki durumuna göre sıradaki adım
+// kazandıran bir ikmal limanı varken seçilmediyse söyler
+function bkIp(s,t,m){ if(U.opt.bk||U.step!=='calc') return ''; const z=ikmalList(s,U.cg,U.opt,m).map(k=>({k,x:calc(s,U.cg,U.offer||U.cg.open,{...U.opt,bk:k.id},m)})).filter(z=>!z.x.late).sort((a,b)=>b.x.tce-a.x.tce)[0]; return z&&z.x.tce>t+100?` Yakıtı ${z.k.n} limanından alırsanız günlük kazanç ${usd(z.x.tce-t)} artar.`:''; }
 function nextTip(){
   if(!G||sail||G.over||G.bust||G.crisis) return null; const m=mk(G);
   if(U.tab==='ops'&&U.cg&&(U.step==='calc'||U.step==='nego')){
     if(G.expert) return 'Önce masrafları, sonra gün sayısını çıkarın. Navlun gelirinden masrafı düşüp güne bölünce TCE çıkar. Onu piyasadaki günlük kirayla karşılaştırın.';
     const s=curShip(), c=calc(s,U.cg,U.offer||U.cg.open,U.opt,m), b=m.tc[s.cls];
-    return c.late?'Bu gemi laycan süresine yetişmiyor. Hızı artırın ya da başka bir yük seçin.':c.tce<cls(s).opex?`Bu iş günde ${usd(c.tce)} bırakıyor, geminin günlük gideri ise ${usd(cls(s).opex)}. Navlunu yükseltin ya da başka yük arayın.`:c.tce<b*.95?`Bu iş günde ${usd(c.tce)} bırakıyor. Piyasa ${usd(b)} veriyor. Navlunu biraz yükseltmeyi ya da hızı düşürmeyi deneyin.`:`Bu iş günde ${usd(c.tce)} bırakıyor, piyasa ise ${usd(b)}. İyi bir iş, ${U.step==='calc'?'pazarlığa geçebilirsiniz':'fazla uzatmadan bağlayın'}.`; }
+    return (c.late?'Bu gemi laycan süresine yetişmiyor. Hızı artırın ya da başka bir yük seçin.':c.tce<cls(s).opex?`Bu iş günde ${usd(c.tce)} bırakıyor, geminin günlük gideri ise ${usd(cls(s).opex)}. Navlunu yükseltin ya da başka yük arayın.`:c.tce<b*.95?`Bu iş günde ${usd(c.tce)} bırakıyor. Piyasa ${usd(b)} veriyor. Navlunu biraz yükseltmeyi ya da hızı düşürmeyi deneyin.`:`Bu iş günde ${usd(c.tce)} bırakıyor, piyasa ise ${usd(b)}. İyi bir iş, ${U.step==='calc'?'pazarlığa geçebilirsiniz':'fazla uzatmadan bağlayın'}.`)+(c.late?'':bkIp(s,c.tce,m)); }
   const open=(G.cases||[]).filter(c=>c.st==='open').length, un=G.ships.filter(s=>qEnd(G)-s.avail>12);
   if(!un.length) return rkWait()?'Gemilerinizin hepsi dolu. Çeyreği kapatmadan önce Rakipler sekmesindeki hamleye yanıt verin.':open?'Gemilerinizin hepsi dolu. Çeyreği kapatmadan önce Hukuk sekmesindeki açık dosyaya bakın.':'Gemilerinizin hepsi dolu. Artık sağ üstten çeyreği kapatıp sonucu görebilirsiniz.';
   const s=un[0]; if(G.expert) return `${s.name} boşta. Operasyon sekmesinde bu gemiyi seçin ve yüklerden birinin hesabını yapın.`;

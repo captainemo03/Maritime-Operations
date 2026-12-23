@@ -1,4 +1,9 @@
 {
+"Ucuz yakıtın izinde": "On the trail of cheap fuel",
+"Üç seferde yakıtı, günlük kazancı artıran bir ikmal limanından alın.": "On three voyages, take bunkers at a port that raises your daily earnings.",
+"{0} / 3 kazançlı ikmal": "{0} / 3 profitable bunker calls",
+"Yakıtı {0} limanından alırsanız günlük kazanç {1} artar.": "Bunkering at {0} would add {1} to the daily earnings.",
+
 "{0} ton": "{0} tons",
 "alınıyor. Fiyat piyasanın %{0} {1}, ikmal {2} gün sürüyor.": "going on board. The price is {0}% {1} the market and bunkering takes {2} days.",
 "altında": "below",
