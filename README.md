@@ -24,6 +24,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Sefer tekrarı
 - Sesler, VHF telsiz çağrıları (SMCP), gece ve gündüz, 20 farklı liman görünümü, konuşan karakterler
 - Mevsimler: kışın karlı kuzey limanları, yazın kurumuş Akdeniz tepeleri
+- Yağmur sonrası gökkuşağı, gece yakamoz ve kayan yıldızlar
 - Çevrede trafik, fenerler, şamandıralar, martılar ve canlı limanlar
 - Gemi kaçırma: kale, donanma operasyonu, fidye pazarlığı ve K&R sigortası
 - Kaptanlar, yorgunluk ve moral
