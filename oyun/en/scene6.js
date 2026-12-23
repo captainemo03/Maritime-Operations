@@ -19,7 +19,7 @@
   // kuzey ışıkları: yalnız yüksek enlemde, açık ve karanlık gecede (mayıs-ağustos arası gece kararmaz); dalgalanan perde
   let au=null;
   function enlem(dt){ if (sab!=null) return lat=sab; if ((ls-=dt)>0) return; ls=1; lat=0; try { if (sail?.pts||sail?.v?.pts) { const ay=monthOf(shipT()); lat=ay>3&&ay<7?0:Math.abs(posOf()?.[1]||0); } } catch { lat=0; } }
-  function stepAurora(dt,night){ const on=clamp((lat-55)/5,0,1)*clamp((night-.55)*3,0,1)*clamp(1.2-cur.cloud*1.5,0,1)*(1-cur.fog); if (on<.02||C.cam.position.y<0){ if (au) au.visible=false; return; }
+  function stepAurora(dt,night){ const on=Math.max(cur.aurora||0,clamp((lat-55)/5,0,1))*clamp((night-.55)*3,0,1)*clamp(1.2-cur.cloud*1.5,0,1)*(1-cur.fog); if (on<.02||C.cam.position.y<0){ if (au) au.visible=false; return; }
     if (!au){ const g=new T.PlaneGeometry(1,1,160,10); au=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,fog:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{t:{value:0},o:{value:0}},
       vertexShader:`uniform float t; varying vec2 u; void main(){ u=uv; float a=(uv.x-.5)*2.5+sin(uv.x*9.+t*.11)*.09, r=2700.+sin(uv.x*14.-t*.17)*260.+sin(uv.x*31.+t*.23)*90.; float h=330.+uv.y*(980.+sin(uv.x*11.+t*.2)*260.); gl_Position=projectionMatrix*modelViewMatrix*vec4(sin(a)*r,h,-cos(a)*r,1.); }`,
       fragmentShader:`uniform float t,o; varying vec2 u; void main(){ float ray=.62+.38*sin(u.x*210.+sin(u.x*23.+t*.4)*5.+t*.6), k=.55+.45*sin(u.x*7.-t*.21); float v=smoothstep(0.,.13,u.y)*pow(1.-u.y,1.7), e=smoothstep(0.,.14,u.x)*smoothstep(1.,.86,u.x); vec3 c=mix(vec3(.16,.95,.5),vec3(.55,.24,.85),smoothstep(.28,.85,u.y)); gl_FragColor=vec4(c*ray*k*v*e*o,1.); }`})); au.frustumCulled=false; C.sea.add(au); }
