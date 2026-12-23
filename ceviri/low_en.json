@@ -1,4 +1,17 @@
 {
+"TCE neden değişti?": "Why did the TCE change?",
+"Her satır, günlük kazancı bir öncekinden itibaren ne kadar artırdığını ya da azalttığını gösterir.": "Each row shows how much it added to or took from the daily earnings, starting from the row above.",
+"Sefer süresi": "Voyage time",
+"Navlun": "Freight",
+"Yakıt": "Fuel",
+"Sürastarya": "Demurrage",
+"Dispeç": "Despatch",
+"Liman, kanal ve prim": "Ports, canals and premiums",
+"Karbon": "Carbon",
+"Olay, hasar ve talep": "Events, damage and claims",
+"Tahmin": "Estimate",
+"Gerçekleşen": "Actual",
+
 "Ucuz yakıtın izinde": "On the trail of cheap fuel",
 "Üç seferde yakıtı, günlük kazancı artıran bir ikmal limanından alın.": "On three voyages, take bunkers at a port that raises your daily earnings.",
 "{0} / 3 kazançlı ikmal": "{0} / 3 profitable bunker calls",
