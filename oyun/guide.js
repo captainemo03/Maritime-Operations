@@ -19,6 +19,7 @@ const Guide = (() => {
     calc: c => [
       { t:'Burası sefer hesabı, işin kalbi. Gelirden komisyonu ve bütün sefer giderlerini düşer, güne böleriz. Çıkan sayı TCE’dir.', h:'.hero' },
       { t:'Başabaş navlunu aklınızda tutun. Pazarlıkta onun altına inerseniz zarar edersiniz.', h:'.hero' },
+      { t:'Sayıların nereden geldiğini merak ederseniz “Bu hesap nasıl yapıldı?” düğmesine basın. Her adımı kâğıtta yapar gibi gösterir.', h:'[data-a=how]' },
       { t:'Hızı buradan değiştirin. Yavaş giderseniz yakıt azalır ama sefer uzar. TCE’nin en yüksek olduğu hızı arayın.', h:'#kl', q:[['Neden hızın küpü?','Suyun direnci hızla çok çabuk artar. Hızı iki katına çıkarmak sevk gücünü yaklaşık sekiz katına çıkarır.'],['ECA nedir?','Emisyon kontrol alanı. Orada düşük kükürtlü, pahalı yakıt yakarsınız.']] },
       { t:'Hesap içinize sindiyse kiracıyı arayalım.', h:'[data-a=nego]' }],
     calcx: () => [{ t:'Uzman seviyede hesap sizde. Verileri tablodan alın, süreyi, navlunu, yakıtı ve TCE’yi bulun.', h:'#sheet' },{ t:'Yüzde 3 sapma kabul. Bitince kontrol edin, yanlışın formülünü gösteririm.', h:'[data-a=quiz]' }],

@@ -19,6 +19,7 @@ const Guide = (() => {
     calc: c => [
       { t:"This is the voyage calculation, the heart of the business. We take commission and all voyage costs off the income and divide by days. The result is the TCE.", h:'.hero' },
       { t:"Remember the break-even freight. If you go below it in the negotiation, you lose money.", h:'.hero' },
+      { t:"If you wonder where the numbers come from, press “How was this calculated?”. It shows every step as you would do it on paper.", h:'[data-a=how]' },
       { t:"Change the speed here. Going slowly saves fuel but makes the voyage longer. Look for the speed with the highest TCE.", h:'#kl', q:[["Why the cube of speed?","Water resistance grows very quickly with speed. Doubling the speed takes about eight times the propulsion power."],["What is an ECA?","An emission control area. There you burn expensive low-sulphur fuel."]] },
       { t:"If you are happy with the calculation, let us call the charterer.", h:'[data-a=nego]' }],
     calcx: () => [{ t:"At Expert level you do the calculation. Take the data from the table and work out the time, the freight, the fuel and the TCE.", h:'#sheet' },{ t:"A 3 percent difference is fine. Check when you finish and I will show you the formula for anything wrong.", h:'[data-a=quiz]' }],

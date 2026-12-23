@@ -146,3 +146,4 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:non
 #start .set{border:0;background:#ffffff14;border-radius:8px;padding:0 14px}#start .set summary{padding:12px 0}#start .set summary small{display:block;font-weight:500;margin:2px 0 0 18px}#start .set>div{display:grid;gap:14px;padding:4px 0 16px}
 #hud .prog div{min-width:max-content;padding:0 6px}@media(max-width:480px){#hud .prog div{font-size:12.5px;padding:0 3px}}
 .tmb{margin-top:12px;align-items:center}.tmb label{flex:1}
+.how{margin:0 0 12px;padding-left:22px}.how li{margin:0 0 12px}.how li::marker{font-weight:700;color:var(--mut,#5b7680)}.how span{display:block;font-variant-numeric:tabular-nums}.how small{display:block;color:#5b7680;margin-top:2px}
