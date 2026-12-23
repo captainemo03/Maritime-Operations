@@ -1,0 +1,13 @@
+NAVLUN SINIF SUNUCUSU
+
+1. Eğitmenin (ya da odayı kuranın) bilgisayarına nodejs.org adresinden Node.js (LTS) kurun.
+2. Bu klasörü bir yere çıkarın. Windows'ta baslat.bat dosyasına çift tıklayın.
+   Mac veya Linux'ta terminalde: node sunucu.js
+3. Güvenlik duvarı sorarsa özel ağlara izin verin.
+4. Ekranda çıkan http://... adresini öğrencilerle paylaşın. Herkes aynı ağda olmalı.
+5. Sınıfta: eğitmen "Sınıf" ve "Eğitmen: oda kur" der, öğrenciler oda koduyla katılır.
+   Arkadaşlarla: biri "Arkadaşlarla" ve "Oda kur" der, diğerleri "Odaya katıl" ile girer.
+
+İnternet ve hesap gerekmez. Her takım tek bir bilgisayardan oynar.
+Takım aynı tarayıcıyla geri dönerse kaldığı yerden devam eder.
+Bağlantı şifrelenmez ve ağdaki herkese açıktır, bu yüzden yalnızca sınıf ağında çalıştırın.
