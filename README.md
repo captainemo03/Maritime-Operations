@@ -61,6 +61,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Liman rehberi: 61 limanın derinliği, yükleri, masrafı ve kuyruğu
 - Çeyrek takvimi: her geminin seyir, liman, kira ve boş günleri
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
+- Seferleri tablo (CSV) olarak indirme: öğrenci hesabını elektronik tabloda yapar
 - İndirilip yazdırılabilen faaliyet raporu: öğrenci ödev olarak teslim eder, eğitmen notu için yer vardır
 - Rıhtım kuyrukları: her çeyrek değişen bekleme süreleri sefer hesabına girer
 - Yakıt ikmal limanı seçimi: ucuz yakıtın kazancı ile sapma ve bekleme bedeli aynı ekranda karşılaştırılır

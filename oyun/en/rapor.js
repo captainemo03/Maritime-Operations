@@ -18,7 +18,7 @@ ${G.bust?`<p><b>The company went bankrupt.</b> ${esc(G.bust.why)}</p>`:''}
 <h2>Team review</h2><div class="n">Our best decision, our most expensive mistake, and what we would change next time</div>
 <h2>Instructor’s note</h2><div class="n"></div></main></body></html>`;
 }
-const RPR = { async rpor(){ if (!G.hist.length) return; const ad=dosAd(); try { await dosya(`${ad}-faaliyet-raporu.html`,new Blob([rporHtml(G)],{type:'text/html;charset=utf-8'})); toast("Report downloaded. You can open it in a browser and print it"); } catch(e){ if (e?.code!=='declined') toast("The report could not be downloaded"); } } };
+const RPR = { async sefc(){ try { await dosya(`${dosAd()}-seferler.csv`,new Blob([sefCsv(G)],{type:'text/csv;charset=utf-8'})); toast("Voyage table downloaded"); } catch(e){ if (e?.code!=='declined') toast("Could not download the voyage table"); } }, async rpor(){ if (!G.hist.length) return; const ad=dosAd(); try { await dosya(`${ad}-faaliyet-raporu.html`,new Blob([rporHtml(G)],{type:'text/html;charset=utf-8'})); toast("Report downloaded. You can open it in a browser and print it"); } catch(e){ if (e?.code!=='declined') toast("The report could not be downloaded"); } } };
 
 /* ---------- Oyunu dosyaya kaydetme ve dosyadan açma (tek kişilik oyun) ---------- */
 // Dosya başkasından gelmiş olabilir: metinlerden işaretleme karakterleri atılır, sayılar ve yapı denetlenir
@@ -27,6 +27,9 @@ function kayOku(t){ let j; try{ j=JSON.parse(t); }catch(e){ return null; } if (j
   const n=x=>Number.isFinite(x), sinif=s=>s&&typeof s==='object'&&SHIPS[s.cls]&&PORT[s.port]&&typeof s.name==='string'&&s.name&&n(s.avail)&&n(s.age)&&n(s.cond)&&n(s.book);
   if (!g||g.v!==2||typeof g.company!=='string'||!n(g.cash)||!n(g.loan)||!n(g.q)||!n(g.rounds)||g.q<0||g.q>g.rounds||g.rounds>QUARTERS) return null; if (!Array.isArray(g.ships)||!g.ships.length||g.ships.length>12||!g.ships.every(sinif)||!Array.isArray(g.market)||g.market.length<g.rounds||!Array.isArray(g.hist)||!Array.isArray(g.voyages)||!Array.isArray(g.rivals)) return null;
   try{ const m=migrate(g); if (!m||!n(equity(m))) return null; m.ships.forEach(s=>cargoesFor(m,s)); return m; }catch(e){ return null; } }
+// Seferler tablo olarak: öğrenci kendi hesabını elektronik tabloda yapabilsin
+function sefCsv(G){ const y=x=>Math.round(+x||0); return csvYaz([["Quarter","Ship","Employment","Where the cargo was loaded","Where the cargo is delivered","Cargo","Quantity","Freight ($/unit)","Gross income ($)","Commission ($)","Sea fuel ($)","Port fuel ($)","Port costs ($)","Canal ($)","Demurrage, despatch ($)","Other costs ($)","Net voyage income ($)","Duration (days)","Estimated TCE ($/day)","Actual TCE ($/day)"],
+  ...G.voyages.filter(v=>v.act).map(v=>{ const a=v.act, n=G.ships.find(s=>s.id===v.ship)?.name||String(v.ship); return [qName(v.q),n,...(v.tc?[v.bare?"Bareboat charter":"Time charter",'','','','','']:["Voyage charter",PORT[v.cg.load].name,PORT[v.cg.disch].name,CARGOS[v.cg.cg].n,y(a.qty),+v.terms.rate]),y(a.gross),y(a.comm),y(a.cSea),y(a.cPort),y(a.da),y(a.canal),y(a.dem),y(a.gross-a.comm-a.cSea-a.cPort-a.da-a.canal+(a.dem||0)-a.net),y(a.net),+(+a.days||0).toFixed(2),v.est?y(v.est.tce):'',y(a.tce)]; })]); }
 const dosAd = () => G.company.toLocaleLowerCase('en-US').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sirket';
 let kayB = null; // onay bekleyen kayıt
 const kayBox = () => R?'':`<h3>Continue on another computer</h3><p>The game saves itself in this browser. To move to another computer, download the save as a file and use the “Open a save file” button on the start screen there.</p><p><button data-a="kay-i">Download the save file</button></p>`;

@@ -18,7 +18,7 @@ ${G.bust?`<p><b>Şirket battı.</b> ${esc(G.bust.why)}</p>`:''}
 <h2>Takımın değerlendirmesi</h2><div class="n">En iyi kararımız, en pahalı hatamız ve bir daha oynasak neyi değiştirirdik?</div>
 <h2>Eğitmen notu</h2><div class="n"></div></main></body></html>`;
 }
-const RPR = { async rpor(){ if (!G.hist.length) return; const ad=dosAd(); try { await dosya(`${ad}-faaliyet-raporu.html`,new Blob([rporHtml(G)],{type:'text/html;charset=utf-8'})); toast('Rapor indirildi. Tarayıcıda açıp yazdırabilirsiniz'); } catch(e){ if (e?.code!=='declined') toast('Rapor indirilemedi'); } } };
+const RPR = { async sefc(){ try { await dosya(`${dosAd()}-seferler.csv`,new Blob([sefCsv(G)],{type:'text/csv;charset=utf-8'})); toast('Sefer tablosu indirildi'); } catch(e){ if (e?.code!=='declined') toast('Sefer tablosu indirilemedi'); } }, async rpor(){ if (!G.hist.length) return; const ad=dosAd(); try { await dosya(`${ad}-faaliyet-raporu.html`,new Blob([rporHtml(G)],{type:'text/html;charset=utf-8'})); toast('Rapor indirildi. Tarayıcıda açıp yazdırabilirsiniz'); } catch(e){ if (e?.code!=='declined') toast('Rapor indirilemedi'); } } };
 
 /* ---------- Oyunu dosyaya kaydetme ve dosyadan açma (tek kişilik oyun) ---------- */
 // Dosya başkasından gelmiş olabilir: metinlerden işaretleme karakterleri atılır, sayılar ve yapı denetlenir
@@ -27,6 +27,9 @@ function kayOku(t){ let j; try{ j=JSON.parse(t); }catch(e){ return null; } if (j
   const n=x=>Number.isFinite(x), sinif=s=>s&&typeof s==='object'&&SHIPS[s.cls]&&PORT[s.port]&&typeof s.name==='string'&&s.name&&n(s.avail)&&n(s.age)&&n(s.cond)&&n(s.book);
   if (!g||g.v!==2||typeof g.company!=='string'||!n(g.cash)||!n(g.loan)||!n(g.q)||!n(g.rounds)||g.q<0||g.q>g.rounds||g.rounds>QUARTERS) return null; if (!Array.isArray(g.ships)||!g.ships.length||g.ships.length>12||!g.ships.every(sinif)||!Array.isArray(g.market)||g.market.length<g.rounds||!Array.isArray(g.hist)||!Array.isArray(g.voyages)||!Array.isArray(g.rivals)) return null;
   try{ const m=migrate(g); if (!m||!n(equity(m))) return null; m.ships.forEach(s=>cargoesFor(m,s)); return m; }catch(e){ return null; } }
+// Seferler tablo olarak: öğrenci kendi hesabını elektronik tabloda yapabilsin
+function sefCsv(G){ const y=x=>Math.round(+x||0); return csvYaz([['Çeyrek','Gemi','İş','Yükleme limanı','Boşaltma limanı','Yük','Miktar','Navlun ($/birim)','Brüt gelir ($)','Komisyon ($)','Deniz yakıtı ($)','Liman yakıtı ($)','Liman masrafı ($)','Kanal ($)','Sürastarya, dispeç ($)','Diğer giderler ($)','Net sefer geliri ($)','Süre (gün)','Tahminî TCE ($/gün)','Gerçekleşen TCE ($/gün)'],
+  ...G.voyages.filter(v=>v.act).map(v=>{ const a=v.act, n=G.ships.find(s=>s.id===v.ship)?.name||String(v.ship); return [qName(v.q),n,...(v.tc?[v.bare?'Çıplak kira':'Zaman çarteri','','','','','']:['Sefer çarteri',PORT[v.cg.load].name,PORT[v.cg.disch].name,CARGOS[v.cg.cg].n,y(a.qty),+v.terms.rate]),y(a.gross),y(a.comm),y(a.cSea),y(a.cPort),y(a.da),y(a.canal),y(a.dem),y(a.gross-a.comm-a.cSea-a.cPort-a.da-a.canal+(a.dem||0)-a.net),y(a.net),+(+a.days||0).toFixed(2),v.est?y(v.est.tce):'',y(a.tce)]; })]); }
 const dosAd = () => G.company.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'sirket';
 let kayB = null; // onay bekleyen kayıt
 const kayBox = () => R?'':`<h3>Oyunu başka bilgisayarda sürdürün</h3><p>Oyun bu tarayıcıda kendiliğinden kaydedilir. Başka bir bilgisayara geçecekseniz kaydı dosya olarak indirin, orada açılış ekranındaki “Kayıt dosyası aç” düğmesini kullanın.</p><p><button data-a="kay-i">Kaydı dosyaya indir</button></p>`;
