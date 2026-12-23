@@ -1,4 +1,6 @@
 {
+"Oyun bitti, kazanan": "Game over, winner",
+
 "Gemi laycan açılmadan {0} gün önce varıyor. Balastta {1} knot hızla gelirseniz yakıttan {2} kalır, günlük kazanç {3} artar.": "The ship arrives {0} days before the laycan opens. At {1} knots in ballast you save {2} on fuel and daily earnings rise by {3}.",
 "Bu hızı seç": "Use this speed",
 

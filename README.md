@@ -50,6 +50,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Gerçek piyasa verisi: kira, yakıt, karbon ve liman rakamları elle girilir, oda kurulunca bütün takımlara gider
 - Navlun vadelisi (FFA): gelecek çeyreğin kirasını bugünden sabitleme, çeyrek sonunda nakit uzlaşma
 - On iki dönüm noktası rozeti
+- Oyun sonunda ödül kürsüsü
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
 - İndirilip yazdırılabilen faaliyet raporu: öğrenci ödev olarak teslim eder, eğitmen notu için yer vardır
 - Rıhtım kuyrukları: her çeyrek değişen bekleme süreleri sefer hesabına girer
