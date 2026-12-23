@@ -32,6 +32,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Canlı piyasa ekranı ve piyasa tahmini
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
+- Öğle raporu: mevki, günlük yol, ortalama hız, yakıt, ETA ve laycan payı
 - Kuzey ışıkları: yüksek enlemde, açık gecede
 - Klavye: Alt ile 1-8 sekmeleri açar
 - "Ya işler planladığınız gibi gitmezse?" kutusu: navlun, yakıt, gecikme, hava ve komisyon değişince günlük kazanç
@@ -79,13 +80,14 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `events.js`, `scen.js`, `law.js` | Olaylar, senaryolar ve krizler, hukuk dosyaları |
 | `sirket.js`, `korsan.js` | Mürettebat, yakıtlar, tahmin, ortaklık, kaçırma ve kurtarma |
 | `engine.js` | Piyasa, sefer hesabı, pazarlık, puanlama |
-| `scene.js`, `scene2.js`, `scene3.js`, `scene4.js`, `scene5.js` | 3D sahne, geçişler, kameralar ve çevre |
+| `scene.js`, `scene2.js`, `scene3.js`, `scene4.js`, `scene5.js`, `scene6.js` | 3D sahne, geçişler, kameralar ve çevre |
 | `man.js` | Yanaşma, denizde salınım ve yükleme dengesi hesapları |
 | `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
 | `evrak.js`, `acil.js`, `senaryo.js` | Evrak masası, tatbikat ve makine dairesi, senaryo yazma |
 | `tersane.js`, `lig.js` | Gemi tasarımı ve rıhtım, turnuva ve lig |
 | `alim.js`, `rakip.js`, `kolay.js` | Gemi alım satımı ve şirket kimliği, rakip hamleleri, kolay mod ve gerçek piyasa verisi |
 | `en/` | İngilizce sürüm, `ceviri/` klasöründeki araçla Türkçe dosyalardan üretilir |
+| `ders.js`, `rapor.js`, `gazete.js`, `sozluk.js` | Ders planları, faaliyet raporu, Navlun Postası, terim açıklamaları |
 | `net.js` | Oda ve takım bağlantısı |
 | `ek.js`, `egitim.js` | Piyasa, rakipler, eğitim merkezi ekranları |
 | `guide.js`, `izle.js`, `ui.js` | Kaptan Defne, izleme ekranları, oyun ekranları |

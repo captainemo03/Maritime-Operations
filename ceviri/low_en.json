@@ -1,4 +1,18 @@
 {
+"Öğle raporu": "Noon report",
+"İlk rapor denizdeki ilk günün sonunda gelir.": "The first report arrives after the first day at sea.",
+"Rapor tarihi": "Report date",
+"Mevki": "Position",
+"Son 24 saatte alınan yol": "Distance run in 24 hours",
+"Ortalama hız": "Average speed",
+"Kalan yol": "Distance to go",
+"Bu ayakta yakılan yakıt": "Fuel burned on this leg",
+"Varış tahmini (ETA)": "Estimated arrival (ETA)",
+"ETA’ya kalan süre = {0} ÷ ({1} × 24) = {2} gün.{3}{4}": "Time to ETA = {0} ÷ ({1} × 24) = {2} days.{3}{4}",
+"Bu ETA laycan bitişinden sonra.": "This ETA is after the laycan ends.",
+"Laycan {0} günü biter, {1} gün pay var.": "Laycan ends on {0}, leaving a margin of {1} days.",
+"Plandaki hız {0} knot. Aradaki fark hava, kanal beklemesi ve sapmadan gelir.": "Planned speed is {0} knots. The gap comes from weather, canal waiting and deviation.",
+
 "Gecikmenin TCE’ye etkisi": "Effect of delay on TCE",
 "Bir sefer {0} gün ve günde {1} $ TCE ile planlandı. Liman {2} gün gecikti. Bunun {3} günü starya içinde kaldı, kalan günler için günde {4} $ sürastarya alındı. Limanda beklerken günde {5} $ yakıt yandı. Gerçekleşen TCE günde kaç dolardır?": "A voyage was planned at {0} days and a TCE of ${1} a day. The port was delayed by {2} days. Of these, {3} fell within laytime, and demurrage of ${4} a day was earned for the rest. Fuel burned while waiting cost ${5} a day. What is the actual TCE in dollars per day?",
 "Planlanan net gelir = {0} × {1} = {2} $": "Planned net income = {0} × {1} = ${2}",
