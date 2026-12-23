@@ -40,6 +40,11 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Turnuva ve lig: haftalık yarış, şirket ve okul puan tablosu
 - Türkçe ve İngilizce, açılış ekranındaki düğmeyle değişir
 - Banka kredisi, tefeci ve iflas
+- Üç seviye: bölümleri çeyrek çeyrek açan kolay mod, tam mod, hesabı oyuncunun yaptığı uzman mod
+- İkinci el gemi alım satımı: ilanlar, survey, satıcıyla pazarlık, satış sözleşmesi, dört farklı alıcı
+- Şirket kimliği: logo, baca ve gövde rengi, gemi adları. Hepsi 3D gemide görünür, bakımsız gemi paslanır
+- Gerçek piyasa verisi: kira, yakıt, karbon ve liman rakamları elle girilir, oda kurulunca bütün takımlara gider
+- Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
 
 ## Kaynak kod
 
@@ -56,6 +61,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
 | `evrak.js`, `acil.js`, `senaryo.js` | Evrak masası, tatbikat ve makine dairesi, senaryo yazma |
 | `tersane.js`, `lig.js` | Gemi tasarımı ve rıhtım, turnuva ve lig |
+| `alim.js`, `rakip.js`, `kolay.js` | Gemi alım satımı ve şirket kimliği, rakip hamleleri, kolay mod ve gerçek piyasa verisi |
 | `en/` | İngilizce sürüm, `ceviri/` klasöründeki araçla Türkçe dosyalardan üretilir |
 | `net.js` | Oda ve takım bağlantısı |
 | `ek.js`, `egitim.js` | Piyasa, rakipler, eğitim merkezi ekranları |

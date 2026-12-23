@@ -1,0 +1,30 @@
+// Kolay mod: bölümler çeyrek çeyrek açılır. Gerçek piyasa verisi: eğitmenin girdiği rakamlar oyunun başlangıcı olur.
+const EZQ = { con:1, gem:1, al:1, rel:2, law:2, eks:2, ter:3, trm:3 }; // hangi bölüm kaçıncı çeyrekte açılır
+const EZT = ['', "The Contracts tab and the Ships and Buy/sell sections under Company are now open. You can grow the fleet and lock in income for longer.","The Legal and Rivals tabs are now open. From here on you will also meet radio calls, document errors and legal cases.","The Shipyard and Terminals are now open. You have the whole game at hand."];
+const acik = k => !G?.ez||G.over||G.q>=(EZQ[k]??0);
+const ezNote = () => !G.ez||G.q>3||G.over?'':`<div class="note"><b>${G.q?"New sections are open":"Easy mode"}</b><br>${G.q?EZT[G.q]:"This quarter you learn only to find cargo, calculate and negotiate. The other sections open one by one in later quarters."}${G.q<3&&!R?" <button class=\"lnk\" data-a=\"ez-x\">Open everything now</button>":''}</div>`;
+
+/* ---------- Gerçek piyasa verisi ---------- */
+const PXK = 'navlun-piyasa', PXY = { v:["VLSFO, $/tonne",600,150,3000], h:["HSFO, $/tonne",500,100,2500], m:["MGO, $/tonne",880,200,4000], e:["EU carbon allowance, €/tonne",98,5,400], p:["Port costs, % of the game’s level",100,30,400] };
+function pxOk(x){ if (!x||typeof x!=='object') return null; const o={d:String(x.d||'').slice(0,60),tc:{}}; let n=0; for (const [k,[,,a,b]] of Object.entries(PXY)) if (Number.isFinite(+x[k])&&+x[k]>=a&&+x[k]<=b){ o[k]=+x[k]; n++; } for (const s of SHIPS){ const v=+x.tc?.[s.id]; if (v>=s.tc*.15&&v<=s.tc*8){ o.tc[s.id]=v; n++; } } return n?o:null; }
+// Girilen rakam ilk çeyreğin değeri olur. Sonraki çeyrekler oyunun dalgalanmasını bu düzeyden izler.
+function pxMarket(M,px){ const x=pxOk(px); if (!x) return M; const a=M[0], z={vlsfo:x.v?x.v/a.vlsfo:1,hsfo:x.h?x.h/a.hsfo:x.v?x.v/a.vlsfo:1,mgo:x.m?x.m/a.mgo:x.v?x.v/a.vlsfo:1,eua:x.e?x.e/a.eua:1}, t=SHIPS.map(s=>x.tc[s.id]?x.tc[s.id]/a.tc[s.id]:1);
+  for (const m of M){ for (const k in z) m[k]=Math.round(m[k]*z[k]); m.tc=m.tc.map((v,c)=>t[c]===1?v:Math.round(v*t[c]/50)*50); if (x.p) m.pc=x.p/100; } return M; }
+const pxLoad = () => { try { return JSON.parse(localStorage.getItem(PXK))||{}; } catch(e) { return {}; } };
+const pxNow = () => setup.px&&!setup.sc?pxOk(pxLoad()):null;
+let pxE = null;
+const pxNum = s => { s=String(s).trim().replace(/[\s$€]/g,''); if (!s) return NaN; if (/^\d{1,3}([.,]\d{3})+$/.test(s)) return +s.replace(/[.,]/g,''); return +s.replace(',','.'); };
+function pxView(){ app.dataset.screen='start'; const e=pxE??=pxLoad(), f=(k,l,d,v)=>`<label>${l}<input data-px="${k}" inputmode="decimal" autocomplete="off" value="${v!=null?n0(v):''}" placeholder="${n0(d)}"></label>`;
+  start.innerHTML=`<div class="eg"><button class="lnk" data-a="px-x">Back to the main screen</button><h2>Real market data</h2><p>Enter the current figures you have. The first quarter starts from them and later quarters move from that level. Any field you leave empty keeps the game’s own figure.</p>
+  <label>Date and source (optional)<input data-px="d" maxlength="60" value="${esc(e.d||'')}" placeholder="Example: 23 December, broker report"></label>
+  <h3>Fuel, carbon and port</h3><div class="g2">${Object.entries(PXY).map(([k,[l,d]])=>f(k,l,d,e[k])).join('')}</div>
+  <h3>Daily hire (time charter), $/day</h3>${Object.entries(CATS).map(([k,t])=>`<h4>${t}</h4><div class="g2">${SHIPS.filter(s=>s.cat===k).map(s=>f('t'+s.id,s.name,s.tc,e.tc?.[s.id])).join('')}</div>`).join('')}
+  <p id="px-m" role="alert"></p><div class="row"><button class="pri g" data-a="px-ok">Save and use</button><button class="g" data-a="px-0">Clear the fields</button></div><p class="mut">The figures are kept in this browser. If you open a room, all teams play with the same figures. Historical scenarios use their own.</p></div>`; }
+const pxBox = () => { const x=pxOk(pxLoad()); return `<div ${setup.sc?'hidden':''}><label>Market data</label><div class="seg"><button type="button" data-a="px-s" data-v="0" aria-pressed="${!(setup.px&&x)}">The game’s figures</button><button type="button" data-a="px-s" data-v="1" aria-pressed="${!!(setup.px&&x)}">My figures</button></div><button type="button" class="lnk" data-a="px">${x?`Edit the figures${x.d?` (${esc(x.d)})`:''}`:"Enter current market figures"}</button></div>`; };
+const lvBox = () => { const v=setup.expert?1:setup.ez?2:0; return `<div><label>Level</label><div class="seg">${[[2,"Easy"],[0,"Full"],[1,"Expert"]].map(([k,t])=>`<button type="button" data-a="s-x" data-v="${k}" aria-pressed="${v===k}">${t}</button>`).join('')}</div><small id="s-lv">${LVT[v]}</small></div>`; };
+const LVT = { 2:"The first quarter has only the basic decisions. The other sections open quarter by quarter.", 0:"Every section is open from the start. The game does the sums.", 1:"Every section is open. You do the voyage calculation yourself." };
+const KOL = { px(){ pxE=null; pxView(); start.scrollTop=0; }, 'px-x'(){ pxE=null; showStart(1); start.scrollTop=0; }, 'px-0'(){ pxE={}; pxView(); },
+  'px-s'(v){ if (v==='1'&&!pxOk(pxLoad())) return KOL.px(); setup.px=+v; mark('px-s',v); },
+  'px-ok'(){ const o={tc:{}}, bad=[]; for (const i of start.querySelectorAll('[data-px]')){ const k=i.dataset.px, s=i.value.trim(); i.removeAttribute('aria-invalid'); if (k==='d'){ o.d=s; continue; } if (!s) continue; const v=pxNum(s), c=k[0]==='t'?SHIPS[+k.slice(1)]:null, [a,b]=c?[c.tc*.15,c.tc*8]:PXY[k].slice(2); if (!(v>=a&&v<=b)){ i.setAttribute('aria-invalid','true'); bad.push(`${c?c.name:PXY[k][0].split(',')[0]}: must be between ${n0(a)} and ${n0(b)}`); continue; } c?o.tc[c.id]=v:o[k]=v; }
+    if (bad.length){ $('#px-m').innerHTML=`<b class="bad">${bad.slice(0,3).join('<br>')}</b>`; start.querySelector('[aria-invalid]')?.focus(); return; } const n=pxOk(o); try { localStorage.setItem(PXK,JSON.stringify(n||{})); } catch(e) {} setup.px=n?1:0; pxE=null; showStart(1); start.scrollTop=0; toast(n?"Market data saved. A new game starts from these figures":"No figures entered. The game’s own data will be used"); },
+  'ez-x'(){ G.ez=0; save(); toast("All sections are open"); render(true); } };
