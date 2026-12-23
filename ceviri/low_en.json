@@ -89,5 +89,18 @@
 " sancağa": " to starboard",
 "{0} gemi boşta": "{0} ships are idle",
 "Hukukta {0} dosya kararsız, kapanırsa aleyhinize sonuçlanır": "{0} legal cases are undecided and will go against you if you close",
-". Yine de kapatmak için tekrar basın": ". Press again to close anyway"
+". Yine de kapatmak için tekrar basın": ". Press again to close anyway",
+"Takımlar açılışta Sınıf, sonra Takım olarak katıl düğmesine bassın ve bu kodu yazsın. Herkes gelince oyunu başlatın, sonradan yeni takım alınmaz.": "On the opening screen teams press Classroom, then Join as a team, and type this code. Start the game when everyone is in. No new teams can join later.",
+"Bu turda sefer": "Voyages this round",
+"+1 yolda": "+1 at sea",
+"Tur süresi": "Round time limit",
+"{0} dakika": "{0} minutes",
+"Süresiz": "No limit",
+"5 dakika ekle": "Add 5 minutes",
+"Kalan süre": "Time left",
+"Süre doldu. Turu kapatabilirsiniz": "Time is up. You can close the round",
+"Süre doldu. Turu teslim edin": "Time is up. Submit your round",
+"Son iki dakika": "Two minutes left",
+"Serbest piyasa": "Free market",
+"{0} tarihinde verildi. Laycan {1} günü açıldı ve starya başladı.": "Tendered on {0}. Laycan opened on {1} and laytime started."
 }
