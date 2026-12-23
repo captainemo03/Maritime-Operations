@@ -32,6 +32,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Canlı piyasa ekranı ve piyasa tahmini
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
+- Eğitmen ekranında takımların tur tur puanı ve son turda en çok yükselen takım
 - Eğitmen panosu: büyük yazılı oda kodu, tur süresi sayacı, anlık sıralama ve takımların bu turdaki sefer sayısı
 - Yük karşılaştırma tablosu: ilk dört yükün navlununu, giderini, süresini ve TCE’sini yan yana gösterir
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
