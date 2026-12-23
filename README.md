@@ -28,6 +28,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Kaptanlar, yorgunluk ve moral
 - LNG, metanol, FuelEU, karbon notu ve yavaş seyir
 - Canlı piyasa ekranı ve piyasa tahmini
+- Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Ortaklık, gemi kiralama ve filo devralma
 - Eğitim merkezi: görevler, 13 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma

@@ -5,6 +5,7 @@ data.js: MV Karadeniz İncisi
 data.js: MV Martı
 data.js: MV İmbat
 engine.js: çekildi
+izle.js REGEX /ı/g
 sirket.js: İmbat
 sirket.js: Akıntı
 telsiz.js REGEX /İ/g

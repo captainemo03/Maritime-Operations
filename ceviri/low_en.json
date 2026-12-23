@@ -54,5 +54,9 @@
 "Yükün teslim alındığını gösteren kıymetli evrak. Elinde tutan kişi yükü teslim alabilir.": "The document that shows the cargo was received on board. The person who holds it can claim the cargo.",
 "Tanker navlununun konuşulduğu ölçek. WS 100, rotanın temel navlunudur.": "The scale used to negotiate tanker freight. WS 100 is the base rate of the route.",
 "Kiracıların size güveni. Sözünü tutan ve zamanında gelen şirket daha iyi yük ve daha yüksek navlun bulur.": "How much charterers trust you. A company that keeps its word and arrives on time finds better cargoes and higher freight.",
-"Ekranda altı noktalı terimlere dokunursanız kısa açıklaması açılır.": "Tap a term with a dotted underline to see a short explanation."
+"Ekranda altı noktalı terimlere dokunursanız kısa açıklaması açılır.": "Tap a term with a dotted underline to see a short explanation.",
+"Sahnenin fotoğrafını kaydet": "Save a photo of the scene",
+"Fotoğraf": "Photo",
+"Fotoğraf kaydedildi": "Photo saved",
+"Fotoğraf kaydedilemedi": "The photo could not be saved"
 }
