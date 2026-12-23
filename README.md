@@ -32,9 +32,10 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
 - Eğitmen panosu: büyük yazılı oda kodu, tur süresi sayacı, anlık sıralama ve takımların bu turdaki sefer sayısı
+- Yük karşılaştırma tablosu: ilk dört yükün navlununu, giderini, süresini ve TCE’sini yan yana gösterir
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
 - Ortaklık, gemi kiralama ve filo devralma
-- Eğitim merkezi: görevler, 17 soru türüyle navlun alıştırması, sınav ve başarı belgesi
+- Eğitim merkezi: görevler, 18 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
@@ -51,6 +52,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
 - İndirilip yazdırılabilen faaliyet raporu: öğrenci ödev olarak teslim eder, eğitmen notu için yer vardır
 - Rıhtım kuyrukları: her çeyrek değişen bekleme süreleri sefer hesabına girer
+- Yakıt ikmal limanı seçimi: ucuz yakıtın kazancı ile sapma ve bekleme bedeli aynı ekranda karşılaştırılır
 - Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
 

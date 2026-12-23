@@ -7,7 +7,7 @@ const X3=Scene3D.X, GPT={gec:26,dem:13,bunk:16};
 X3.gun=()=>rp?rp.r.q*90+45:sail?shipT():(G?.q||0)*90; X3.mevsim?.('cnd',new Date().getMonth()*30+15); // açılış ekranı bugünün mevsimini gösterir
 
 /* ---------- Kanal, boğaz, demir ve ikmal ---------- */
-function legPass(){ const v=sail.v, l=ORD[sail.li]; sail.ps=[]; if(!prefs.sc||isPt(l)) return; const b=l==='bal', o=passages(b?v.pts.b:v.pts.l,b?v.est.dBal:v.est.dLad); if(b&&v.est.wait>.4||(mk(G).ku?.[b?v.cg.load:v.cg.disch]||0)>=2&&portDelay(mk(G),b?v.cg.load:v.cg.disch)) o.push({k:'dem',t:.985}); sail.ps=o.filter(x=>x.t>sail.t&&!(v.gz||[]).some(z=>z[0]===l&&z[1]===x.k)); }
+function legPass(){ const v=sail.v, l=ORD[sail.li]; sail.ps=[]; if(!prefs.sc||isPt(l)) return; const b=l==='bal', o=passages(b?v.pts.b:v.pts.l,b?v.est.dBal:v.est.dLad); if(b&&v.est.wait>.4||(mk(G).ku?.[b?v.cg.load:v.cg.disch]||0)>=2&&portDelay(mk(G),b?v.cg.load:v.cg.disch)) o.push({k:'dem',t:.985}); const k=v.est.bk; if(k){ for(let i=o.length;i--;) if(o[i].k==='bunk') o.splice(i,1); if(k.leg===l&&k.stop) o.push({k:'bunk',t:Math.max(.03,k.t),n:k.n}); o.sort((x,y)=>x.t-y.t); } sail.ps=o.filter(x=>x.t>sail.t&&!(v.gz||[]).some(z=>z[0]===l&&z[1]===x.k)); }
 function startPass(o){ sail.ps.shift(); sail.ph='gec'; sail.gk=o; sail.pt=0; sail.t=o.t; (sail.v.gz??=[]).push([ORD[sail.li],o.k,o.s||1,o.n||'']); if(sail.map) toggleMap(); sail.wx=null; X3.set?.(o.k,{s:o.s}); Scene3D.tgt.tod=.36; moved(); panel.scrollTop=0; }
 function endPass(){ X3.set?.(null); sail.ph=null; sail.gk=null; Scene3D.weather(calmSea(ORD[sail.li]+'g')); Object.assign(Scene3D.tgt,{spd:1,dep:0,port:0}); moved(); }
 function passTick(dt){ sail.pt+=dt*sail.x/GPT[sail.gk.k in GPT?sail.gk.k:'gec']; X3.p?.(sail.pt); if(sail.pt>=1) return endPass(); }

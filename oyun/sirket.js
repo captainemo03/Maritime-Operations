@@ -44,6 +44,17 @@ const fuelP = (m,k) => k==='lng'?altP(m)[0]:k==='met'?altP(m)[1]:k==='gmet'?altP
 const fuelTon = (m,k) => Math.round(fuelP(m,k)/FUEL[k].mass);
 // Rıhtım kuyruğu: her çeyrek beş altı limanda sıra oluşur, yarısı sonraki çeyreğe kısalarak taşar
 function addKuyruk(seed,market){ let old={}; market.forEach((m,i)=>{ const r=rng(seed,'kuyruk',i), k={}; for (const p in old) if (r()<.5&&old[p]>2) k[p]=old[p]-1; while (Object.keys(k).length<6){ const p=PORTS[Math.floor(r()*PORTS.length)].id; k[p]??=2+Math.floor(r()*4); } m.ku=old=k; }); return market; }
+// Yakıt ikmal merkezleri: [ad, boylam, enlem, piyasaya göre olağan fiyat oranı]
+const IKMAL = { rtm:['Rotterdam',4,52,.93], sin:['Singapur',103.8,1.2,.94], zou:['Zhoushan',122.6,30,.95], fuj:['Füceyre',56.5,25.3,.95], hou:['Houston',-94.6,29.2,.95], gib:['Cebelitarık',-5.4,36.1,.97], mlt:['Malta',14.6,35.9,.98], las:['Las Palmas',-15.4,28.1,.99], bal:['Balboa',-79.5,8.8,.98], dur:['Durban',31.1,-29.9,.98] };
+function addIkmal(seed,market){ market.forEach((m,i)=>{ const r=rng(seed,'ikmal',i); m.bk={}; for (const k in IKMAL) m.bk[k]=Math.round((IKMAL[k][3]+norm(r)*.035)*1000)/1000; }); return market; }
+// rotanın ikmal merkezine en yakın noktası: t bacağın neresinde, d deniz mili
+function yakin(pts,x,y){ const c=Math.cos(y*Math.PI/180), w=a=>((a-x+540)%360+360)%360-180; let L=0, D=1e9, at=0;
+  for (let i=1;i<pts.length;i++){ const ax=w(pts[i-1][0])*c, ay=pts[i-1][1]-y, bx=w(pts[i][0])*c, by=pts[i][1]-y, vx=bx-ax, vy=by-ay, n=Math.hypot(vx,vy); if (n>90) continue; const u=n?clamp(-(ax*vx+ay*vy)/(n*n),0,1):0, d=Math.hypot(ax+u*vx,ay+u*vy)*60; if (d<D-1){ D=d; at=L+u*n; } L+=n; }
+  return { d:D, t:L?at/L:0 }; }
+function ikmalAt(id,b,l,m){ const H=IKMAL[id]; if (!H||!m.bk?.[id]) return null;
+  for (const [leg,r] of [['bal',b],['lad',l]]){ const z=yakin(r.pts,H[1],H[2]); if (z.d<160&&z.t<.9){ const pt=z.t<.02&&z.d<60; return { id, n:H[0], leg, t:z.t, dev:pt?0:Math.round(z.d*2), stop:pt?0:.4, c:pt?2500:7500, k:m.bk[id] }; } }
+  return null; }
+const ikmalList = (s,cg,opt,m) => { if (!m.bk||opt.fu&&opt.fu!=='vlsfo') return []; const x=calc(s,cg,cg.open,opt,m); return Object.keys(IKMAL).map(id=>ikmalAt(id,x.b,x.l,m)).filter(Boolean); };
 function addAlt(seed,market){ market.forEach((m,i)=>{ if (m.alt) return; const r=rng(seed,'alt',i); m.alt=[565*Math.pow(m.vlsfo/600,.55)*(1+norm(r)*.09), m.mgo*.98*(1+norm(r)*.05), m.mgo*1.75*(1+norm(r)*.06)].map(Math.round); }); return market; }
 const yrOf = G => Math.min(3,Math.floor(Math.min(G.q,QUARTERS-1)/4));
 const voyCii = (c,x,yr) => x.nm>200 ? x.co2*1e6/(x.nm*SHIPS[c].dwt)/ciiRef(c,yr) : 1; // AER’nin izin verilen düzeye oranı

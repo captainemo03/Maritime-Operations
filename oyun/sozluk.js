@@ -1,5 +1,6 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['ikmal','Bunkering','Geminin yakıt alması. Fiyat limandan limana değişir. Ucuz limana sapmak yakıttan kazandırır, ama yol ve bekleme günü ekler.'],
  ['FFA','FFA','Navlun vadeli işlemi. Gelecek bir dönemin kira düzeyi bugünden sabitlenir, vade gelince gerçekleşen endeksle fark nakit ödenir.'],
  ['Survey','Condition survey','Bağımsız bir uzmanın gemiyi baştan sona incelemesi. Küçük bir ücret karşılığında gizli kusurları ve gerçek kondisyonu gösterir.'],
  ['Kondisyon','Condition','Geminin bakım durumu, 100 üzerinden. Düştükçe arıza ihtimali ve yakıt gideri artar, geminin satış değeri azalır.'],

@@ -100,19 +100,22 @@ function calc(s, cg, terms, opt, m, act){
   const b=rb[Math.min(opt.rb||0,rb.length-1)], l=rl[Math.min(opt.rl||0,rl.length-1)];
   const it=intake(sh,cg.cg,cg.load,cg.disch), qty=big(cg.cg)?Math.floor(Math.min(it.q,cg.qty*1.1)):Math.floor(Math.min(it.q,cg.qty*1.1)/10)*10;
   const blocked=!!(m.close&&((b.fl|l.fl)&m.close)), sw=x=>x.fl&1?m.swait||0:0, dl=act?0:portDelay(m,cg.load), dd=act?0:portDelay(m,cg.disch);
-  const kd=kapOf(s).day||1, dBal=b.nm/(opt.kb*24)*1.04*kd+sw(b)+(A.xBal||0), dLad=l.nm/(opt.kl*24)*1.04*kd+sw(l)+(A.xLad||0);
+  const bk=opt.bk&&(!opt.fu||opt.fu==='vlsfo')?ikmalAt(opt.bk,b,l,m):null, bd=bk?bk.dev/((bk.leg==='bal'?opt.kb:opt.kl)*24):0, bB=bk?.leg==='bal'?bd:0, bL=bk?.leg==='lad'?bd:0, bS=x=>bk?.leg===x?bd+bk.stop:0;
+  const kd=kapOf(s).day||1, dBal=b.nm/(opt.kb*24)*1.04*kd+sw(b)+bS('bal')+(A.xBal||0), dLad=l.nm/(opt.kl*24)*1.04*kd+sw(l)+bS('lad')+(A.xLad||0);
   const arrive=s.avail+dBal, wait=Math.max(0,cg.lay[0]-arrive);
   const hk=p=>(sh.hk||1)*(m.own?.[p]?m.own[p]>1?1.35:1.2:1), dLoad=(A.load??qty/(handling(sh.id,cg.cg,cg.load)*hk(cg.load))+.5+dl), dDis=(A.dis??qty/(handling(sh.id,cg.cg,cg.disch,1)*hk(cg.disch))+.5+dd);
   const days=dBal+wait+dLoad+dLad+dDis;
   // yakıt
   const fk=opt.fu&&shipFuels(s).includes(opt.fu)?opt.fu:'vlsfo', F=FUEL[fk], alt=fk!=='vlsfo', scr=!alt&&!!s.up.scr, main=alt?fuelP(m,fk)*Math.sqrt((A.vlsfo??m.vlsfo)/m.vlsfo):scr?m.hsfo:(A.vlsfo??m.vlsfo), eco=alt?main:scr?m.hsfo:m.mgo;
   const fb=burn(s,opt.kb,false), fl=burn(s,opt.kl,true);
-  const tB=fb*(b.nm/(opt.kb*24)*1.04+(A.fBal||0)), tL=fl*(l.nm/(opt.kl*24)*1.04+(A.fLad||0));
+  const tB=fb*(b.nm/(opt.kb*24)*1.04+bB+(A.fBal||0)), tL=fl*(l.nm/(opt.kl*24)*1.04+bL+(A.fLad||0));
   const eb=b.eca/b.nm, el=l.eca/l.nm;
   const ecaPort=p=>['med','nwe','bal','use','usg','nop'].includes(P[p].basin)&&p!=='nar';
   const pf=(p,d)=>sh.port*d, tPL=pf(cg.load,dLoad+wait), tPD=pf(cg.disch,dDis);
-  const cSea=tB*(eb*eco+(1-eb)*main)+tL*(el*eco+(1-el)*main);
-  const cPort=tPL*(ecaPort(cg.load)?eco:main)+tPD*(ecaPort(cg.disch)?eco:main);
+  // ikmalden sonra yakılan yakıt oradaki fiyattan, öncesi piyasa fiyatından hesaplanır
+  const kB=bk?.leg==='bal'?bk.t+(1-bk.t)*bk.k:1, kP=bk?.leg==='bal'?bk.k:1, kL=bk?bk.leg==='bal'?bk.k:bk.t+(1-bk.t)*bk.k:1, kD=bk?bk.k:1;
+  const cSea=tB*(eb*eco+(1-eb)*main)*kB+tL*(el*eco+(1-el)*main)*kL;
+  const cPort=tPL*(ecaPort(cg.load)?eco:main)*kP+tPD*(ecaPort(cg.disch)?eco:main)*kD;
   // ETS: AB/AEA limanları arası %100, tek uç AB ise %50, AB rıhtımında %100
   const cov=(x,y)=>(P[x].eu+P[y].eu)/2;
   const covT=(tB*cov(s.port,cg.load)+tL*cov(cg.load,cg.disch)+tPL*P[cg.load].eu+tPD*P[cg.disch].eu);
@@ -126,12 +129,12 @@ function calc(s, cg, terms, opt, m, act){
   const gross=qty*terms.rate, comm=gross*(terms.comm+1.25)/100;
   const allowed=qty/cg.lr+qty/cg.dr+1, used=dLoad+dDis-(act?0:exDelay(m,cg.load)+exDelay(m,cg.disch))-(A.excl||0), over=used-allowed;
   const dem=act?(over>0?over*terms.dem:sh.desp?over*terms.dem/2:0):0;
-  const sec=opt.sec?SEC[opt.sec].c*((hra(b.pts)?1:0)+(hra(l.pts)?1:0)):0, kr=opt.kr&&(hra(b.pts)||hra(l.pts))?KRP:0, other=9000+sec+kr+(A.cost||0);
+  const sec=opt.sec?SEC[opt.sec].c*((hra(b.pts)?1:0)+(hra(l.pts)?1:0)):0, kr=opt.kr&&(hra(b.pts)||hra(l.pts))?KRP:0, other=9000+sec+kr+(bk?bk.c:0)+(A.cost||0);
   const costs=cSea+cPort+da+canal+war+ets+feu+other;
   const net=gross-comm+dem-(A.claim||0)-costs;
   const tce=net/days, opex=sh.opex*days;
   const co2=F.co2*(tB+tL+tPL+tPD);
-  return { b,l,it,qty,dBal,wait,dLoad,dLad,dDis,days,arrive,late:arrive>cg.lay[1]||blocked,blocked,sec,fb,fl,tB,tL,tP:tPL+tPD,fuelT:tB+tL+tPL+tPD,cSea,cPort,co2e,ets,feu,fk,da,canal,war,gross,comm,allowed,used,over,dem,claim:A.claim||0,other,costs,net,tce,opex,co2,nm:b.nm+l.nm,
+  return { b,l,it,bk,qty,dBal,wait,dLoad,dLad,dDis,days,arrive,late:arrive>cg.lay[1]||blocked,blocked,sec,fb,fl,tB,tL,tP:tPL+tPD,fuelT:tB+tL+tPL+tPD,cSea,cPort,co2e,ets,feu,fk,da,canal,war,gross,comm,allowed,used,over,dem,claim:A.claim||0,other,costs,net,tce,opex,co2,nm:b.nm+l.nm,
     be:(costs+opex)/(qty*(1-(terms.comm+1.25)/100)), start:s.avail, end:s.avail+days };
 }
 function solveRate(clsId, t, m, tce){ // piyasa TCE'sini veren navlun
@@ -181,7 +184,7 @@ function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,
   const G={ v:2, company, seed, rounds, expert, pool, scen, shocks:[], coa:[], cases:[], ins:{ded:1,fdd:0}, err:[], q:0, market, cash:0, loan:0, start:fleet, rep:70, crew:1, wx:true, hedge:0, next:2,
     ships:fleet.map((c,i)=>newShip(c,SHIPNAMES[i],[9,6,8][i],homePort(c,i),0)), voyages:[], taken:{}, nego:{}, hist:[], log:[], calcPts:[0,0], qx:{} , sold:{}};
   G.ships.forEach(s=>s.book=shipValue(s,market[0])); const fv=G.ships.reduce((a,s)=>a+s.book,0); G.cash=Math.round(fv*.13/1e5)*1e5; G.loan=Math.round(fv*(S?.lv??.58)/1e5)*1e5; G.eq0=equity(G); scenShock(G);
-  if (ez) G.ez=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
+  if (ez) G.ez=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); addIkmal(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
   return G;
 }
 const mk = G => G.market[Math.min(G.q,QUARTERS-1)];
