@@ -29,6 +29,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - LNG, metanol, FuelEU, karbon notu ve yavaş seyir
 - Canlı piyasa ekranı ve piyasa tahmini
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
+- Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
 - Eğitmen panosu: büyük yazılı oda kodu, tur süresi sayacı, anlık sıralama ve takımların bu turdaki sefer sayısı
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
 - Ortaklık, gemi kiralama ve filo devralma

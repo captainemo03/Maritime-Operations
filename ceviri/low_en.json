@@ -501,5 +501,17 @@
 "{1}, faaliyet raporu": "{1}, annual report",
 "Savaş riski, karbon ve diğer sefer giderleri": "War risk, carbon and other voyage costs",
 "Bakım, mürettebat, genel yönetim ve diğer": "Maintenance, crew, head office and other",
-"Ortakların payı": "Partners’ share"
+"Ortakların payı": "Partners’ share",
+"İki yükten birini seçerken hangi rakama baktınız, neden?": "Which figure did you look at when choosing between two cargoes, and why?",
+"Kiracının son teklifini nasıl anladınız? Daha fazlası alınabilir miydi?": "How did you recognise the charterer’s final offer? Could you have got more?",
+"Balast yolu uzun ama navlunu yüksek bir yük ne zaman doğru seçimdir?": "When is a cargo with a long ballast leg but high freight the right choice?",
+"Yakıt fiyatı %20 artsaydı bu tur hangi kararınız değişirdi?": "If fuel had cost 20% more, which decision would you have changed this round?",
+"Şu an kasanızdaki para kaç günlük gideri karşılar?": "How many days of costs does the cash you hold now cover?",
+"{0} en çok kârı etti ({1}), ama piyasaya göre en iyi TCE {2} takımında ({3}). İkisi neden farklı olabilir?": "{0} made the most profit ({1}), but {2} has the best TCE against the market ({3}). Why might the two differ?",
+"{0} hem kârda hem TCE’de önde ({1}). Hangi yükü seçti, nasıl pazarlık etti?": "{0} leads in both profit and TCE ({1}). Which cargo did they choose and how did they negotiate?",
+"{0} bu turu {1} ile kapattı. Zarar gelirden mi, giderden mi geldi?": "{0} closed this round with {1}. Did the loss come from income or from costs?",
+"{0} takımda “{1}” hatası var. Neden oldu, nasıl önlenirdi?": "The mistake “{1}” appears in {0} teams. Why did it happen and how could it be avoided?",
+"{0} puanını {1} artırdı. Önceki turdan farklı ne yaptı?": "{0} raised its score by {1}. What did they do differently from the round before?",
+"Sınıfa sorun": "Ask the class",
+"Kapanan turun sonuçlarından çıkan sorular. Yeni tur başlamadan iki üç dakika konuşun.": "Questions drawn from the results of the closed round. Discuss them for two or three minutes before the next round."
 }
