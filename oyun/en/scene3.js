@@ -2,6 +2,11 @@
 (() => {
   const X=Scene3D.X, C=Scene3D._; if (!C) return; const {T,V3,mat,box,cyl,pts,BOXC,lerp,col,height,orbit,cur,tgt,calm}=C, rnd=(a,b)=>a+Math.random()*(b-a), sea=()=>C.sea;
   X.near=0; X.quiet=false;
+  // Mevsim: kışın kuzey limanlarında kar, yazın Akdeniz kuşağında kurumuş ot. Arazi, ağaç ve çatı malzemeleri aynı iki değeri okur
+  const UK={value:new T.Vector2(0,0)};
+  X.karli=m=>{ m.onBeforeCompile=s=>{ s.uniforms.uK=UK; s.vertexShader='varying float vUp;\n'+s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 kN=objectNormal;\n#ifdef USE_INSTANCING\nmat3 kI=mat3(instanceMatrix);kN=kI*(kN/vec3(dot(kI[0],kI[0]),dot(kI[1],kI[1]),dot(kI[2],kI[2])));\n#endif\nmat3 kM=mat3(modelMatrix);vUp=normalize(kM*(kN/vec3(dot(kM[0],kM[0]),dot(kM[1],kM[1]),dot(kM[2],kM[2])))).y;');
+    s.fragmentShader='varying float vUp;uniform vec2 uK;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.5,1.18,.75),uK.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.9,.95),uK.x*smoothstep(.15,.7,vUp));'); }; m.customProgramCacheKey=()=>'kar'; m.needsUpdate=true; return m; };
+  X.mevsim=(id,day)=>{ const p=PORT[id]; if (!p||!Number.isFinite(day)) return; const a=Math.abs(p.lat), m=(Math.floor(day/30)+(p.lat<0?6:0))%12, k=[1,1,.5,0,0,0,0,0,0,0,.3,.9][m]; UK.value.set(k*.85*Math.min(1,Math.max(0,(a-38)/12)),a>27&&a<46?[0,0,0,0,0,.5,.8,.9,.7,.3,0,0][m]:0); };
   const glow=(c,r)=>new T.Mesh(new T.SphereGeometry(r,8,6),new T.MeshBasicMaterial({color:c})), LT=[]; // gece yanan ışıklar
   const wakeTex=()=>wakeTex.t??=C.canvasTex(256,64,(c,w,h)=>{ for (let i=0;i<900;i++){ const x=Math.random()*w, s=(1-x/w)*.5+.06; c.fillStyle=`rgba(255,255,255,${.34*(x/w)})`; c.beginPath(); c.arc(x,h/2+(Math.random()-.5)*h*s*1.6,1+Math.random()*3,0,7); c.fill(); } });
 
@@ -52,12 +57,12 @@
   function headland(){ const g=new T.Group(), rk=mat('#6b6a5a',{roughness:1,flatShading:true}), geo=new T.PlaneGeometry(1260,440,150,54); geo.rotateX(-Math.PI/2); geo.translate(-40,0,-130);
     const P=geo.attributes.position, cc=new Float32Array(P.count*3), c=new T.Color(), c2=new T.Color(), at=(i,a)=>{ cc[i*3]=a.r; cc[i*3+1]=a.g; cc[i*3+2]=a.b; };
     for (let i=0;i<P.count;i++){ const x=P.getX(i), z=P.getZ(i), y=kiyi(x,z), sl=Math.hypot(kiyi(x+4,z)-y,kiyi(x,z+4)-y)/4, n=Math.sin(x*.09+z*.05)*.5+Math.sin(x*.21-z*.17)*.5; P.setY(i,y); c.set(y<3.4?'#cdbb8d':'#66804a'); if (y>=3.4) { c.lerp(c2.set('#47653a'),clamp(.5+n*.5,0,1)); c.lerp(c2.set('#857d68'),clamp((sl-.75)*2.2,0,.7)); c.lerp(c2.set('#8c8567'),clamp((y-62)/50,0,.6)); } at(i,c); }
-    geo.setAttribute('color',new T.BufferAttribute(cc,3)); geo.computeVertexNormals(); g.add(new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:1})));
+    geo.setAttribute('color',new T.BufferAttribute(cc,3)); geo.computeVertexNormals(); g.add(new T.Mesh(geo,X.karli(new T.MeshStandardMaterial({vertexColors:true,roughness:1}))));
     const many=(ge,m,l,pal)=>{ const q=new T.InstancedMesh(ge,m,l.length), M=new T.Matrix4(), Q=new T.Quaternion(), E=new T.Euler(); l.forEach(([x,y,z,a,b,d,r],i)=>{ q.setMatrixAt(i,M.compose(new V3(x,y,z),Q.setFromEuler(E.set(0,r||0,0)),new V3(a,b,d))); if (pal) q.setColorAt(i,c.set(pal[i%pal.length])); }); q.frustumCulled=false; g.add(q); return q; };
     const r=rng('kiyi'), tr=[], rd=[], hs=[], rf=[]; for (let i=0;i<1400&&tr.length+rd.length<620;i++){ const x=-600+r()*1040, z=-300+r()*330, y=kiyi(x,z); if (y<7||y>84||Math.sin(x*.024+3)+Math.sin(z*.04+x*.01)<r()*1.5-.75) continue; const h=8+r()*8; if (r()<.6) tr.push([x,y+h/2-1,z,3+r()*1.8,h,3+r()*1.8]); else rd.push([x,y+3.4,z,3.6+r()*2,4.2+r()*2,3.6+r()*2,r()*6]); }
-    many(new T.ConeGeometry(1,1,7),mat('#fff',{roughness:1}),tr,['#2f5a34','#3c6b3a','#28502f']); many(new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),rd,['#4d7a3c','#5b8544','#416b36']);
+    many(new T.ConeGeometry(1,1,7),X.karli(mat('#fff',{roughness:1})),tr,['#2f5a34','#3c6b3a','#28502f']); many(new T.IcosahedronGeometry(1,1),X.karli(mat('#fff',{roughness:1})),rd,['#4d7a3c','#5b8544','#416b36']);
     for (let i=0;i<400&&hs.length<64;i++){ const cl=[-330,-70,200][i%3], x=cl+(r()+r()-1)*120, z=22-r()*78, y=kiyi(x,z); if (y<4.2||y>34) continue; const w=9+r()*5, h=8+r()*7, a=r()*.6-.3; hs.push([x,y+h/2-1.5,z,w,h,w*.9,a]); rf.push([x,y+h+.2,z,w*.8,3.6,w*.8,a+.785]); }
-    g.userData.ev=mat('#fff',{emissive:'#ffc877',emissiveIntensity:0}); many(new T.BoxGeometry(1,1,1),g.userData.ev,hs,['#efe6d2','#f5f2ea','#e7cdb0','#f0dcc6']); many(new T.ConeGeometry(1,1,4),mat('#a8492f',{flatShading:true}),rf);
+    g.userData.ev=mat('#fff',{emissive:'#ffc877',emissiveIntensity:0}); many(new T.BoxGeometry(1,1,1),g.userData.ev,hs,['#efe6d2','#f5f2ea','#e7cdb0','#f0dcc6']); many(new T.ConeGeometry(1,1,4),X.karli(mat('#a8492f',{flatShading:true})),rf);
     for (let i=0;i<22;i++){ const q=new T.Mesh(new T.IcosahedronGeometry(1,0),rk); q.scale.set(9+i%5*3,5+i%4*2,8+i%3*3); q.position.set(478+Math.cos(i)*48,0,14+Math.sin(i*2.1)*34); g.add(q); } cyl(g,rk,470,6,8,44,24,16,12); const t=tower(); t.position.set(470,13,8); g.add(t); return g; }
   function stepCoast(dt,night){ const ok=!X.k&&tgt.port<.3&&!X.man&&!cur.dep&&!X.quiet, own=cur.spd*11*(calm?.4:1), near=X.near; if (head) head.userData.ev.emissiveIntensity=night*.38;
     if (!ok){ if (X.k||X.man||tgt.port>.3||cur.dep){ cst.forEach(q=>q.visible=false); if (head) head.visible=false; cT=0; } return; }

@@ -4,6 +4,7 @@ const prefs=(()=>{ try{ return {sc:1,man:0,ds:0,vhf:1,...JSON.parse(localStorage
 const pSave=()=>{ try{ localStorage.setItem('navlun-izle',JSON.stringify(prefs)); }catch(e){} };
 const segb=(a,cur,l,dis)=>`<div class="seg">${l.map(([v,t])=>`<button data-a="${a}" data-v="${v}" aria-pressed="${String(cur)===String(v)}" ${dis?'disabled':''}>${t}</button>`).join('')}</div>`;
 const X3=Scene3D.X, GPT={gec:26,dem:13,bunk:16};
+X3.gun=()=>rp?rp.r.q*90+45:sail?shipT():(G?.q||0)*90; X3.mevsim?.('cnd',new Date().getMonth()*30+15); // açılış ekranı bugünün mevsimini gösterir
 
 /* ---------- Kanal, boğaz, demir ve ikmal ---------- */
 function legPass(){ const v=sail.v, l=ORD[sail.li]; sail.ps=[]; if(!prefs.sc||isPt(l)) return; const b=l==='bal', o=passages(b?v.pts.b:v.pts.l,b?v.est.dBal:v.est.dLad); if(b&&v.est.wait>.4||(mk(G).ku?.[b?v.cg.load:v.cg.disch]||0)>=2&&portDelay(mk(G),b?v.cg.load:v.cg.disch)) o.push({k:'dem',t:.985}); sail.ps=o.filter(x=>x.t>sail.t&&!(v.gz||[]).some(z=>z[0]===l&&z[1]===x.k)); }
