@@ -22,6 +22,13 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Oyuncunun yaptığı yanaşma manevrası, fırtınada dalgaya göre rota ve hız
 - Yükleme sırası, trim, yatma ve eğilme momenti kesiti
 - Sefer tekrarı
+- Çevrede trafik, fenerler, şamandıralar, martılar ve canlı limanlar
+- Gemi kaçırma: kale, donanma operasyonu, fidye pazarlığı ve K&R sigortası
+- Kaptanlar, yorgunluk ve moral
+- LNG, metanol, FuelEU, karbon notu ve yavaş seyir
+- Canlı piyasa ekranı ve piyasa tahmini
+- Ortaklık, gemi kiralama ve filo devralma
+- Eğitim merkezi: görevler, 13 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Banka kredisi, tefeci ve iflas
 
 ## Kaynak kod
@@ -32,10 +39,12 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 |---|---|
 | `data.js`, `geo.js` | Gemiler, yükler, limanlar, dünya haritası |
 | `events.js`, `scen.js`, `law.js` | Olaylar, senaryolar ve krizler, hukuk dosyaları |
+| `sirket.js`, `korsan.js` | Mürettebat, yakıtlar, tahmin, ortaklık, kaçırma ve kurtarma |
 | `engine.js` | Piyasa, sefer hesabı, pazarlık, puanlama |
-| `scene.js`, `scene2.js` | 3D sahne, geçişler ve kameralar |
+| `scene.js`, `scene2.js`, `scene3.js` | 3D sahne, geçişler, kameralar ve çevre |
 | `man.js` | Yanaşma, denizde salınım ve yükleme dengesi hesapları |
 | `net.js` | Oda ve takım bağlantısı |
+| `ek.js`, `egitim.js` | Piyasa, rakipler, eğitim merkezi ekranları |
 | `guide.js`, `izle.js`, `ui.js` | Kaptan Defne, izleme ekranları, oyun ekranları |
 
 Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk metinleri hukuki görüş değildir.

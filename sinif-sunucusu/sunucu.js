@@ -5,7 +5,7 @@ let docs = {}; try { docs = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (
 const page = fs.readFileSync(path.join(__dirname, 'navlun-oyunu.html'), 'utf8').replace('<head>', '<head><script>window.NAVLUN_SERVER=1</script>');
 const streams = new Set(); let timer = null;
 const persist = () => { timer ??= setTimeout(() => { timer = null; fs.writeFile(FILE + '.yeni', JSON.stringify(docs), e => { if (e) return console.error('Kayıt yazılamadı:', e.message); fs.rename(FILE + '.yeni', FILE, () => {}); }); }, 500); };
-const OK = /^rooms\/[A-Z0-9]{3,12}(\/(teams|claims|saves)\/[A-Za-z0-9-]{1,40})?$/, isSave = p => p.split('/')[2] === 'saves';
+const OK = /^rooms\/[A-Z0-9]{3,12}(\/(teams|claims|saves|deals)\/[A-Za-z0-9-]{1,40})?$/, isSave = p => p.split('/')[2] === 'saves';
 function put(p, data, key) { docs[p] = { key, data }; persist(); if (!isSave(p)) for (const s of streams) if (p.split('/')[1] === s.room) s.res.write(`data: ${JSON.stringify([[p, data]])}\n\n`); }
 http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x'), send = (c, o) => { res.writeHead(c, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); res.end(JSON.stringify(o)); };

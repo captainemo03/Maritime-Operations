@@ -18,6 +18,7 @@
       else for(let i=0;i<5;i++) box(g,mat('#a34a35'),-L*.24+i*L*.135,H+1.2,0,L*.1,2.2,B*.62); }
     return g;
   }
+  X.boat=boat;
   const bob=(q,x,z,k=1)=>{ q.position.set(x,height(clamp(x,-900,900),clamp(z,-900,900))*.3*k,z); q.rotation.z=Math.sin(C.time*.6+x)*.006*k; };
 
   /* ---------- Süveyş ---------- */
