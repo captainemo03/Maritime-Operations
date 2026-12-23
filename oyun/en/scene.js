@@ -107,6 +107,18 @@ const Scene3D = (() => {
     return g; }
   function canvasTex(w,h,f){ const c=document.createElement('canvas'); c.width=w; c.height=h; f(c.getContext('2d'),w,h); const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; t.anisotropy=4; return t; }
   let ship=null, S={}; const skiffs=[];
+  // köprüüstü camları: kamera içeride gibi görünsün. Gemiye bağlıdır, baş çevrilince çerçeve de kayar
+  const bwM=new T.MeshBasicMaterial({color:'#2b2f33'}), bwC=new T.MeshBasicMaterial({color:'#4a5258'}), bw=(()=>{ const g=new T.Group(), b=(w,h,d,x,y,z,m,ry)=>{ const o=new T.Mesh(new T.BoxGeometry(w,h,d),m||bwM); o.position.set(x,y,z); if (ry) o.rotation.y=ry; g.add(o); return o; };
+    for (let i=-3;i<=2;i++){ const o=b(.12,3.1,.12,3.9,.2,(i+.5)*2.2); o.rotation.z=-.16; } // öne yatık cam direkleri
+    b(.5,.7,12,4.1,1.95,0); b(6,.2,12,1,2.32,0); b(.25,.5,12,3.7,-1.5,0); b(1.3,.16,12,2.95,-1.62,0,bwC);
+    for (const s of [1,-1]){ for (let i=0;i<4;i++) b(.16,3.1,.12,3-i*1.9,.2,s*6); b(9,.6,.3,0,1.95,s*6); b(9,.6,.3,0,-1.55,s*6); }
+    const scr=(z,c)=>{ const p=new T.Group(); p.position.set(2.7,-1.3,z); p.rotation.z=-.55; p.add(new T.Mesh(new T.BoxGeometry(.1,.6,.92),new T.MeshBasicMaterial({color:'#0b0f12'}))); const q=new T.Mesh(new T.PlaneGeometry(.82,.5),new T.MeshBasicMaterial({map:c})); q.position.x=-.06; q.rotation.y=-Math.PI/2; p.add(q); g.add(p); };
+    const tx=f=>{ const c=document.createElement('canvas'); c.width=164; c.height=100; const x=c.getContext('2d'); x.fillStyle='#03141a'; x.fillRect(0,0,164,100); f(x); const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t; };
+    const radar=tx(x=>{ x.strokeStyle='#1f8f5c'; for (const r of [14,28,42]){ x.beginPath(); x.arc(82,50,r,0,7); x.stroke(); } x.fillStyle='#e2c04a'; for (const [a,r] of [[.4,30],[2.1,22],[4.4,36]]) x.fillRect(82+Math.cos(a)*r,50+Math.sin(a)*r,4,4); x.strokeStyle='#7fe0b0'; x.beginPath(); x.moveTo(82,50); x.lineTo(112,20); x.stroke(); });
+    const ecdis=tx(x=>{ x.fillStyle='#2a6f8a'; x.fillRect(0,0,164,100); x.fillStyle='#b99b52'; x.beginPath(); x.moveTo(0,0); x.lineTo(60,0); x.lineTo(30,40); x.lineTo(0,55); x.fill(); x.strokeStyle='#d2453a'; x.lineWidth=2; x.beginPath(); x.moveTo(20,95); x.lineTo(80,60); x.lineTo(150,20); x.stroke(); });
+    const eng=tx(x=>{ x.fillStyle='#58c7d8'; [60,75,52,80,66].forEach((h,i)=>x.fillRect(16+i*28,92-h,16,h)); });
+    scr(-1.6,radar); scr(-.5,ecdis); scr(.75,ecdis); scr(1.85,eng);
+    const sil=new T.Group(); sil.position.set(3.75,1.6,0); const a=new T.Mesh(new T.BoxGeometry(.03,1.5,.04),bwM); a.position.y=-.75; sil.add(a); g.add(sil); g.userData.sil=sil; g.visible=false; return g; })();
   const M4=new T.Matrix4(), Q0=new T.Quaternion(), P0=new V3(), S1=new V3(1,1,1), BOXC=['#b5412f','#1f5f9c','#2f7d59','#d9a12b','#e6e6e0','#6b4a8a','#c96a2a','#3b4a52'];
   // kasa yığını: n(f) kadar kutu görünür
   function stack(g,list,size){ const m=new T.InstancedMesh(BOX,mat('#fff',{roughness:.65}),list.length), sc=new V3(...size), r=rng('kutu',list.length); list.forEach((p,i)=>{ m.setMatrixAt(i,M4.compose(P0.set(...p),Q0,sc)); m.setColorAt(i,col(BOXC[Math.floor(r()*BOXC.length)])); }); m.frustumCulled=false; g.add(m); return f=>{ m.count=Math.round(list.length*clamp(f,0,1)); }; }
@@ -410,7 +422,7 @@ const Scene3D = (() => {
     // kamera
     orbit.idle+=dt; if(!calm&&orbit.mode==='dis'&&orbit.idle>4) orbit.ta+=dt*.035;
     const ck=1-Math.exp(-dt*3); orbit.a=lerp(orbit.a,orbit.ta,ck);orbit.e=lerp(orbit.e,orbit.te,ck);orbit.r=lerp(orbit.r,orbit.tr,ck);
-    U.uw.value=0; if(sh&&X.cam?.(dt)); else if(orbit.mode==='kopru'&&sh){ const g=S.g; g.updateMatrixWorld(); const e=new V3(S.ax+13,S.by+2.4,0).applyMatrix4(g.matrixWorld), f=new V3(300*Math.cos(orbit.a-.75),S.by-14+60*(.16-orbit.e),300*Math.sin(orbit.a-.75)).applyMatrix4(g.matrixWorld); cam.position.copy(e); cam.up.set(0,1,0).applyQuaternion(g.quaternion); cam.lookAt(f); if(cam.fov!==62){cam.fov=62;} }
+    U.uw.value=0; bw.visible=false; if(sh&&X.cam?.(dt)); else if(orbit.mode==='kopru'&&sh){ const g=S.g; if(bw.parent!==g) g.add(bw); bw.position.set(S.ax+13,S.by+2.4,0); bw.visible=true; bw.userData.sil.rotation.x=Math.sin(performance.now()*.0016)*.75; bwM.color.setScalar(lerp(.045,.006,U.night.value)); bwC.color.setScalar(lerp(.085,.01,U.night.value)); g.updateMatrixWorld(); const e=new V3(S.ax+13,S.by+2.4,0).applyMatrix4(g.matrixWorld), f=new V3(300*Math.cos(orbit.a-.75),S.by-14+60*(.16-orbit.e),300*Math.sin(orbit.a-.75)).applyMatrix4(g.matrixWorld); cam.position.copy(e); cam.up.set(0,1,0).applyQuaternion(g.quaternion); cam.lookAt(f); if(cam.fov!==62){cam.fov=62;} }
     else { const f=Math.max(.62,(S.L||200)/200), r=orbit.r*f*(W/H<1.1?1.3:1), h=Math.max(X.minH||6,Math.sin(orbit.e)*r); let x=Math.cos(orbit.a)*Math.cos(orbit.e)*r,z=Math.sin(orbit.a)*Math.cos(orbit.e)*r; if((cur.port>.35||cur.dep>0&&cur.dep<.75)&&z<0&&!(orbit.mode==='yuk'&&orbit.quay)) z=Math.abs(z)*.8+30; orbit.cx=lerp(orbit.cx||0,orbit.lx||0,ck); x+=orbit.cx; cam.position.set(x,h+Math.max(0,height(x,z)*.7),z); cam.up.set(0,1,0); cam.lookAt(orbit.cx,14,0); cam.fov=42; }
     cam.near=1.5; cam.far=9000; cam.updateProjectionMatrix(); R.render(sea,cam);
   }
