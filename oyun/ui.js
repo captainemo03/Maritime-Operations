@@ -151,8 +151,11 @@ function negoView(){
   else if(n.st==='deal'){ const o=n.last, y=calc(s,c,o,U.opt,mk(G)); foot=`<h3>Fixture recap, ${FORMS[CARGOS[c.cg].t||'bulk']}</h3><table><tr><td>Gemi</td><td>${esc(s.name)}</td></tr><tr><td>Yük</td><td>${qt(c.cg,y.qty)} ${CARGOS[c.cg].n}</td></tr><tr><td>Rota</td><td>${PORT[c.load].name} – ${PORT[c.disch].name}</td></tr><tr><td>Laycan</td><td>${date(c.lay[0])} – ${date(c.lay[1])}</td></tr><tr><td>Navlun</td><td>${nr(o.rate)} ${ru(c.cg)}${isTank(c.c)?', '+wsT(y,c,o.rate):''}</td></tr><tr><td>${cls(s).desp?'Sürastarya, dispeç':'Sürastarya'}</td><td>${usd(o.dem)}${cls(s).desp?` / ${usd(o.dem/2)}`:', dispeç yok'}</td></tr><tr><td>Starya</td><td>${n1(y.allowed)} gün</td></tr><tr><td>Komisyon</td><td>%${n1(o.comm+1.25,2)}</td></tr><tr class="t"><td>Tahminî TCE</td><td>${usd(y.tce)}</td></tr></table><p><button class="pri" data-a="go" style="width:100%">Çarter partiyi imzala ve sefere çık</button></p>${pazKarne(s,c,n)}`; }
   else foot=`<p><button class="pri" data-a="step" data-v="fleet" style="width:100%">Başka yük ara</button></p>${pazKarne(s,c,n)}`;
   return `${n.st==='open'?back('calc','Sefer hesabı'):''}${yuzSay(PEY[c.pe],negoMood(n),P.n,`${P.f}. ${P.s}`)}${live?`<div class="barr"><span>Kiracının sabrı</span><span class="tr"><i style="width:${clamp(n.pat/7*100,3,100)}%"></i></span><em>${Math.max(0,n.pat)} tur</em></div>`:''}
-  <div class="chat">${n.log.map(l=>`<p class="${l.w==='m'?'m':''}">${esc(l.t)}</p>`).join('')}</div>${foot}${live?`<button class="lnk" data-a="walk">Pazarlıktan çekil</button>`:''}`;
+  <div class="chat">${n.log.map(l=>`<p class="${l.w==='m'?'m':''}">${esc(l.t)}</p>`).join('')}</div>${live?`<div id="krs">${karsiBox(s,c,n,x)}</div>`:''}${foot}${live?`<button class="lnk" data-a="walk">Pazarlıktan çekil</button>`:''}`;
 }
+// kiracının masadaki teklifinin TCE karşılığı ve komisyon takası
+function karsiBox(s,c,n,x){ const o=n.last; if(!o||!Number.isFinite(o.rate)) return ''; const m=mk(G), y=calc(s,c,o,U.opt,m), op=cls(s).opex, d=x.tce-y.tce, k=o.rate*1.25/(100-o.comm-1.25);
+  return `<div class="note krs2"><b>Kiracının teklifi günde ${usd(y.tce)} TCE eder.</b> ${y.tce<op?`<span class="bad">Bu, ${usd(op)} olan günlük işletme giderinin altında.</span>`:`Piyasa ${usd(m.tc[s.cls])}, işletme gideriniz ${usd(op)}.`}${n.st==='open'&&d>=1?` Sizin şartlarınızla aradaki fark günde ${usd(d)}, sefer boyunca ${usd(d*y.days)}.`:''}${n.st==='open'?`<small>Takas: komisyonda 1,25 puan, navlunda ${nr(k)} ${ru(c.cg)} eder.</small>`:''}</div>`; }
 const liveT = x => `<div class="hero"><div><span>Bu şartlarla TCE</span><div class="big">${usd(x.tce)}</div></div><div><span>Piyasa TCE</span><div class="big">${usd(mk(G).tc[curShip().cls])}</div></div><div><span>Başabaş</span><div class="big">${nr(x.be)}</div></div></div>`;
 
 /* ---------- Sefer ---------- */
@@ -548,7 +551,7 @@ function passView(){ const o=teamTable(R.teams,Math.min(R.room.q,G.rounds)); ret
 
 const mark=(a,v)=>document.querySelectorAll(`[data-a="${a}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 function done(){ if(!U?.cg||!G.nego[U.cg.id]) return; const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
-function live(){ const e=$('#live'); if(e) e.innerHTML=liveT(calc(curShip(),U.cg,U.offer,U.opt,mk(G))); }
+function live(){ const e=$('#live'); if(!e) return; const s=curShip(), x=calc(s,U.cg,U.offer,U.opt,mk(G)), k=$('#krs'); e.innerHTML=liveT(x); if(k) k.innerHTML=karsiBox(s,U.cg,G.nego[U.cg.id],x); }
 app.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b?.dataset.a!=='soz') sozClose(); if(b&&!b.disabled) $('#toast').classList.remove('on'); if(b&&!b.disabled) ACT[b.dataset.a](b.dataset.v); });
 Object.assign(ACT,RPR,AL,FFA,RKA,KOL,IZ,EK,EG,KR,VH,EVA,ACI,SEN,TER,LIG,DRS,SOZA); sozInit();
 ACT.dil=()=>{ const n=NL==='en'?'tr':'en'; try { localStorage.setItem('navlun-dil',n); } catch(e) { location.hash='dil='+n; } location.reload(); };

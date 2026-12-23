@@ -1,4 +1,10 @@
 {
+"Kiracının teklifi günde {0} TCE eder.": "The charterer's offer gives a TCE of {0} a day.",
+"Bu, {0} olan günlük işletme giderinin altında.": "That is below your daily operating cost of {0}.",
+"Piyasa {0}, işletme gideriniz {1}.": "The market is at {0}, your operating cost is {1}.",
+"Sizin şartlarınızla aradaki fark günde {0}, sefer boyunca {1}.": "The gap to your terms is {0} a day, {1} over the voyage.",
+"Takas: komisyonda 1,25 puan, navlunda {0} {1} eder.": "Trade-off: 1.25 points of commission equals {0} {1} of freight.",
+
 "Öğle raporu": "Noon report",
 "İlk rapor denizdeki ilk günün sonunda gelir.": "The first report arrives after the first day at sea.",
 "Rapor tarihi": "Report date",
