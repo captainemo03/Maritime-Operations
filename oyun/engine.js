@@ -422,14 +422,15 @@ function closeQuarter(G,profits){
   if (idleC>2e4) addErr(G,'bos',idleC,`${Math.round(sd-vd)} gemi günü boş geçti`);
   const crew=crewC+qc, wx=G.wx?9e3*G.ships.length:0, ga=G.ships.reduce((a,s)=>a+(s.bought<q1?gcost(s.cls):0),0);
   const sharkInt=(G.shark||0)*SHARK.r, intr=G.loan*(.0725+(m.ir||0)+greenRate(G))/4+sharkInt; if (sharkInt) addErr(G,'nakit',sharkInt,`Tefeciye çeyrekte ${Math.round(sharkInt/1e3)} bin $ faiz işledi`);
-  const ebitda=L.net-opex-idleCost-maint-crew-wx-ga-hire-ins-pen-law+stkIn+tm+(G.qx.gain||0), give=Math.max(0,ebitda-dep-intr)*givenPc(G), profit=ebitda-dep-intr-give, eq0=G.eq0; for (const x of G.giv||[]) x.paid+=Math.max(0,ebitda-dep-intr)*x.pc;
-  G.cash+=L.net-opex-idleCost-(maint-(G.qx.maint||0))-(crew-qc)-wx-ga-hire-ins-pen+stkIn-give-(intr-sharkInt); if (sharkInt) G.shark+=sharkInt; const amort=G.loan*AMORT; G.cash-=amort; G.loan-=amort;
+  const ffa=ffaSettle(G), fft=ffa+(G.qx.ffa||0);
+  const ebitda=L.net-opex-idleCost-maint-crew-wx-ga-hire-ins-pen-law+stkIn+tm+(G.qx.gain||0)+fft, give=Math.max(0,ebitda-dep-intr)*givenPc(G), profit=ebitda-dep-intr-give, eq0=G.eq0; for (const x of G.giv||[]) x.paid+=Math.max(0,ebitda-dep-intr)*x.pc;
+  G.cash+=L.net-opex-idleCost-(maint-(G.qx.maint||0))-(crew-qc)-wx-ga-hire-ins-pen+stkIn+ffa-give-(intr-sharkInt); if (sharkInt) G.shark+=sharkInt; const amort=G.loan*AMORT; G.cash-=amort; G.loan-=amort;
   for (const s of G.ships){ s.book*=1-clamp(.0085+s.age*.0004,0,.02); s.age+=.25; s.cond=clamp(s.cond+[-4,.8,3.2][s.maint],30,98); if (s.avail<q1) s.avail=q1; }
   G.back=G.ships.filter(s=>s.bb&&q1>=s.bb.end-1&&s.avail<=q1+1).map(s=>s.name); G.ships=G.ships.filter(s=>!G.back.includes(s.name));
   for (const x of G.stk||[]) if (x.r!=null&&G.rivals[x.r].bust!=null&&!x.dead) x.dead=1;
   const eq=equity(G), roe=profit/Math.max(1e6,eq0), tceIx=tceIdx?tcePairs/tceIdx:0, util=sd?vd/sd:0, val=valOf(G,m), debt=(G.loan+(G.shark||0))/Math.max(1,G.cash+val), aer=refd?co2*1e6/refd:0;
   const k={ profit,roe,eq,cash:G.cash,loan:G.loan,debt,tceIx,tce:vd?tcePairs/vd:0,util,rep:G.rep,inc,aer,cii:aer?ciiLetter(aer):'C',liq:G.cash/Math.max(1,(opex+intr+ga)) };
-  const score=points(k), rec={ q:G.q, L:{...L,hire,ins,pen,law,opex,idleCost,maint,crew,wx,ga,dep,intr,gain:G.qx.gain||0,ebitda,profit,sharkInt,amort,broken,stkIn,give,...(G.term?.length?{term:tm}:{})}, k, score, fleet:G.ships.length };
+  const score=points(k), rec={ q:G.q, L:{...L,hire,ins,pen,law,opex,idleCost,maint,crew,wx,ga,dep,intr,gain:G.qx.gain||0,ebitda,profit,sharkInt,amort,broken,stkIn,give,...(G.term?.length?{term:tm}:{}),...(fft?{ffa:fft}:{})}, k, score, fleet:G.ships.length };
   G.hist.push(rec);
   rec.shark=sharkCollect(G);
   if (!G.bust&&debt>.97) goBust(G,'Borç, şirketin bütün varlıklarını aştı; banka filoya el koydu');

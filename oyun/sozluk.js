@@ -1,5 +1,6 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['FFA','FFA','Navlun vadeli işlemi. Gelecek bir dönemin kira düzeyi bugünden sabitlenir, vade gelince gerçekleşen endeksle fark nakit ödenir.'],
  ['Survey','Condition survey','Bağımsız bir uzmanın gemiyi baştan sona incelemesi. Küçük bir ücret karşılığında gizli kusurları ve gerçek kondisyonu gösterir.'],
  ['Kondisyon','Condition','Geminin bakım durumu, 100 üzerinden. Düştükçe arıza ihtimali ve yakıt gideri artar, geminin satış değeri azalır.'],
  ['Amortisman','Depreciation','Geminin yaşlandıkça kaybettiği değerin her döneme düşen payı. Kasadan para çıkmaz, ama kârı azaltır.'],

@@ -32,7 +32,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Eğitmen panosu: büyük yazılı oda kodu, tur süresi sayacı, anlık sıralama ve takımların bu turdaki sefer sayısı
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
 - Ortaklık, gemi kiralama ve filo devralma
-- Eğitim merkezi: görevler, 13 soru türüyle navlun alıştırması, sınav ve başarı belgesi
+- Eğitim merkezi: görevler, 17 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
@@ -44,6 +44,8 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - İkinci el gemi alım satımı: ilanlar, survey, satıcıyla pazarlık, satış sözleşmesi, dört farklı alıcı
 - Şirket kimliği: logo, baca ve gövde rengi, gemi adları. Hepsi 3D gemide görünür, bakımsız gemi paslanır
 - Gerçek piyasa verisi: kira, yakıt, karbon ve liman rakamları elle girilir, oda kurulunca bütün takımlara gider
+- Navlun vadelisi (FFA): gelecek çeyreğin kirasını bugünden sabitleme, çeyrek sonunda nakit uzlaşma
+- Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
 
 ## Kaynak kod

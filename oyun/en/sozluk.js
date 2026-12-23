@@ -1,5 +1,6 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['FFA','FFA',"Forward Freight Agreement. It fixes the hire level of a future period today. At expiry the difference to the actual index is paid in cash."],
  ['Survey','Condition survey',"An independent expert inspects the whole ship. For a small fee you learn about hidden defects and the real condition."],
  ["Condition",'Condition',"How well the ship is maintained, out of 100. As it falls, breakdowns and fuel use go up and the resale value goes down."],
  ["Depreciation",'Depreciation',"The share of value a ship loses in each period as it ages. No cash leaves the company, but profit goes down."],

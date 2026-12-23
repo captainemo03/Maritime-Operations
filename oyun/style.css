@@ -157,3 +157,4 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:non
 .cot button{padding-left:4px;padding-right:4px;min-width:0}@media(max-width:480px){.cot button{font-size:13.5px}}
 @media(min-width:861px) and (max-width:1180px){#top nav button{padding-inline:5px;font-size:14px}#top .kv{font-size:12.5px}#top .kv strong{font-size:14.5px}#top .co{font-size:19px}#top>.pri{padding-inline:10px;font-size:14.5px}header{gap:4px 9px!important;padding-inline:10px}}
 .gmk>div{display:grid;grid-template-columns:auto 1fr auto;gap:2px 6px;align-items:baseline;margin:0 0 12px}.gmk strong{grid-column:3}.gmk i{grid-column:1/-1;height:8px;background:var(--soft,rgba(120,150,155,.2));border-radius:4px;overflow:hidden}.gmk u{display:block;height:100%;background:light-dark(#0b4a55,#5fb3bd);border-radius:4px}.gmk u.z{background:#c2311d}.gmk div>.mut:last-child{grid-column:1/-1}
+.nb{white-space:nowrap}
