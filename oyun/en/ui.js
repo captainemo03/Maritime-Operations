@@ -44,7 +44,7 @@ function begin(){ drStop(); arzS=null; app.dataset.screen='game'; U={tab:'ops',s
 /* ---------- Üst çubuk ---------- */
 function header(){
   const st=G.hist.length?n0(myTotal(G)):'—', busy=!!sail||!!rp, w=waiting(), tabs=[['ops',"Operations"],['mkt',"Market"],['con','Contracts'],['co',"Company"],['rel',"Rivals"],['law',`Legal${G.cases?.some(c=>c.st==='open')?` (${G.cases.filter(c=>c.st==='open').length})`:''}`],['rep',"Report"],['help',"Guide"]];
-  topb.innerHTML=`<b>${esc(G.company)}</b>${R&&!R.hot?`<span class="kv">Room<strong>${esc(R.code)}</strong></span>`:''}<span class="kv">${G.bust?"Bankrupt":G.over?"Game over":`Round ${G.q+1} / ${G.rounds}`}<strong>${G.over?qName(G.rounds-1):qName(G.q)}</strong></span><span class="kv">Cash<strong class="${G.cash<0?'neg':''}">${mln(G.cash)}</strong></span>${G.shark?`<span class="kv">Loan shark<strong class="neg">${mln(G.shark)}</strong></span>`:''}<span class="kv opt2">Debt<strong>${mln(G.loan)}</strong></span><span class="kv">Reputation<strong>${n0(G.rep)}</strong></span><span class="kv opt2">Score<strong>${st}</strong></span>
+  topb.innerHTML=`<b class="${R?.hot?'':'co'}">${esc(G.company)}</b>${R&&!R.hot?`<span class="kv">Room<strong>${esc(R.code)}</strong></span>`:''}<span class="kv">${G.bust?"Bankrupt":G.over?"Game over":`Round ${G.q+1} / ${G.rounds}`}<strong>${G.over?qName(G.rounds-1):qName(G.q)}</strong></span><span class="kv">Cash<strong class="${G.cash<0?'neg':''}">${mln(G.cash)}</strong></span>${G.shark?`<span class="kv">Loan shark<strong class="neg">${mln(G.shark)}</strong></span>`:''}<span class="kv opt2">Debt<strong>${mln(G.loan)}</strong></span><span class="kv">Reputation<strong>${n0(G.rep)}</strong></span><span class="kv opt2">Score<strong>${st}</strong></span>
   <nav>${tabs.map(([k,t])=>`<button data-a="tab" data-v="${k}" ${busy?'disabled':''} ${U.tab===k?'aria-current="page"':''}>${t}</button>`).join('')}</nav>${G.over?`<button class="pri" data-a="${R?'leave':'new'}">${R?.hot?"Leave the game":R?"Leave the room":"New game"}</button>`:`<button class="pri" data-a="close" ${busy||w||G.crisis?'disabled':''}>${R?w?"Submitted":R.hot?"Finish turn":"Submit the round":"Close the quarter"}</button>`}`;
 }
 function render(keep){
@@ -179,7 +179,7 @@ function hudSail(){
 function hudUpd(){
   const i=$('#hi'); if(!i||!sail) return; const v=sail.v,[lo,la]=posOf(),l=ORD[sail.li],o=wrap(lo),dm=(x,a,b)=>{const q=Math.abs(x),d=Math.floor(q);return `${d}°${String(Math.floor((q-d)*60)).padStart(2,'0')}′${x>=0?a:b}`;};
   live2(); const ev=sail.wx&&EVENTS.find(z=>z.id===sail.wx);
-  i.innerHTML=`<b>${esc(v.ship)}</b>${phT()}, ${date(v.est.start+dayOf())}, day ${n0(dayOf()+1)} of the voyage<br>Ship’s time ${clock()}<br>${dm(la,"N","S")} ${dm(o,'E','W')}${ev?`, ${ev.n}, Bf ${ev.bf}`:''}`;
+  i.innerHTML=`<b>${esc(v.ship)}</b>${phT()}, ${date(v.est.start+dayOf())}, day ${n0(dayOf()+1)} of the voyage<span class="kz"><br>Ship’s time ${clock()}<br>${dm(la,"N","S")} ${dm(o,'E','W')}</span>${ev?`, ${ev.n}, Bf ${ev.bf}`:''}`;
   ORD.forEach((k,j)=>{const e=$('#p-'+k); if(e) e.style.width=(j<sail.li?100:j>sail.li?0:sail.t*100)+'%';}); if(sail.map) Scene3D.moveShip(la,o,true);
 }
 const phT=()=>{ const v=sail.v,l=ORD[sail.li]; return sail.ph==='dep'?`Departure from ${PORT[l==='bal'?v.from:v.cg.load].name}`:sail.ph==='arr'?`Berthing at ${PORT[l==='bal'?v.cg.load:v.cg.disch].name}`:sail.ph==='doc'?"Loading documents":sail.ph==='gec'?passN(sail.gk):sail.ph==='man'?"Berthing manoeuvre":LEG[l]; };
@@ -385,7 +385,7 @@ const ACT={
   nego(){ const n=startNego(G,curShip(),U.cg); if(n.coa) U.offer={...n.last}; else if(n.round===0) U.offer={...U.offer,rate:rnd(Math.max(U.offer.rate,U.cg.open.rate*1.12))}; U.step='nego'; save(); render(); },
   inc(v){ const [k,d]=v.split(','); readOffer(); U.offer[k]=Math.round(Math.max(0,U.offer[k]+ +d)*100)/100; $('#o-'+k).value=U.offer[k]; live(); },
   async offer(){ if(R?.lock) return; readOffer(); propose(G,curShip(),U.cg,{...U.offer}); await secure(); done(); }, async accept(){ if(R?.lock) return; acceptTheirs(G,U.cg); await secure(); done(); }, arg(v){ readOffer(); useArg(G,curShip(),U.cg,v); done(); }, walk(){ walk(G,U.cg); done(); },
-  go(){ const s=curShip(), c=U.cg; const n=G.nego[c.id]; startVoyage(G,s,c,n.last,U.opt); save(); startSail(); },
+  go(){ const s=curShip(), c=U.cg; const n=G.nego[c.id]; startVoyage(G,s,c,n.last,U.opt); save(); startSail(); panel.scrollTop=0; },
   quiz(){ const x=calc(curShip(),U.cg,U.offer,U.opt,mk(G)); let ok=0; const out=QZ.map(q=>{ const v=parseFloat($('#q-'+q[0]).value), t=q[2](x), good=Math.abs(v-t)<=Math.abs(t)*.03+.05; if(good)ok++; return `<p><b class="${good?'good':'bad'}">${good?"Correct":"Wrong"}:</b> ${q[1]}. ${good?'':`Correct: ${q[0]==='days'?n1(t):usd(t)}. ${q[3]}`}</p>`; }).join('');
     G.calcPts[0]+=ok; G.calcPts[1]+=QZ.length; (G.solved??={})[U.cg.id]=1; save(); $('#sheet').innerHTML=`<div class="note"><b>${ok} / ${QZ.length} correct</b>${out}</div>`+sheet(); $('#sheet').scrollIntoView({block:'start'}); },
   cam(v){ Scene3D.cam(v); rp?rpHud():hudSail(); }, map(){ toggleMap(); }, fast(){ sail.x=sail.x>1?1:3; render(true); hudSail(); }, skip,
