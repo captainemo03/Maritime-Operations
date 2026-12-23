@@ -1,4 +1,14 @@
 {
+"Çeyrek takvimi": "Quarter calendar",
+"Çeyrek sonu": "Quarter end",
+"{0} gün boş": "{0} idle days",
+"çeyrek dolu": "booked all quarter",
+"boş": "idle",
+"Limanda": "In port",
+"Kirada": "On hire",
+"Balast ve bekleme": "Ballast and waiting",
+"Yüklü seyir": "Laden passage",
+
 "Oyun bitti, kazanan": "Game over, winner",
 
 "Gemi laycan açılmadan {0} gün önce varıyor. Balastta {1} knot hızla gelirseniz yakıttan {2} kalır, günlük kazanç {3} artar.": "The ship arrives {0} days before the laycan opens. At {1} knots in ballast you save {2} on fuel and daily earnings rise by {3}.",

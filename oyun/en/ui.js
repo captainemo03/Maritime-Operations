@@ -85,7 +85,7 @@ function fleet(){
   const d=end-s.avail;
   return `${missionBox()}${torBox()}${ezNote()}${rkNote()}<h2>Fleet and cargoes</h2><p>${esc(mk(G).news.t)}. ${esc(mk(G).news.d)}</p>${shockBox()}${G.cases?.some(c=>c.st==='open')?`<p class="note"><b>Legal cases waiting for a decision: ${G.cases.filter(c=>c.st==='open').length}.</b> If you do not answer before the quarter closes, the case goes against you. <button class="lnk" data-a="tab" data-v="law">Open the cases</button></p>`:''}
   ${G.ships.map(x=>`<button class="ship" data-a="ship" data-v="${esc(x.id)}" aria-pressed="${x===s}"><b>${esc(x.name)}</b><span class="row mut"><span>${cls(x).name}, ${sizeOf(cls(x))}</span><span>${PORT[x.port].name}</span><span>${x.avail>=end?`${x.avail>end+2?`chartered out until the end of ${qName(Math.floor((x.avail-1)/90))}`:`busy, ${date(x.avail)}`}`:`${date(x.avail)} open`}</span><span>Condition ${n0(x.cond)}</span>${acik('eks')?crewLine(x):''}${x.up.lng?'<span>LNG</span>':x.up.met?"<span>Methanol</span>":''}${x.cii?`<span>Carbon rating ${x.cii}</span>`:''}${x.bb?`<span>${x.bb.tc?"Chartered in":"Bareboat"}, until the end of ${qName(Math.floor((x.bb.end-1)/90))}</span>`:''}</span></button>`).join('')}
-  ${acik('al')?"<button class=\"lnk\" data-a=\"al-git\">Buy or sell a ship</button>":''}${list}${d>15?tcBox(s,d):''}`;
+  ${takvim()}${acik('al')?"<button class=\"lnk\" data-a=\"al-git\">Buy or sell a ship</button>":''}${list}${d>15?tcBox(s,d):''}`;
 }
 const back=(v,t)=>`<button class="lnk" data-a="step" data-v="${v}">${t}</button>`;
 // yükleri yan yana koyar: en çok navlun getiren iş her zaman en kârlı iş değildir

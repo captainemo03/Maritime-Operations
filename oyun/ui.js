@@ -85,7 +85,7 @@ function fleet(){
   const d=end-s.avail;
   return `${missionBox()}${torBox()}${ezNote()}${rkNote()}<h2>Filo ve yükler</h2><p>${esc(mk(G).news.t)}. ${esc(mk(G).news.d)}</p>${shockBox()}${G.cases?.some(c=>c.st==='open')?`<p class="note"><b>${G.cases.filter(c=>c.st==='open').length} hukuk dosyası karar bekliyor.</b> Çeyrek kapanmadan yanıtlamazsanız aleyhinize sonuçlanır. <button class="lnk" data-a="tab" data-v="law">Dosyaları aç</button></p>`:''}
   ${G.ships.map(x=>`<button class="ship" data-a="ship" data-v="${esc(x.id)}" aria-pressed="${x===s}"><b>${esc(x.name)}</b><span class="row mut"><span>${cls(x).name}, ${sizeOf(cls(x))}</span><span>${PORT[x.port].name}</span><span>${x.avail>=end?`${x.avail>end+2?`kirada, ${qName(Math.floor((x.avail-1)/90))} sonuna kadar`:`dolu, ${date(x.avail)}`}`:`${date(x.avail)} açık`}</span><span>Kondisyon ${n0(x.cond)}</span>${acik('eks')?crewLine(x):''}${x.up.lng?'<span>LNG</span>':x.up.met?'<span>Metanol</span>':''}${x.cii?`<span>Karbon notu ${x.cii}</span>`:''}${x.bb?`<span>${x.bb.tc?'Kiralık':'Çıplak kiralık'}, ${qName(Math.floor((x.bb.end-1)/90))} sonuna kadar</span>`:''}</span></button>`).join('')}
-  ${acik('al')?'<button class="lnk" data-a="al-git">Gemi al veya sat</button>':''}${list}${d>15?tcBox(s,d):''}`;
+  ${takvim()}${acik('al')?'<button class="lnk" data-a="al-git">Gemi al veya sat</button>':''}${list}${d>15?tcBox(s,d):''}`;
 }
 const back=(v,t)=>`<button class="lnk" data-a="step" data-v="${v}">${t}</button>`;
 // yükleri yan yana koyar: en çok navlun getiren iş her zaman en kârlı iş değildir
