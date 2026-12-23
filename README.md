@@ -51,6 +51,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Navlun vadelisi (FFA): gelecek çeyreğin kirasını bugünden sabitleme, çeyrek sonunda nakit uzlaşma
 - On iki dönüm noktası rozeti
 - Oyun sonunda ödül kürsüsü
+- Liman rehberi: 61 limanın derinliği, yükleri, masrafı ve kuyruğu
 - Çeyrek takvimi: her geminin seyir, liman, kira ve boş günleri
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
 - İndirilip yazdırılabilen faaliyet raporu: öğrenci ödev olarak teslim eder, eğitmen notu için yer vardır
