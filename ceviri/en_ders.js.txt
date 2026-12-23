@@ -1,0 +1,73 @@
+1	Introduction to freight calculation
+2	Maritime students, first lesson
+3	Students explain net freight, voyage time and TCE, and compare two cargoes by daily earnings.
+4	Explain freight, demurrage and TCE on the board with a single voyage.
+5	Teams join with the room code. Each team needs an owner, an estimator and a negotiator.
+6	Play quarter 1. Teams review the cargoes in order of TCE.
+7	Play quarter 2. Point out the cargoes with a short ballast leg.
+8	Show the ranking and the common mistakes on screen and discuss them.
+9	Why is the cargo with the highest freight not always the best cargo?
+10	Which team sailed slower and earned more, and why?
+11	Negotiation and contracts
+12	Commercial department staff
+13	Participants make offers with reasons, negotiate demurrage and freight together, and tell spot from long contracts.
+14	Explain the opening offer, breakeven freight and giving reasons.
+15	Play quarter 1. Each team gives at least one reason while negotiating.
+16	Play quarter 2. Teams consider the long contract in the Contracts tab.
+17	Trigger the “Big rise in fuel prices” crisis from the instructor screen and play quarter 3.
+18	Play quarter 4 and close the game.
+19	Compare the “Freight left on the table” lines in the report cards.
+20	What did you look at before accepting the final offer?
+21	When fuel got expensive, did the team with a long contract win or lose?
+22	Safety, documents and radio
+23	Deck and engine students
+24	Students follow the right order in an emergency, find the error in a bill of lading and read back a radio instruction.
+25	Open the Drills tab in the training centre and run the fire drill together without a timer.
+26	Students do the other three drills against the clock and note their best score.
+27	In the Documents tab they find the errors in the bill of lading and the NOR.
+28	Diagnose one fault in the engine room.
+29	Start a voyage in the solo game and answer the radio call together.
+30	Why is a head count taken before releasing CO₂?
+31	When does signing a clean bill of lading put the master in a difficult position?
+32	Crisis desk: 2008
+33	Managers and final-year students
+34	Participants balance cash, debt and contract length, and defend their decisions with figures.
+35	Show only the first news item without explaining the period. Each team writes down a strategy.
+36	Play the first four quarters. After each one, a team defends its decision.
+37	Take a break. Teams work out their debt ratio and cash buffer.
+38	Play the last four quarters.
+39	Read the lesson of the scenario and compare the teams that failed with those that survived.
+40	Did buying a ship at the peak look sensible at the time?
+41	What options were there instead of going to the loan shark?
+42	Routes and geopolitical risk
+43	Operations and insurance staff
+44	Participants compare the Suez and Cape of Good Hope routes on cost, time and risk, and know what insurance pays for.
+45	Explain canal dues, the war risk premium and ton-miles.
+46	Play the first four quarters. Teams calculate both routes for every voyage.
+47	Trigger the “Piracy alert” crisis from the instructor screen.
+48	Open a pirate or missile event in the voyage replay and pause at the critical moment.
+49	Why did rates rise when the canal closed, although there was no more cargo?
+50	On which voyages did the security package and K&R insurance pay for themselves?
+51	Discussion questions
+52	{0}–{1} min
+53	Ready lesson plans
+54	Home
+55	Each plan includes timing, steps and discussion questions. In a room created with a plan, the steps also appear on the instructor screen.
+56	{3} minutes. {4}.
+57	Outcome:
+58	Create a room with this plan
+59	Open the training centre
+60	Lesson plan
+61	{1}, {2} minutes
+62	en-US
+63	Rank
+64	Team
+65	Score
+66	Total profit ($)
+67	TCE / market (%)
+68	Ships
+69	Bankrupt
+70	no
+71	The settings are ready. Press “Create room”
+72	navlun-{0}.csv
+73	The file could not be saved. You can copy the report cards instead

@@ -1,0 +1,73 @@
+Navlun hesabına giriş
+Denizcilik öğrencileri, ilk ders
+Öğrenci net navlunu, sefer süresini ve TCE’yi açıklar, iki yükü günlük kazanca göre karşılaştırır.
+Navlun, sürastarya ve TCE kavramlarını tahtada tek bir seferle anlatın.
+Takımlar oda koduyla katılsın. Her takımda bir armatör, bir hesapçı ve bir pazarlıkçı olsun.
+1. çeyrek oynanır. Takımlar yükleri TCE sırasına göre inceler.
+2. çeyrek oynanır. Balast mesafesi kısa olan yüklere dikkat çekin.
+Sıralamayı ve ortak hataları ekrana yansıtın, tartışın.
+Navlunu en yüksek yük neden her zaman en iyi yük değildir?
+Hangi takım daha yavaş gidip daha çok kazandı, neden?
+Pazarlık ve sözleşme
+Ticari bölüm çalışanları
+Katılımcı gerekçeli teklif verir, sürastarya ile navlunu birlikte pazarlık eder, spot ve uzun sözleşmeyi ayırır.
+Açılış teklifi, başabaş navlun ve gerekçe kavramlarını anlatın.
+1. çeyrek oynanır. Her takım pazarlıkta en az bir gerekçe sunar.
+2. çeyrek oynanır. Takımlar Sözleşme sekmesindeki uzun taşımayı değerlendirir.
+Eğitmen ekranından “Yakıta büyük zam” krizini çıkarın ve 3. çeyreği oynatın.
+4. çeyrek oynanır, oyun kapanır.
+Karnelerdeki “Masada bırakılan navlun” satırlarını karşılaştırın.
+Son teklif geldiğinde neye bakarak kabul ettiniz?
+Yakıt pahalanınca uzun sözleşmesi olan takım kazandı mı, kaybetti mi?
+Emniyet, evrak ve telsiz
+Güverte ve makine öğrencileri
+Öğrenci acil durumda doğru sırayı uygular, konşimentodaki hatayı bulur, telsizde talimatı geri okur.
+Eğitim merkezinde Tatbikat sekmesini açın, yangın tatbikatını sınıfça süresiz yapın.
+Öğrenciler kalan üç tatbikatı süreli yapar ve en iyi puanını not eder.
+Evrak sekmesinde konşimento ve NOR belgelerindeki hataları bulurlar.
+Makine dairesinde bir arıza teşhis edilir.
+Tek başına oyunda bir sefer başlatın, gelen telsiz çağrısını birlikte cevaplayın.
+CO₂ basmadan önce neden sayım yapılır?
+Temiz konşimento imzalamak kaptanı ne zaman zor durumda bırakır?
+Kriz masası: 2008
+Yöneticiler ve son sınıf öğrencileri
+Katılımcı nakit, borç ve sözleşme süresi arasındaki dengeyi kurar, kararlarını rakamla savunur.
+Dönemi anlatmadan yalnız ilk haberi okutun. Her takım yazılı bir strateji belirlesin.
+İlk dört çeyrek oynanır. Her çeyrek kapanınca bir takım kararını savunur.
+Ara verin. Takımlar borç oranını ve nakit tamponunu hesaplar.
+Son dört çeyrek oynanır.
+Senaryonun dersini okuyun, batan ve ayakta kalan takımları karşılaştırın.
+Zirvede gemi almak o gün mantıklı görünüyor muydu?
+Tefeciye gitmek yerine hangi seçenekler vardı?
+Rotalar ve jeopolitik risk
+Operasyon ve sigorta çalışanları
+Katılımcı Süveyş ile Ümit Burnu yolunu maliyet, süre ve riskle karşılaştırır, sigortanın neyi ödediğini bilir.
+Kanal ücreti, savaş riski primi ve ton-mil kavramlarını anlatın.
+İlk dört çeyrek oynanır. Takımlar her seferde iki rotayı da hesaplar.
+Eğitmen ekranından “Korsanlık alarmı” krizini çıkarın.
+Sefer tekrarından bir korsan ya da füze olayını açıp kritik anda durdurun.
+Kanal kapanınca yük artmadığı hâlde kiralar neden yükseldi?
+Güvenlik paketi ve K&R sigortası hangi seferde kendini ödedi?
+Tartışma soruları
+{0}–{1} dk
+Hazır ders planları
+Ana ekran
+Her planda süre, akış ve tartışma soruları hazırdır. Planla kurduğunuz odada akış eğitmen ekranında da görünür.
+{3} dakika. {4}.
+Kazanım:
+Bu planla oda kur
+Eğitim merkezini aç
+Ders planı
+{1}, {2} dakika
+en-US
+Sıra
+Takım
+Puan
+Toplam kâr ($)
+TCE / piyasa (%)
+Gemi
+İflas
+hayır
+Ayarlar hazır. “Odayı kur” düğmesine basın
+navlun-{0}.csv
+Dosya kaydedilemedi. Karneleri kopyalayabilirsiniz

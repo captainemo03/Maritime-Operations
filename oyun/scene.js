@@ -303,13 +303,16 @@ const Scene3D = (() => {
     if(!manual)requestAnimationFrame(loop); return true;
   }
   function size(){ const p=R.domElement.parentElement; W=Math.max(1,p.clientWidth);H=Math.max(1,p.clientHeight);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix(); }
-  function loop(ts){ const dt=Math.min(.05,(ts-last)/1000||.016); last=ts; if(!document.hidden) step(dt); if(!manual)requestAnimationFrame(loop); }
+  function loop(ts){ const dt=Math.min(.05,(ts-last)/1000||.016); last=ts; if(!document.hidden){ step(dt); if(!manual) tune(ts); } if(!manual)requestAnimationFrame(loop); }
+  // Yavaş bilgisayarda çözünürlük kendiliğinden iner, hızlanınca bir basamak geri çıkar
+  let tn=0, t0=0, pr=0, good=0; const PRS=[.5,.7,.85,1,1.25,1.5,1.75];
+  function tune(ts){ if(!t0||ts-t0>4000){ t0=ts; tn=0; return; } tn++; const d=ts-t0; if(d<1500) return; const f=tn*1000/d; t0=ts; tn=0; const max=Math.min(devicePixelRatio||1,1.75); pr=pr||max; const lo=PRS.filter(x=>x<pr-.01).pop(), hi=PRS.find(x=>x>pr+.01); if(f<26&&lo&&(lo>.5||f<13)){ pr=lo; good=-6; R.setPixelRatio(pr); size(); } else if(f>52&&pr<max&&++good>4){ pr=Math.min(max,hi||max); good=0; R.setPixelRatio(pr); size(); } }
   function step(dt){ time+=dt; onFrame?.(dt); view==='sea'?stepSea(dt):stepGlobe(dt); }
   function stepGlobe(dt){
     const k=1-Math.exp(-dt*3.2); gc.lon=lerp(gc.lon,gc.tlon,k);gc.lat=lerp(gc.lat,gc.tlat,k);gc.r=lerp(gc.r,gc.tr,k);
     const r=gc.r*(W/H<1?1.35:1), p=ll(gc.lat,gc.lon,r); cam.fov=42; cam.near=5; cam.far=2500; cam.updateProjectionMatrix(); cam.position.copy(p); cam.up.set(0,1,0); cam.lookAt(0,0,0); G.sun.position.copy(ll(gc.lat+25,gc.lon-40,300));
     G.wx.children.forEach(q=>q.rotateZ(dt*.35*q.userData.d*(calm?0:1))); R.render(globe,cam);
-    const v=new V3(), used=[]; for(const l of labels){ v.copy(l.p); const vis=v.dot(cam.position)>100*100*1.02; v.project(cam); let x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H; for(const u of used) if(Math.abs(u[0]-x)<110&&Math.abs(u[1]-y)<24) y=u[1]+24; if(vis)used.push([x,y]); l.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.style.opacity=vis?1:0; }
+    const v=new V3(), used=[]; for(const l of labels){ v.copy(l.p); const vis=v.dot(cam.position)>100*100*1.02; v.project(cam); let x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H; for(const u of used) if(Math.abs(u[0]-x)<110&&Math.abs(u[1]-y)<24) y=u[1]+24; if(vis)used.push([x,y]); { const w=l.w||=l.e.offsetWidth; if(x+w+14>W&&x>w+20) x-=w+20; } l.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.style.opacity=vis?1:0; }
   }
   const c1=new T.Color(), c2=new T.Color(); let nextBolt=0, flash=0;
   const DAY={top:col('#2f7fb8'),hor:col('#c9e4ec'),sun:col('#fff3da')}, DUSK={top:col('#3b5f92'),hor:col('#f2a477'),sun:col('#ff9a55')}, NIGHT={top:col('#040d18'),hor:col('#0e2836'),sun:col('#a9c4dc')}, STORM=col('#56646b'), SAND=col('#c79a5e'), ASH=col('#5a5350');
@@ -362,11 +365,11 @@ const Scene3D = (() => {
     cam.near=1.5; cam.far=9000; cam.updateProjectionMatrix(); R.render(sea,cam);
   }
   return {
-    X, _:{T,V3,mat,box,cyl,pts,pipe,stack,canvasTex,winTex,BOX,BOXC,rnd,lerp,col,height,U,orbit,cur,tgt,calm,get sea(){return sea;},get cam(){return cam;},get S(){return S;},get port(){return port;},get FX(){return FX;},get time(){return time;}},
+    X, _:{get R(){return R;},get pr(){return pr;},T,V3,mat,box,cyl,pts,pipe,stack,canvasTex,winTex,BOX,BOXC,rnd,lerp,col,height,U,orbit,cur,tgt,calm,get sea(){return sea;},get cam(){return cam;},get S(){return S;},get port(){return port;},get FX(){return FX;},get time(){return time;}},
     init, step, moveShip(lat,lon,follow){ const l=labels.find(x=>x.c==='ship'); if(l){l.p.copy(ll(lat,lon,101));l.d.position.copy(l.p);} if(follow){gc.tlat=clamp(lat,-50,55);gc.tlon=gc.lon+((lon-gc.lon)%360+540)%360-180;} },
     get ok(){return ok;}, set manual(v){manual=v;}, set onFrame(f){onFrame=f;}, cur, tgt, gc, orbit, showGlobe,
     view(v){ view=v; if(labelBox)labelBox.hidden=v!=='globe'; },
-    ship(cls,company,name,dz){ if(!ok)return; if(ship){sea.remove(ship);ship.traverse(o=>{o.geometry!==BOX&&o.geometry?.dispose();});} S={}; ship=makeShip(cls,company,name,dz); ship.position.y=-SHIPS[cls].draft; sea.add(ship); },
+    ship(cls,company,name,dz){ if(!ok)return; if(ship){sea.remove(ship);ship.traverse(o=>{o.geometry!==BOX&&o.geometry?.dispose(); for(const q of [].concat(o.material||[])){ q.map?.dispose(); q.emissiveMap?.dispose(); }});} S={}; ship=makeShip(cls,company,name,dz); ship.position.y=-SHIPS[cls].draft; sea.add(ship); },
     cargo(c){ if(S.piles){ const hex=({ore:'#7c2f1c',coal:'#1d1e20',baux:'#9a4a2a',nickel:'#6f4b2c',wheat:'#d6b056',corn:'#e4b83a',soy:'#d9c27c',urea:'#f2f3ef',salt:'#f4f5f2',sugar:'#c9a06a',phos:'#c9bfa3',clink:'#77766f',scrap:'#6e5648',steel:'#9aa7ad',petc:'#1d1e20',gyps:'#d9d5c6',chip:'#c39a66',timber:'#b98a55',cement:'#a9aca8',marble:'#eceae4',paper:'#e3dcc8',rebar:'#7a5a4a',flour:'#f0e9d6',fert:'#dfe6da',wind:'#eef1ee',plant:'#7f97a3',rail:'#a3261d',banana:'#e4c23a',meat:'#b5524a',citrus:'#ee8d22',fish:'#8fb3c0'}[c]||'#999'); S.cargoC=col(hex); S.piles.forEach(p=>p.material.color.set(hex)); } },
     cam(m){ orbit.mode=m; orbit.idle=0; if(m==='sualti'){orbit.ta=2.45;orbit.te=.05;orbit.tr=300;} if(m==='guverte'){orbit.ta=.75;orbit.te=.16;} if(m==='kopru'){orbit.ta=.75;orbit.te=.16;} if(m==='dis'){orbit.ta=.75;orbit.te=.16;orbit.tr=300;} if(m==='yan'){orbit.ta=1.57;orbit.te=.08;orbit.tr=290;} orbit.lx=0; if(m==='yuk'){ const k=S.load?.kind, f=Math.max(.62,(S.L||200)/200); if(k==='car'){orbit.ta=-2.45;orbit.te=.34;orbit.tr=120/f;orbit.lx=-S.L*.42;} else if(k==='pax'||k==='live'){orbit.ta=-1.0;orbit.te=.42;orbit.tr=135/f;} else {orbit.ta=1.05;orbit.te=.42;orbit.tr=215;} orbit.quay=k==='car'||k==='pax'||k==='live'; } if(m==='kus'){orbit.ta=1.2;orbit.te=1.15;orbit.tr=430;} },
     weather(w,snap){ const fx=w.fx||''; Object.assign(tgt,{wdir:0,wave:w.wave,wind:w.wind,fog:w.fog||0,rain:w.rain||0,snow:w.snow||0,cloud:w.cloud||0,bolt:w.bolt||0,ash:fx==='ash'?1:0,sand:fx==='sand'?1:0,aurora:fx==='aurora'?1:0}); if(snap)for(const k in tgt)cur[k]=tgt[k];
