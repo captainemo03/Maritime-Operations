@@ -55,6 +55,7 @@ const Guide = (() => {
     hijr: () => [{ t:'Çocuklar rehin düştü. Şimdi acele yok, soğukkanlılık var.', h:'[data-a=hj]' },{ t:'Kuşatma daha uzun sürer ama rehine varken gece baskınından güvenlidir.', q:[['Hiç ödemesek?','Donanma her zaman yetişemez. Birçok armatör sonunda pazarlık masasına oturdu.']] }],
     hijp: () => [{ t:'Bu bir navlun pazarlığı gibidir ama masada insanlar var. Düşük başlayın, artışları küçültün.', h:'#hjo' },{ t:'Artışınız küçüldükçe paranızın bittiğine inanırlar. Önce yaşam kanıtını isteyin.', h:'[data-v=kanit]' }],
     hij2: c => [{ t:'Herkes eve dönüyor. Gerisi muhasebe işi.', h:'#panel h2' },{ t:'Tabloya bakın. Korsan bölgesine girmeden önce alınan koruma ve K&R sigortasının değeri burada görülür.', h:'#panel table' }],
+    vhf: () => [{ t:'Telsiz çağırıyor. Denizde konuşma dili standart İngilizcedir, altında Türkçesini de yazdım.', h:'.vhf' },{ t:'Talimatı aynen geri okuyan cevabı arayın. Belirsiz söz kazaya götürür.', h:'[data-a=vhf]', q:[['Neden “OK” demiyoruz?','Karşı taraf neyi anladığınızı bilemez. Geri okuma, yanlış anlamayı hemen ortaya çıkarır.']] }],
     drone: () => [{ t:'Burası savaş bölgesi. Hiçbir navlun mürettebatın canından değerli değildir.', h:'[data-a=ev]' }],
     psc: () => [{ t:'Liman denetçileri gemide. Tartışmak yerine eksiği gidermek neredeyse her zaman ucuza gelir.', h:'[data-a=ev]' },{ t:'Bir dahaki sefere hazırlık için Şirket sekmesinde bakım düzeyine bakın.' }],
     'g-suez': () => [{ t:'Süveyş’teyiz. Önümüzdeki gemiyle aramızı koruyoruz, burada sollama olmaz.', q:[['Neden bu kadar yavaş?','Hızlı gidersek dalgamız setleri yer, gemi de kıyıya çekilir. Sekiz knot yeter.']] },{ t:'Drone kamerasını deneyin, konvoyu yukarıdan görün.', h:'.cams' }],
@@ -74,10 +75,10 @@ const Guide = (() => {
   function clear(){ clearInterval(timer); document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); }
   function mark(sel){ document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); const e = sel && document.querySelector(sel); if (e) { e.classList.add('hl'); return e; } }
   const last = () => answered == null && i >= cur.length - 1;
-  function mini(){ if (!ctx) return hide(); el.hidden = false; el.className = 'mini'; document.body.classList.remove('talk'); el.innerHTML = `<button data-g="ask" aria-label="Kaptan Defne’ye sor">${art}<span>Kaptana sor</span></button>`; cur = null; clear(); stop(); }
+  function mini(){ if (!ctx) return hide(); el.hidden = false; el.className = 'mini'; stage.append(el); document.body.classList.remove('talk'); el.innerHTML = `<button data-g="ask" aria-label="Kaptan Defne’ye sor">${art}<span>Kaptana sor</span></button>`; cur = null; clear(); stop(); }
   function say(scroll = true){
     const L = cur[i], text = answered ?? L.t, m = mark(L.h); if (m && scroll && m.closest('#panel')) m.scrollIntoView({ block:'nearest' });
-    el.hidden = false; el.className = 'open talk'; document.body.classList.add('talk');
+    el.hidden = false; el.className = 'open talk'; document.querySelector('#app').append(el); document.body.classList.add('talk');
     el.innerHTML = `<div class="fig">${art}</div><div class="bub"><header><b>Kaptan Defne</b>${voice ? `<button data-g="voice" aria-pressed="${on}">${on ? 'Sesi kapat' : 'Sesli anlat'}</button>` : ''}<button data-g="close">Kapat</button></header><p class="sr" role="status">${text}</p><p class="tx" aria-hidden="true"><span></span><span class="gh"></span></p><div class="row">${(answered == null && L.q || []).map((q,k) => `<button data-g="q" data-k="${k}">${q[0]}</button>`).join('')}<button class="pri" data-g="next">${last() ? 'Tamam' : 'Devam'}</button></div></div>`;
     const [a,b] = el.querySelectorAll('.tx span'); let n = matchMedia('(prefers-reduced-motion:reduce)').matches ? text.length : 0; clearInterval(timer);
     const put = () => { a.textContent = text.slice(0,n); b.textContent = text.slice(n); if (n >= text.length) { clearInterval(timer); if (!speaking) el.classList.remove('talk'); } n += 2; }; put(); timer = setInterval(put, 36); if (on) speak(text);

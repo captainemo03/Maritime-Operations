@@ -199,8 +199,8 @@ const Scene3D = (() => {
     set('car',g=>{ const l=[]; for(let i=0;i<46;i++) for(let r=0;r<12;r++) l.push([-230+i*8,5.1,-64-r*5]); stack(g,l,[4.4,1.5,1.9]); });
     set('pax',g=>{ const w=mat('#fff',{map:winTex(512,128,'#e9ece8','#2a6478',24,4)}); box(g,w,0,14,-84,170,20,26); box(g,mat('#d23a26'),0,25,-84,176,2,30); for(let i=0;i<14;i++){ cyl(g,mat('#7a5a3a'),-150+i*23,8,-58,.5,.35,8,6); const p=new T.Mesh(new T.ConeGeometry(4,3,7),mat('#3f7a4a')); p.position.set(-150+i*23,13,-58); g.add(p); } });
     for (let i=0;i<5;i++) box(g,mat(['#a7b3b0','#8a5a44','#a7b3b0','#c4b99a','#6f8790'][i]),330+(i%2)*46,14,-90-i*28,42,20,24);
-    const land=mat('#5f6d4d',{roughness:1,flatShading:true}); box(g,land,0,-4,-560,2600,14,900);
-    for (let i=0;i<16;i++){ const h=new T.Mesh(new T.IcosahedronGeometry(1,1),land); const r=120+((i*73)%90); h.scale.set(r*1.7,r*.55,r); h.position.set(-1100+i*145,0,-520-((i*137)%260)); g.add(h); }
+    const land=X.land=mat('#5f6d4d',{roughness:1,flatShading:true}); X.hills=[]; box(g,land,0,-4,-560,2600,14,900);
+    for (let i=0;i<16;i++){ const h=new T.Mesh(new T.IcosahedronGeometry(1,1),land); const r=120+((i*73)%90); h.scale.set(r*1.7,r*.55,r); h.position.set(-1100+i*145,0,-520-((i*137)%260)); g.add(h); X.hills.push([h,r*.55]); }
     // canlı elleçleme: tahıl akışı, askıda yük, yükleme kolları, araçlar, yolcular
     FX.grain=pts(260,'#c9a24d',2.6,.95); FX.grain.userData.v=Array.from({length:260},()=>Math.random()); g.add(FX.grain);
     FX.lift=loaders.map(()=>{ const q=new T.Group(); const c=box(q,mat('#b5412f'),0,0,0,12.2,2.5,2.4); const gr=box(q,mat('#2b3032'),0,2.2,0,4,1.6,4); for(const x of[-1.2,1.2]) box(q,mat('#222'),x,22,0,.14,40,.14); q.userData={c,gr}; g.add(q); return q; });
@@ -314,7 +314,7 @@ const Scene3D = (() => {
   const c1=new T.Color(), c2=new T.Color(); let nextBolt=0, flash=0;
   const DAY={top:col('#2f7fb8'),hor:col('#c9e4ec'),sun:col('#fff3da')}, DUSK={top:col('#3b5f92'),hor:col('#f2a477'),sun:col('#ff9a55')}, NIGHT={top:col('#040d18'),hor:col('#0e2836'),sun:col('#a9c4dc')}, STORM=col('#56646b'), SAND=col('#c79a5e'), ASH=col('#5a5350');
   function stepSea(dt){
-    const k=1-Math.exp(-dt*.9); for(const q in tgt) if(q!=='tod'&&q!=='dep'&&q!=='unload'&&q!=='fill'&&q!=='dir') cur[q]=lerp(cur[q],tgt[q],q==='wdir'?1-Math.exp(-dt*.7):k); cur.tod=tgt.tod; cur.dep=tgt.dep; cur.dir=tgt.dir; cur.unload=tgt.unload; cur.fill=lerp(cur.fill,tgt.fill,1-Math.exp(-dt*5));
+    const k=1-Math.exp(-dt*.9); for(const q in tgt) if(q!=='tod'&&q!=='dep'&&q!=='unload'&&q!=='fill'&&q!=='dir') cur[q]=lerp(cur[q],tgt[q],q==='wdir'?1-Math.exp(-dt*.7):k); { let d=tgt.tod-cur.tod; d-=Math.round(d); cur.tod=(cur.tod+d*(1-Math.exp(-dt*1.5))+1)%1; } cur.dep=tgt.dep; cur.dir=tgt.dir; cur.unload=tgt.unload; cur.fill=lerp(cur.fill,tgt.fill,1-Math.exp(-dt*5));
     const sh=ship&&S; { const d=dt*cur.spd*11*(calm?.4:1); off+=d; ROT[0]=Math.cos(cur.wdir); ROT[1]=Math.sin(cur.wdir); U.rot.value.set(ROT[0],ROT[1]); WAVES.forEach(([dx,dz,L],i)=>{ PH[i]=(PH[i]+6.2832/L*(ROT[0]*dx-ROT[1]*dz)/Math.hypot(dx,dz)*d)%6.2832; }); }
     // gün döngüsü
     const a=cur.tod*Math.PI*2-Math.PI/2, sy=Math.sin(a), day=clamp(sy*3+.25,0,1), dusk=clamp(1-Math.abs(sy)*3.4,0,1), night=1-clamp(sy*4+.8,0,1);

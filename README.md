@@ -22,6 +22,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Oyuncunun yaptığı yanaşma manevrası, fırtınada dalgaya göre rota ve hız
 - Yükleme sırası, trim, yatma ve eğilme momenti kesiti
 - Sefer tekrarı
+- Sesler, VHF telsiz çağrıları (SMCP), gece ve gündüz, 20 farklı liman görünümü, konuşan karakterler
 - Çevrede trafik, fenerler, şamandıralar, martılar ve canlı limanlar
 - Gemi kaçırma: kale, donanma operasyonu, fidye pazarlığı ve K&R sigortası
 - Kaptanlar, yorgunluk ve moral
@@ -41,8 +42,9 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `events.js`, `scen.js`, `law.js` | Olaylar, senaryolar ve krizler, hukuk dosyaları |
 | `sirket.js`, `korsan.js` | Mürettebat, yakıtlar, tahmin, ortaklık, kaçırma ve kurtarma |
 | `engine.js` | Piyasa, sefer hesabı, pazarlık, puanlama |
-| `scene.js`, `scene2.js`, `scene3.js` | 3D sahne, geçişler, kameralar ve çevre |
+| `scene.js`, `scene2.js`, `scene3.js`, `scene4.js` | 3D sahne, geçişler, kameralar ve çevre |
 | `man.js` | Yanaşma, denizde salınım ve yükleme dengesi hesapları |
+| `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
 | `net.js` | Oda ve takım bağlantısı |
 | `ek.js`, `egitim.js` | Piyasa, rakipler, eğitim merkezi ekranları |
 | `guide.js`, `izle.js`, `ui.js` | Kaptan Defne, izleme ekranları, oyun ekranları |

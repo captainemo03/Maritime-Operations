@@ -96,7 +96,7 @@ const EVENTS = [
    bad:{d:0,c:150e3,k:0,rep:-9,inc:1,t:'Tehlikedekilere yeterli yardım yapılmadığı anlaşıldı, bayrak devleti soruşturma açtı.'},
    edu:'SOLAS Bölüm V Kural 33: Denizde tehlikedeki kişilerden haber alan kaptan, gemisini ciddi tehlikeye atmadan tam yolla yardıma gitmek zorundadır. Gidemiyorsa nedenini jurnale yazar.' },
  { id:'whale', n:'Balina göçü', leg:'sea', p:.9, bf:3,
-   at:(la,lo,m)=> box(la,lo,28,46,-80,-64)&&inM(m,10,11,0,1,2,3) || box(la,lo,32,50,-130,-117) || box(la,lo,35,39,-6,2),
+   at:(la,lo,m)=> box(la,lo,28,46,-80,-64)&&inM(m,10,11,0,1,2,3) || box(la,lo,32,50,-130,-117) || box(la,lo,35,39,-6,2) || box(la,lo,3,7,78,83) || box(la,lo,34,38,19,24),
    w:{wave:1,wind:3,fog:0,rain:0,cloud:.25,fx:'whale'},
    d:'Göç yolunda balina sürüsü görüldü. Mevsimsel hız sınırı 10 knot.',
    o:[ {t:'10 knota düş', d:.4,c:0,f:-.2,r:.01,rep:1}, {t:'Hızı koru', d:0,c:0,f:0,r:.35} ],
