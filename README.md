@@ -53,6 +53,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - İndirilip yazdırılabilen faaliyet raporu: öğrenci ödev olarak teslim eder, eğitmen notu için yer vardır
 - Rıhtım kuyrukları: her çeyrek değişen bekleme süreleri sefer hesabına girer
 - Yakıt ikmal limanı seçimi: ucuz yakıtın kazancı ile sapma ve bekleme bedeli aynı ekranda karşılaştırılır
+- Navlun Postası: her çeyrek oyundaki gerçek rakamlardan yazılan bir sayfalık gazete
 - Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
 

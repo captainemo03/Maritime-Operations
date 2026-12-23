@@ -12,6 +12,8 @@ SÖZ MV İmbat
 data.js: MV İmbat
 SÖZ çekildi
 engine.js: çekildi
+SÖZ Ç
+gazete.js: Ç
 izle.js REGEX /ı/g
 rapor.js REGEX /ı/g
 SÖZ cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
@@ -25,7 +27,6 @@ telsiz.js REGEX /İ/g
 telsiz.js REGEX /ı/g
 SÖZ Türkçe
 ui.js: Türkçe
-SÖZ Ç
 ui.js: Ç
 SÖZ Rıza Keşiş
 yuz.js: Rıza Keşiş
