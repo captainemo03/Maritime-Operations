@@ -1,4 +1,7 @@
 {
+"Klavye": "Keyboard",
+"Alt tuşuyla birlikte 1 ile 8 arasındaki rakamlar üstteki sekmeleri soldan sağa açar. Gemiyi elle yanaştırırken ok tuşları makineyi ve dümeni kullanır.": "Alt plus a number from 1 to 8 opens the tabs at the top, left to right. When you berth the ship by hand, the arrow keys work the engine and rudder.",
+
 "Navlun %10 düşük bağlanırsa": "Freight fixed 10% lower",
 "Yakıt %20 pahalanırsa": "Fuel 20% dearer",
 "Limanda 3 gün gecikme olursa, sürastarya alınmadan": "3 days' port delay without demurrage",
