@@ -6,6 +6,7 @@ data.js: MV Martı
 data.js: MV İmbat
 engine.js: çekildi
 izle.js REGEX /ı/g
+scene.js: precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,t
 sirket.js: İmbat
 sirket.js: Akıntı
 telsiz.js REGEX /İ/g
