@@ -32,6 +32,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Canlı piyasa ekranı ve piyasa tahmini
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
+- Kuzey ışıkları: yüksek enlemde, açık gecede
 - Klavye: Alt ile 1-8 sekmeleri açar
 - "Ya işler planladığınız gibi gitmezse?" kutusu: navlun, yakıt, gecikme, hava ve komisyon değişince günlük kazanç
 - Eğitmen ekranında takımların tur tur puanı ve son turda en çok yükselen takım
