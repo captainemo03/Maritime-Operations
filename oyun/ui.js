@@ -22,7 +22,7 @@ let tt; function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Kopyalandı'); }catch(e){ toast('Kopyalanamadı, metni elle seçin'); } }
 
 /* ---------- Başlangıç ---------- */
-function showStart(keep){
+function showStart(keep){ Guide.hide();
   app.dataset.screen='start'; const old=load(), code=Math.random().toString(36).slice(2,7).toUpperCase();
   const seg=(k,cur,l)=>`<div class="seg">${l.map(([v,t])=>`<button type="button" data-a="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('')}</div>`;
   const SC=scenOf(setup.sc), opts=`<label>Senaryo<select id="s-sc"><option value="">Serbest piyasa, 2027</option>${SCEN.map(x=>`<option value="${x.id}" ${x.id===setup.sc?'selected':''}>${x.n}, ${x.rounds} çeyrek</option>`).join('')}${(l=>l.length?`<optgroup label="Sizin senaryolarınız">${l.map(c=>`<option value="${c}" ${c===setup.sc?'selected':''}>${esc(scenDec(c).n)}, ${scenDec(c).rounds} çeyrek</option>`).join('')}</optgroup>`:'')(myScen())}</select></label><button type="button" class="lnk" data-a="sen">Kendi senaryonu yaz</button>${SC?`<small>${SC.s}</small>`:''}<div ${SC?'hidden':''}><label>Süre</label>${seg('s-r',setup.rounds,[[4,'4 çeyrek'],[8,'8 çeyrek'],[12,'12 çeyrek']])}</div><div><label>Seviye</label>${seg('s-x',setup.expert?1:0,[[0,'Rehberli: hesap hazır'],[1,'Uzman: hesabı ben yaparım']])}</div><label ${SC?.fleet?'hidden':''}>Başlangıç filosu<select id="s-fl">${STARTS.map((f,i)=>`<option value="${i}" ${i===setup.fl?'selected':''}>${f[0]}: ${SHIPS[f[1]].name}, ${SHIPS[f[2]].name}</option>`).join('')}</select></label>`, tutS=`<div><label>Kaptan Defne oyunu anlatsın</label>${seg('s-t',setup.tut,[[1,'Evet, ilk turlarda'],[0,'Hayır']])}</div>`;
@@ -464,7 +464,7 @@ async function hotNext(){ const r=R, p=`rooms/${r.code}`, N=r.hot.names.length; 
 function passView(){ const o=teamTable(R.teams,Math.min(R.room.q,G.rounds)); return `<h2>Sıra: ${esc(G.company)}</h2><p>${R.room.q+1}. tur. Bilgisayarı ${esc(G.company)} oyuncusuna verin. Diğerleri ekrana bakmasın.</p><p><button class="pri" data-a="ready" style="width:100%">Hazırım, turumu aç</button></p>${R.room.q?`<h3>Sıralama</h3><table><tr><th>Şirket</th><th>Puan</th><th>Toplam kâr</th></tr>${o.map(x=>`<tr><td>${esc(x.n)}${x.bust?' <b class="bad">(iflas)</b>':''}</td><td>${n0(x.avg)}</td><td>${mln(x.cum)}</td></tr>`).join('')}</table>`:''}`; }
 
 const mark=(a,v)=>document.querySelectorAll(`[data-a="${a}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-function done(){ const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
+function done(){ if(!U?.cg||!G.nego[U.cg.id]) return; const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
 function live(){ const e=$('#live'); if(e) e.innerHTML=liveT(calc(curShip(),U.cg,U.offer,U.opt,mk(G))); }
 app.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b?.dataset.a!=='soz') sozClose(); if(b&&!b.disabled) ACT[b.dataset.a](b.dataset.v); });
 Object.assign(ACT,IZ,EK,EG,KR,VH,EVA,ACI,SEN,TER,LIG,DRS,SOZA); sozInit();

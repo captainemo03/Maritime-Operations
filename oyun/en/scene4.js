@@ -65,6 +65,9 @@
     X.land.color.set(t.land); X.hills.forEach(([h,y],i)=>{ h.scale.y=Math.max(1,y*t.hill); h.visible=t.hill>.02; if (t.hill>2&&i%2) h.scale.y*=1.35; });
     const [n,a,b,sky]=t.city, l=[]; for (let i=0;i<n;i++){ const h=(a+r()*(b-a))*(r()<sky?1.9+r():1); l.push([-1100+r()*2300,3+h/2,-218-r()*200,14+r()*15,h,13+r()*12]); } G.userData.city=l; 
     const hs=[], rf=[]; for (let i=0;i<t.ev;i++){ const x=-1000+r()*2000, d=r(), z=-205-d*170, y=4+d*20*Math.min(1,t.hill), h=8+r()*6, w=9+r()*6, q=r()*.6; hs.push([x,y+h/2,z,w,h,w,q]); rf.push([x,y+h+1.6,z,w*.78,3.4,w*.78,q+.785]); } inst(G,C.BOX,mat('#fff'),hs,['#f3efe4','#efe2cc','#e6cdb4','#dfe3df']); inst(G,new T.ConeGeometry(1,1,4),mat('#a5472c',{flatShading:true}),rf);
+    // yamaçlarda ve şehir kenarında ağaçlar (çöl ve kar limanları dışında)
+    if (!['col','dub','nar','aus'].includes(k)){ const q=rng('agac',k), a=[], c=[], th=t.hill<=.02?0:420; for (let i=0;i<th;i++){ const [h]=X.hills[(q()*16)|0], u=q()*6.283, v=.12+q()*1.05, f=.97, w=5+q()*4, y=h.position.y+Math.cos(v)*h.scale.y*f; if (y<8) continue; (i%3?a:c).push([h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*f,y+w*.5,h.position.z+Math.sin(v)*Math.abs(Math.sin(u))*h.scale.z*f,w,w*(i%3?.9:2),w,u]); }
+      for (let i=0;i<260;i++){ const w=3.4+q()*3; (i%4?a:c).push([-1050+q()*2100,4+w*.7,-150-q()*290,w,w*(i%4?1:2.1),w,q()*6]); } const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35']:['#48703c','#56803f','#3b6236']; inst(G,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),a,pal); inst(G,new T.ConeGeometry(.6,1,7),mat('#fff',{roughness:1}),c,['#2f5a34','#3a6a3c','#274d2f']); }
     for (const e of t.ex) EX[e]?.(G,r); G.userData.need=1; };
   function stepPlace(dt){ if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); }
 

@@ -97,7 +97,7 @@ const Guide = (() => {
     if (g === 'q') { answered = cur[i].q[b.dataset.k][1]; cur[i].q.splice(b.dataset.k,1); const keep = i; say(false); i = keep; }
     if (g === 'close') { const s = state(); if (s?.G.tut) s.G.tut.off = 1; mini(); }
     if (g === 'voice') { on = !on; if (!on) stop(); say(false); }
-    if (g === 'ask') { const s = state(); if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
+    if (g === 'ask') { const s = state(); if (!s?.G) return; if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
   let state = () => null;
   function open(s,key){ cur = TALK[key](s); i = 0; answered = null; say(); }
   return { hide, set state(f){ state = f; },

@@ -4037,6 +4037,9 @@ const Scene3D = (() => {
     X.land.color.set(t.land); X.hills.forEach(([h,y],i)=>{ h.scale.y=Math.max(1,y*t.hill); h.visible=t.hill>.02; if (t.hill>2&&i%2) h.scale.y*=1.35; });
     const [n,a,b,sky]=t.city, l=[]; for (let i=0;i<n;i++){ const h=(a+r()*(b-a))*(r()<sky?1.9+r():1); l.push([-1100+r()*2300,3+h/2,-218-r()*200,14+r()*15,h,13+r()*12]); } G.userData.city=l; 
     const hs=[], rf=[]; for (let i=0;i<t.ev;i++){ const x=-1000+r()*2000, d=r(), z=-205-d*170, y=4+d*20*Math.min(1,t.hill), h=8+r()*6, w=9+r()*6, q=r()*.6; hs.push([x,y+h/2,z,w,h,w,q]); rf.push([x,y+h+1.6,z,w*.78,3.4,w*.78,q+.785]); } inst(G,C.BOX,mat('#fff'),hs,['#f3efe4','#efe2cc','#e6cdb4','#dfe3df']); inst(G,new T.ConeGeometry(1,1,4),mat('#a5472c',{flatShading:true}),rf);
+    // yamaçlarda ve şehir kenarında ağaçlar (çöl ve kar limanları dışında)
+    if (!['col','dub','nar','aus'].includes(k)){ const q=rng('agac',k), a=[], c=[], th=t.hill<=.02?0:420; for (let i=0;i<th;i++){ const [h]=X.hills[(q()*16)|0], u=q()*6.283, v=.12+q()*1.05, f=.97, w=5+q()*4, y=h.position.y+Math.cos(v)*h.scale.y*f; if (y<8) continue; (i%3?a:c).push([h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*f,y+w*.5,h.position.z+Math.sin(v)*Math.abs(Math.sin(u))*h.scale.z*f,w,w*(i%3?.9:2),w,u]); }
+      for (let i=0;i<260;i++){ const w=3.4+q()*3; (i%4?a:c).push([-1050+q()*2100,4+w*.7,-150-q()*290,w,w*(i%4?1:2.1),w,q()*6]); } const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35']:['#48703c','#56803f','#3b6236']; inst(G,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),a,pal); inst(G,new T.ConeGeometry(.6,1,7),mat('#fff',{roughness:1}),c,['#2f5a34','#3a6a3c','#274d2f']); }
     for (const e of t.ex) EX[e]?.(G,r); G.userData.need=1; };
   function stepPlace(dt){ if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); }
 
@@ -4125,6 +4128,9 @@ const Scene3D = (() => {
     X.land.color.set(t.land); X.hills.forEach(([h,y],i)=>{ h.scale.y=Math.max(1,y*t.hill); h.visible=t.hill>.02; if (t.hill>2&&i%2) h.scale.y*=1.35; });
     const [n,a,b,sky]=t.city, l=[]; for (let i=0;i<n;i++){ const h=(a+r()*(b-a))*(r()<sky?1.9+r():1); l.push([-1100+r()*2300,3+h/2,-218-r()*200,14+r()*15,h,13+r()*12]); } G.userData.city=l; 
     const hs=[], rf=[]; for (let i=0;i<t.ev;i++){ const x=-1000+r()*2000, d=r(), z=-205-d*170, y=4+d*20*Math.min(1,t.hill), h=8+r()*6, w=9+r()*6, q=r()*.6; hs.push([x,y+h/2,z,w,h,w,q]); rf.push([x,y+h+1.6,z,w*.78,3.4,w*.78,q+.785]); } inst(G,C.BOX,mat('#fff'),hs,['#f3efe4','#efe2cc','#e6cdb4','#dfe3df']); inst(G,new T.ConeGeometry(1,1,4),mat('#a5472c',{flatShading:true}),rf);
+    // yamaçlarda ve şehir kenarında ağaçlar (çöl ve kar limanları dışında)
+    if (!['col','dub','nar','aus'].includes(k)){ const q=rng('agac',k), a=[], c=[], th=t.hill<=.02?0:420; for (let i=0;i<th;i++){ const [h]=X.hills[(q()*16)|0], u=q()*6.283, v=.12+q()*1.05, f=.97, w=5+q()*4, y=h.position.y+Math.cos(v)*h.scale.y*f; if (y<8) continue; (i%3?a:c).push([h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*f,y+w*.5,h.position.z+Math.sin(v)*Math.abs(Math.sin(u))*h.scale.z*f,w,w*(i%3?.9:2),w,u]); }
+      for (let i=0;i<260;i++){ const w=3.4+q()*3; (i%4?a:c).push([-1050+q()*2100,4+w*.7,-150-q()*290,w,w*(i%4?1:2.1),w,q()*6]); } const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35']:['#48703c','#56803f','#3b6236']; inst(G,new T.IcosahedronGeometry(1,1),mat('#fff',{roughness:1}),a,pal); inst(G,new T.ConeGeometry(.6,1,7),mat('#fff',{roughness:1}),c,['#2f5a34','#3a6a3c','#274d2f']); }
     for (const e of t.ex) EX[e]?.(G,r); G.userData.need=1; };
   function stepPlace(dt){ if (!C.port.visible){ ships.forEach(q=>q.visible=false); return; } if (!G) return; const pl=X.pl?.(); if (G.userData.need&&pl?.im){ G.userData.need=0; pl.im.visible=false; inst(G,C.BOX,pl.city,G.userData.city,G.userData.t.pal); } ani.forEach(f=>f(dt,C.time)); }
 
@@ -4537,7 +4543,7 @@ const Guide = (() => {
     if (g === 'q') { answered = cur[i].q[b.dataset.k][1]; cur[i].q.splice(b.dataset.k,1); const keep = i; say(false); i = keep; }
     if (g === 'close') { const s = state(); if (s?.G.tut) s.G.tut.off = 1; mini(); }
     if (g === 'voice') { on = !on; if (!on) stop(); say(false); }
-    if (g === 'ask') { const s = state(); if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
+    if (g === 'ask') { const s = state(); if (!s?.G) return; if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
   let state = () => null;
   function open(s,key){ cur = TALK[key](s); i = 0; answered = null; say(); }
   return { hide, set state(f){ state = f; },
@@ -4642,7 +4648,7 @@ const Guide = (() => {
     if (g === 'q') { answered = cur[i].q[b.dataset.k][1]; cur[i].q.splice(b.dataset.k,1); const keep = i; say(false); i = keep; }
     if (g === 'close') { const s = state(); if (s?.G.tut) s.G.tut.off = 1; mini(); }
     if (g === 'voice') { on = !on; if (!on) stop(); say(false); }
-    if (g === 'ask') { const s = state(); if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
+    if (g === 'ask') { const s = state(); if (!s?.G) return; if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle'); } });
   let state = () => null;
   function open(s,key){ cur = TALK[key](s); i = 0; answered = null; say(); }
   return { hide, set state(f){ state = f; },
@@ -6060,7 +6066,7 @@ let tt; function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast('Kopyalandı'); }catch(e){ toast('Kopyalanamadı, metni elle seçin'); } }
 
 /* ---------- Başlangıç ---------- */
-function showStart(keep){
+function showStart(keep){ Guide.hide();
   app.dataset.screen='start'; const old=load(), code=Math.random().toString(36).slice(2,7).toUpperCase();
   const seg=(k,cur,l)=>`<div class="seg">${l.map(([v,t])=>`<button type="button" data-a="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('')}</div>`;
   const SC=scenOf(setup.sc), opts=`<label>Senaryo<select id="s-sc"><option value="">Serbest piyasa, 2027</option>${SCEN.map(x=>`<option value="${x.id}" ${x.id===setup.sc?'selected':''}>${x.n}, ${x.rounds} çeyrek</option>`).join('')}${(l=>l.length?`<optgroup label="Sizin senaryolarınız">${l.map(c=>`<option value="${c}" ${c===setup.sc?'selected':''}>${esc(scenDec(c).n)}, ${scenDec(c).rounds} çeyrek</option>`).join('')}</optgroup>`:'')(myScen())}</select></label><button type="button" class="lnk" data-a="sen">Kendi senaryonu yaz</button>${SC?`<small>${SC.s}</small>`:''}<div ${SC?'hidden':''}><label>Süre</label>${seg('s-r',setup.rounds,[[4,'4 çeyrek'],[8,'8 çeyrek'],[12,'12 çeyrek']])}</div><div><label>Seviye</label>${seg('s-x',setup.expert?1:0,[[0,'Rehberli: hesap hazır'],[1,'Uzman: hesabı ben yaparım']])}</div><label ${SC?.fleet?'hidden':''}>Başlangıç filosu<select id="s-fl">${STARTS.map((f,i)=>`<option value="${i}" ${i===setup.fl?'selected':''}>${f[0]}: ${SHIPS[f[1]].name}, ${SHIPS[f[2]].name}</option>`).join('')}</select></label>`, tutS=`<div><label>Kaptan Defne oyunu anlatsın</label>${seg('s-t',setup.tut,[[1,'Evet, ilk turlarda'],[0,'Hayır']])}</div>`;
@@ -6502,7 +6508,7 @@ async function hotNext(){ const r=R, p=`rooms/${r.code}`, N=r.hot.names.length; 
 function passView(){ const o=teamTable(R.teams,Math.min(R.room.q,G.rounds)); return `<h2>Sıra: ${esc(G.company)}</h2><p>${R.room.q+1}. tur. Bilgisayarı ${esc(G.company)} oyuncusuna verin. Diğerleri ekrana bakmasın.</p><p><button class="pri" data-a="ready" style="width:100%">Hazırım, turumu aç</button></p>${R.room.q?`<h3>Sıralama</h3><table><tr><th>Şirket</th><th>Puan</th><th>Toplam kâr</th></tr>${o.map(x=>`<tr><td>${esc(x.n)}${x.bust?' <b class="bad">(iflas)</b>':''}</td><td>${n0(x.avg)}</td><td>${mln(x.cum)}</td></tr>`).join('')}</table>`:''}`; }
 
 const mark=(a,v)=>document.querySelectorAll(`[data-a="${a}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-function done(){ const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
+function done(){ if(!U?.cg||!G.nego[U.cg.id]) return; const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
 function live(){ const e=$('#live'); if(e) e.innerHTML=liveT(calc(curShip(),U.cg,U.offer,U.opt,mk(G))); }
 app.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b?.dataset.a!=='soz') sozClose(); if(b&&!b.disabled) ACT[b.dataset.a](b.dataset.v); });
 Object.assign(ACT,IZ,EK,EG,KR,VH,EVA,ACI,SEN,TER,LIG,DRS,SOZA); sozInit();
@@ -6542,7 +6548,7 @@ let tt; function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add
 async function copy(t){ try{ await navigator.clipboard.writeText(t); toast("Copied"); }catch(e){ toast("Could not copy, select the text by hand"); } }
 
 /* ---------- Başlangıç ---------- */
-function showStart(keep){
+function showStart(keep){ Guide.hide();
   app.dataset.screen='start'; const old=load(), code=Math.random().toString(36).slice(2,7).toUpperCase();
   const seg=(k,cur,l)=>`<div class="seg">${l.map(([v,t])=>`<button type="button" data-a="${k}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${t}</button>`).join('')}</div>`;
   const SC=scenOf(setup.sc), opts=`<label>Scenario<select id="s-sc"><option value="">Open market, 2027</option>${SCEN.map(x=>`<option value="${x.id}" ${x.id===setup.sc?'selected':''}>${x.n}, ${x.rounds} quarters</option>`).join('')}${(l=>l.length?`<optgroup label="Your scenarios">${l.map(c=>`<option value="${c}" ${c===setup.sc?'selected':''}>${esc(scenDec(c).n)}, ${scenDec(c).rounds} quarters</option>`).join('')}</optgroup>`:'')(myScen())}</select></label><button type="button" class="lnk" data-a="sen">Write your own scenario</button>${SC?`<small>${SC.s}</small>`:''}<div ${SC?'hidden':''}><label>Game length</label>${seg('s-r',setup.rounds,[[4,"4 quarters"],[8,"8 quarters"],[12,"12 quarters"]])}</div><div><label>Level</label>${seg('s-x',setup.expert?1:0,[[0,"Guided: calculation done for you"],[1,"Expert: I do the calculation"]])}</div><label ${SC?.fleet?'hidden':''}>Starting fleet<select id="s-fl">${STARTS.map((f,i)=>`<option value="${i}" ${i===setup.fl?'selected':''}>${f[0]}: ${SHIPS[f[1]].name}, ${SHIPS[f[2]].name}</option>`).join('')}</select></label>`, tutS=`<div><label>Let Captain Defne explain the game</label>${seg('s-t',setup.tut,[[1,"Yes, in the first rounds"],[0,"No"]])}</div>`;
@@ -6988,7 +6994,7 @@ async function hotNext(){ const r=R, p=`rooms/${r.code}`, N=r.hot.names.length; 
 function passView(){ const o=teamTable(R.teams,Math.min(R.room.q,G.rounds)); return `<h2>Turn: ${esc(G.company)}</h2><p>Round ${R.room.q+1}. Hand the computer to ${esc(G.company)}. The others should not look at the screen.</p><p><button class="pri" data-a="ready" style="width:100%">I am ready, open my turn</button></p>${R.room.q?`<h3>Ranking</h3><table><tr><th>Company</th><th>Score</th><th>Total profit</th></tr>${o.map(x=>`<tr><td>${esc(x.n)}${x.bust?" <b class=\"bad\">(bankrupt)</b>":''}</td><td>${n0(x.avg)}</td><td>${mln(x.cum)}</td></tr>`).join('')}</table>`:''}`; }
 
 const mark=(a,v)=>document.querySelectorAll(`[data-a="${a}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-function done(){ const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
+function done(){ if(!U?.cg||!G.nego[U.cg.id]) return; const n=G.nego[U.cg.id]; save(); if(n.st==='open'&&U.offer.rate<n.last.rate) U.offer.rate=n.last.rate; render(true); const c=panel.querySelector(n.st==='deal'?'.chat+h3':'.chat>:last-child'); c?.scrollIntoView({block:n.st==='deal'?'start':'center'}); }
 function live(){ const e=$('#live'); if(e) e.innerHTML=liveT(calc(curShip(),U.cg,U.offer,U.opt,mk(G))); }
 app.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if(b?.dataset.a!=='soz') sozClose(); if(b&&!b.disabled) ACT[b.dataset.a](b.dataset.v); });
 Object.assign(ACT,IZ,EK,EG,KR,VH,EVA,ACI,SEN,TER,LIG,DRS,SOZA); sozInit();
