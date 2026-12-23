@@ -1,4 +1,17 @@
 {
+"Vazgeç": "Cancel",
+"{0} {1} gün boş kalacak": "{0} will be idle for {1} days",
+"Boş günlerin işletme gideri {0}. Kısa süreli kira ya da yeni yük bakın.": "Operating cost of the idle days is {0}. Look for a short charter or a new cargo.",
+"Hukukta {0} dosya karar bekliyor": "Legal cases awaiting a decision: {0}",
+"Yanıtlamazsanız aleyhinize sonuçlanır.": "If you do not respond, they are decided against you.",
+"Bir rakibin hamlesi yanıt bekliyor": "A rival move awaits your response",
+"Yanıtlamazsanız rakip istediğini yapar.": "If you do not respond, the rival does as it likes.",
+"Kapatmadan önce": "Before closing",
+"Çeyreği kapatmadan önce": "Before you close the quarter",
+"Gemiyi aç": "Open ship",
+"Bak": "View",
+"Yine de kapat": "Close anyway",
+
 "Kiracının teklifi günde {0} TCE eder.": "The charterer's offer gives a TCE of {0} a day.",
 "Bu, {0} olan günlük işletme giderinin altında.": "That is below your daily operating cost of {0}.",
 "Piyasa {0}, işletme gideriniz {1}.": "The market is at {0}, your operating cost is {1}.",

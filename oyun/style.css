@@ -175,3 +175,4 @@ nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{flex:non
 .ttp th[scope=row]{border-bottom:1px solid var(--line)}
 .dyr,.ogl{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px}.dyr summary,.ogl summary{cursor:pointer;font-weight:600}.dyr .kpr>div{grid-template-columns:minmax(110px,44%) 1fr 70px}.dyr .kpr i{background:none}
 .krs2 small{display:block;margin-top:6px;opacity:.85}
+.kap{border:2px solid var(--red,#c2311d)}.kap:focus{outline:none}.kap h3{margin-top:0}.kap>div:not(.row){display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:10px}.kap>div p{margin:0}.kap>div>button{flex:none}
