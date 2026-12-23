@@ -11,9 +11,11 @@ function legPass(){ const v=sail.v, l=ORD[sail.li]; sail.ps=[]; if(!prefs.sc||is
 function startPass(o){ sail.ps.shift(); sail.ph='gec'; sail.gk=o; sail.pt=0; sail.t=o.t; (sail.v.gz??=[]).push([ORD[sail.li],o.k,o.s||1,o.n||'']); if(sail.map) toggleMap(); sail.wx=null; X3.set?.(o.k,{s:o.s}); Scene3D.tgt.tod=.36; moved(); panel.scrollTop=0; }
 function endPass(){ X3.set?.(null); sail.ph=null; sail.gk=null; Scene3D.weather(calmSea(ORD[sail.li]+'g')); Object.assign(Scene3D.tgt,{spd:1,dep:0,port:0}); moved(); }
 function passTick(dt){ sail.pt+=dt*sail.x/GPT[sail.gk.k in GPT?sail.gk.k:'gec']; X3.p?.(sail.pt); if(sail.pt>=1) return endPass(); }
+// ikmal sahnesinde alınan miktar ve fiyat: ikmalden sonra yakılacak kısım
+const bkNot = v => { const e=v.est, k=e.bk, q=k.leg==='bal'?e.fuelT-e.tB*k.t:e.fuelT-e.tB-e.tL*k.t-e.tP/2; return `<p><b>${n0(Math.max(0,q))} ton</b> alınıyor. Fiyat piyasanın %${n0(Math.abs(1-k.k)*100)} ${k.k<1?'altında':'üstünde'}, ikmal ${n1(k.stop)} gün sürüyor.</p>`; };
 const passN=o=>o.k==='bunk'?`Yakıt ikmali, ${o.n}`:(GEC[o.k]||SAH[o.k]).n;
 function passView1(){ const o=sail.gk, D=GEC[o.k]||SAH[o.k]; return passView2(o,D)+`<div class="row"><button class="g" data-a="fast">${sail.x>1?'Normal hız':'3 kat hızlı'}</button><button class="g" data-a="skip">Sonraki adıma geç</button></div>${prefRow()}`; }
-const passView2=(o,D)=>`<h2>${passN(o)}</h2><p>${D.d}</p>${D.f?`<ul class="fx">${D.f.map(t=>`<li>${t}</li>`).join('')}</ul><details><summary>${D.q}</summary><p>${D.a}</p></details>`:''}`;
+const passView2=(o,D)=>`<h2>${passN(o)}</h2><p>${D.d}</p>${o.k==='bunk'&&sail?.v.est.bk?bkNot(sail.v):''}${D.f?`<ul class="fx">${D.f.map(t=>`<li>${t}</li>`).join('')}</ul><details><summary>${D.q}</summary><p>${D.a}</p></details>`:''}`;
 const prefRow=()=>`<div class="pf"><label><input type="checkbox" id="pf-sc" ${prefs.sc?'checked':''}> Kanal, boğaz, demir ve ikmal sahnelerini göster</label><label><input type="checkbox" id="pf-man" ${prefs.man?'checked':''}> Yanaşma manevrasını ben yapacağım</label><label><input type="checkbox" id="pf-vhf" ${prefs.vhf?'checked':''}> Telsiz çağrılarını ben cevaplayacağım</label><label>Ses düzeyi<input type="range" id="pf-vol" min="0" max="100" step="5" value="${Ses.on?Math.round(Ses.vol*100):0}"></label></div>`;
 
 /* ---------- Yanaşma manevrası ---------- */

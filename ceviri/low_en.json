@@ -1,4 +1,9 @@
 {
+"{0} ton": "{0} tons",
+"alınıyor. Fiyat piyasanın %{0} {1}, ikmal {2} gün sürüyor.": "going on board. The price is {0}% {1} the market and bunkering takes {2} days.",
+"altında": "below",
+"üstünde": "above",
+
 "{0} piyasayı geçti": "{0} beats the market",
 "Seferler piyasanın gerisinde kaldı": "Voyages fall behind the market",
 "{0} şirketinin çeyrekteki en iyi işi {1} seferi oldu. Gemi günde {2} kazandı, aynı sınıfın piyasa kirası {3} düzeyindeydi.": "The best fixture of the quarter for {0} was the {1} voyage. The ship earned {2} a day while the market hire for the class stood at {3}.",
@@ -38,7 +43,7 @@
 ", yol üstünde": ", on the way",
 "{0}, ikmal masrafı {1}, sefer {2} gün uzuyor. Günlük kazanca etkisi": "{0}, the bunker call costs {1} and the voyage gets {2} days longer. Effect on daily earnings:",
 "{0} ikmali yakıtta {1} kazandırıyor": "Bunkering at {0} saves {1} on fuel",
-"{0} ikmali yakıtı {1} pahalılaştırıyor": "Bunkering at {0} makes fuel {1} dearer",
+"{0} ikmali, sapmada yakılan yakıtla birlikte yakıt giderini {1} artırıyor": "Bunkering at {0} raises the fuel bill by {1} once the deviation is counted",
 "Geminin yakıt alması. Fiyat limandan limana değişir. Ucuz limana sapmak yakıttan kazandırır, ama yol ve bekleme günü ekler.": "Taking on fuel. Prices differ from port to port. Deviating to a cheap port saves on fuel but adds steaming and waiting days.",
 "1,04 hava ve akıntı payıdır.{0}{1}{2}": "1.04 is the allowance for weather and current.{0}{1}{2}",
 "{0} ikmali {1} seyre {2} gün ekler.": "Bunkering at {0} adds {2} days to the {1} passage.",
