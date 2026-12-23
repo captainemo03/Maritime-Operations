@@ -40,7 +40,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 
 ## Kaynak kod
 
-`oyun/` klasöründe derleme adımı olmayan düz JavaScript vardır. `oyun/index.html` dosyasını açmak yeterlidir (Three.js internetten yüklenir).
+`oyun/` klasöründe derleme adımı olmayan düz JavaScript vardır. `oyun/index.html` dosyasını açmak yeterlidir.
 
 | Dosya | Görevi |
 |---|---|
