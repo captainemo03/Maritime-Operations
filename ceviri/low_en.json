@@ -513,5 +513,14 @@
 "{0} takımda “{1}” hatası var. Neden oldu, nasıl önlenirdi?": "The mistake “{1}” appears in {0} teams. Why did it happen and how could it be avoided?",
 "{0} puanını {1} artırdı. Önceki turdan farklı ne yaptı?": "{0} raised its score by {1}. What did they do differently from the round before?",
 "Sınıfa sorun": "Ask the class",
-"Kapanan turun sonuçlarından çıkan sorular. Yeni tur başlamadan iki üç dakika konuşun.": "Questions drawn from the results of the closed round. Discuss them for two or three minutes before the next round."
+"Kapanan turun sonuçlarından çıkan sorular. Yeni tur başlamadan iki üç dakika konuşun.": "Questions drawn from the results of the closed round. Discuss them for two or three minutes before the next round.",
+"Oyunu başka bilgisayarda sürdürün": "Continue on another computer",
+"Oyun bu tarayıcıda kendiliğinden kaydedilir. Başka bir bilgisayara geçecekseniz kaydı dosya olarak indirin, orada açılış ekranındaki “Kayıt dosyası aç” düğmesini kullanın.": "The game saves itself in this browser. To move to another computer, download the save as a file and use the “Open a save file” button on the start screen there.",
+"Kaydı dosyaya indir": "Download the save file",
+"Kayıt dosyası indirildi": "Save file downloaded",
+"Kayıt dosyası indirilemedi": "The save file could not be downloaded",
+"Bu dosya geçerli bir oyun kaydı değil": "This file is not a valid game save",
+"Bu tarayıcıdaki oyunun yerine geçecek. Onay için “Kayıt dosyası aç” düğmesine tekrar basın": "This will replace the game in this browser. Press “Open a save file” again to confirm",
+"{0} kaydı açıldı": "{0} opened",
+"Kayıt dosyası aç": "Open a save file"
 }
