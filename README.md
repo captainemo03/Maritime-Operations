@@ -36,7 +36,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Yük karşılaştırma tablosu: ilk dört yükün navlununu, giderini, süresini ve TCE’sini yan yana gösterir
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
 - Ortaklık, gemi kiralama ve filo devralma
-- Eğitim merkezi: görevler, 18 soru türüyle navlun alıştırması, sınav ve başarı belgesi
+- Eğitim merkezi: görevler, 19 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
@@ -55,6 +55,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Rıhtım kuyrukları: her çeyrek değişen bekleme süreleri sefer hesabına girer
 - Yakıt ikmal limanı seçimi: ucuz yakıtın kazancı ile sapma ve bekleme bedeli aynı ekranda karşılaştırılır
 - Navlun Postası: her çeyrek oyundaki gerçek rakamlardan yazılan bir sayfalık gazete
+- “Bu seferden sonra”: boşaltma limanından yetişilecek en iyi iş ve iki seferin birlikte TCE’si
 - TCE köprüsü: sefer sonunda tahmin ile gerçek farkını süre, yakıt, sürastarya ve hasar adımlarıyla gösterir
 - Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)

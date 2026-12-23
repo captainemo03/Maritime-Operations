@@ -116,7 +116,7 @@ function sheet(){
   ${r('Gelir','','h')}${r(`Yük alımı (sınır: ${x.it.why})`,qt(c.cg,x.qty))}${r(`Brüt navlun, ${nr(U.offer.rate)} ${ru(c.cg)}${isTank(c.c)?', '+wsT(x,c,U.offer.rate):''}`,usd(x.gross))}${r(`Komisyon %${n1(U.offer.comm+1.25,2)}`,usd(-x.comm))}
   ${r('Sefer giderleri','','h')}${r(`Seyir yakıtı, ${n0((x.tB+x.tL)*FUEL[x.fk].mass)} t${x.fk==='vlsfo'?'':' '+FUEL[x.fk].n}`,usd(-x.cSea))}${r(`Liman yakıtı, ${n0(x.tP*FUEL[x.fk].mass)} t`,usd(-x.cPort))}${r('Liman masrafları',usd(-x.da))}${x.canal?r('Kanal ve boğaz ücretleri',usd(-x.canal)):''}${x.war?r('Savaş riski primi (Kızıldeniz, Hürmüz)',usd(-x.war)):''}${x.ets?r(`AB ETS, ${n0(x.co2e)} t CO₂`,usd(-x.ets)):''}${Math.abs(x.feu)>1?r(x.feu>0?'FuelEU Maritime bedeli':'FuelEU fazlasının satışı',usd(-x.feu)):''}${r((CARGOS[c.cg].t&&c.c>9?'Tank, güverte hazırlığı':'Ambar temizliği')+(x.sec?', güvenlik':'')+(x.bk?', ikmal':'')+' ve diğer',usd(-x.other))}
   ${r('Net sefer geliri',usd(x.net),'t')}${r(`OPEX, ${n0(sh.opex)} $/gün`,usd(-x.opex))}${r('Sefer kârı',usd(x.net-x.opex),'t')}</table>
-  <p class="mut">Yakıt: VLSFO ${m.vlsfo}, HSFO ${m.hsfo}, MGO ${m.mgo} $/t. ECA payı balastta ${pct(x.b.eca/x.b.nm)}, yüklüde ${pct(x.l.eca/x.l.nm)}. Tahmin sürastarya içermez.</p>${howBox(x,s,c,m)}${speedBox(s,c,m)}`;
+  <p class="mut">Yakıt: VLSFO ${m.vlsfo}, HSFO ${m.hsfo}, MGO ${m.mgo} $/t. ECA payı balastta ${pct(x.b.eca/x.b.nm)}, yüklüde ${pct(x.l.eca/x.l.nm)}. Tahmin sürastarya içermez.</p>${howBox(x,s,c,m)}${sonraBox(s,c,x,m)}${speedBox(s,c,m)}`;
 }
 // "Bu hesap nasıl yapıldı?": aynı sonuç, öğrencinin kâğıtta yapacağı sırayla ve gerçek sayılarla
 function howBox(x,s,c,m){

@@ -116,7 +116,7 @@ function sheet(){
   ${r("Income",'','h')}${r(`Cargo intake (limit: ${x.it.why})`,qt(c.cg,x.qty))}${r(`Gross freight, ${nr(U.offer.rate)} ${ru(c.cg)}${isTank(c.c)?', '+wsT(x,c,U.offer.rate):''}`,usd(x.gross))}${r(`Commission ${n1(U.offer.comm+1.25,2)}%`,usd(-x.comm))}
   ${r("Voyage costs",'','h')}${r(`Fuel at sea, ${n0((x.tB+x.tL)*FUEL[x.fk].mass)} t${x.fk==='vlsfo'?'':' '+FUEL[x.fk].n}`,usd(-x.cSea))}${r(`Fuel in port, ${n0(x.tP*FUEL[x.fk].mass)} t`,usd(-x.cPort))}${r("Port costs",usd(-x.da))}${x.canal?r("Canal and strait dues",usd(-x.canal)):''}${x.war?r("War risk premium (Red Sea, Hormuz)",usd(-x.war)):''}${x.ets?r(`EU ETS, ${n0(x.co2e)} t CO₂`,usd(-x.ets)):''}${Math.abs(x.feu)>1?r(x.feu>0?"FuelEU Maritime charge":"Sale of FuelEU surplus",usd(-x.feu)):''}${r((CARGOS[c.cg].t&&c.c>9?"Tank and deck preparation":"Hold cleaning")+(x.sec?", security":'')+(x.bk?', ikmal':'')+" and other",usd(-x.other))}
   ${r("Net voyage income",usd(x.net),'t')}${r(`OPEX, ${n0(sh.opex)} $/day`,usd(-x.opex))}${r("Voyage profit",usd(x.net-x.opex),'t')}</table>
-  <p class="mut">Fuel: VLSFO ${m.vlsfo}, HSFO ${m.hsfo}, MGO ${m.mgo} $/t. ECA share ${pct(x.b.eca/x.b.nm)} in ballast, ${pct(x.l.eca/x.l.nm)} laden. The estimate does not include demurrage.</p>${howBox(x,s,c,m)}${speedBox(s,c,m)}`;
+  <p class="mut">Fuel: VLSFO ${m.vlsfo}, HSFO ${m.hsfo}, MGO ${m.mgo} $/t. ECA share ${pct(x.b.eca/x.b.nm)} in ballast, ${pct(x.l.eca/x.l.nm)} laden. The estimate does not include demurrage.</p>${howBox(x,s,c,m)}${sonraBox(s,c,x,m)}${speedBox(s,c,m)}`;
 }
 // "Bu hesap nasıl yapıldı?": aynı sonuç, öğrencinin kâğıtta yapacağı sırayla ve gerçek sayılarla
 function howBox(x,s,c,m){

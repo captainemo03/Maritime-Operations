@@ -1,4 +1,20 @@
 {
+"Art arda iki seferin TCE’si": "TCE of two voyages in a row",
+"İlk sefer {0} gün sürüyor ve günde {1} $ TCE bırakıyor. Gemi ardından {2} gün iş bekliyor, bu sürede günde {3} $ yakıt ve liman gideri var. İkinci sefer {4} gün, TCE günde {5} $. Bütün dönemin TCE’si günde kaç dolardır?": "The first voyage takes {0} days and earns a TCE of {1} $ a day. The ship then waits {2} days for work, spending {3} $ a day on fuel and port costs. The second voyage takes {4} days at a TCE of {5} $ a day. What is the TCE of the whole period in dollars a day?",
+"Seferlerin net geliri = {0} × {1} + {2} × {3} = {4} $": "Net income of the voyages = {0} × {1} + {2} × {3} = {4} $",
+"Bekleme gideri = {0} × {1} = {2} $": "Waiting cost = {0} × {1} = {2} $",
+"Toplam gün = {0} + {1} + {2} = {3}": "Total days = {0} + {1} + {2} = {3}",
+"TCE = {0} ÷ {1} = {2} $/gün. İki TCE’nin düz ortalaması yanlış sonuç verir, çünkü gün sayıları farklıdır.": "TCE = {0} ÷ {1} = {2} $/day. A plain average of the two TCEs is wrong because the voyages differ in length.",
+
+"Gemi {0} limanında çeyrek bittikten sonra boşalıyor. {1}": "The ship comes open at {0} after the quarter ends. {1}",
+"Bu bölgeden bu çeyrek gemiye uygun {0} yük çıktı, yeni çeyrekte de iş bulma ihtimali yüksek.": "This area offered {0} suitable cargoes this quarter, so work is likely next quarter too.",
+"Bu bölgeden bu çeyrek gemiye uygun yük çıkmadı. Yeni çeyrekte uzun bir balast seferi gerekebilir.": "This area offered no suitable cargo this quarter. Next quarter may start with a long ballast leg.",
+"Gemi {0} günü {1} limanında boşalıyor ve bu çeyrek yetişebileceği başka yük yok. Kalan günlerde zaman çarteri düşünebilirsiniz.": "The ship comes open on {0} at {1} and cannot reach another cargo this quarter. Consider a time charter for the remaining days.",
+"Gemi {0} günü {1} limanında boşalıyor ve {2} yüke yetişiyor. En iyi devam işi {3}, {4} – {5}, {6} mil balastla. İki seferin birlikte TCE’si": "The ship comes open on {0} at {1} and can reach {2} cargoes. The best follow-on is {3}, {4} – {5}, after {6} miles in ballast. TCE of the two voyages together:",
+"tek başına bu seferden yüksek.": "higher than this voyage alone.",
+"tek başına bu seferden düşük.": "lower than this voyage alone.",
+"Bu seferden sonra": "After this voyage",
+
 "TCE neden değişti?": "Why did the TCE change?",
 "Her satır, günlük kazancı bir öncekinden itibaren ne kadar artırdığını ya da azalttığını gösterir.": "Each row shows how much it added to or took from the daily earnings, starting from the row above.",
 "Sefer süresi": "Voyage time",
