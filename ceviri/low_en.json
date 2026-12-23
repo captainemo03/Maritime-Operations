@@ -138,5 +138,11 @@
 "Sayıların nereden geldiğini merak ederseniz “Bu hesap nasıl yapıldı?” düğmesine basın. Her adımı kâğıtta yapar gibi gösterir.": "If you wonder where the numbers come from, press “How was this calculated?”. It shows every step as you would do it on paper.",
 "Takımlar bekleniyor": "Waiting for the teams",
 "Teslim eden": "Submitted",
-"{0} puan": "{0} points"
+"{0} puan": "{0} points",
+"{0}, yükleme": "{0}, loading",
+"{0}, boşaltma": "{0}, discharging",
+"Sayılmayan süre": "Time not counted",
+"Grev, sıra bekleme veya kötü hava": "Strike, waiting in line or bad weather",
+"Kullanılan starya": "Laytime used",
+"Tanınan starya": "Laytime allowed"
 }
