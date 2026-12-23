@@ -1,4 +1,15 @@
 {
+"Navlun %10 düşük bağlanırsa": "Freight fixed 10% lower",
+"Yakıt %20 pahalanırsa": "Fuel 20% dearer",
+"Limanda 3 gün gecikme olursa, sürastarya alınmadan": "3 days' port delay without demurrage",
+"Hava yüzünden seyir 2 gün uzarsa": "2 extra days at sea due to weather",
+"Komisyon 1,25 puan artarsa": "Commission up 1.25 points",
+"Ya işler planladığınız gibi gitmezse?": "What if things do not go to plan?",
+"Her satır tek bir varsayımı değiştirir ve günlük kazancın ne kadar oynadığını gösterir.": "Each row changes one assumption and shows how far the daily earnings move.",
+"Bu seferde en büyük risk ilk satırdaki varsayımdır. {0}": "The biggest risk on this voyage is the assumption in the first row. {0}",
+"Gerçekleşirse kazanç {0} olan günlük işletme giderinin altına iner.": "If it happens, earnings fall below the daily operating cost of {0}.",
+"Gerçekleşse bile sefer günlük işletme giderini karşılar.": "Even then the voyage covers the daily operating cost.",
+
 "Tur tur puan": "Score by round",
 "Son turda en çok yükselen takım": "Biggest riser last round:",
 ", {0} puan artış.": ", up {0} points.",
