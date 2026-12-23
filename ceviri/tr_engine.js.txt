@@ -1,0 +1,88 @@
+{0} gemisini uzun süreli tutan kiracı battı. Gemi çeyrek sonunda geri dönüyor.
+Standart gözcülük
+BMP tedbirleri: jiletli tel, yangın hortumu, ek gözcü
+Silahlı koruma ekibi ve BMP
+Süveyş
+Panama
+İstanbul Boğazı
+Hürmüz
+Açık deniz
+liman çekimi
+tonaj (DWCC)
+Yük türü bu gemiye uygun değil
+Limanda vinç yok, vinçli gemi gerekir
+Yük miktarı geminin alımını aşıyor
+Yük bu gemi için çok küçük
+Uzun vadeli sözleşmemizin bu çeyrekteki yüklemesi hazır. Navlun sözleşmedeki gibi {0} $/{1}.
+Merhaba, {0} {1} {2} için fikrimiz {3} $/{4}.
+Piyasa yükseliyor
+Endekse biz de baktık, haklısınız.
+Endeks bunu göstermiyor.
+Bu rotada hava riski var
+Mevsimi biliyoruz, bir miktar pay bırakabiliriz.
+Bu mevsimde o rota sakin olur.
+Güvenilir armatörüz
+Sicilinizi beğeniyoruz.
+Geçmiş performansınız bizi henüz ikna etmedi.
+Elimizde başka yük var
+Sizi kaçırmak istemeyiz.
+O halde diğer yükü değerlendirin, acelemiz yok.
+{0} $/{1} yapabiliriz.
+Son teklifimiz {0} $/{1}. Kabul ya da ret.
+{0} $/{1}, sürastarya {2} $/gün, adres komisyonu %{3}.
+Kabul. Fixture recap gönderiyoruz.
+Tamam, bu şartlarla bağlıyoruz. Clean fixed.
+Üzgünüz, yükü başka bir armatörle bağladık.
+Bu seviyede konuşacak bir şey yok. Teşekkürler.
+Bu rakam piyasanın çok üzerinde. {0} $/{1}’da kalıyoruz.
+Biraz yaklaşabiliriz.
+Müşterimizle konuştuk.
+Aradaki farkı azaltalım.
+Bütçemiz dar ama deneyelim.
+{0} $/{1}, sürastarya {2} $/gün, komisyon %{3}.
+Kabul ediyoruz: {0} $/{1}.
+çekildi
+Teşekkürler, bu yükten çekiliyoruz.
+{0} mürettebatı düşük moral nedeniyle iş yavaşlattı. Yükleme üç gün uzadı.
+{0} için temiz konşimento imzalandı, alıcı talep açtı
+Silahlı kişiler güverteye çıktı, makine yedek parçalarını ve halatları çalıp kaçtı. Mürettebat sağ.
+{0} {1} limanında tutuldu, kondisyon {2}
+{0} korsan bölgesinden tedbirsiz geçti
+{0}: “{1}” seçildi
+{0} {1} limanına geç vardı
+coa-{0}-{1}
+{0}, {1}: {2} yerine {3} $/{4} alınabilirdi
+{0}: yüklü {1} yerine {2} knot daha kazançlıydı
+{0}: {1}, {2} – {3} günde {4} $ fazla veriyordu
+tceIx
+Piyasanın üzerinde TCE kazandı
+Filoyu dolu tuttu
+Kazasız çalıştı
+Nakdi sağlam yönetti
+Bütün hukuk dosyalarında doğru savunmayı seçti
+Uzun vadeli sözleşmesine sadık kaldı
+Karina temizliği ve silikon boya
+Kondisyon +15, yakıt azalır
+Enerji tasarruf donanımı
+Sevk yakıtı %7 düşer
+Scrubber (egzoz yıkama)
+Ucuz HSFO yakılabilir
+LNG çift yakıt dönüşümü
+LNG yakılabilir. CO₂ yaklaşık %27 düşer, ECA’da MGO gerekmez
+Metanol çift yakıt dönüşümü
+Metanol ve yeşil metanol yakılabilir
+Fırtına Fikret
+Nakit açığı kapatılamadı
+Tefeci borcu ödenemedi ve son gemiye el kondu
+A
+B
+C
+D
+E
+{0} karbon notu {1} olduğu için düzeltici eylem planı hazırladı. Danışmanlık ve sörvey bedeli ödendi.
+Bağlanan {0} yük yüklenmedi
+Uzun vadeli sözleşmenin {0} yüklemesi yapılmadı
+{0} gemi günü boş geçti
+Tefeciye çeyrekte {0} bin $ faiz işledi
+Borç, şirketin bütün varlıklarını aştı; banka filoya el koydu
+Kasa çeyrek sonunda eksiye düştü

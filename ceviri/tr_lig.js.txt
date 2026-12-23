@@ -1,0 +1,64 @@
+navlun-lig-{0}-{1}
+Adsız
+{0}, {1} çeyrek
+Serbest piyasa, {0} çeyrek
+Turnuva ve lig
+Okullar ve şirketler bir sezon boyunca yarışır. Her hafta herkes aynı piyasada, aynı yüklerle tek başına oynar. Bitirilen ilk oyun sayılır ve puan tablosuna işlenir.
+Lige katıl
+Lig kur
+Liglerim
+Kod {1}
+Aç
+Lig adı
+Örnek: Bahar Navlun Ligi
+Hafta sayısı
+Ligi kur
+Lig kodu
+L…
+Şirket adınız
+Okul ya da kurum (isteğe bağlı)
+Katıl
+{0} puan
+Henüz açılmadı
+Kaçırıldı
+Yeniden başla
+Oyna
+{1} Lig kodu
+Kopyala
+Haftalar
+Puan tablosu
+Sezon bitti.
+{0}. hafta oynanıyor.
+Şampiyon: {0}
+{1}. {2} lig puanı.
+{0}. hafta
+Bu hafta {1} / {2} şirket oyununu bitirdi. Kapanan hafta yeniden açılmaz.
+{0}. haftayı kapat, sonrakini aç
+Sezonu bitir
+Şirket
+Ort.
+Haftanın sırasına göre lig puanı: {2}. Sonrakiler 1 puan alır.
+Henüz katılan yok. Lig kodunu paylaşın.
+Okullar ve kurumlar
+Ad
+Her kurumun en iyi üç şirketi sayılır.
+Siz de oynayın
+Okul ya da kurum
+Serbest piyasa, 4 çeyrek
+{1}, {2} çeyrek
+Lig kodu L harfiyle başlar.
+rooms/{0}
+Bu kodla bir lig yok.
+{0}/teams/{1}
+Lig bağlantısı kesildi, sayfayı yenileyin
+Lige bağlanılamadı, yeniden deneyin.
+L
+Lig kurulamadı, yeniden deneyin.
+rooms/{0}/teams/{1}
+{0}, {1}. hafta
+Sonuç gönderilemedi, lig sayfası açılınca yeniden denenecek.
+Sonucunuz lig tablosuna işlendi.
+Bu oyun bitince sonucu lig tablosuna işlenir.
+Lig tablosunu aç
+Kapanan hafta yeniden açılmaz. Onay için tekrar basın
+Kaydedilemedi, yeniden deneyin

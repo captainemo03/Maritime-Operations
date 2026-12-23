@@ -1,0 +1,111 @@
+Yakıt ikmali, {0}
+Sonraki adıma geç
+Normal hız
+3 kat hızlı
+Kanal, boğaz, demir ve ikmal sahnelerini göster
+Yanaşma manevrasını ben yapacağım
+Telsiz çağrılarını ben cevaplayacağım
+Ses düzeyi
+{0} rıhtıma {1} m/sn hızla çarptı
+Rıhtıma mesafe
+{0} m
+Yaklaşma hızı
+{2} m/sn
+Yerine kalan
+{4} m
+İleri hız {6} knot, açı {7}° {8}. Rüzgâr {9} itiyor.
+uzaklaşıyor
+temasta 0,15 altı iyi
+geride kaldı
+rıhtıma dönük
+açığa dönük
+rıhtımdan açığa
+açıktan rıhtıma
+Temas hızı
+{6} dk
+Neden önemli?
+Çarpma enerjisi hızın karesiyle büyür. Yanaşma hızı iki katına çıkarsa usturmaçaya binen yük dört katına çıkar.
+Halatları bağla ve devam et
+Tasarruf
+{0} rıhtımına yanaşma
+Gemiyi sarı işaretli yere paralel getirin ve rıhtıma yavaşça dokunun.
+Makine
+Dümen
+Kıç römorkör
+Baş römorkör
+İt, gemiyi rıhtıma doğru iter. Klavyede ok tuşları makine ve dümeni yönetir. Beyaz gölgeler geminin önümüzdeki bir dakikada nerede olacağını gösterir.
+Manevrayı kılavuz kaptana bırak
+Bir kumandaya dokunduğunuzda gemi hareket etmeye başlar.
+Çek
+Dur
+İt
+INPUT
+Dalgayı nereden alıyorsunuz?
+{5} Geminin doğal yalpa periyodu {6} saniye.
+Yalpa
+Baş kıç vurma
+Baş dövünme
+Bu tutum kaza riskini {0}.{1}
+yüzde {0} azaltıyor
+yüzde {0} artırıyor
+Yavaş yol {0} gün kaybettirir.
+Deneyin, gemi hemen tepki verir. Seçtiğiniz tutum aşağıdaki seçeneklerin riskini değiştirir.
+Sörveyör yüklemeyi durdurdu: {0}. {1} gider ve 0,35 gün gecikme.
+eğilme momenti sınırın yüzde {0}’ine çıktı
+gemi {0}° yattı
+{0} yanlış sırayla yüklendi
+Tek geçişli plan bu gemide sınırların içinde kaldı ve 0,3 gün kazandırdı.
+Yükleme sırası
+Yükleme ilerlediği için sıra artık değişmez.
+Gemi kesiti
+Trim {9} m {10}, yatma {11}° {12}, GM {13} m.
+Eğilme momenti
+%{0}
+başa
+kıça
+sancağa
+{0} limanından kalkış
+Römorkörler gemiyi rıhtımdan açıyor.
+{0} limanına yanaşma
+{0}. Temas hızı {1} m/sn, {2} {3}.
+Kılavuz kaptan ve römorkörler gemiyi yanaştırdı.
+Yanaşma hızı iki katına çıksaydı usturmaçaya binen yük ne olurdu?
+Enerji hızın karesiyle büyür, yük dört katına çıkardı.
+boşaltma
+yükleme
+boşaltıldı
+yüklendi
+Ambarlar neden tek seferde değil, turlar hâlinde doldurulur?
+Bir ambar dolup yanındaki boş kalırsa gövde eğilir ve kesilir. Turlar yükü dengeler, eğilme momentini sınırın altında tutar.
+Bu bacakta kayda değer bir olay yaşanmadı.
+Karar: {0}. {1} Süre {2}{3} gün, maliyet {4}.
+Gemi emniyetle devam etti.
+Bu durumda siz ne yapardınız?
+{0}, tekrar
+Sefer tekrarı
+Tekrarı kapat
+Sahne içindeki konum
+Sonraki
+Bölümler
+Derste sorun: {0}
+Durdur
+Oynat
+Yarım hız
+Normal
+Hasar veya hata
+Sefer tekrarları
+Biten seferi bölüm bölüm yeniden izleyin, istediğiniz anda durdurun.
+, hasar var
+Seferleri derste izletin
+Kritik anda durdurup soruyu sınıfa yöneltin.
+Dış
+Drone
+Köprüüstü
+Güverte
+Su altı
+Yandan
+Kuşbakışı
+Sesi aç ya da kapat
+Ses
+Ses açık
+Ses kapalı

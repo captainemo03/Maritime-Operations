@@ -1,0 +1,143 @@
+5	Coaster
+6	Multipurpose (MPP)
+7	Heavy lift ship
+8	Feeder container ship
+9	Panamax container ship
+10	Ultra large container ship
+11	Chemical tanker
+12	MR product tanker
+16	LPG carrier (VLGC)
+17	LNG carrier
+18	Car carrier (PCTC)
+20	Reefer ship
+21	Livestock carrier
+22	Cruise ship
+23	Iron ore
+24	Coal
+25	Wheat
+26	Corn
+27	Soybeans
+28	Bauxite
+29	Clinker
+30	Steel coils
+31	Scrap
+32	Urea
+33	Phosphate
+34	Raw sugar
+35	Nickel ore
+36	Salt
+37	Gypsum
+38	Wood chips
+39	Petcoke
+40	Timber
+41	Bagged cement
+42	Marble blocks
+43	Paper rolls
+44	Rebar
+45	Bagged flour
+46	Bagged fertiliser
+47	Wind turbine parts
+48	Plant equipment
+49	Locomotives and wagons
+50	Drilling rig
+51	Petrochemical module
+52	Port cranes
+53	Offshore wind foundations
+54	Loaded containers
+56	Heavy containers
+57	Empty containers
+58	Mixed with reefer containers
+59	Gasoil
+60	Gasoline
+61	Jet fuel
+62	Naphtha
+63	Crude oil
+65	Palm oil
+66	Sulphuric acid
+67	Methanol
+68	Caustic soda
+69	Sunflower oil
+70	Paraxylene
+71	LPG (propane, butane)
+73	Ammonia
+75	Cars
+76	cars
+77	Electric cars
+78	Construction machines and trucks
+79	Trailers
+80	Mixed trucks and trailers
+81	Bananas
+82	Frozen meat
+83	Citrus fruit
+84	Frozen fish
+85	Live cattle
+86	head
+87	Live sheep
+88	Cruise passengers
+89	Luxury cruise passengers
+90	Dry bulk
+91	General and project cargo
+92	Container
+94	Gas carrier
+95	Ro-Ro and cars
+96	Reefer, livestock, passengers
+99	Voyage charter
+104	Cruise voyage charter
+490	Product and crude tankers
+491	Large tankers
+492	Chemical and product tankers
+493	Large container ships
+494	Coaster and multipurpose
+495	Multipurpose and heavy lift
+496	LPG and LNG
+497	Ro-Ro and car carrier
+498	Reefer and livestock
+499	Cruise and Ro-Ro
+500	Large dry bulk
+502	Anatolia Trading
+503	Looks for a long relationship and is patient.
+506	Talks in numbers and asks for reasons.
+509	Opens low and moves up slowly.
+512	In a hurry and wants to close fast.
+515	A tough negotiator who often says “final offer”.
+516	Poyraz Shipping
+517	Fast growth, high debt
+519	Aggressive on the spot market
+521	Cautious, low debt
+523	Focused on environment and quality
+524	Keshishleme Line
+525	Low cost, saves on maintenance
+538	Record soybean harvest in South America
+539	Demand for Panamax and Ultramax ships rose.
+540	China cut steel production
+541	Iron ore shipments slowed and Capesize freight fell.
+542	West African bauxite exports sped up
+543	Long-haul cargoes tightened the supply of ships.
+544	Security warning in the Red Sea
+545	The war risk premium rose. Routes around the Cape of Good Hope increased ton-mile demand.
+546	The oil price fell sharply
+547	Fuel is cheaper, so sailing fast pays off again.
+548	Refinery failures made fuel more expensive
+549	The premium for low-sulphur fuel widened. Slow steaming is the better choice.
+550	Shipyards delivered more new ships
+551	Fleet supply moved ahead of demand.
+552	Good harvest in the Black Sea
+553	Regional demand for Handysize and Ultramax is lively.
+554	Port congestion got longer
+555	Waiting ships reduced the effective supply. Watch your laytime terms.
+556	Global industrial production slowed
+557	Dry cargo demand is weak overall.
+558	India is rebuilding its coal stocks
+559	Indian Ocean cargoes increased.
+560	OPEC+ raised production
+561	There is more crude to move and large tanker freight rose.
+562	Imports of consumer goods picked up
+563	Retailers are building stock. Demand for container ships and car carriers is strong.
+564	Harsh winter in the northern hemisphere
+565	Heating demand sped up LNG and LPG shipments.
+566	Many new ships joined the container fleet
+567	Oversupply pushed charter rates down.
+568	Wind energy projects sped up
+569	Multipurpose and heavy lift ships are in demand.
+570	The market is steady
+571	There is no clear supply or demand shock.

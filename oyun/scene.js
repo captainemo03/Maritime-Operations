@@ -118,8 +118,8 @@ const Scene3D = (() => {
     heavy({L,B,g,y0,white,dark,yel,set}){ set({ax:L*.39,sw:18,fl:6,fx:-L*.46,fy:y0-4,boat:false,mast:false}); for(const s of[1,-1]){ box(g,white,-L*.45,y0+8,s*B*.42,11,18,5); } 
       const q=new T.Group(); for(const x of[-18,18]) for(const z of[-14,14]){ cyl(q,yel,x,13,z,4.2,4.2,26,16); } for(const z of[-14,14]) box(q,mat('#c8482f'),0,3,z,58,6,9); box(q,mat('#dfe3df'),0,28,0,50,6,40); box(q,white,-14,35,10,16,9,14); for(let k=0;k<7;k++){ const r=(5-k*.6); for(const x of[-1,1]) for(const z of[-1,1]) box(q,mat('#c8482f'),6+x*r,34+k*6,z*r,.7,6.2,.7); box(q,mat('#c8482f'),6,37+k*6,0,r*2,.5,r*2); } box(q,yel,22,38,-12,22,1.2,1.2); q.position.set(-L*.08,y0+.6,0); g.add(q); return { f(f,p){ q.visible=f>.01; q.position.z=p>.35?-(1-f)*78:0; q.position.y=y0+.6+(p>.35&&f<1?Math.sin(f*3.14)*3:0); }, kind:'heavy' }; },
   };
-  function makeShip(cls, company, name){
-    const d=SHIPS[cls], L=d.loa, B=d.beam, Tm=d.draft, D=d.D||Tm*1.42, g=new T.Group(), topC=d.col, M3=d.m, N=64, M=14;
+  function makeShip(cls, company, name, dz){
+    const d=dz?dzSpec(cls,dz):SHIPS[cls], L=d.loa, B=d.beam, Tm=d.draft, D=d.D||Tm*1.42, g=new T.Group(), topC=d.col, M3=d.m, N=64, M=14;
     // gövde: enkesitleri boyuna diz
     const half=(x,v)=>{ const a=x/(L/2); let b=1;
       if (a>.62){ const t=(a-.62)/.38, ex=lerp(1.7,3.4,v); b=Math.pow(Math.max(0,1-Math.pow(t,ex)),lerp(.9,.62,v)); }
@@ -366,7 +366,7 @@ const Scene3D = (() => {
     init, step, moveShip(lat,lon,follow){ const l=labels.find(x=>x.c==='ship'); if(l){l.p.copy(ll(lat,lon,101));l.d.position.copy(l.p);} if(follow){gc.tlat=clamp(lat,-50,55);gc.tlon=gc.lon+((lon-gc.lon)%360+540)%360-180;} },
     get ok(){return ok;}, set manual(v){manual=v;}, set onFrame(f){onFrame=f;}, cur, tgt, gc, orbit, showGlobe,
     view(v){ view=v; if(labelBox)labelBox.hidden=v!=='globe'; },
-    ship(cls,company,name){ if(!ok)return; if(ship){sea.remove(ship);ship.traverse(o=>{o.geometry!==BOX&&o.geometry?.dispose();});} S={}; ship=makeShip(cls,company,name); ship.position.y=-SHIPS[cls].draft; sea.add(ship); },
+    ship(cls,company,name,dz){ if(!ok)return; if(ship){sea.remove(ship);ship.traverse(o=>{o.geometry!==BOX&&o.geometry?.dispose();});} S={}; ship=makeShip(cls,company,name,dz); ship.position.y=-SHIPS[cls].draft; sea.add(ship); },
     cargo(c){ if(S.piles){ const hex=({ore:'#7c2f1c',coal:'#1d1e20',baux:'#9a4a2a',nickel:'#6f4b2c',wheat:'#d6b056',corn:'#e4b83a',soy:'#d9c27c',urea:'#f2f3ef',salt:'#f4f5f2',sugar:'#c9a06a',phos:'#c9bfa3',clink:'#77766f',scrap:'#6e5648',steel:'#9aa7ad',petc:'#1d1e20',gyps:'#d9d5c6',chip:'#c39a66',timber:'#b98a55',cement:'#a9aca8',marble:'#eceae4',paper:'#e3dcc8',rebar:'#7a5a4a',flour:'#f0e9d6',fert:'#dfe6da',wind:'#eef1ee',plant:'#7f97a3',rail:'#a3261d',banana:'#e4c23a',meat:'#b5524a',citrus:'#ee8d22',fish:'#8fb3c0'}[c]||'#999'); S.cargoC=col(hex); S.piles.forEach(p=>p.material.color.set(hex)); } },
     cam(m){ orbit.mode=m; orbit.idle=0; if(m==='sualti'){orbit.ta=2.45;orbit.te=.05;orbit.tr=300;} if(m==='guverte'){orbit.ta=.75;orbit.te=.16;} if(m==='kopru'){orbit.ta=.75;orbit.te=.16;} if(m==='dis'){orbit.ta=.75;orbit.te=.16;orbit.tr=300;} if(m==='yan'){orbit.ta=1.57;orbit.te=.08;orbit.tr=290;} orbit.lx=0; if(m==='yuk'){ const k=S.load?.kind, f=Math.max(.62,(S.L||200)/200); if(k==='car'){orbit.ta=-2.45;orbit.te=.34;orbit.tr=120/f;orbit.lx=-S.L*.42;} else if(k==='pax'||k==='live'){orbit.ta=-1.0;orbit.te=.42;orbit.tr=135/f;} else {orbit.ta=1.05;orbit.te=.42;orbit.tr=215;} orbit.quay=k==='car'||k==='pax'||k==='live'; } if(m==='kus'){orbit.ta=1.2;orbit.te=1.15;orbit.tr=430;} },
     weather(w,snap){ const fx=w.fx||''; Object.assign(tgt,{wdir:0,wave:w.wave,wind:w.wind,fog:w.fog||0,rain:w.rain||0,snow:w.snow||0,cloud:w.cloud||0,bolt:w.bolt||0,ash:fx==='ash'?1:0,sand:fx==='sand'?1:0,aurora:fx==='aurora'?1:0}); if(snap)for(const k in tgt)cur[k]=tgt[k];

@@ -1,0 +1,132 @@
+Hoş geldiniz! Ben Kaptan Defne. Otuz yıl denizde, on yıl da çarter masasında çalıştım. {0} artık size emanet.
+Kasada {0} var. Bankaya ise {1} borcunuz var. Gemi yattıkça para yer, o yüzden işimiz gemileri çalıştırmak.
+Bunlar gemileriniz. Birini seçince altta ona uygun yükler sıralanır.
+Her satırda yük, liman ve kiracının ilk fiyatı var. Bir yüke dokunun, hesabını birlikte yapalım.
+Hangi yükü seçeyim?
+Uzman seviyedesiniz, TCE’yi siz hesaplayacaksınız. Balast mesafesi kısa olan yükten başlayın.
+TCE’si yüksek olan yük genelde iyidir. Yükün gittiği limanda yeni yük bulup bulamayacağınıza da bakın.
+Laycan nedir?
+Geminin yükleme limanında hazır olması gereken tarih aralığıdır. Geç kalırsanız kiracı sözleşmeyi bozabilir.
+Burası sefer hesabı, işin kalbi. Gelirden komisyonu ve bütün sefer giderlerini düşer, güne böleriz. Çıkan sayı TCE’dir.
+Başabaş navlunu aklınızda tutun. Pazarlıkta onun altına inerseniz zarar edersiniz.
+Hızı buradan değiştirin. Yavaş giderseniz yakıt azalır ama sefer uzar. TCE’nin en yüksek olduğu hızı arayın.
+Neden hızın küpü?
+Suyun direnci hızla çok çabuk artar. Hızı iki katına çıkarmak sevk gücünü yaklaşık sekiz katına çıkarır.
+ECA nedir?
+Emisyon kontrol alanı. Orada düşük kükürtlü, pahalı yakıt yakarsınız.
+Hesap içinize sindiyse kiracıyı arayalım.
+Uzman seviyede hesap sizde. Verileri tablodan alın, süreyi, navlunu, yakıtı ve TCE’yi bulun.
+Yüzde 3 sapma kabul. Bitince kontrol edin, yanlışın formülünü gösteririm.
+Kiracı düşük açtı, bu normal. Biraz yüksek isteyin ama kapıyı çarptırmayın. Her teklif sabrından yer.
+Yalnızca navlun konuşulmaz. Sürastarya ve komisyon da paradır. Birinden verip diğerinden alabilirsiniz.
+Gerekçe sunarsanız eliniz güçlenir. Ama gerçek olmayanı söylerseniz sabrı azalır.
+Sürastarya nedir?
+Kiracı limanda tanınan süreyi aşarsa size ödediği günlük bedeldir.
+Ne zaman kabul edeyim?
+TCE piyasa düzeyine yaklaştıysa ve kiracının sabrı ikiye indiyse kabul etmek akıllıca olur.
+Anlaştık! Fixture recap, konuşulan bütün şartların özetidir. İmzadan önce tek tek okuyun.
+İmzalayınca gemi yola çıkıyor. Yüklemeyi birlikte izleyelim.
+Bu yük kaçtı. Olur, üzülmeyin. Biraz daha erken yaklaşsaydık bağlayabilirdik. Listeye dönelim.
+Halatlar fora! Gemi yükleme limanına boş gidiyor. Buna balast seyri denir. Yakıt yakar ama navlun kazandırmaz.
+Sahneyi sürükleyip döndürebilirsiniz. Beklemek istemezseniz sonraki adıma geçin.
+İşte en sevdiğim an. Yük gemiye giriyor, gemi suya gömülüyor. Su çekimini izleyin.
+Starya saati işliyor. Yükleme sözleşmedeki süreyi aşarsa sürastarya sizin kazancınız olur.
+Yük tamam ama evrak bitmeden gemi kalkmaz. Bu dört belge sefer boyunca sizi korur.
+Konşimento yükün tapusu gibidir. Bu kâğıt kimdeyse yükü limanda o teslim alır.
+NOR neden önemli?
+Gemi hazır demektir. Starya saati onunla başlar. Geç verirseniz para kaybedersiniz.
+Belgeleri okuduysanız imzalayın, demir alalım.
+Dikkat! Güverte zabiti yükte bir kusur görmüş ve makbuza yazmış.
+Yükleten temiz konşimento ister. Garanti mektubu verir, sorun çıkarsa öderim der. Mahkemeler bu mektubu çoğu zaman tanımaz.
+Karar kaptanındır, yani sizin.
+Römorkörler asıldı, rıhtım uzaklaşıyor. Artık yüklü seyirdeyiz ve navlun kazanıyoruz.
+Karşımızda {0} var. Panik yok. Her seçenek süre, para ve riskten birini ister.
+Emniyetli yol genelde yavaştır. Ama bir kaza, kazandığınız üç günü de itibarınızı da götürür.
+Kararın sonucu bu. Alttaki “Neden önemli?” kutusunu okuyun, sınavda da köprüüstünde de çıkar.
+Vardık. Yük boşalıyor, gemi yavaş yavaş yükseliyor. Boşaltma bitince sefer hesabı kapanır.
+Tahminle gerçeği yan yana koyduk. Farkın nereden geldiğini bulan armatör, bir sonraki seferde daha iyi teklif verir.
+{0} şu an boşta. Boş gemi de mürettebat, sigorta ve yakıt parası yer. Ona da yük bulun.
+Uygun yük yoksa zaman çarterine verin. Kazancı daha düşüktür ama riski kiracı taşır.
+Bütün gemiler dolu, elinize sağlık. Artık çeyreği kapatıp sonuca bakabiliriz.
+İlk çeyreği kârla kapattık. Güzel başlangıç!
+İlk çeyrek zararla kapandı. Moral bozmayın, nedenini bulalım.
+Puan yalnızca kâr değil. Finans, ticari başarı, müşteri ve emniyet birlikte sayılır. En kısa çubuğa çalışın.
+Gelir tablosunu yukarıdan aşağı okuyun. Para nerede eriyor, orada görürsünüz.
+İkinci tur başlıyor. Piyasa değişti, haberi okuyun. Yükler de yenilendi.
+Şirket sekmesinde mürettebat eğitimi, bakım ve gemi alımı var. Oraya da uğrayın.
+Burada uzun vadeli kararlar var. Eğitim kazayı, bakım yakıtı azaltır. İkisi de peşin para ister.
+Her gemiye bir kaptan seçin. Yorgun ekip hata yapar, zamanında dinlendirin.
+En altta Fikret’i göreceksiniz. Kolay para verir. Benden duymuş olmayın ama ondan uzak durun.
+Rakip her zaman düşman değildir. Bazen gemisini kiralarsınız, bazen de ortağı olursunuz.
+Borçla şirket almak büyütür de batırır da. Önce nakdinize bakın.
+Yukarıda günlük endeks var. Altındaki haberler gelecek çeyreği fısıldar, ama hepsine inanmayın.
+Kuru yük, tanker, konteyner ve yakıt için yönü seçin. Doğru bilirseniz piyasada adınız duyulur.
+Endeks yükseliyorsa gemiyi kısa seferlere bağlayın, sonraki yükü daha pahalıya alırsınız. Düşüyorsa uzun bağlayın.
+Kasaya bakın, nakit azalıyor. Kâr eden şirket bile nakitsiz kalırsa batar. Bu tur riskli yük almayın.
+Kasa eksiye düştü. Bu, bir armatörün en uzun gecesidir. Sakin olalım.
+Önce bankaya gidin. Olmazsa gemi satın. Tefeci en son çaredir, çeyrekte dörtte bir faiz alır.
+Fikret’ten {0} aldınız demek. Vadesini unutmayın. Ödemezseniz gemiyi rıhtımdan çekip götürür.
+{0} senaryosundasınız. {1}
+Ben bu dönemi yaşadım. Sonunu bilseniz bile zamanlaması zordur. Haberleri her çeyrek okuyun.
+Tek seferlik iş piyasanın insafına kalır. Burada geliri aylarca sabitleyebilirsiniz.
+Taşıma sözleşmesi imzalarsanız her çeyrek o yükü taşımak zorundasınız. Gemi ayıramayacaksanız imzalamayın.
+Yakıt endeksli ne demek?
+Yakıt pahalanırsa navlun da artar, ucuzlarsa düşer. Yakıt riskini kiracıyla paylaşırsınız.
+Çıplak kiralama nedir?
+Yalnızca tekneyi kiralarsınız. Mürettebat, bakım, sigorta, hepsi kiracınındır.
+Bir dosyamız var. Avukat gibi düşünün, önce olguları okuyun.
+Aynı hasarda geminin bakımlı ya da bakımsız olması cevabı tersine çevirir. Kulübe sormadan asla sorumluluk kabul etmeyin.
+Burası sakin, güzel. Muafiyeti düşürürseniz her dosyada cebinizden daha az çıkar ama prim artar.
+Köprüüstü, burası sizin kaptan! Botlarda merdiven varsa balıkçı değildir.
+Hız ve manevra en iyi silahımız. Sefere çıkarken aldığınız güvenlik paketi şimdi işe yarar.
+Mürettebat kalede, bu iyi haber. Kapı kapalıyken donanmanın eli rahattır.
+Kaleden sakın çıkmasınlar. İçeride su, yiyecek ve telsiz var.
+Çocuklar rehin düştü. Şimdi acele yok, soğukkanlılık var.
+Kuşatma daha uzun sürer ama rehine varken gece baskınından güvenlidir.
+Hiç ödemesek?
+Donanma her zaman yetişemez. Birçok armatör sonunda pazarlık masasına oturdu.
+Bu bir navlun pazarlığı gibidir ama masada insanlar var. Düşük başlayın, artışları küçültün.
+Artışınız küçüldükçe paranızın bittiğine inanırlar. Önce yaşam kanıtını isteyin.
+Herkes eve dönüyor. Gerisi muhasebe işi.
+Tabloya bakın. Korsan bölgesine girmeden önce alınan koruma ve K&R sigortasının değeri burada görülür.
+Telsiz çağırıyor. Denizde konuşma dili standart İngilizcedir, altında Türkçesini de yazdım.
+Talimatı aynen geri okuyan cevabı arayın. Belirsiz söz kazaya götürür.
+Neden “OK” demiyoruz?
+Karşı taraf neyi anladığınızı bilemez. Geri okuma, yanlış anlamayı hemen ortaya çıkarır.
+Burası savaş bölgesi. Hiçbir navlun mürettebatın canından değerli değildir.
+Liman denetçileri gemide. Tartışmak yerine eksiği gidermek neredeyse her zaman ucuza gelir.
+Bir dahaki sefere hazırlık için Şirket sekmesinde bakım düzeyine bakın.
+Süveyş’teyiz. Önümüzdeki gemiyle aramızı koruyoruz, burada sollama olmaz.
+Neden bu kadar yavaş?
+Hızlı gidersek dalgamız setleri yer, gemi de kıyıya çekilir. Sekiz knot yeter.
+Drone kamerasını deneyin, konvoyu yukarıdan görün.
+Havuza giriyoruz. İki yanda bir metre bile boşluk yok, o küçük lokomotifler bizi ortada tutuyor.
+Kapılar kapandı mı suyun yükselişini izleyin. Pompa yok, su gölden kendi ağırlığıyla geliyor.
+İstanbul Boğazı! Kaç kere geçtim, yine de her seferinde köprüüstüne çıkarım.
+Vapurlar önümüzden geçer, akıntı kıçtan iter. O yüzden kılavuz kaptan alırız.
+Rıhtım dolu, demirliyoruz. Bekleme de maliyettir. Laycan’a erken varmak bu yüzden pahalıdır.
+Yakıt alıyoruz. Numune şişesini mühürletmeden barcı bırakmayın, bozuk yakıt çıkarsa tek kanıtınız odur.
+Dümen sizde kaptan. Önce hızı kesin. Bu gemi freni olan bir araba değil.
+Yaklaşınca iki römorkörle birlikte itin, son metrelerde durdurun ya da çekin. Gemi kendi hızıyla gelir.
+Dümen neden az tutuyor?
+Dümen üzerinden su akmazsa çalışmaz. Kısa bir ileri makine, suyu dümene iter ve başı döndürür.
+Rüzgâra ne yapayım?
+Açıktan rıhtıma esiyorsa erken yavaşlayın. Rıhtımdan esiyorsa römorkörler daha uzun itmeli.
+Halatlar bağlandı. Bir dahaki sefere yaklaşma hızını temas anından çok önce düşürün.
+Karşımızda {0} var. Önce gemiyi dalgaya doğru verin, yalpayı kendiniz görün.
+Bordadan gelen dalga en çok yatırır. Hızlı giderken baştan alırsanız gemi dövünür. Sonra aşağıdan kararınızı verin.
+Mayday! Denizde kural tektir, can her şeyden önce gelir.
+Şirketi kaybettik. Bu mesleğin en iyileri de bir kere batmıştır. Rakamlara bakın, nerede kırıldığını bulun.
+Sonra yeniden başlayalım. Bu kez ben de daha çok konuşurum.
+Bütün çeyrekler bitti. Sizinle çalışmak güzeldi, kaptan. Raporu açıp kararlarınızı bir de baştan okuyun.
+Nasıl gidiyor? Kısa kontrol listem şu: gemiler dolu mu, TCE piyasaya yakın mı, nakit üç ay yeter mi?
+Kaptan Defne’ye sor
+Kaptana sor
+Kaptan Defne
+Kapat
+Sesi kapat
+Sesli anlat
+Tamam
+Devam
+Kriz haberi geldi: {0}. {1}
+Planlarınızı yeniden hesaplayın. Aynı haberi bütün rakipleriniz de aldı.

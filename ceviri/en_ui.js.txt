@@ -1,0 +1,740 @@
+1	Jan
+2	Feb
+3	Mar
+4	Apr
+5	May
+6	Jun
+7	Jul
+8	Aug
+9	Sep
+10	Oct
+11	Nov
+12	Dec
+13	Q{0} {1}
+15	Ship group
+18	The save could not be sent, check your connection
+19	Copied
+20	Could not copy, select the text by hand
+21	Scenario
+22	Open market, 2027
+23	Write your own scenario
+24	Level
+25	Starting fleet
+26	{2}, {3} quarters
+27	4 quarters
+28	8 quarters
+29	12 quarters
+30	Guided: calculation done for you
+31	Expert: I do the calculation
+32	Let Captain Defne explain the game
+33	Yes, in the first rounds
+34	No
+35	Company name
+36	Game code
+37	Everyone who enters the same code sees the same market, cargoes and weather.
+38	Start the company
+39	Continue: {0}, {1}
+40	On one computer
+41	Create a room
+42	Join a room
+43	Players (at least two)
+44	Start the game
+45	Players take turns. When you finish your turn, hand the computer to the next player.
+46	Company of player {0}
+47	Company {1}
+48	Continue: {0}
+49	Create the room and join
+50	Everyone plays on their own computer. The round closes by itself when the last player finishes.
+51	Room code
+52	Join as a team
+53	Instructor: create a room
+54	Create the room
+55	On this screen you follow the teams and close the rounds.
+56	Team name
+57	Each team plays on one computer. The first team to fix a cargo gets it.
+58	Return to the room: {0}
+59	Start a shipping company with two ships and a bank loan. Find a cargo, calculate the freight, negotiate with the charterer and bring the ship safely to port. If the cash runs out, the company goes under.
+60	Single player
+61	With friends
+62	Classroom
+63	Operations
+64	Market
+65	Contracts
+66	Rivals
+67	Legal{0}
+68	Report
+69	Guide
+70	Cash
+71	Debt
+72	Reputation
+73	Room
+74	Bankrupt
+75	Game over
+76	Round {0} / {1}
+77	Loan shark
+78	Leave the game
+79	Leave the room
+80	New game
+81	Submitted
+82	Finish turn
+83	Submit the round
+84	Close the quarter
+85	Round
+86	{1}White swirls show the storm areas in {2}.
+87	Fleet map
+88	White line: ballast voyage. Red line: laden voyage.
+89	You can find the results in the Report tab.
+90	{0} is busy this quarter and will discharge on {1} at {2}. {3}
+91	All ships are busy, you can close the quarter.
+92	Choose another ship.
+93	Cargoes for {0}
+94	Sort by
+96	Distance
+97	{2} cargoes are suitable. {3} cargoes have a laycan you cannot reach and {4} do not suit this ship.
+98	Estimated TCE
+99	Laycan {8} – {9}, ballast {10} miles
+100	Contract cargo:
+101	There is no cargo this ship can reach in time. You can put it on time charter.
+102	Fleet and cargoes
+103	Legal cases waiting for a decision: {0}.
+104	If you do not answer before the quarter closes, the case goes against you.
+105	Open the cases
+106	Condition {7}
+107	chartered out until the end of {0}
+108	busy, {0}
+109	{0} open
+110	Carbon rating {0}
+111	{0}, until the end of {1}
+112	Chartered in
+113	Bareboat
+114	Ballast route
+115	Laden route
+116	{2}, {3} miles
+117	{3} – {4}. Laycan {5} – {6}. {7}. Contract: {8}. Charterer: {9}.
+118	Voyage plan
+119	Ballast speed
+120	{11} knots
+121	Laden speed
+122	{15} knots
+123	Freight assumption ({23})
+124	Cargo list
+125	Laytime {0} hours in total for loading and discharging
+126	Loading {0}, discharging {1} {2}/day, WWD SHINC, reversible laytime
+127	Risks on the route in this season: {0}.
+128	The route is usually calm in this season.
+129	Security package, pirate area
+130	Kidnap and ransom insurance (K&R), {2}
+131	per day
+132	{2}, including OPEX
+133	Voyage profit
+134	{5} days
+135	Fuel: VLSFO {33}, HSFO {34}, MGO {35} $/t. ECA share {36} in ballast, {37} laden. The estimate does not include demurrage.
+136	The route uses a closed canal.
+137	Choose another cargo.
+138	You miss the laycan at this speed.
+139	Increase the ballast speed.
+140	Port delay: {0} days. Strikes and queues do not count as laytime.
+141	Confirm the contract lifting
+142	Start negotiating with the charterer
+143	Ballast {0} miles
+144	Waiting for laycan
+145	Laden passage {0} miles
+146	Discharging
+147	Total voyage
+148	Income
+149	Cargo intake (limit: {0})
+150	Gross freight, {0} {1}{2}
+151	Commission {0}%
+152	Voyage costs
+153	Fuel at sea, {0} t{1}
+154	Fuel in port, {0} t
+155	Port costs
+156	Canal and strait dues
+157	War risk premium (Red Sea, Hormuz)
+158	EU ETS, {0} t CO₂
+159	FuelEU Maritime charge
+160	Sale of FuelEU surplus
+161	Tank and deck preparation
+162	Hold cleaning
+163	, security
+164	and other
+165	Net voyage income
+166	OPEX, {0} $/day
+167	Total voyage time (days)
+168	Days at sea = miles ÷ (knots × 24) × 1.04. Port days = cargo ÷ daily rate + 0.5.
+169	Gross freight ($)
+170	Cargo intake × freight.
+171	Total fuel cost ($)
+172	For each leg, days × consumption, at the MGO price inside ECAs and the VLSFO price outside. Add fuel in port.
+173	TCE ($/day)
+174	(Gross freight − commission − voyage costs) ÷ total days.
+175	Data
+176	Your calculation
+177	A 3 percent difference is accepted. Use the speed and freight assumption above.
+178	Check the calculation
+179	Ballast distance, ECA share
+180	{0} miles, {1}
+181	Laden distance, ECA share
+182	Weather margin
+183	4%
+184	{0}/day
+185	Discharge rate
+186	Port manoeuvring margin
+187	0.5 days / port
+188	Consumption ballast, laden
+189	{0} / {1} t/day
+190	Consumption in port (including waiting)
+191	t/day
+196	Fuel in port
+199	Total commission
+200	Canal and strait
+201	War risk premium
+202	EU ETS
+203	Other
+204	increase
+205	Send offer
+206	Accept {4} {5}
+207	Give a reason
+208	A true reason raises the charterer’s ceiling, a false one costs patience.
+209	Demurrage $/day
+210	Address comm. %
+211	Accept {0} {1}
+212	Refuse
+213	Fixture recap, {0}
+214	{14} days
+215	Commission
+216	{15}%
+217	Sign the charter party and sail
+218	Demurrage, despatch
+219	, no despatch
+220	Look for another cargo
+221	Voyage calculation
+222	Charterer’s patience
+223	{1} rounds
+224	Withdraw from the negotiation
+225	TCE on these terms
+226	Market TCE
+227	Break-even
+228	In ballast
+229	Laden
+230	{0}:{1}, watch of the {2} officer
+231	third
+232	Gauges
+233	Back to the sea
+234	Map
+235	{1}, {2}, day {3} of the voyage
+236	Ship’s time {4}
+237	N
+238	S
+239	, {0}, Bf {1}
+240	Loading documents
+241	Berthing manoeuvre
+242	Draught
+243	{8} {9}/day
+244	Loaded
+245	Left on board
+246	increasing
+247	decreasing
+248	Hold being worked
+249	Completed
+250	The loader is filling the holds in turn.
+251	Cranes are lowering the cargo into the hold.
+252	Cranes are lowering heavy pieces into the hold.
+253	The cargo is being skidded onto the deck and lashed.
+254	Quay cranes are stacking containers according to the bay plan.
+255	Loading arms are pumping product into the tanks.
+256	Loading arms are pumping crude oil into the tanks.
+257	Loading arms are pumping chemicals into the tanks.
+258	Refrigerated gas is flowing from the loading arms into the tanks.
+259	LNG at minus 162 degrees is flowing into the spherical tanks.
+260	Cars are being driven up the ramp.
+261	Trailers are entering the ship over the ramp.
+262	Pallets are going down into the refrigerated holds.
+263	Animals are being led from the quay into the pens.
+264	Passengers are boarding from the quay.
+265	the surface of the cargo is wet
+266	some packages are torn
+267	two crates are dented
+268	the paint is scratched from handling
+269	three containers have missing seals
+270	there are traces of water in the sample
+271	ship and shore figures differ
+272	the sample is off colour
+273	twelve cars are scratched
+274	the cover of one trailer is torn
+275	the temperature of one lot is high
+276	four animals are limping
+277	the baggage count is short
+278	Ticket income is collected at departure.
+279	The freight has not been paid yet. It will be paid on arrival.
+280	Notice of readiness (NOR)
+281	Given on {0}, laytime has started.
+282	Statement of facts (SOF)
+283	Loading took {0} days and finished on {1}.
+284	Ullage report
+285	Passenger manifest
+286	Stowage plan (bay plan)
+287	Veterinary health certificate
+288	{0} confirmed.
+289	Baggage delivery record
+290	Mate’s receipt
+291	Remark: {0}.
+292	No remarks, the cargo is in apparent good order.
+293	Contract of carriage
+294	Document desk
+295	Loading is finished. The documents are completed before the ship sails.
+296	Carrier
+297	Passenger
+298	Departure, arrival
+299	What will you do about the remark?
+300	Write the remark on the document and sign
+301	The carrier is protected. The shipper is not happy and your reputation drops a little.
+302	Take a letter of indemnity (LOI) and sign it clean
+303	The shipper is happy. If the receiver claims damages, you pay the loss.
+304	Sign {0} and sail
+305	the bill of lading
+306	the document
+307	Effect on time
+308	{3}{4} days
+309	Extra cost
+310	Damage
+311	Time was gained
+312	Passed safely
+313	The decision was carried out.
+314	The ship and cargo continue without damage.
+315	I will lead the damage control
+316	{2}, Bf {3}. {4}
+317	Security: {0}.
+318	Crew training and ship condition change the risk.
+319	Time {2}{3} days{4}{5}
+320	, cost {0}
+321	, accident risk {0}
+322	, risk {0}
+323	low
+324	high
+325	Estimated time
+326	{8} days
+327	Speed ballast, laden
+328	{9} / {10} knots
+329	{11} / {12} t/day
+330	{13} days
+331	Drag the scene to turn it, zoom with the wheel or two fingers.
+332	The cargo is being discharged.
+333	The lines are in and the tugs are pulling the ship off the berth.
+334	The pilot is on board and the tugs are bringing the ship alongside.
+335	I will do the berthing
+336	Damage
+337	Hold an emergency drill
+338	Drill score {0}. Accident risk is {1}% lower.
+339	Demurrage income
+340	Despatch payment
+341	Cost of incidents and damage
+342	Charterer’s claim
+343	Time difference
+344	{1}, {2} – {3}. Biggest factor: {4} ({5}).{6}{7}
+345	Actual TCE
+346	Estimate
+347	Actual
+348	Laytime calculation
+349	Allowed {19} days, used {20} days. {21}
+350	Back to the fleet
+351	Watch the voyage again
+352	The voyage beat the estimate
+353	The voyage fell short of the estimate
+354	The charterer deducted 3% of the freight because the laycan was missed.
+355	The receiver claimed damages. You signed a clean bill of lading and the letter of indemnity did not hold in court, so you paid the loss.
+356	Voyage days
+357	Freight, net
+358	Ports and canals
+359	EU ETS and FuelEU
+360	Other and damage
+361	{0} days over × {1} = {2} demurrage due to you.
+362	Finished {0} days early. {1}
+363	{0} × {1} = {2} despatch owed.
+364	No despatch is paid under this contract.
+365	Engine fault.
+366	{0}, {1} days and {2}.
+367	Incidents on the way
+368	Damage, {0}
+369	Nothing special happened on this voyage.
+370	This voyage led to a legal case.
+371	Open the case
+372	Company decisions are closed.
+373	Management
+374	Ships
+375	Shipyard
+376	Berths
+377	Finance
+378	Company decisions
+379	Equity {0}, fleet market value {1}, debt ratio {2}.
+380	Second-hand ship market
+381	A loan covers 60% of the price.
+382	{1}, {2} years old, condition {3}, {4}
+383	Maintenance level
+384	Sell the ship
+385	{0}, {1} a day
+386	chartered in
+387	bareboat
+388	market value {0}
+389	Minimum
+390	High
+391	{1}. {2}, {3} days
+392	Installed
+393	Install
+394	, {1}, {2} years old{3}
+395	{4}, delivery {5}. Price {6}, down payment {7}
+396	, LNG dual fuel
+397	, methanol dual fuel
+398	Bought
+399	Financing
+400	Annual interest {0}%. 2% of the principal is repaid every quarter. Available credit {1}.
+401	Borrow $2 million
+402	Repay $2 million
+403	Crew training
+404	{1} a quarter for the fleet. Lowers accident risk.
+405	Weather routing service
+406	Subscribe, $9,000 per ship each quarter
+407	Fewer incidents, and decisions show the accident risk as a percentage.
+408	Fuel hedging
+409	Fixed share
+410	{4}%
+411	Fuel prices may differ from the estimate during a voyage. The fixed share costs a premium of $6 per ton.
+412	Basic
+413	Advanced
+414	Charges 25% interest a quarter. He wants his money at the end of the next quarter and seizes a ship if you do not pay.
+415	Take {4}
+416	At most: {7}
+417	Compounded over a year, the interest is 144%. The first loan costs {9} points of reputation. Loan sharking is a crime in real life. The game shows how expensive debt sinks a company.
+418	Debt {0}. Due at the end of {1}.
+419	Pay {1}
+420	Cash crisis
+421	You are short of {0}. No new voyage can be fixed until crew, fuel and the bank instalment are paid. Close the gap.
+422	{3} bank loan
+423	{10} from the loan shark
+424	Accept bankruptcy
+425	The bank gives {0} at most, which does not close the gap
+426	7.25% annual interest, the cheapest way
+427	Use the remaining {1} of bank credit
+428	You need to find the rest elsewhere
+429	Sell {2} for {3}
+430	You cannot sell the last ship
+431	A quick sale lowers the value by 10%
+432	Sell the {1} berth for {2}
+433	A quick sale lowers the value
+434	The loan shark gives {0} at most
+435	25% interest a quarter, all of it due at the end of the next quarter
+436	The company went bankrupt
+437	{1} went bankrupt in {2}.
+438	Reason:
+439	The remaining quarters score zero points.
+440	See the final report
+441	Hand over the turn
+442	The ships worked only {0} of the time.
+443	The average TCE stayed at {0} of the market.
+444	Interest paid came to {0}{1}.
+446	, including {0} to the loan shark
+447	Damage, claims and extra costs came to {0}.
+448	What do the numbers say?
+449	You have an open offer to other teams for this ship. You can fix a cargo, but withdraw the offer before you charter it out for long.
+450	Other contracts, {0}
+451	On a time charter the charterer carries the fuel and weather risk. A longer period fixes today’s rate.
+452	{1} days, {2} a day
+453	Charter out
+454	Until the end of the quarter
+455	Bareboat charter, {0} quarters
+456	{1} a day. Crew, maintenance and OPEX pass to the charterer.
+457	No new contracts can be made.
+458	Contracts
+459	The spot market changes every quarter. A long contract fixes your income, but also limits your gains if the market rises.
+460	Current contracts
+461	Contract of affreightment (COA)
+462	Starting next quarter, you carry one lifting every quarter and choose the ship yourself. A missed lifting costs a penalty of 12% of the freight and some reputation.
+463	Charter a ship bareboat
+464	You operate the ship without buying it. Crew, maintenance and hire are yours and the ship is returned at the end. Two ships at most.
+465	One lifting a quarter, {1} – {2}. Freight {3} {4}{5}. Done {6}, missed {7}.{8}
+466	, fuel-indexed
+467	Loaded this quarter.
+468	Not loaded yet this quarter.
+469	{1}, {2} a day, until the end of {3}
+470	On bareboat charter
+471	On time charter
+472	You have no long contracts yet.
+473	{1} liftings. Spot freight today {2} {3}.
+474	Fixed {5}
+475	Fuel-indexed {7}
+476	There is not enough time left for a new long contract.
+477	Not enough time left.
+478	, 6 years old
+479	{1} quarters, hire {2} a day, OPEX {3}. Market rate {4}
+480	{0} due to you
+481	Facts:
+482	Due to you
+483	Claim
+484	Covered by {0} insurance
+485	Not covered by insurance
+486	Your choice: {7}.{8}
+487	{9}. Lawyer’s fee {10}.
+488	right defence
+489	weak defence
+490	, decided against you because there was no answer
+491	The right choice on these facts: {0}.
+492	Collected {0}
+493	Cost of the case {0}, paid by the company {1}{2}
+494	, insurance covered the rest
+495	. Insurance did not pay because the club had not approved
+496	Legal and insurance
+497	Insurance decisions
+498	You have P&I (liability) and H&M (hull) insurance. The deductible is the part you pay in each case.
+499	A low deductible costs an extra {3} a quarter for the fleet. The deductible is about {4} per case, against {5} as standard.
+500	Legal cover (FD&D)
+501	{7} a quarter. Covers lawyers’ fees.
+502	Cases waiting for a decision: {0}. Read the facts and choose your defence.
+503	No case is waiting for a decision. Damage, collision and demurrage cases appear here after voyages.
+504	Low deductible
+505	Standard deductible
+506	Closed cases
+507	{0}, {1}: {2} defence
+508	Done well:
+509	Error
+510	Times
+511	Loss
+512	No errors worth noting.
+513	{0}⏎Good: {1}⏎{2}
+514	- {0} ({1} times, {2}): {3}. {4}
+515	- No errors
+516	Navlun report cards, room {0}⏎⏎{1}
+517	Report cards
+518	Updated as teams submit their rounds.
+519	Copy all report cards
+520	Common errors of the class
+521	Total loss
+522	Report card of {2}
+523	Start a crisis
+524	The crisis you choose changes the market for all teams at once and appears on their screens as news. You will be asked to confirm.
+525	Active crises:
+526	{3} quarters
+527	{0}: press again to confirm
+528	{0} sent to all teams
+529	Crisis: {0}
+531	No quarter has closed yet
+532	Fix cargoes for your ships, then press “Close the quarter” at the top. Ranking, score and accounts will appear here.
+533	Low finance score: review your profit, cash buffer and debt ratio.
+534	Fleet utilisation is {0}. Fix your idle ships before closing the quarter.
+535	Your TCE was below the market. Shorten the ballast distance and negotiate harder.
+536	There were {0} accidents. Safer decisions and crew training raise the score.
+537	Carbon intensity rating {0}. Slow down, clean the hull or reduce ballast.
+538	You are short of {0} in cash.
+539	You cannot fix a new voyage until you choose a solution in the Operations tab.
+540	Cash is very low. One bad voyage can make it negative.
+541	The loan shark seized {0} because the debt was not paid.
+542	{0} was paid to the loan shark and the debt is closed.
+543	Your market forecast: {0} / {1} correct.
+544	The crew of {0} is {1}. Change the crew in the Company tab.
+545	very tired
+546	{0} went back to its owner because the charter ended.
+547	New crisis: {0}.
+548	You lost reputation for {0} fixtures you did not load.
+549	Quarter score {1} / 100. Net result
+550	Company ranking
+551	Total profit
+552	TCE / market
+553	Income statement
+554	Income and costs of voyages that run past the quarter are split by days. The bank instalment ({42}) affects cash, not profit.
+555	Average TCE
+556	Ratio to the market index
+557	Fleet utilisation
+558	Return on equity, quarter
+559	{46}%
+560	Debt ratio
+561	Carbon intensity rating (CII)
+562	Number of accidents
+563	Voyages of the quarter
+564	Voyage
+565	Estimated TCE
+566	Actual TCE
+567	Your report card
+568	Copy the report card
+569	{0} was delivered
+570	Game over: rank {0}
+571	{0}: you are in place {1}
+572	The ranking is updated when the round closes.
+573	Commercial success
+574	Customers
+575	Safety and environment
+576	Start a new game
+577	Solve the cash crisis
+578	Go to round {0}
+579	(taken over)
+580	Freight and charter income
+581	War risk, ETS, FuelEU, other
+583	Fuel while idle
+584	Maintenance and docking
+585	Crew, training and weather service
+586	General management
+587	Hire of chartered ships
+588	Extra insurance premium
+589	Legal cases
+590	Legal cases, received
+591	Contract penalty
+592	Berth income, net
+593	Gain on sales and takeovers
+594	Dividends from partnerships
+595	EBITDA
+596	Depreciation
+597	Bank interest
+598	Loan shark interest
+599	Dividends paid to partners
+600	Net profit
+601	Correct radio answer
+602	Correct calculation
+603	Bareboat charter
+604	Time charter
+605	The lesson of this period
+606	Class ranking
+607	Instructor: compare incoming lines
+608	Paste one player per line
+609	The lines are plain text and players can change them. Check the screen as well before giving an official grade.
+610	Copy your result line and send it to the instructor.
+611	Copy the result line
+613	Code
+614	Calculation
+615	No valid line found.
+616	How to play a round
+617	Select a ship in Operations and open a cargo that suits you.
+618	Set the speed and route and read the voyage calculation.
+619	Negotiate freight, demurrage and commission.
+620	Sign the charter party, watch the loading, sign the bill of lading and sail.
+621	Make decisions when nature gets in the way.
+622	Close the quarter when your ships are fully booked and study the report.
+623	Multiplayer
+624	With friends:
+625	take turns on one computer, or let one of you create a room and the others join with the code. You do not need an instructor. The round closes when the last player finishes.
+626	Classroom:
+627	the instructor creates a room and teams join with the code. Everyone sees the same cargoes and the first to fix a cargo gets it. Fixtures appear in the fixture news under Market. You lose reputation if you do not load a cargo you fixed.
+628	Terms and formulas
+629	Security and inspection
+630	Real scenarios
+631	Straits and canals
+632	Natural events
+633	Source of the data
+634	Distances are calculated on the Eurostat sea network and coastlines come from Natural Earth. The Istanbul Strait dues are $6.70 per net ton (tariff of 1 July 2026). Charter rates, fuel, port and canal costs and ship values are representative figures chosen for teaching. Companies and people are fictional. Use current tariffs for a real fixture.
+635	Back to the new game screen
+636	Ship and cargo types
+637	There are 22 ship classes in the game. Each ship carries its own type of cargo.
+638	In reality, container, car, Ro-Ro and cruise ships mostly work on liner services or ticket income. In the game all of them are chartered for single voyages so that the calculations can be compared.
+639	Cash, the loan shark and bankruptcy
+640	If cash is negative at the end of a quarter, a crisis starts: a loan, a ship sale or the loan shark. The bank lends up to 65% of the fleet value. The loan shark wants 25% interest a quarter and seizes a ship if he is not paid. The company goes under if debt exceeds 97% of assets or the gap is not closed.
+641	The NOR is given when the ship is ready and starts laytime. The SOF records every event in port with its time. The mate’s receipt shows the condition of the cargo and the bill of lading is based on it. A letter of indemnity taken for a clean bill of lading on damaged cargo is invalid in most courts.
+642	Tanker freight is quoted as a percentage of the route’s flat rate. WS 100 is the flat rate itself. The flat rates in the game are representative and are not the official Worldscale tariff.
+644	(Gross freight − commission − voyage costs) ÷ total voyage days. It compares different voyages by daily earnings. OPEX and financing are not deducted.
+645	(Voyage costs + OPEX × days) ÷ (cargo × (1 − commission)). Going below this value in a negotiation means a loss.
+646	Cargo intake and stowage factor
+647	The smallest of three limits applies: weight (DWT − fuel, water, stores), port draught (as many tons as the TPC for each centimetre) and hold volume (m³ ÷ stowage factor).
+648	Laytime, demurrage, despatch
+649	Laytime is the time the charterer has for loading and discharging. If it is exceeded, the owner earns demurrage. If work finishes early, the owner pays despatch at half rate on dry cargo. Tankers and liner ships have no despatch. Under WWD terms rain does not count.
+650	Speed and fuel
+651	Propulsion fuel grows roughly with the cube of speed. Going from 14 to 12 knots cuts daily propulsion fuel by about 37%, but the voyage takes longer. Slow steaming pays off in a weak market or when fuel is expensive.
+652	ECA and EU ETS
+653	Without a scrubber, ships burn MGO in emission control areas. In the game the Mediterranean, the Baltic, the North Sea and the North American coasts are ECAs. Allowances cover 100% of emissions between EU and EEA ports and 50% on voyages with one end in the EU.
+654	Crew, fatigue and morale
+655	Every voyage adds fatigue, and high speed and incidents add more. A crew change lets people rest. Morale depends on maintenance, training, accidents and fatigue. Together they can lower accident risk by about 20% or raise it by 60%. In reality the MLC and STCW set rest hours: at least 10 in 24 hours and 77 in seven days.
+656	Carbon rating (CII)
+657	The CII is an A–E rating given once a year to ships of 5,000 GT and above. AER = CO₂ ÷ (DWT × miles). The permitted level falls every year: by 13.6% for 2027 and 21.5% for 2030. A ship rated D for three years in a row, or E for one year, prepares a corrective action plan. In the game the rating is renewed every quarter. The differences in hire and interest are assumptions of the game.
+658	LNG, methanol and FuelEU
+659	The CO₂ factor is 2.75 for LNG, 1.375 for methanol and 3.151 for VLSFO, in tons per ton. Methanol has about half the energy, so twice as many tons are burned. Methane that escapes unburned from LNG engines is counted as well. FuelEU requires the greenhouse gas intensity of energy on EU voyages to fall by 2% in 2025 and 6% in 2030 from a level of 91.16 g/MJ. A ship with a surplus can sell it through pooling. The IMO Net-Zero Framework had not been adopted as of December 2026 and is not in the game. Prices and conversion costs are representative.
+660	Checking the bill of lading
+661	When loading ends, compare the bill of lading written by the agent with the other documents. Tap a wrong field to have it corrected. Errors are most common in the ship name, quantity, port, date and freight entry. The bank returns a wrong document and you bear the cost.
+662	Drills and engine faults
+663	At sea you will see the button “Hold an emergency drill”. A good score lowers accident risk by up to 25% for the rest of that voyage. If you lead the damage control after an accident, the cost can fall by up to half.
+664	The engine breaks down more often on a badly maintained ship. Look for the gauge outside the green arc, find the cause, then choose the repair.
+665	Shipyard and berths
+666	In the Shipyard section of the Company screen you choose the length, engine, cargo gear, fuel and colour of a ship. It is launched next quarter.
+667	In the Berths section you buy your own place at a port. Your ships do not wait there and pay less, and rivals pay you a fee. The berth loses money if capacity stays idle.
+668	Radio (VHF)
+669	Calls use the IMO Standard Marine Communication Phrases (SMCP). The rule: identify yourself, read the instruction back, and if you did not understand, say “Say again”. Channel 16 is for distress and calling. A correct answer raises your reputation a little.
+670	Letters: {0}.
+671	Market forecast
+672	News comes from three sources. Broker reports are right about 90% of the time, port agencies 72% and rumours 50%. When the news conflicts, trust the more reliable source.
+673	Partnership, chartering and takeover
+674	You get a share of the profit of a company you partly own, and lose your stake if it goes bankrupt. For a ship you take on time charter, the owner pays the operating costs. In a takeover you get the fleet and the debt together. In a team room, offers are open to all teams and the first to accept wins.
+675	Scoring
+676	100 points each quarter: finance 40 (return on equity, liquidity, debt ratio), commercial success 25 (TCE against the market, fleet utilisation), customers 15 (reputation), safety and environment 20 (accidents, carbon intensity). The ranking uses the quarterly average.
+677	Types of contract
+678	On a voyage charter the owner earns freight for one cargo and pays fuel and ports. On a time charter the ship is hired out by the day and the charterer pays the fuel. A COA covers set quantities at set intervals with any ship. On a bareboat charter the charterer runs the ship with their own crew.
+680	The P&I club covers liability to third parties, H&M covers damage to the ship itself and FD&D covers legal costs. In the game the deductible applies once per case. The texts are for teaching and are not legal advice.
+681	What happens if a ship is hijacked?
+682	If the crew can lock itself in the citadel, the navy can board easily. With hostages a raid is risky, and most owners negotiate a ransom through a negotiator.
+683	(kidnap and ransom) pays the ransom, negotiator, delivery and crew costs above a deductible of {0}. It does not pay for lost income. It appears in the voyage plan when the route crosses a pirate area.
+684	Rates follow the course of the period and are scaled for the game. Environmental rules are those of today.
+685	{0} was chartered out for {1} days
+686	{0} was chartered out bareboat
+687	The contract of affreightment is signed
+688	Correct: {0}. {1}
+689	Idle ships: {0}. Press again to close anyway
+690	done
+691	{0} will be sold. Press again to confirm
+692	{0} was sold for {1}
+694	25% interest a quarter. Press again to confirm
+695	{0} taken from the loan shark
+696	{0} paid
+697	The loan shark debt is closed
+698	The company will close. Press again to confirm
+699	The management did not cover the cash shortage and filed for bankruptcy
+700	Connecting…
+701	The connection is slow, waiting…
+702	Shared data is not available on this page. Sign in to claude.ai or use the classroom server.
+703	You do not have permission to write. The owner of the page must make you a Contributor in the share menu.
+704	The room connection was lost. Reload the page and return to the room
+705	The room was not found or was created on another computer.
+706	The room could not be created, try again.
+707	A room code has only letters and digits.
+708	There is no room with this code.
+709	This is a league code. Use the “Tournament and league” button on the main screen.
+711	Enter a team name.
+712	The game has started, no new players can join.
+713	Could not connect to the room, try again.
+714	The submission could not be sent, trying again
+715	The round was closed and your decisions were processed as they were
+716	{0} fixed the cargo
+717	Sorry, we have just fixed the cargo with {0}.
+718	another team
+720	The connection was lost before confirmation. Accept again.
+721	No connection
+722	Fixture news
+723	No cargo has been fixed yet this quarter.
+724	Status
+725	Ready
+726	Bankrupt
+727	Submitted
+728	Playing
+729	Room code: {0}
+730	Waiting for {0} players
+731	Give this code to your friends. Start the game when everyone is here.
+732	The player who created the room starts the game.
+733	The results open when the last player finishes.
+734	See my own report
+735	If someone has left the game, you can continue without waiting.
+736	Close the round without waiting
+737	Waiting for the instructor
+738	Final round submitted
+739	Round submitted
+740	You joined room {0}. The game opens when the instructor starts it.
+741	Results and ranking open when the instructor closes the round.
+742	Waiting
+743	Teams join with this code under “Join as a team”. Start the game when everyone is here, no new teams can join later.
+744	First:
+745	{0} / {1} teams have submitted
+746	When you close the round, the decisions of teams that have not submitted are processed as they are, and open voyages finish with the safe options.
+747	Close the final round and end the game
+748	Close the round, go to round {0}
+749	Teams
+750	Nobody has joined yet.
+751	Ranking
+752	(waiting for the result)
+753	Ships of the teams
+754	Positions are updated when rounds are submitted.
+755	{0} teams have not submitted. Press again to close anyway
+756	Enter at least two players.
+759	Turn: {0}
+760	Round {1}. Hand the computer to {2}. The others should not look at the screen.
+761	I am ready, open my turn

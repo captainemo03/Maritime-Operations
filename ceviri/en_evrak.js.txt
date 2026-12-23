@@ -1,0 +1,160 @@
+2	wheat in bulk
+4	corn in bulk
+6	iron ore in bulk
+8	coal in bulk
+10	raw sugar in bulk
+12	urea in bulk
+14	soybeans in bulk
+24	Bill of lading
+25	B/L
+26	Notice of readiness
+27	NOR
+28	Statement of facts
+29	SOF
+30	Laytime statement
+31	Time sheet
+32	A document of title that shows the cargo is on board. One error is enough for the bank to stop payment.
+33	Declares that the ship is ready for cargo. The laytime clock starts with this document.
+34	A record of every hour in port. The demurrage calculation relies on it.
+35	Works out laytime used and demurrage from the times in the NOR and SOF.
+39	The party who ships the goods
+40	The shipper is the seller who delivers the cargo to the ship.
+42	The buyer
+44	If the consignee “to order” is wrong, someone else can collect the cargo.
+46	If the cargo is not on this ship, the document proves nothing.
+48	Where the cargo was loaded
+49	The letter of credit requires exactly this port of loading.
+51	Where the cargo is delivered
+52	The carrier must deliver the cargo at the port named in the bill of lading.
+54	Weight of the cargo
+55	The weight must match the draft survey. The carrier is liable for every extra ton written here.
+57	How many originals were issued
+58	In practice three originals are issued and the number is written on the document.
+60	How freight is recorded
+65	The freight has been paid. The document must show it, or the buyer will be asked to pay again.
+66	The freight has not been paid yet. If you write “prepaid”, your right to claim freight from the buyer is weakened.
+68	Date of the charter party
+69	If the bill of lading does not refer to the right charter party, its terms do not protect the carrier.
+71	Date loading was completed
+72	This is the day loading finished. Backdating counts as fraud.
+74	Who receives the notice
+75	At the load port the NOR is given to the shipper or the charterer.
+76	An NOR with the wrong ship name may be invalid.
+78	Port
+79	The NOR is given at the port where the ship arrived.
+81	Time of arrival
+82	The arrival time must match the logbook.
+84	Time the notice was given
+85	An NOR given before arrival is invalid and laytime may never start.
+87	The cargo to be loaded
+88	The type and quantity of cargo must match the contract.
+90	State of readiness
+94	The NOR is invalid if the ship is not ready in all respects. The holds are cleaned first.
+96	When laytime starts
+97	Under the contract, laytime starts 12 hours after the NOR is given.
+98	The notice must refer to the right contract.
+100	The ship arrived
+101	The arrival time must match the logbook.
+103	Notice was given
+104	If the NOR time is wrong, the whole laytime calculation is wrong.
+106	The pilot boarded
+107	The pilot must be on board before the lines are made fast.
+109	The lines were made fast
+110	Loading cannot start before the ship is made fast.
+112	The holds were approved
+113	The holds are inspected before loading.
+115	Loading started
+116	Loading cannot appear to start before the holds are approved.
+118	Rain stopped the work
+119	If the stoppage is recorded too long, the charterer gains extra time and you lose demurrage.
+121	Loading started again
+123	Loading finished
+124	Laytime stops when loading ends. An earlier time reduces your demurrage.
+126	Quantity loaded
+127	The quantity must match the draft survey.
+128	Demurrage
+129	Despatch
+131	Time the contract allows
+132	Cargo ÷ daily rate × 24 hours = {0} ÷ {1} × 24.
+134	Laytime started
+135	Add the 12-hour turn time to the NOR time.
+137	Laytime stopped
+138	Laytime stops when loading ends, not when the ship sails.
+140	Total time elapsed
+141	Subtract the start time from the end time.
+143	Rain time deducted
+144	Time lost to rain does not count as laytime.
+146	Laytime used
+147	Deduct the rain time from the total time.
+150	Time exceeded
+151	Time saved
+152	The difference between time used and time allowed.
+154	Amount
+155	Days exceeded × daily demurrage.
+156	Days saved × half of the demurrage rate. The owner pays despatch to the charterer.
+157	Charter party
+159	Seller (shipper)
+160	{0}, to order
+161	Ports
+162	Cargo
+164	{0} tons
+165	Loading
+166	finished at {0}
+167	Freight
+168	The charterer has paid the freight in full
+169	Not paid yet. Payable on arrival under the charter party
+170	{0} tons {1}
+171	Logbook
+172	Arrived {0}. Holds clean and dry. Notice was given half an hour after arrival.
+173	Laytime
+174	Starts 12 hours after the NOR is given
+175	Deck log
+176	We arrived at {0} and gave the NOR half an hour later. The pilot came at {1} and the lines were made fast an hour and a half later. The holds were approved within one hour. Loading started at {2}. Rain came at {3} and we stopped for {4} hours. Loading finished at {5}.
+177	Cargo and rate
+178	{0} tons, {1} tons a day
+180	{0}, laytime starts 12 hours later
+181	started {0}, finished {1}
+182	Rain
+183	{0} – {1}, does not count as laytime
+184	Departure
+185	{0} a day, despatch at half
+186	Some fields are empty
+187	Choose
+188	Choose a document. First find the errors in a finished document, then fill in the same document yourself. You get a new ship and cargo each time.
+189	Find the errors
+190	Fill in the document
+191	Document list
+192	The information you have
+193	{0}: fill it in
+194	{0}: find the errors
+195	{0} fields correct, {1} fields wrong.
+196	All fields are correct.
+197	You found {1} of {0} errors{2}.
+198	, and marked {0} correct fields as wrong
+199	Check the information and choose the right entry for each field.
+200	Compare the document with the information. Tap every field you think is wrong.
+201	New document
+202	Explanations
+203	Correct: {0}. {1}
+204	It said {0}, the correct entry is {1}. {2}
+205	This field was correct.
+206	Submit the document
+207	Finish checking
+208	The ship name was wrong
+209	Quantity
+210	The quantity did not match the draft survey
+211	The discharge port was wrong
+212	The loading date was backdated
+213	It said “prepaid” before the freight was paid
+215	Freight paid
+216	Payable as per charter party
+217	SIGNED
+218	Compare the bill of lading with the documents above. Tap a wrong field to have it corrected. If you sign a wrong document, you pay for it.
+219	Have the {0} field corrected
+220	Well spotted.
+221	{0}. The agent corrected the document.
+222	There was no error in the fields you marked.
+223	The agent rewrote the document for nothing and charged $400.
+224	{0} bill of lading: {1}
+225	Error missed in the bill of lading:
+226	{0}. The bank rejected the document and the correction cost {1}.

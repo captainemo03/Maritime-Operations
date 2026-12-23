@@ -1,0 +1,304 @@
+Alfa
+Bravo
+Charlie
+Delta
+Echo
+Foxtrot
+Golf
+Hotel
+India
+Juliett
+Kilo
+Lima
+Mike
+November
+Oscar
+Papa
+Quebec
+Romeo
+Sierra
+Tango
+Uniform
+Victor
+Whiskey
+X-ray
+Yankee
+Zulu
+Zero
+One
+Two
+Three
+Four
+Five
+Six
+Seven
+Eight
+Nine
+ABCEFGHJKLMN
+TC
+I
+NFD
+Ambarli
+Iskenderun
+Aliaga
+Constanta
+Damietta
+Casablanca
+Aqaba
+Kusadasi
+Piraeus
+Barcelona
+Los Angeles
+New York
+Fujairah
+Shanghai
+{0} Port Control
+{0}, this is {1} Port Control. You have permission to leave the berth. Report when clear of the breakwater. Over.
+Rıhtımdan ayrılmanıza izin verildi. Dalgakırandan çıkınca bildirin.
+{0} Port Control, this is {1}. I have permission to leave the berth. I will report when clear of the breakwater. Over.
+İznimi aldım, dalgakırandan çıkınca bildireceğim.
+Talimatı geri okudunuz. Karşı taraf doğru anladığınızı böyle bilir.
+OK, thank you, bye bye.
+Tamam, teşekkürler.
+Ne anladığınız belli değil. Talimat her zaman tekrar edilir.
+Roger, I will wait at the berth.
+Anlaşıldı, rıhtımda bekliyorum.
+İzin çıktı, beklemeniz istenmedi.
+SMCP’ye göre talimat ve tavsiyeler geri okunur. “OK” ve “bye bye” gibi sözler telsizde bilgi taşımaz.
+{0} Pilot Station
+{0}, this is Pilot Station. Rig the pilot ladder on port side, one metre above the water. Make a lee on your port side. Over.
+Pilot çarmıhını iskele tarafa, sudan bir metre yukarıya donatın. İskele tarafınızda rüzgâr altı yapın.
+Pilot ladder on port side, one metre above the water. I will make a lee on my port side. Over.
+Çarmıh iskelede, sudan bir metre yukarıda. İskele tarafımı rüzgâr altı yapacağım.
+Taraf ve yükseklik doğru okundu. Kılavuz güvenle çıkabilir.
+Pilot ladder on starboard side, one metre above the water. Over.
+Çarmıh sancakta, sudan bir metre yukarıda.
+Taraf yanlış. Pilot botu ters tarafa yanaşır.
+The ladder is ready. Come quickly. Over.
+Çarmıh hazır, çabuk gelin.
+Hangi taraf ve hangi yükseklik? İkisi de söylenmedi.
+Kılavuz kaptanlar en çok çarmıhtan geçerken yaralanır. SOLAS V/23, çarmıhın durumunu ve donatılmasını kurala bağlar.
+{0}, this is Port Control. Question. What is your maximum draft? Over.
+Soru: En büyük su çekiminiz nedir?
+Answer. My maximum draft is {0} decimal five metres. Over.
+Cevap: En büyük su çekimim, virgülle birlikte metre olarak.
+Rakamlar tek tek ve “decimal” ile söylendi, karışmaz.
+Answer. We are fully loaded. Over.
+Cevap: Tam yüklüyüz.
+Liman, omurga altı boşluğunu hesaplamak için sayı ister.
+Answer. My length is one eight zero metres. Over.
+Cevap: Boyum 180 metre.
+Boy soruldu sanıldı. Soru su çekimiydi.
+SMCP’de sayılar rakam rakam okunur, virgül “decimal” ile söylenir. 10,5 metre, “one zero decimal five metres” olur.
+{0} VTS
+{0}, this is VTS. Instruction. Do not enter the fairway. Anchor in area Bravo Two and wait. Over.
+Talimat: Seyir kanalına girmeyin. Bravo 2 sahasına demirleyin ve bekleyin.
+Instruction received. I will not enter the fairway. I will anchor in area Bravo Two. Over.
+Kanala girmiyorum, Bravo 2’ye demirliyorum.
+Yasak da yer de tekrar edildi.
+Instruction received. I am entering the fairway. Over.
+Kanala giriyorum.
+“Do not” kaçırıldı. Karşıdan gemi geliyor olabilir.
+I have the pilot booked. I will proceed. Over.
+Kılavuzum ayarlandı, devam ediyorum.
+VTS talimatı trafiği düzenler. Kılavuz randevusu bunu değiştirmez.
+“Instruction” sözcüğüyle başlayan ileti, yetkili makamın emridir. “Advice” tavsiyedir, “Warning” tehlike bildirir.
+Motor vessel Northern Star
+{0}, this is motor vessel Northern Star on your starboard bow, distance three miles. We are crossing from starboard to port. What are your intentions? Over.
+Sancak baş omuzluğunuzdayım, 3 mil. Sancaktan iskeleye geçiyorum. Niyetiniz nedir?
+Northern Star, I am the give-way vessel. I will alter course to starboard and pass astern of you. Over.
+Yol verecek gemi benim. Sancağa dönüp kıçınızdan geçeceğim.
+Kural 15 tam böyle ister. Erken ve belirgin dönüş yapın.
+Northern Star, I will maintain course and speed. Please pass astern of me. Over.
+Rotamı ve hızımı koruyorum, siz kıçımdan geçin.
+Diğer gemi sancağınızda. Yol vermesi gereken sizsiniz.
+Northern Star, I will alter course to port and pass ahead of you. Over.
+İskeleye dönüp önünüzden geçeceğim.
+Sancağınızdaki gemi için iskeleye dönmek ve önünden geçmek en tehlikeli seçenektir.
+COLREG Kural 15: Aykırı geçişte diğer gemiyi sancağında gören yol verir ve önünden geçmekten kaçınır. Telsizle anlaşmak kuralların yerini tutmaz.
+Fishing vessel Maria
+{0}, this is motor vessel Baltic Trader on your port bow, distance two decimal five miles. I will pass astern of you. Over.
+İskele baş omuzluğunuzdayım, 2,5 mil. Kıçınızdan geçeceğim.
+Motor vessel Baltic Trader
+Baltic Trader, understood. I will maintain course and speed. Over.
+Anlaşıldı. Rotamı ve hızımı koruyorum.
+Yol hakkı sizde. Kural 17, rotayı ve hızı korumanızı ister.
+Baltic Trader, I will stop engines and wait. Over.
+Makineyi durdurup bekliyorum.
+Beklenmedik hareket, yol veren geminin hesabını bozar.
+Baltic Trader, I will alter course to port. Over.
+İskeleye dönüyorum.
+Kural 17, iskeledeki gemi için iskeleye dönmemenizi ister.
+COLREG Kural 17: Yol hakkı olan gemi rotasını ve hızını korur. Çatışma yalnız diğerinin manevrasıyla önlenemeyecekse kendi de manevra yapar.
+Motor vessel Pacific Grace
+{0}, this is motor vessel Pacific Grace. We are meeting head-on, distance four miles. What are your intentions? Over.
+Pruva pruvaya geliyoruz, 4 mil. Niyetiniz nedir?
+Pacific Grace, I will alter course to starboard. We will pass port to port. Over.
+Sancağa dönüyorum. İskele iskeleye geçeceğiz.
+Kural 14: İki gemi de sancağa döner.
+Pacific Grace, I will alter course to port. We will pass starboard to starboard. Over.
+İskeleye dönüyorum, sancak sancağa geçeceğiz.
+İki gemi ters yönlere değil, birbirinin üstüne dönebilir.
+Pacific Grace, maintain your course. I have priority. Over.
+Rotanızı koruyun, öncelik bende.
+Pruva pruvaya durumda öncelik yoktur.
+COLREG Kural 14: Pruva pruvaya gelen iki kuvvetle yürütülen gemi, ikisi de sancağa döner ve iskele bordalarından geçer. Sancağa dönüş bir kısa düdükle bildirilir.
+Container vessel Orion
+{0}, this is container vessel Orion on your port quarter. I intend to overtake you on your port side. Over.
+İskele kıç omuzluğunuzdayım. Sizi iskele tarafınızdan geçmek istiyorum.
+Orion, understood. You can overtake on my port side. I will maintain course and speed. Over.
+Anlaşıldı, iskelemden geçebilirsiniz. Rotamı ve hızımı koruyorum.
+Geçilen gemi rotasını korur, geçen gemi uzak durur.
+Orion, I will increase speed. Over.
+Hızımı artırıyorum.
+Yarış, iki gemiyi uzun süre yan yana tutar.
+Orion, I will alter course to port. Over.
+Geçen geminin önüne kırarsınız.
+COLREG Kural 13: Geçen gemi, tamamen geçip uzaklaşana kadar diğerinden neta kalır. Yakın geçişte gemiler arasında emme kuvveti oluşur.
+Cable layer Ocean Link
+{0}, this is cable layer Ocean Link. I am restricted in my ability to manoeuvre. Cable operations in progress. Request a wide berth of one mile. Over.
+Kablo döşüyorum, manevra kabiliyetim kısıtlı. Benden bir mil uzak geçmenizi rica ederim.
+Ocean Link, understood. I will keep clear of you by one mile. Over.
+Anlaşıldı, bir mil uzaktan geçeceğim.
+Kısıtlı gemiye yol verilir.
+Ocean Link, please stop your operations and move away. Over.
+Çalışmayı durdurup çekilin.
+Kablo gemisi döşerken çekilemez.
+Ocean Link, I will pass close ahead of you. Over.
+Hemen önünüzden geçeceğim.
+Kablo ve çekilen donanım su altında olabilir.
+COLREG Kural 18: Kuvvetle yürütülen gemi; kumandadan aciz, manevra kabiliyeti kısıtlı, balık avlayan ve yelkenli gemilere yol verir. Kısıtlı gemi gündüz küre, eşkenar dörtgen, küre gösterir.
+Big vessel on my west side, this is fishing vessel Maria. My nets extend one mile astern. Please keep clear. Over.
+Batımdaki büyük gemi, burası balıkçı Maria. Ağlarım kıçımdan bir mil uzanıyor. Lütfen uzak durun.
+Maria, this is {0}. Understood, your nets extend one mile astern. I will pass ahead of you, distance one mile. Over.
+Ağlarınız kıçta bir mil. Bir mil uzaktan, önünüzden geçeceğim.
+Kendinizi tanıttınız ve ağların olduğu tarafı boş bıraktınız.
+Maria, I will pass close astern of you. Over.
+Hemen kıçınızdan geçeceğim.
+Ağların tam üstünden geçersiniz, pervanenize sarar.
+Fishing boat, move out of my way! Over.
+Balıkçı, yolumdan çekil!
+Avlanan gemiye siz yol verirsiniz.
+Avlanan balıkçıya Kural 18 gereği yol verilir. Çağrıda gemi adı yoksa konum ve yön kullanılır, ama siz her zaman adınızı söyleyin.
+Coast Station
+Securite, securite, securite. All ships, this is Coast Station. Visibility is reduced by fog to two cables. Navigate with caution. Over.
+Emniyet iletisi: Sis nedeniyle görüş iki gomina. Dikkatli seyredin.
+I will proceed at safe speed, sound fog signals and post extra lookout.
+Emniyetli hıza düşüyorum, sis işareti veriyorum, ek gözcü koyuyorum.
+Sis için üç temel önlem.
+My radar is working. I will maintain full speed.
+Radarım çalışıyor, tam yola devam.
+Radar her küçük tekneyi göstermez.
+I will send a Mayday message.
+Mayday gönderiyorum.
+Mayday yalnız ağır ve yakın tehlikede kullanılır.
+“Securite” seyir emniyeti ya da hava uyarısı, “Pan-Pan” acele durum, “Mayday” can ya da gemi için yakın tehlike demektir. İki gomina yaklaşık 370 metredir.
+Motor vessel Aurora
+Pan-pan, pan-pan, pan-pan. All stations, this is motor vessel Aurora. I have engine failure. I am drifting. I do not require immediate assistance. Over.
+Makine arızam var, sürükleniyorum. Şu an acil yardım gerekmiyor.
+Aurora, this is {0}. Received your pan-pan. I will keep clear of you and stand by on channel one six. Over.
+Pan-pan iletinizi aldım. Sizden uzak duruyor ve kanal 16’da bekliyorum.
+Aldığınızı bildirdiniz ve frekansta kaldınız.
+Mayday relay, mayday relay, vessel Aurora is sinking.
+Mayday aktarıyorum, Aurora batıyor.
+Aurora batmıyor. Yanlış öncelik kurtarma ekiplerini boşuna kaldırır.
+Change to channel seven two and talk to your company.
+Kanal 72’ye geçip şirketinizle konuşun.
+Acele iletiler kanal 16’da izlenir.
+Pan-Pan, acele ama henüz can tehlikesi olmayan durumlar içindir. Mayday’den sonra gelir, Securite’den öncedir.
+VTS
+{0}, this is VTS. Your ... [parazit] ... knots ... [parazit] ... reporting point. Over.
+İletinin bir bölümü parazitten anlaşılmadı.
+VTS, this is {0}. Say again. Over.
+Tekrar edin.
+Anlamadığınızı söylemek en güvenli yoldur.
+VTS, yes, yes, no problem. Over.
+Evet, sorun yok.
+Anlamadığınız bir talimata “evet” dediniz.
+VTS, repeat! Over.
+Repeat!
+Anlam yakın ama SMCP’deki söz “say again”dir.
+SMCP’de tekrar istemek için “Say again” kullanılır. “Repeat” ise önemli sözcükleri vurgulamak içindir: “Do not, repeat, do not overtake.”
+Coast Guard
+Motor vessel {0}, this is Coast Guard. Question. What is your call sign? Over.
+Soru: Çağrı işaretiniz nedir?
+Answer. My call sign is {0}. Over.
+Harfler fonetik alfabeyle, rakamlar tek tek okundu.
+Fonetik alfabe harflerin karışmasını önler.
+Harfler düz okundu.
+B, C, D ve T telsizde birbirine benzer. Fonetik alfabe kullanın.
+Answer. My captain is on the bridge. Over.
+Kaptanım köprüüstünde.
+Sorulan bu değildi.
+Çağrı işaretinin ilk harfleri bayrak devletini gösterir. TC, Türkiye’ye ayrılmış önektir.
+{0}, this is VTS. Warning. Sailing vessel crossing the traffic lane one mile ahead of you. Over.
+Uyarı: Bir mil önünüzde bir yelkenli trafik şeridini geçiyor.
+VTS, warning received. Sailing vessel one mile ahead. I will reduce speed. Over.
+Uyarıyı aldım. Bir mil önümde yelkenli var, hız kesiyorum.
+Uyarı tekrar edildi, önlem söylendi.
+VTS, the sailing vessel must give way in the lane. I will continue. Over.
+Yelkenli yol vermek zorunda, devam ediyorum.
+Yelkenli şeritte engel olmamalıdır, ama çatışmayı önleme yükümünüz sürer.
+VTS, what is the weather forecast? Over.
+Hava raporu nedir?
+Uyarı yanıtsız kaldı.
+Kural 10’a göre küçük tekneler ve yelkenliler trafik ayrım şeridini izleyen gemilerin geçişini zorlaştırmaz. Bu, büyük gemiyi emniyetli hız ve kaçınma görevinden kurtarmaz.
+Port agent
+{0}, this is agent. Change to channel six eight. Over.
+Kanal 68’e geçin.
+Changing to channel six eight. Over.
+Kanal 68’e geçiyorum.
+Çalışma kanalına geçildi, kanal 16 boş kaldı.
+Stay on channel one six, please. We can talk about the cargo here. Over.
+Kanal 16’da kalın, yükü burada konuşalım.
+Kanal 16 tehlike ve çağrı kanalıdır, sohbetle doldurulmaz.
+I will switch off the radio. Over.
+Telsizi kapatıyorum.
+Kanal 16 dinlemesi sürekli yapılır.
+VHF kanal 16 (156,8 MHz) tehlike, emniyet ve çağrı kanalıdır. Konuşma kısa çağrıdan sonra bir çalışma kanalında sürer.
+UKMTO
+{0}, this is warship on patrol. You are entering a high risk area. Question. Do you have a citadel and are your access points closed? Over.
+Yüksek riskli bölgeye giriyorsunuz. Kaleniz var mı, giriş noktaları kapalı mı?
+Warship on patrol
+Answer. Yes, I have a citadel. All access points are closed. Lookouts are doubled. Over.
+Kalem var, bütün girişler kapalı, gözcüler iki katına çıktı.
+Açık ve denetlenebilir bir cevap.
+Answer. We are not afraid of pirates. Over.
+Korsanlardan korkmuyoruz.
+Savaş gemisi yardım için bilgi topluyor.
+Please send your location and number of guns. Over.
+Konumunuzu ve silah sayınızı bildirin.
+Soruya cevap verilmedi.
+Riskli bölgeye girerken gemiler UKMTO’ya gönüllü rapor verir. Donanma, saldırı çağrısı gelince geminin hazırlığını önceden bilir.
+All ships, this is Coast Station. Whales reported ahead of {0}. Advice. Reduce speed to ten knots and post extra lookout. Over.
+Tavsiye: Önünüzde balinalar görüldü. Hızınızı on knota düşürün, ek gözcü koyun.
+Advice received. I will reduce speed to one zero knots and post extra lookout. Over.
+Hızımı on knota düşürüyor, ek gözcü koyuyorum.
+Tavsiye, sayıyla birlikte geri okundu.
+Advice received. The whales will move away. I will maintain speed. Over.
+Balinalar kaçar, hızımı koruyorum.
+Büyük balinalar gemiden çoğu zaman kaçmaz.
+Please tell the whales to change course. Over.
+Balinalara rota değiştirmelerini söyleyin.
+Telsiz şaka yeri değildir.
+Gemi çarpması büyük balinaların başlıca ölüm nedenlerindendir. 10 knot altında çarpmanın öldürücü olma ihtimali belirgin biçimde düşer.
+Search aircraft
+Vessel in position ahead, this is coast guard aircraft. I see an oil slick astern of you. Question. Are you discharging? Over.
+Kıçınızda petrol tabakası görüyorum. Denize bir şey basıyor musunuz?
+Answer. Negative, I am not discharging. I will stop overboard pumps, check and report back. Over.
+Hayır. Bordadan basan pompaları durdurup kontrol edecek ve rapor vereceğim.
+Dürüst ve hızlı cevap. Oil Record Book kayıtlarını hazırlayın.
+Answer. It is not your business. Over.
+Sizi ilgilendirmez.
+Gemi ilk limanda alıkonabilir.
+Answer. Yes, but only a little. Over.
+Evet ama çok az.
+MARPOL Ek I, yağlı suyun ancak 15 ppm altında ve seyir halinde basılmasına izin verir.
+MARPOL Ek I’e göre sintine suyu, süzme donanımından geçip 15 ppm altına inmeden basılamaz. Özel alanlarda ve kutup sularında kurallar daha sıkıdır.
+Telsiz, kanal {0}
+Ne cevap verirsiniz?
+Doğru cevap
+Bu cevap yanlış
+Çağrıyı ikinci zabite bırak
+Çağrıyı yeniden dinle
+Telsiz siciliniz: {1} / {2} doğru.

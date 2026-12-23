@@ -1,0 +1,12 @@
+6	We are talking to the bank. No sleep this quarter.
+7	We are out of cash. Perhaps we should talk to you.
+8	Partner, let us earn money this quarter too.
+9	We will make your shares worth it, do not worry.
+10	The wind is strong at the top. I have my eye on your place.
+11	This quarter was yours. Next quarter I will grab the cargoes.
+12	I can see you behind me. Try going a little faster.
+13	The gap is not closing, is it?
+14	You passed me last quarter. I will work out how you did it.
+15	Safe voyages. We will meet again over the next cargo.
+16	I have a good memory. I forget neither the due date nor the interest.
+17	The bank wants paper, I want your word. How much do you need?

@@ -1,0 +1,52 @@
+Süveyş Kanalı
+Gemi konvoydaki yerini aldı. Kum setler arasında, öndeki geminin izinden ilerliyor.
+193 km uzunluğundadır, geçiş 11 ile 16 saat sürer.
+Hız yaklaşık 8 knottur. Daha hızlı geçiş kıyıyı aşındırır ve gemiyi setlere çeker.
+El Kantara’daki köprünün altında 70 metre açıklık vardır.
+Dar suda hızlanan gemi neden bir kıyıya doğru çekilir?
+Gemi ile kıyı arasında su hızlanır, basınç düşer. Kıç kıyıya çekilir, baş karşı tarafa döner. Buna kıyı etkisi (bank effect) denir.
+Panama Kanalı, Gatun havuzları
+Gemi havuza giriyor. Kapılar kapanınca su dolacak ve gemi bir basamak yükselecek.
+Gemiler üç basamakta deniz seviyesinden yaklaşık 26 metre yukarıdaki Gatun Gölü’ne çıkar.
+Eski havuzlar 33,5 metre, yeni havuzlar 55 metre genişliktedir.
+Havuzu doldurmak için pompa kullanılmaz. Su gölden kendi ağırlığıyla akar.
+Kurak mevsimde kanal neden izin verilen draftı düşürür?
+Her geçiş gölden tatlı su boşaltır. Göl seviyesi düşünce gemiler daha az yükle geçmek zorunda kalır.
+Kılavuz kaptan köprüüstünde. Gemi akıntı ve şehir trafiği arasında dönüş yapıyor.
+Yaklaşık 31 km uzunluğunda, en dar yeri 700 metre kadardır.
+En sert dönüş Yeniköy’dedir, yaklaşık 80 derece.
+Yüzey akıntısı Karadeniz’den Marmara’ya akar, altında ters akıntı vardır.
+Akıntıyı kıçtan alan gemi neden daha zor döner?
+Dümen, üzerinden akan suyla çalışır. Akıntı kıçtan gelince yere göre hız artar ama dümene gelen su artmaz, dönüş için daha çok mesafe gerekir.
+Singapur
+Cebelitarık
+Füceyre
+Las Palmas
+Malta
+Demirleme
+Rıhtım dolu, gemi demir sahasında sıra bekliyor. Demir, su derinliğinin birkaç katı zincirle atılır. Gemiyi tutan asıl kuvvet, dibe serilen zincirin ağırlığıdır.
+Yakıt ikmali
+Yakıt barcı borda bordaya bağlandı. Hortum manifolda takılır, tank ölçümü yapılır ve mühürlü numune alınır.
+Baştan
+Baş omuzluktan
+Bordadan
+Kıç omuzluktan
+Yavaş
+Dengeli sıra
+Ambarlar üç turda, ortadan ve uçlardan sırayla dolar. Yükleyici daha çok yer değiştirir.
+Baştan kıça tek geçiş
+Yükleyici az hareket eder, 0,3 gün kazandırır. Gövde orta kısımdan zorlanır.
+Önce iskele, sonra sancak
+Yükleyici dönmeden çalışır, 0,3 gün kazandırır. Gemi yana yatar.
+Yarım geri
+Ağır geri
+Ağır ileri
+Yarım ileri
+Yumuşak yanaşma
+Gemi usturmaçalara dokundu, iz bile kalmadı. Az römorkör süresi kullanıldı.
+Emniyetli yanaşma
+Temas kabul edilebilir sınırda kaldı.
+Sert yanaşma
+Usturmaça ve bordada hasar var. Onarımı şirket ödüyor.
+Kılavuz kaptan devraldı
+Manevra emniyet sınırını aştı. Ek römorkör çağrıldı ve gemi yeniden yanaştırıldı.

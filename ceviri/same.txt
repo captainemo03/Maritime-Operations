@@ -1,0 +1,754 @@
+en_acil.js.txt	%
+en_acil.js.txt	°C
+en_acil.js.txt	xBal
+en_acil.js.txt	xLad
+en_data.js.txt	Handysize
+en_data.js.txt	Ultramax
+en_data.js.txt	Kamsarmax
+en_data.js.txt	Capesize
+en_data.js.txt	Aframax tanker
+en_data.js.txt	Suezmax tanker
+en_data.js.txt	VLCC
+en_data.js.txt	Ro-Ro
+en_data.js.txt	TEU
+en_data.js.txt	Fuel oil
+en_data.js.txt	m³
+en_data.js.txt	LNG
+en_data.js.txt	Tanker
+en_data.js.txt	GENCON
+en_data.js.txt	HEAVYCON
+en_data.js.txt	ASBATANKVOY
+en_data.js.txt	ASBAGASVOY
+en_data.js.txt	LNGVOY
+en_data.js.txt	LIVESTOCKVOY
+en_data.js.txt	wheat cnd dam
+en_data.js.txt	wheat cnd isk
+en_data.js.txt	wheat var ali
+en_data.js.txt	corn cnd tar
+en_data.js.txt	steel isk rav
+en_data.js.txt	steel isk rot
+en_data.js.txt	clink isk kam
+en_data.js.txt	clink ali nol
+en_data.js.txt	scrap rot ali
+en_data.js.txt	scrap nor isk
+en_data.js.txt	urea dam rou
+en_data.js.txt	urea dam san
+en_data.js.txt	phos cas rou
+en_data.js.txt	phos jor san
+en_data.js.txt	phos aqa mun
+en_data.js.txt	sugar san cas
+en_data.js.txt	sugar san dam
+en_data.js.txt	corn ros cas
+en_data.js.txt	wheat rou cas
+en_data.js.txt	wheat ham dur
+en_data.js.txt	coal cor ali
+en_data.js.txt	steel qin hai
+en_data.js.txt	steel pho sin
+en_data.js.txt	clink hai chi
+en_data.js.txt	urea sin mom
+en_data.js.txt	wheat kwi sin
+en_data.js.txt	sugar dur sin
+en_data.js.txt	salt kwi hai
+en_data.js.txt	steel kas nol
+en_data.js.txt	wheat van kas
+en_data.js.txt	soy ros dam
+en_data.js.txt	scrap ham ali
+en_data.js.txt	corn cnd qin
+en_data.js.txt	wheat cnd sin
+en_data.js.txt	corn nol tar
+en_data.js.txt	soy nol dam
+en_data.js.txt	corn nol cnd
+en_data.js.txt	scrap rot isk
+en_data.js.txt	scrap nor ali
+en_data.js.txt	coal nor tar
+en_data.js.txt	coal pbo ali
+en_data.js.txt	coal pbo rot
+en_data.js.txt	clink isk nol
+en_data.js.txt	phos jor par
+en_data.js.txt	phos aqa par
+en_data.js.txt	sugar san mun
+en_data.js.txt	soy san qin
+en_data.js.txt	corn san ali
+en_data.js.txt	corn san hai
+en_data.js.txt	baux kam tar
+en_data.js.txt	coal rba mun
+en_data.js.txt	coal tab mun
+en_data.js.txt	coal tab hai
+en_data.js.txt	coal tab gua
+en_data.js.txt	nickel tab qin
+en_data.js.txt	steel qin rot
+en_data.js.txt	steel qin ali
+en_data.js.txt	coal new kas
+en_data.js.txt	wheat van hai
+en_data.js.txt	clink hai par
+en_data.js.txt	steel pho nol
+en_data.js.txt	corn nol kas
+en_data.js.txt	soy nol qin
+en_data.js.txt	corn nol rot
+en_data.js.txt	soy san rot
+en_data.js.txt	corn san dam
+en_data.js.txt	coal nor rot
+en_data.js.txt	coal nor mun
+en_data.js.txt	coal pbo isk
+en_data.js.txt	coal rba tar
+en_data.js.txt	coal tab qin
+en_data.js.txt	coal new pho
+en_data.js.txt	wheat van qin
+en_data.js.txt	baux kam rot
+en_data.js.txt	ore nar rot
+en_data.js.txt	wheat rot qin
+en_data.js.txt	ore tub isk
+en_data.js.txt	coal van pho
+en_data.js.txt	petc hou mun
+en_data.js.txt	petc hou isk
+en_data.js.txt	gyps tar nyc
+en_data.js.txt	chip van kas
+en_data.js.txt	ore hed qin
+en_data.js.txt	ore hed pho
+en_data.js.txt	ore hed kas
+en_data.js.txt	ore tub qin
+en_data.js.txt	ore pdm qin
+en_data.js.txt	ore pdm rot
+en_data.js.txt	ore tub rot
+en_data.js.txt	coal new qin
+en_data.js.txt	coal rba rot
+en_data.js.txt	ore rba qin
+en_data.js.txt	ore pdm kas
+en_data.js.txt	coal rba pho
+en_data.js.txt	timber cnd isk
+en_data.js.txt	cement isk cnd
+en_data.js.txt	marble ali rav
+en_data.js.txt	rebar isk cnd
+en_data.js.txt	flour mer dam
+en_data.js.txt	fert cnd ali
+en_data.js.txt	timber gda rou
+en_data.js.txt	paper gda rou
+en_data.js.txt	rebar ali pir
+en_data.js.txt	marble isk dam
+en_data.js.txt	cement pir kus
+en_data.js.txt	fert dam cnd
+en_data.js.txt	flour ist aqa
+en_data.js.txt	timber cnd dam
+en_data.js.txt	rebar ist var
+en_data.js.txt	cement ali tar
+en_data.js.txt	marble ali bar
+en_data.js.txt	wind ham isk
+en_data.js.txt	wind qin ham
+en_data.js.txt	plant ham jea
+en_data.js.txt	plant kas hou
+en_data.js.txt	rail bar mer
+en_data.js.txt	wind sha nol
+en_data.js.txt	plant rav bon
+en_data.js.txt	rail ham mom
+en_data.js.txt	timber gda mer
+en_data.js.txt	paper gda nyc
+en_data.js.txt	rebar isk hou
+en_data.js.txt	marble ali sha
+en_data.js.txt	plant ist aqa
+en_data.js.txt	wind tar cas
+en_data.js.txt	fert dam mom
+en_data.js.txt	rail sha san
+en_data.js.txt	paper van sha
+en_data.js.txt	rebar mer nyc
+en_data.js.txt	rig sin san
+en_data.js.txt	rig sin hou
+en_data.js.txt	modul pho hou
+en_data.js.txt	modul sha gla
+en_data.js.txt	crane sha rot
+en_data.js.txt	crane sha mer
+en_data.js.txt	jacket sha rot
+en_data.js.txt	jacket bar ham
+en_data.js.txt	rig rot bon
+en_data.js.txt	modul tab rla
+en_data.js.txt	crane sha nyc
+en_data.js.txt	rig pho jea
+en_data.js.txt	jacket jea rot
+en_data.js.txt	modul rav kas
+en_data.js.txt	box pir ist
+en_data.js.txt	box pir cnd
+en_data.js.txt	box ist bar
+en_data.js.txt	box mer dam
+en_data.js.txt	boxr kas sha
+en_data.js.txt	box sin tab
+en_data.js.txt	box sha pho
+en_data.js.txt	box rot gda
+en_data.js.txt	boxh ist pir
+en_data.js.txt	box ham gda
+en_data.js.txt	boxe gda rot
+en_data.js.txt	boxe cnd pir
+en_data.js.txt	box sin hai
+en_data.js.txt	boxr gye mia
+en_data.js.txt	box jea mun
+en_data.js.txt	boxh mun jea
+en_data.js.txt	box mia cor
+en_data.js.txt	boxe nyc mia
+en_data.js.txt	box bar cas
+en_data.js.txt	boxr mer rav
+en_data.js.txt	box sha ist
+en_data.js.txt	boxh ist nyc
+en_data.js.txt	box mer nyc
+en_data.js.txt	box rot nyc
+en_data.js.txt	boxe nyc rot
+en_data.js.txt	box sin mun
+en_data.js.txt	boxh san rot
+en_data.js.txt	box sha dur
+en_data.js.txt	box jea pir
+en_data.js.txt	boxr dur rot
+en_data.js.txt	box kas lax
+en_data.js.txt	boxe lax kas
+en_data.js.txt	box sha san
+en_data.js.txt	boxh bar san
+en_data.js.txt	box sha sin
+en_data.js.txt	box ham san
+en_data.js.txt	boxr kwi sha
+en_data.js.txt	box sha rot
+en_data.js.txt	box sha ham
+en_data.js.txt	box sha lax
+en_data.js.txt	boxe rot sha
+en_data.js.txt	boxe lax sha
+en_data.js.txt	box sha nyc
+en_data.js.txt	boxh nyc sha
+en_data.js.txt	box sin rot
+en_data.js.txt	boxh rot sin
+en_data.js.txt	box sha pir
+en_data.js.txt	boxe pir sha
+en_data.js.txt	box pho lax
+en_data.js.txt	boxr lax kas
+en_data.js.txt	box sha bar
+en_data.js.txt	palm sin rot
+en_data.js.txt	palm tab mun
+en_data.js.txt	palm tab ist
+en_data.js.txt	acid pho cas
+en_data.js.txt	acid ali jor
+en_data.js.txt	meth hou rot
+en_data.js.txt	meth jea sha
+en_data.js.txt	caus hou san
+en_data.js.txt	caus rot ist
+en_data.js.txt	sunf cnd bar
+en_data.js.txt	sunf cnd mun
+en_data.js.txt	xyl pho sha
+en_data.js.txt	xyl sin sha
+en_data.js.txt	meth hou ist
+en_data.js.txt	palm tab qin
+en_data.js.txt	sunf mer dam
+en_data.js.txt	caus kas new
+en_data.js.txt	acid rot nol
+en_data.js.txt	gasoil rot ist
+en_data.js.txt	gasoil hou rot
+en_data.js.txt	gasoil hou san
+en_data.js.txt	gasol rot nyc
+en_data.js.txt	gasol ali nyc
+en_data.js.txt	jet jea rot
+en_data.js.txt	jet pho lax
+en_data.js.txt	naph dam pho
+en_data.js.txt	gasoil mun mom
+en_data.js.txt	gasoil ali cas
+en_data.js.txt	gasol sin tab
+en_data.js.txt	gasol sin new
+en_data.js.txt	gasoil yan rot
+en_data.js.txt	naph hou kas
+en_data.js.txt	jet fuj ist
+en_data.js.txt	gasoil cey rav
+en_data.js.txt	gasol tar nyc
+en_data.js.txt	gasoil pho new
+en_data.js.txt	crude cey bar
+en_data.js.txt	crude cey rav
+en_data.js.txt	crude bon rot
+en_data.js.txt	crude hou rot
+en_data.js.txt	crude yan ali
+en_data.js.txt	fuel rot sin
+en_data.js.txt	fuel hou nyc
+en_data.js.txt	crude cor hou
+en_data.js.txt	crude rta mun
+en_data.js.txt	fuel fuj sin
+en_data.js.txt	crude cey ali
+en_data.js.txt	crude hou tar
+en_data.js.txt	crude bon tar
+en_data.js.txt	fuel tar fuj
+en_data.js.txt	crude pbo hou
+en_data.js.txt	crude nar rot
+en_data.js.txt	crude bon bar
+en_data.js.txt	crude cey qin
+en_data.js.txt	crude bon mun
+en_data.js.txt	crude yan rot
+en_data.js.txt	crude cey rot
+en_data.js.txt	crude hou pho
+en_data.js.txt	crude san qin
+en_data.js.txt	crude bon ali
+en_data.js.txt	crude rta ali
+en_data.js.txt	crude tub rot
+en_data.js.txt	crude rta qin
+en_data.js.txt	crude rta kas
+en_data.js.txt	crude rta pho
+en_data.js.txt	crude bon qin
+en_data.js.txt	crude hou qin
+en_data.js.txt	crude yan mun
+en_data.js.txt	crude rta rot
+en_data.js.txt	crude yan qin
+en_data.js.txt	crude fuj pho
+en_data.js.txt	crude tub qin
+en_data.js.txt	lpg hou rot
+en_data.js.txt	lpg hou kas
+en_data.js.txt	lpg hou sha
+en_data.js.txt	lpg rta kas
+en_data.js.txt	lpg rta mun
+en_data.js.txt	lpg rla qin
+en_data.js.txt	lpg fuj tab
+en_data.js.txt	nh3 rta mun
+en_data.js.txt	nh3 hou rot
+en_data.js.txt	lpg nyc rot
+en_data.js.txt	lpg yan ist
+en_data.js.txt	lpg kwi kas
+en_data.js.txt	lpg hou cas
+en_data.js.txt	nh3 dam pho
+en_data.js.txt	lng rla kas
+en_data.js.txt	lng rla mun
+en_data.js.txt	lng rla rot
+en_data.js.txt	lng hou rot
+en_data.js.txt	lng hou kas
+en_data.js.txt	lng gla kas
+en_data.js.txt	lng gla pho
+en_data.js.txt	lng bon tar
+en_data.js.txt	lng bon ist
+en_data.js.txt	lng hou ali
+en_data.js.txt	lng kwi kas
+en_data.js.txt	lng nor rot
+en_data.js.txt	lng tab pho
+en_data.js.txt	lng dam bar
+en_data.js.txt	lng hou ist
+en_data.js.txt	car kas lax
+en_data.js.txt	car kas rot
+en_data.js.txt	car pho rot
+en_data.js.txt	car pho nyc
+en_data.js.txt	ev sha rot
+en_data.js.txt	ev sha bar
+en_data.js.txt	ev sha ist
+en_data.js.txt	ev sha san
+en_data.js.txt	car ham nyc
+en_data.js.txt	car ham sha
+en_data.js.txt	car ist nyc
+en_data.js.txt	heavyv kas new
+en_data.js.txt	heavyv ham jea
+en_data.js.txt	car mer dam
+en_data.js.txt	car kas jea
+en_data.js.txt	car bar nyc
+en_data.js.txt	heavyv nyc rba
+en_data.js.txt	ev sha new
+en_data.js.txt	trail mer rav
+en_data.js.txt	trail ist bar
+en_data.js.txt	trail ist rav
+en_data.js.txt	truck bar ist
+en_data.js.txt	truck rav mer
+en_data.js.txt	trail rot gda
+en_data.js.txt	truck gda rot
+en_data.js.txt	trail ham rot
+en_data.js.txt	trail bar cas
+en_data.js.txt	truck cas bar
+en_data.js.txt	trail pir ist
+en_data.js.txt	truck mer dam
+en_data.js.txt	trail ali tar
+en_data.js.txt	truck rot ham
+en_data.js.txt	trail sam cnd
+en_data.js.txt	truck jea mun
+en_data.js.txt	trail dam mer
+en_data.js.txt	truck tar ali
+en_data.js.txt	banana gye rot
+en_data.js.txt	banana gye nyc
+en_data.js.txt	banana gye mer
+en_data.js.txt	banana gye kas
+en_data.js.txt	banana cor rot
+en_data.js.txt	meat san jea
+en_data.js.txt	meat san sha
+en_data.js.txt	meat new kas
+en_data.js.txt	meat ros rot
+en_data.js.txt	citrus dur rot
+en_data.js.txt	citrus mer cnd
+en_data.js.txt	citrus dam rot
+en_data.js.txt	citrus dur kas
+en_data.js.txt	fish nar cas
+en_data.js.txt	fish kas sha
+en_data.js.txt	fish cas bon
+en_data.js.txt	banana cor ham
+en_data.js.txt	citrus bar gda
+en_data.js.txt	cattle san isk
+en_data.js.txt	cattle san dam
+en_data.js.txt	cattle ros ist
+en_data.js.txt	sheep cnd aqa
+en_data.js.txt	sheep cnd yan
+en_data.js.txt	cattle kwi tab
+en_data.js.txt	cattle kwi hai
+en_data.js.txt	sheep kwi jea
+en_data.js.txt	cattle tar dam
+en_data.js.txt	cattle bar cas
+en_data.js.txt	sheep mom yan
+en_data.js.txt	cattle cor dam
+en_data.js.txt	sheep cnd jea
+en_data.js.txt	cattle rou dam
+en_data.js.txt	cattle ros mer
+en_data.js.txt	cattle new hai
+en_data.js.txt	pax bar kus
+en_data.js.txt	pax kus pir
+en_data.js.txt	pax mia cor
+en_data.js.txt	paxl mia bar
+en_data.js.txt	pax bar mia
+en_data.js.txt	paxl kus aqa
+en_data.js.txt	pax pir ist
+en_data.js.txt	pax ist bar
+en_data.js.txt	paxl sin kas
+en_data.js.txt	pax sin hai
+en_data.js.txt	pax sha kas
+en_data.js.txt	paxl rot nar
+en_data.js.txt	pax rot gda
+en_data.js.txt	pax nyc mia
+en_data.js.txt	paxl nyc rot
+en_data.js.txt	pax van lax
+en_data.js.txt	paxl jea sin
+en_data.js.txt	pax jea mun
+en_data.js.txt	paxl bar nar
+en_data.js.txt	pax bar pir
+en_data.js.txt	Hatice Demir
+en_data.js.txt	Marcus Vogel
+en_data.js.txt	Nordhafen Commodities
+en_data.js.txt	Lin Wei
+en_data.js.txt	Jinhai Resources
+en_data.js.txt	Rafael Souza
+en_data.js.txt	Costa Verde Trading
+en_data.js.txt	Priya Nair
+en_data.js.txt	Malabar Logistics
+en_data.js.txt	Lodos Lines
+en_data.js.txt	Karayel Shipping
+en_data.js.txt	Meltem Marine
+en_data.js.txt	MV Kuzey Yıldızı
+en_data.js.txt	MV Mavi Umut
+en_data.js.txt	MV Barbaros Rüzgârı
+en_data.js.txt	MV Ege Şafağı
+en_data.js.txt	MV Karadeniz İncisi
+en_data.js.txt	MV Pusula
+en_data.js.txt	MV Akdeniz Ruhu
+en_data.js.txt	MV Sakarya
+en_data.js.txt	MV Deniz Feneri
+en_data.js.txt	MV Martı
+en_data.js.txt	MV Yakamoz
+en_data.js.txt	MV İmbat
+en_egitim.js.txt	GOREV1
+en_egitim.js.txt	GOREV2
+en_egitim.js.txt	GOREV3
+en_egitim.js.txt	GOREV4
+en_egitim.js.txt	GOREV5
+en_egitim.js.txt	GOREV6
+en_egitim.js.txt	KORSAN1
+en_egitim.js.txt	GOREV10
+en_egitim.js.txt	GOREV11
+en_egitim.js.txt	GOREV12
+en_egitim.js.txt	GOREV8
+en_egitim.js.txt	GOREV9
+en_egitim.js.txt	GOREV7
+en_egitim.js.txt	KORSAN
+en_egitim.js.txt	Worldscale
+en_egitim.js.txt	NV{0}-{1}-{2}
+en_egitim.js.txt	T12:00:00
+en_egitim.js.txt	Barlow Condensed,Arial Narrow,Arial,sans-serif
+en_egitim.js.txt	Barlow,Segoe UI,Arial,sans-serif
+en_egitim.js.txt	<svg
+en_egitim.js.txt	<svg width="{0}" height="{1}"
+en_ek.js.txt	{0} $/t
+en_ek.js.txt	{0}{1}%
+en_ek.js.txt	{1} $/t
+en_ek.js.txt	VLSFO, $/t
+en_ek.js.txt	HSFO, $/t
+en_ek.js.txt	MGO, $/t
+en_ek.js.txt	LNG, $/t
+en_ek.js.txt	{2}, {3} $/t
+en_ek.js.txt	TCE
+en_ek.js.txt	CO₂
+en_ek.js.txt	{0} knot{1}
+en_ek.js.txt	{3} t
+en_ek.js.txt	II
+en_ek.js.txt	rooms/{0}/deals/{1}
+en_ek.js.txt	rooms/{0}/deals/{1}-r
+en_ek.js.txt	rooms/{0}/deals/dev-{1}
+en_engine.js.txt	Panama
+en_engine.js.txt	çekildi
+en_engine.js.txt	coa-{0}-{1}
+en_engine.js.txt	tceIx
+en_engine.js.txt	A
+en_engine.js.txt	B
+en_engine.js.txt	C
+en_engine.js.txt	D
+en_engine.js.txt	E
+en_evrak.js.txt	Wheat in bulk
+en_evrak.js.txt	Corn in bulk
+en_evrak.js.txt	Iron ore fines in bulk
+en_evrak.js.txt	Steam coal in bulk
+en_evrak.js.txt	Raw sugar in bulk
+en_evrak.js.txt	Urea in bulk
+en_evrak.js.txt	Soybeans in bulk
+en_evrak.js.txt	Meridyen Trading
+en_evrak.js.txt	Delta Mills Co.
+en_evrak.js.txt	Nile Foods S.A.E.
+en_evrak.js.txt	Northgate Commodities
+en_evrak.js.txt	Anadolu Sanayi A.Ş.
+en_evrak.js.txt	Kestrel Grain
+en_evrak.js.txt	Bosphorus Imports Ltd.
+en_evrak.js.txt	Orient Resources
+en_evrak.js.txt	Levant Steel Works
+en_evrak.js.txt	Yıldız Denizcilik
+en_evrak.js.txt	{0} mt
+en_evrak.js.txt	Shipper
+en_evrak.js.txt	Consignee
+en_evrak.js.txt	To order of {0}
+en_evrak.js.txt	Vessel
+en_evrak.js.txt	Port of loading
+en_evrak.js.txt	Port of discharge
+en_evrak.js.txt	Gross weight
+en_evrak.js.txt	Number of originals
+en_evrak.js.txt	Freight
+en_evrak.js.txt	Freight prepaid
+en_evrak.js.txt	Freight payable as per charter party
+en_evrak.js.txt	Freight collect
+en_evrak.js.txt	Freight free
+en_evrak.js.txt	Charter party dated
+en_evrak.js.txt	Shipped on board
+en_evrak.js.txt	To
+en_evrak.js.txt	Port
+en_evrak.js.txt	Arrived at
+en_evrak.js.txt	Notice tendered at
+en_evrak.js.txt	Cargo to load
+en_evrak.js.txt	Condition
+en_evrak.js.txt	Ready in all respects to load
+en_evrak.js.txt	Ready after hold cleaning
+en_evrak.js.txt	Ready on arrival of spare parts
+en_evrak.js.txt	Laytime to commence
+en_evrak.js.txt	Vessel arrived
+en_evrak.js.txt	NOR tendered
+en_evrak.js.txt	Pilot on board
+en_evrak.js.txt	All fast
+en_evrak.js.txt	Holds passed inspection
+en_evrak.js.txt	Loading commenced
+en_evrak.js.txt	Stopped due to rain
+en_evrak.js.txt	Loading resumed
+en_evrak.js.txt	Loading completed
+en_evrak.js.txt	Cargo loaded
+en_evrak.js.txt	Laytime allowed
+en_evrak.js.txt	Laytime commenced
+en_evrak.js.txt	Laytime ended
+en_evrak.js.txt	Gross time
+en_evrak.js.txt	Rain excluded
+en_evrak.js.txt	Time used
+en_evrak.js.txt	Time on demurrage
+en_evrak.js.txt	Time saved
+en_evrak.js.txt	Amount due
+en_evrak.js.txt	{0}, laycan {1} – {2}
+en_evrak.js.txt	Draft survey
+en_evrak.js.txt	NOR
+en_evrak.js.txt	Umut
+en_evrak.js.txt	[data-v="{0}"][data-a=ev-m]
+en_izle.js.txt	{0} m
+en_izle.js.txt	{4} m
+en_izle.js.txt	INPUT
+en_izle.js.txt	Normal
+en_izle.js.txt	Drone
+en_law.js.txt	P&I
+en_law.js.txt	H&M
+en_lig.js.txt	navlun-lig-{0}-{1}
+en_lig.js.txt	L…
+en_lig.js.txt	rooms/{0}
+en_lig.js.txt	{0}/teams/{1}
+en_lig.js.txt	L
+en_lig.js.txt	rooms/{0}/teams/{1}
+en_man.js.txt	Las Palmas
+en_man.js.txt	Malta
+en_net.js.txt	POST
+en_net.js.txt	/api/events?room=
+en_scen.js.txt	X:
+en_scene2.js.txt	500 23px Barlow, sans-serif
+en_scene2.js.txt	700 37px "Barlow Condensed", "Arial Narrow", sans-serif
+en_scene2.js.txt	Bf
+en_scene5.js.txt	800 104px Arial
+en_scene5.js.txt	TUZLA
+en_senaryo.js.txt	strikeN
+en_senaryo.js.txt	strikeM
+en_senaryo.js.txt	X:…
+en_senaryo.js.txt	[data-sk="{0}"]
+en_sirket.js.txt	İmbat
+en_sirket.js.txt	Meltem
+en_sirket.js.txt	Yakamoz
+en_sirket.js.txt	Pruva
+en_sirket.js.txt	Akıntı
+en_sirket.js.txt	Marmara
+en_telsiz.js.txt	Alfa
+en_telsiz.js.txt	Bravo
+en_telsiz.js.txt	Charlie
+en_telsiz.js.txt	Delta
+en_telsiz.js.txt	Echo
+en_telsiz.js.txt	Foxtrot
+en_telsiz.js.txt	Golf
+en_telsiz.js.txt	Hotel
+en_telsiz.js.txt	India
+en_telsiz.js.txt	Juliett
+en_telsiz.js.txt	Kilo
+en_telsiz.js.txt	Lima
+en_telsiz.js.txt	Mike
+en_telsiz.js.txt	November
+en_telsiz.js.txt	Oscar
+en_telsiz.js.txt	Papa
+en_telsiz.js.txt	Quebec
+en_telsiz.js.txt	Romeo
+en_telsiz.js.txt	Sierra
+en_telsiz.js.txt	Tango
+en_telsiz.js.txt	Uniform
+en_telsiz.js.txt	Victor
+en_telsiz.js.txt	Whiskey
+en_telsiz.js.txt	X-ray
+en_telsiz.js.txt	Yankee
+en_telsiz.js.txt	Zulu
+en_telsiz.js.txt	Zero
+en_telsiz.js.txt	One
+en_telsiz.js.txt	Two
+en_telsiz.js.txt	Three
+en_telsiz.js.txt	Four
+en_telsiz.js.txt	Five
+en_telsiz.js.txt	Six
+en_telsiz.js.txt	Seven
+en_telsiz.js.txt	Eight
+en_telsiz.js.txt	Nine
+en_telsiz.js.txt	ABCEFGHJKLMN
+en_telsiz.js.txt	TC
+en_telsiz.js.txt	I
+en_telsiz.js.txt	NFD
+en_telsiz.js.txt	Ambarli
+en_telsiz.js.txt	Iskenderun
+en_telsiz.js.txt	Aliaga
+en_telsiz.js.txt	Constanta
+en_telsiz.js.txt	Damietta
+en_telsiz.js.txt	Casablanca
+en_telsiz.js.txt	Aqaba
+en_telsiz.js.txt	Kusadasi
+en_telsiz.js.txt	Piraeus
+en_telsiz.js.txt	Barcelona
+en_telsiz.js.txt	Los Angeles
+en_telsiz.js.txt	New York
+en_telsiz.js.txt	Fujairah
+en_telsiz.js.txt	Shanghai
+en_telsiz.js.txt	{0} Port Control
+en_telsiz.js.txt	{0}, this is {1} Port Control. You have permission to leave the berth. Report when clear of the breakwater. Over.
+en_telsiz.js.txt	{0} Port Control, this is {1}. I have permission to leave the berth. I will report when clear of the breakwater. Over.
+en_telsiz.js.txt	OK, thank you, bye bye.
+en_telsiz.js.txt	Roger, I will wait at the berth.
+en_telsiz.js.txt	{0} Pilot Station
+en_telsiz.js.txt	{0}, this is Pilot Station. Rig the pilot ladder on port side, one metre above the water. Make a lee on your port side. Over.
+en_telsiz.js.txt	Pilot ladder on port side, one metre above the water. I will make a lee on my port side. Over.
+en_telsiz.js.txt	Pilot ladder on starboard side, one metre above the water. Over.
+en_telsiz.js.txt	The ladder is ready. Come quickly. Over.
+en_telsiz.js.txt	{0}, this is Port Control. Question. What is your maximum draft? Over.
+en_telsiz.js.txt	Answer. My maximum draft is {0} decimal five metres. Over.
+en_telsiz.js.txt	Answer. We are fully loaded. Over.
+en_telsiz.js.txt	Answer. My length is one eight zero metres. Over.
+en_telsiz.js.txt	{0} VTS
+en_telsiz.js.txt	{0}, this is VTS. Instruction. Do not enter the fairway. Anchor in area Bravo Two and wait. Over.
+en_telsiz.js.txt	Instruction received. I will not enter the fairway. I will anchor in area Bravo Two. Over.
+en_telsiz.js.txt	Instruction received. I am entering the fairway. Over.
+en_telsiz.js.txt	I have the pilot booked. I will proceed. Over.
+en_telsiz.js.txt	Motor vessel Northern Star
+en_telsiz.js.txt	{0}, this is motor vessel Northern Star on your starboard bow, distance three miles. We are crossing from starboard to port. What are your intentions? Over.
+en_telsiz.js.txt	Northern Star, I am the give-way vessel. I will alter course to starboard and pass astern of you. Over.
+en_telsiz.js.txt	Northern Star, I will maintain course and speed. Please pass astern of me. Over.
+en_telsiz.js.txt	Northern Star, I will alter course to port and pass ahead of you. Over.
+en_telsiz.js.txt	Fishing vessel Maria
+en_telsiz.js.txt	{0}, this is motor vessel Baltic Trader on your port bow, distance two decimal five miles. I will pass astern of you. Over.
+en_telsiz.js.txt	Motor vessel Baltic Trader
+en_telsiz.js.txt	Baltic Trader, understood. I will maintain course and speed. Over.
+en_telsiz.js.txt	Baltic Trader, I will stop engines and wait. Over.
+en_telsiz.js.txt	Baltic Trader, I will alter course to port. Over.
+en_telsiz.js.txt	Motor vessel Pacific Grace
+en_telsiz.js.txt	{0}, this is motor vessel Pacific Grace. We are meeting head-on, distance four miles. What are your intentions? Over.
+en_telsiz.js.txt	Pacific Grace, I will alter course to starboard. We will pass port to port. Over.
+en_telsiz.js.txt	Pacific Grace, I will alter course to port. We will pass starboard to starboard. Over.
+en_telsiz.js.txt	Pacific Grace, maintain your course. I have priority. Over.
+en_telsiz.js.txt	Container vessel Orion
+en_telsiz.js.txt	{0}, this is container vessel Orion on your port quarter. I intend to overtake you on your port side. Over.
+en_telsiz.js.txt	Orion, understood. You can overtake on my port side. I will maintain course and speed. Over.
+en_telsiz.js.txt	Orion, I will increase speed. Over.
+en_telsiz.js.txt	Cable layer Ocean Link
+en_telsiz.js.txt	{0}, this is cable layer Ocean Link. I am restricted in my ability to manoeuvre. Cable operations in progress. Request a wide berth of one mile. Over.
+en_telsiz.js.txt	Ocean Link, understood. I will keep clear of you by one mile. Over.
+en_telsiz.js.txt	Ocean Link, please stop your operations and move away. Over.
+en_telsiz.js.txt	Ocean Link, I will pass close ahead of you. Over.
+en_telsiz.js.txt	Big vessel on my west side, this is fishing vessel Maria. My nets extend one mile astern. Please keep clear. Over.
+en_telsiz.js.txt	Maria, this is {0}. Understood, your nets extend one mile astern. I will pass ahead of you, distance one mile. Over.
+en_telsiz.js.txt	Maria, I will pass close astern of you. Over.
+en_telsiz.js.txt	Fishing boat, move out of my way! Over.
+en_telsiz.js.txt	Coast Station
+en_telsiz.js.txt	Securite, securite, securite. All ships, this is Coast Station. Visibility is reduced by fog to two cables. Navigate with caution. Over.
+en_telsiz.js.txt	I will proceed at safe speed, sound fog signals and post extra lookout.
+en_telsiz.js.txt	My radar is working. I will maintain full speed.
+en_telsiz.js.txt	I will send a Mayday message.
+en_telsiz.js.txt	Motor vessel Aurora
+en_telsiz.js.txt	Pan-pan, pan-pan, pan-pan. All stations, this is motor vessel Aurora. I have engine failure. I am drifting. I do not require immediate assistance. Over.
+en_telsiz.js.txt	Aurora, this is {0}. Received your pan-pan. I will keep clear of you and stand by on channel one six. Over.
+en_telsiz.js.txt	Mayday relay, mayday relay, vessel Aurora is sinking.
+en_telsiz.js.txt	Change to channel seven two and talk to your company.
+en_telsiz.js.txt	VTS
+en_telsiz.js.txt	VTS, this is {0}. Say again. Over.
+en_telsiz.js.txt	VTS, yes, yes, no problem. Over.
+en_telsiz.js.txt	VTS, repeat! Over.
+en_telsiz.js.txt	Repeat!
+en_telsiz.js.txt	Coast Guard
+en_telsiz.js.txt	Motor vessel {0}, this is Coast Guard. Question. What is your call sign? Over.
+en_telsiz.js.txt	Answer. My call sign is {0}. Over.
+en_telsiz.js.txt	Answer. My captain is on the bridge. Over.
+en_telsiz.js.txt	{0}, this is VTS. Warning. Sailing vessel crossing the traffic lane one mile ahead of you. Over.
+en_telsiz.js.txt	VTS, warning received. Sailing vessel one mile ahead. I will reduce speed. Over.
+en_telsiz.js.txt	VTS, the sailing vessel must give way in the lane. I will continue. Over.
+en_telsiz.js.txt	VTS, what is the weather forecast? Over.
+en_telsiz.js.txt	Port agent
+en_telsiz.js.txt	{0}, this is agent. Change to channel six eight. Over.
+en_telsiz.js.txt	Changing to channel six eight. Over.
+en_telsiz.js.txt	Stay on channel one six, please. We can talk about the cargo here. Over.
+en_telsiz.js.txt	I will switch off the radio. Over.
+en_telsiz.js.txt	UKMTO
+en_telsiz.js.txt	{0}, this is warship on patrol. You are entering a high risk area. Question. Do you have a citadel and are your access points closed? Over.
+en_telsiz.js.txt	Warship on patrol
+en_telsiz.js.txt	Answer. Yes, I have a citadel. All access points are closed. Lookouts are doubled. Over.
+en_telsiz.js.txt	Answer. We are not afraid of pirates. Over.
+en_telsiz.js.txt	Please send your location and number of guns. Over.
+en_telsiz.js.txt	All ships, this is Coast Station. Whales reported ahead of {0}. Advice. Reduce speed to ten knots and post extra lookout. Over.
+en_telsiz.js.txt	Advice received. I will reduce speed to one zero knots and post extra lookout. Over.
+en_telsiz.js.txt	Advice received. The whales will move away. I will maintain speed. Over.
+en_telsiz.js.txt	Please tell the whales to change course. Over.
+en_telsiz.js.txt	Search aircraft
+en_telsiz.js.txt	Vessel in position ahead, this is coast guard aircraft. I see an oil slick astern of you. Question. Are you discharging? Over.
+en_telsiz.js.txt	Answer. Negative, I am not discharging. I will stop overboard pumps, check and report back. Over.
+en_telsiz.js.txt	Answer. It is not your business. Over.
+en_telsiz.js.txt	Answer. Yes, but only a little. Over.
+en_tersane.js.txt	Standart
+en_tersane.js.txt	Tuzla
+en_tersane.js.txt	Yalova
+en_tersane.js.txt	MV
+en_ui.js.txt	{0} dwt
+en_ui.js.txt	WS {0}
+en_ui.js.txt	rooms/{0}/saves/{1}
+en_ui.js.txt	Laycan
+en_ui.js.txt	HSFO (scrubber)
+en_ui.js.txt	VLSFO, MGO
+en_ui.js.txt	$/t
+en_ui.js.txt	{0} / {1} $/t
+en_ui.js.txt	MGO
+en_ui.js.txt	VLSFO
+en_ui.js.txt	sharkInt
+en_ui.js.txt	NAVLUN;{0};{1};{2};{3};{4};{5}/{6}
+en_ui.js.txt	OPEX
+en_ui.js.txt	NAVLUN
+en_ui.js.txt	TCE (Time Charter Equivalent)
+en_ui.js.txt	P&I, H&M, FD&D
+en_ui.js.txt	rooms/{0}/claims/s-{1}-{2}
+en_ui.js.txt	{0}/saves/{1}
+en_ui.js.txt	rooms/{0}/claims/{1}
+en_ui.js.txt	{0}/saves/p{1}
+en_ui.js.txt	{0}/teams/p{1}
+en_ui.js.txt	[data-a="{0}"]
+en_yuz.js.txt	Kaan Poyraz
+en_yuz.js.txt	Selda Lodos
+en_yuz.js.txt	Nihat Karayel
+en_yuz.js.txt	Meltem Aras
+en_yuz.js.txt	Rıza Keşiş

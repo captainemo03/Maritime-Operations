@@ -1,0 +1,156 @@
+3	{4}, daily values
+4	{5} Vertical lines mark the start of each quarter. Move over the chart to read a daily value.
+5	News feed
+6	Daily charter indices
+7	Average time charter earnings for each class, $/day. These are game values.
+8	Fuel and carbon
+9	This quarter
+10	Previous
+11	War risk premium, share of ship value
+12	{13}%
+13	Replacing the energy in one ton of VLSFO takes 0.84 tons of LNG or 2.06 tons of methanol. That is why the price per ton of methanol is misleading.
+14	Carbon allowance
+16	Dollars per ton.
+17	The long-term average is 1,000 points.
+18	Last forecasts: {0} / {1} correct
+19	{0}: {1}. Your forecast “{2}” was
+20	correct
+21	wrong
+22	News gives clues about the next quarter. Broker reports are mostly right, rumours are often misleading.
+23	There is no news about the future in the last quarter.
+24	Your forecast for the next quarter
+25	Read the news and choose a direction. A change below 4% counts as flat. Results come when the quarter closes, and each correct forecast adds 0.6 to your reputation.{0}
+26	{0} / {1} correct so far.
+27	{4} index
+32	Methanol, $/t
+33	Green methanol, $/t
+34	EU carbon allowance, $/t CO₂
+35	Fatigue
+36	Morale
+37	Master and crew
+38	Long and fast voyages increase fatigue. A tired or unhappy crew has more accidents. If morale falls below 25 the crew works to rule and loading takes three days longer.
+39	Master
+40	Master of {2}
+41	Effect on accident risk:
+42	Change the crew
+43	{12}, 2 days
+44	Bonus and internet
+45	{15}, morale +14
+46	, {0} per quarter
+47	very good
+48	poor
+49	Carbon rating and green transition
+50	Ship
+51	Fuel
+52	Rating
+53	The rating is based on CO₂ per unit of capacity and mile in the last quarter. Ships rated A or B earn 2–4% more on time charter, ships rated D or E earn 5–12% less. {1} Three D ratings in a row or a single E require a corrective action plan.
+54	You can design a new dual-fuel ship yourself at the shipyard.
+55	Go to the shipyard
+56	LNG dual fuel
+57	Methanol dual fuel
+58	Conventional
+59	Your fleet rating lowers your bank interest by {0} points a year.
+60	Your fleet rating raises your bank interest by {0} points a year.
+61	Your bank interest falls if the fleet is rated A or B.
+63	Speed and carbon options
+64	Speed
+67	{1} The rating covers this voyage only and includes the ballast leg.
+70	slow steaming
+71	most profitable
+72	Selected
+73	Select
+74	On this voyage the most profitable speed is also the cleanest.
+75	Slow steaming saves {0} tons of CO₂ and lowers daily earnings by {1}.
+76	The game is finished
+77	Deals between companies are closed.
+78	Deals between teams
+79	Rivals and partners
+80	Active relationships
+81	, {1} share
+82	Paid {2}, dividends so far {3}{4}
+83	The company went bankrupt and the shares are worthless.
+84	is your partner, {1} share
+85	Cash brought in {2}, dividends paid {3}
+86	, chartered from {1}
+87	{2} a day, until the end of {3}
+88	taken over, {1}
+89	{2} ships joined the fleet{3}
+90	, {0} ships were sold
+91	You can buy shares in a rival, charter its ships, or buy the whole company if it gets into trouble.
+92	Companies
+93	Ships for charter from rivals
+94	You take the ship on time charter. The owner keeps operation and crew, you pay fuel and ports. The hire runs even if the ship is idle.
+95	Bring an investor into your company
+96	taken over
+97	in debt trouble
+98	{0} ships: {1}. {2}
+99	Last quarter’s profit {0}, debt ratio {1}.
+100	No accounts yet.
+101	You are a partner
+102	Buy 20%, {0}
+103	Buy the company, {2} cash
+104	You also take over {0} of debt. The fleet is worth {1} and {2} ships join your fleet{3}.{4}
+105	, the rest are sold
+106	Your fleet is full.
+107	Not enough cash.
+108	Your debt after the takeover would be above the bank’s limit.
+109	{2}, {3} quarters, {4} a day. Market {5}
+110	Charter
+111	No offers this quarter.
+112	{0} offers {2} for {1} of your company. The cash comes at once and is never paid back, but {3} of the profit goes to the partner in every profitable quarter.
+113	You can sell at most 40%
+114	Accept the offer
+115	No investor is interested because your equity is low.
+116	Team
+117	{0} accepted your offer
+119	, {1}, {2} years old
+120	For charter, {3} quarters, {4} a day. Market {5}. Starts next quarter
+121	For sale, {3}, 40% down. Market value {4}. Delivered next quarter
+122	{0} partnership
+123	For {1}, {2} of the profit in every profitable quarter until the end of the game
+124	Charter or sell ships to other teams, find a partner, take over the fleet of a bankrupt rival. Charters and sales start at the beginning of the next quarter.
+125	Offers received
+126	Your offers
+127	Accept
+128	No open offers this quarter.
+129	The bank is selling a fleet of {1} ships for {2}, value {3}. 40% down. The first team to buy wins.
+130	No room in your fleet
+131	Take over the fleet
+132	{0} accepted
+133	Withdrawn
+134	Withdraw
+135	You made no offers this quarter.
+136	No new offers in the last quarter.
+137	New offer
+138	Open the offer to all teams
+139	Charter out a ship
+140	Sell a ship
+141	Find a partner
+142	Share for sale (%)
+143	Cash wanted (thousand $)
+144	Your equity is {1}. Total shares sold cannot exceed 40%.
+145	Period (quarters)
+146	Daily hire ($)
+147	Price (thousand $)
+148	You cannot sell your last ship.
+149	No free ship to offer.
+150	Total shares sold cannot exceed 40%
+151	The share must be 5–40% and the cash at least $100 thousand
+152	The price is too far from the market
+154	Offer opened
+155	Could not send, try again
+157	No connection, try again
+158	Deal done
+159	Another team was faster
+160	The offer has been accepted in the meantime
+162	Fleet taken over
+163	{0}: a rested crew is on board
+164	{0}: morale is up
+165	You are now a partner in {0}
+166	You also take over the debt. Press again to confirm
+167	{0} taken over
+168	You pay the hire in any case. Press again to confirm
+169	{0} joined the fleet
+170	Selling shares cannot be undone. Press again to confirm
+171	{0} is now your partner
+172	The fleet is taken over at once. Press again to confirm

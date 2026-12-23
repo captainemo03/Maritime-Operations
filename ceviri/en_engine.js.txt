@@ -1,0 +1,79 @@
+1	The charterer who held {0} on a long charter went bankrupt. The ship comes back at the end of the quarter.
+2	Standard lookout
+3	BMP measures: razor wire, fire hoses, extra lookouts
+4	Armed guards and BMP
+5	Suez
+7	Istanbul Strait
+8	Hormuz
+9	Open sea
+10	port draught
+11	deadweight (DWCC)
+12	This cargo does not suit the ship
+13	The port has no cranes, a geared ship is needed
+14	The cargo is more than the ship can take
+15	The cargo is too small for this ship
+16	This quarter’s lifting under our long-term contract is ready. The freight is {0} $/{1}, as in the contract.
+17	Hello, our idea for {0} {1} of {2} is {3} $/{4}.
+18	The market is rising
+19	We looked at the index too. You are right.
+20	The index does not show that.
+21	There is weather risk on this route
+22	We know the season. We can leave some room for it.
+23	That route is calm in this season.
+24	We are a reliable owner
+25	We like your record.
+26	Your past performance has not convinced us yet.
+27	We have another cargo
+28	We would not like to miss you.
+29	Then consider the other cargo. We are in no hurry.
+30	We can do {0} $/{1}.
+31	Our final offer is {0} $/{1}. Take it or leave it.
+32	{0} $/{1}, demurrage {2} $/day, address commission {3}%.
+33	Accepted. We are sending the fixture recap.
+34	All right, we fix on these terms. Clean fixed.
+35	Sorry, we have fixed the cargo with another owner.
+36	There is nothing to discuss at this level. Thank you.
+37	That figure is far above the market. We stay at {0} $/{1}.
+38	We can come a little closer.
+39	We spoke to our client.
+40	Let us narrow the gap.
+41	Our budget is tight, but let us try.
+42	{0} $/{1}, demurrage {2} $/day, commission {3}%.
+43	We accept: {0} $/{1}.
+45	Thank you, we withdraw from this cargo.
+46	The crew of {0} worked to rule because of low morale. Loading took three days longer.
+47	A clean bill of lading was signed for {0} and the buyer filed a claim
+48	Armed men boarded, stole engine spares and ropes, and escaped. The crew is safe.
+49	{0} was detained at {1}, condition {2}
+50	{0} crossed the pirate area without protection
+51	{0}: “{1}” was chosen
+52	{0} arrived late at {1}
+54	{0}, {1}: {3} $/{4} was possible instead of {2}
+55	{0}: {2} knots was more profitable than {1} on the laden leg
+56	{0}: {1}, {2} – {3} paid ${4} more per day
+58	Earned a TCE above the market
+59	Kept the fleet busy
+60	Worked without accidents
+61	Managed cash well
+62	Chose the right defence in every legal case
+63	Stayed true to its long-term contract
+64	Hull cleaning and silicone paint
+65	Condition +15, lower fuel use
+66	Energy saving devices
+67	Propulsion fuel falls by 7%
+68	Scrubber (exhaust gas cleaning)
+69	Can burn cheap HSFO
+70	LNG dual-fuel conversion
+71	Can burn LNG. CO₂ falls by about 27% and no MGO is needed in ECAs
+72	Methanol dual-fuel conversion
+73	Can burn methanol and green methanol
+74	Stormy Fikret
+75	The cash shortage could not be covered
+76	The loan shark was not paid and seized the last ship
+82	{0} was rated {1} for carbon and prepared a corrective action plan. Consultancy and survey fees were paid.
+83	{0} fixed cargoes were not loaded
+84	{0} liftings under the long-term contract were missed
+85	{0} ship days were idle
+86	The loan shark charged ${0} thousand in interest this quarter
+87	Debt exceeded all company assets and the bank seized the fleet
+88	Cash was negative at the end of the quarter

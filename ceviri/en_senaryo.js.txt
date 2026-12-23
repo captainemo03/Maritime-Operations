@@ -1,0 +1,74 @@
+1	Crash
+2	Weak
+3	Boom
+4	Cheap
+5	Expensive
+6	Easy
+7	Hard
+10	All the same
+11	Dry bulk
+12	Gas
+13	General cargo
+14	At least 60 points
+15	Finish in first place
+16	Finish without an accident
+17	Make a profit every quarter
+18	Do not use the loan shark
+19	Keep the carbon rating at C or better
+20	Keep at least 10 million dollars in cash
+21	Have at least three ships in the fleet
+22	Unnamed scenario
+23	The market crashed
+24	The market is weak
+25	A calm quarter
+26	Rates are rising
+27	Rates are at record levels
+28	Many ships and little cargo. Protect your cash.
+29	Charterers are waiting and negotiations are hard.
+30	Supply and demand are in balance.
+31	Charterers are looking for ships.
+32	It may be a good time to fix a long charter.
+33	A scenario written by the instructor.
+34	Market level: {0}. Fuel: {1}.
+35	Fuel is expensive, recalculate your speed.
+36	Compare your decisions with your friends. In which quarter did you hold cash, and in which did you take risks?
+37	Goals of the scenario
+38	Goals are counted in the last quarter.
+39	My scenarios
+40	Choose the fleet, the market and the crises. Share the scenario code with your students or open a room with this scenario.
+41	Write a new scenario
+42	Add by code
+43	Scenario code
+45	Add
+46	{1} quarters, {2}
+47	Copy the code
+48	Edit
+49	Delete
+50	Scenario name
+51	Example: Crisis desk
+52	Start year
+53	Short description for the player
+54	Quarters
+55	Goals (three at most)
+56	Lesson shown at the end of the game
+57	Save
+58	Save and play
+59	Edit scenario
+60	New scenario
+61	No ship
+62	Ship {0}
+63	Bank debt
+64	Most affected by the market
+65	quarters
+66	News headline (optional)
+67	Rates
+68	No crisis
+69	Crisis
+70	You can choose three goals at most
+71	Give the scenario a name first
+72	The scenario could not be saved
+73	Scenario selected. Enter your company name and start
+74	The scenario will be deleted. Press again to confirm
+75	Scenario saved
+77	This code could not be read. Paste the whole code
+78	Scenario added

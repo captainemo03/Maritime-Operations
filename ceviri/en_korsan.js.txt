@@ -1,0 +1,71 @@
+1	Special forces boarded at night and the pirates put down their weapons.
+2	A warship and a helicopter surrounded the ship and the pirates surrendered.
+3	The operation was called off. The pirates broke down the citadel door and the crew are now hostages.
+4	The operation was called off. Two seafarers were injured and the pirates raised the ransom.
+5	The pirates want {0}. Negotiations will run by satellite phone.
+6	You spoke to the master and everyone is alive. The families were told.
+7	You offered a lot straight away. The pirates thought they could get more and backed out before a deal.
+8	The money was dropped into the sea by parachute. The pirates counted it and left the ship.
+9	They laughed at the offer and hung up. The mood on board is tense.
+10	They found the offer too low but are still talking.
+11	Your increase was smaller. They are starting to believe your money is running out, a deal is near.
+12	You are very close. The spokesman’s voice has softened.
+13	{0} crossed the pirate area without protection and was hijacked
+14	Ransom
+15	Negotiator and legal
+16	Delivery of the money
+17	Damage repair
+18	Crew compensation and care
+19	Paid by K&R insurance
+20	The navy took the ship back while the crew waited in the citadel.
+21	The navy rescued the hostages.
+22	The ransom was paid and the ship is free.
+23	Cost of the incident
+24	Lost income, {1} days
+25	Total
+26	The ship is free
+27	Captivity
+28	{2} days
+29	Ransom paid
+30	Crew
+31	In March 2024 the Indian Navy retook the Ruen, hijacked off Somalia. 35 pirates surrendered and 17 seafarers were rescued unharmed. The Abdullah, hijacked in the same month, was released for a 5 million dollar ransom according to the pirates. Real negotiations take weeks and sometimes months. The game shortens them.
+32	None
+33	Injured
+34	Safe
+35	Your K&R policy paid the ransom, negotiation, delivery and crew costs above the {0} deductible. It does not pay for lost income.
+36	With K&R insurance, most of the ransom, negotiator and delivery costs would have been covered.
+37	{2} days, chance of success {3}{4}
+38	Ask the navy for a night raid
+39	Let the navy surround the ship and call for surrender
+40	. Hostages may be injured
+41	. Safer for the hostages
+42	The ship has been hijacked
+43	{0} The company’s crisis desk is waiting for you.
+44	Income lost per day
+45	K&R insurance
+46	What will you do?
+47	The navy can board much more easily when the whole crew is in the citadel. With hostages, every raid puts lives at risk.
+48	The pirates are on the bridge. The crew stopped the engine, locked themselves in the citadel and can talk by radio.
+49	The pirates are on the bridge and the crew did not reach the citadel. Twenty-two seafarers are hostages.
+50	In the citadel
+51	Hostages
+52	Yes
+53	Tell them to leave the citadel and start negotiating
+54	Hire a negotiator and start ransom talks
+55	The crew become hostages. Not recommended while the navy is there.
+56	Expensive and slow, but the most predictable way for the crew.
+57	Ransom negotiation
+58	Demand
+59	Time passed
+60	Condition of the crew
+61	Your offer
+62	Send the offer, takes {10} days
+63	Good
+64	Tired
+65	Bad
+66	Very bad
+67	Earlier offers: {0}.
+68	Tip: start low and make each increase smaller. A high offer at once makes them greedy.
+69	Ask for proof of life and inform the families
+70	Takes no time, {0}. Morale rises, and you know everyone is alive before you pay.
+71	A warship and a helicopter are on their way

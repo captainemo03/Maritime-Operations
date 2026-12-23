@@ -1,0 +1,254 @@
+1	Engine room fire
+2	Fire
+3	A fuel pipe has cracked and flames are burning above the main engine. Smoke is moving towards the accommodation.
+4	The fire is out. The space stays closed until it cools.
+5	The fire has spread to the accommodation.
+6	Sound the general alarm and inform the bridge
+7	Seven short blasts and one long blast call everyone to the muster station.
+8	Stop the fuel pumps and close the quick-closing valves
+9	The fire keeps burning until its fuel is cut off.
+10	Count everyone at the muster station
+11	You must know that nobody is left inside before releasing CO₂.
+12	Stop the ventilation and close the dampers
+13	This cuts the oxygen and keeps the released gas inside.
+14	Cool the adjacent spaces with water
+15	Heat can pass through a bulkhead and ignite the next space.
+16	Release CO₂ into the space
+17	The gas also kills people. Never release it before the headcount is done and the dampers are closed.
+18	Keep the space closed and check the heat from outside
+19	A door opened too early restarts the fire.
+20	Open the door and look at the flames
+21	An open door feeds the fire with oxygen.
+22	Spray plain water on the burning oil
+23	Water spreads burning oil. Use foam or gas on an oil fire.
+24	Flooding after a collision
+25	List
+26	There is a gash below the waterline on the starboard side. The ship has started to list to starboard.
+27	The flooding is under control and the ship is upright again.
+28	The pumps could not keep up and the ship passed the safe angle.
+29	Stop the engine
+30	Water enters faster through the gash while the ship is moving.
+31	Sound the general alarm
+32	Everyone musters and the damage control team gets ready.
+33	Close the watertight doors
+34	The ship stays afloat if the water stays in one compartment.
+35	Sound all tanks and bilges
+36	Only soundings show which compartment is flooding and how fast.
+37	Connect a pump to the flooding compartment
+38	The pump must go to the right compartment. Take soundings first.
+39	Correct the list with ballast after a stability calculation
+40	Water in the wrong tank can make the list worse. Take soundings first.
+41	Report your position and condition to shore
+42	The master has more options once help is on the way.
+43	Head for the nearest port at full speed
+44	More speed means more flooding and more load on the bulkheads.
+45	Fill the port tanks without taking soundings
+46	The ship may suddenly roll to the other side. Soundings and calculations come first.
+47	Man overboard
+48	Distance
+49	A deckhand has fallen overboard on the starboard side. The water is 14 degrees and the ship is making 13 knots.
+50	The casualty is in the rescue boat and conscious.
+51	The casualty is out of sight. The search will take hours.
+52	Shout “Man overboard, starboard side!” and keep your eyes on them
+53	The ship moves 800 metres away in two minutes. One person must do nothing but point at the casualty.
+54	Throw a lifebuoy with light and smoke
+55	The smoke marks the position for the way back.
+56	Press the MOB button on the GPS
+57	The position of the fall is recorded.
+58	Put the helm over towards the casualty and make a Williamson turn
+59	The stern swings away from the casualty and the ship returns to its own track.
+60	Sound three long blasts and hoist flag Oscar
+61	Nearby ships understand that there is a person in the water.
+62	Prepare the rescue boat and its crew
+63	The boat must be ready before the ship gets close.
+64	Slow down, launch the boat and lift the casualty horizontally
+65	Lifting someone upright out of cold water can make their blood pressure collapse.
+66	Jump in after them
+67	Now there are two people to rescue.
+68	Go full astern at once
+69	The turning propeller can pull the casualty in, and the ship still moves away before it stops.
+70	Abandon ship
+71	Sinking
+72	More compartments are flooding and the ship cannot be saved. The master has given the order to abandon ship.
+73	Everyone is in the lifeboats and the count is complete. Help is on the way.
+74	The ship listed too far before the lifeboats were launched.
+75	Send a Mayday and a DSC distress alert
+76	Position, ship name and number of people go in the first call.
+77	Put on lifejackets and immersion suits
+78	Cold water kills before drowning does.
+79	Count everyone at the lifeboat
+80	If someone is missing, search before lowering the boat.
+81	Take the EPIRB and SART
+82	The EPIRB gives your position to satellites, the SART to a search ship’s radar.
+83	Lower the lifeboat and board in turn
+84	A boat lowered before the count leaves people behind.
+85	Launch the liferafts
+86	They are the backup if a lifeboat capsizes.
+87	Cut the painter, move away from the ship and stay together
+88	A sinking ship can pull people down. A group is easier to find.
+89	Collect your belongings from the cabin
+90	Someone who goes back for belongings may never find the way out.
+91	Jump straight into the water from the high side
+92	Jumping from a height is the last resort. Lifeboat first, then liferaft.
+94	Not yet. First “{0}”. {1}
+95	Try again
+96	Drill list
+97	Back to the result
+98	Continue the voyage
+99	Score
+100	Time
+101	Wrong decisions
+102	Correct order
+103	A trained crew lowers the accident risk by {0}% for the rest of this voyage.
+104	Quick action reduced the damage by {0}.
+105	Wrong decisions
+106	The right action, but not yet.
+107	untimed
+108	Choose the right actions in the right order. Each wrong decision costs 8 seconds.
+109	Leave it to the master
+110	Exit the drill
+111	Speed
+112	Average exhaust temperature
+114	Hottest cylinder
+115	Jacket water
+116	Lube oil pressure
+117	Main bearing
+118	Fuel temperature
+119	Fuel pressure
+120	Scavenge air
+121	Fuel injector
+122	The engine is running rough and black smoke is coming from the funnel.
+123	Measure the cylinders one by one
+124	Cylinder 4 is at 488 °C, the others are around 370 °C.
+125	Check the oil filter
+126	The filter is clean and the pressure is normal.
+127	Drain the fuel tank and check
+128	There is no water in the fuel.
+129	The fuel injector of cylinder 4 is faulty
+130	The jacket water pump has stopped
+131	The oil filter is blocked
+132	The turbocharger is dirty
+133	If only one cylinder is hot, the problem is in that cylinder. A dripping injector sprays badly, so the fuel burns late.
+134	Stop the engine and fit the spare injector
+135	The spare injector was fitted in four hours.
+136	Cut the fuel to that cylinder and slow down
+137	The ship reached port on reduced power.
+138	Do nothing and keep your speed
+139	The piston crown burned through and the piston was overhauled at sea.
+140	Jacket water pump
+141	The high temperature alarm has sounded. The engine is slowing down by itself.
+142	Read the cooling water pressure
+143	The pressure has dropped by half. The pump motor is hot and noisy.
+144	Check the fuel heater
+145	The fuel temperature is normal.
+146	Feel the bearings by hand
+147	The bearings are at normal temperature.
+148	The jacket water pump has failed
+149	There is water in the fuel
+150	The main bearing is seizing
+151	If the water in every cylinder heats up together, the problem is in the shared circuit. If the pressure is low too, check the pump.
+152	Switch to the standby pump and remove the faulty one
+153	The standby pump started at once.
+154	Stop the engine until it cools
+155	The ship drifted for nineteen hours.
+156	Feed sea water straight into the jackets
+157	The sudden cooling cracked a cylinder liner.
+158	Oil filter
+159	The lubricating oil pressure is falling and is close to the shutdown limit.
+160	Read the pressure difference across the filter
+161	The difference is three times the normal value.
+162	Check the oil level in the crankcase
+163	The level is normal and there is no leak.
+164	Read the turbocharger speed
+165	The speed is normal.
+166	The crankcase is out of oil
+167	The fuel heater has failed
+168	If there is enough oil but the pressure is low, something is blocking the way. The pressure difference across the filter shows it.
+169	Switch to the clean side of the duplex filter
+170	The valve was turned and the pressure recovered.
+171	Stop the engine and clean the filter
+172	The filter was cleaned in seven hours.
+173	Bypass the filter
+174	Unfiltered oil scored the bearings.
+175	Fuel heater
+176	The engine speed is dropping and the fuel pumps are straining.
+177	Read the viscosity meter
+178	31 cSt. The normal range is 12 to 15.
+179	Check the cooling water
+180	Temperature and pressure are normal.
+181	All are slightly high, with no difference between them.
+182	The fuel heater has failed and the fuel has thickened
+183	Heavy fuel thickens when it is not heated. The pumps strain, the pressure rises and the spray gets worse.
+184	Change over to diesel and repair the heater’s steam valve
+185	The valve was repaired while the engine ran on diesel.
+186	Slow down and carry on to port like this
+187	Cold fuel only allowed half power.
+188	Raise the fuel pressure further
+189	The fuel pump plunger seized.
+190	Turbocharger
+191	Speed has dropped, consumption is up and the funnel is giving off black smoke.
+192	Measure the turbocharger speed and vibration
+193	The speed is low and the vibration is slightly high.
+194	Check the fuel temperature
+195	Read the oil pressure
+196	The pressure is normal.
+197	The turbocharger is dirty and the engine lacks air
+198	If all cylinders heat up together and scavenge air is low, the engine is short of air.
+199	Slow down and wash the turbine
+200	The air pressure recovered after washing.
+201	Have it serviced at the next port
+202	The ship went slowly and the service team came in port.
+203	Continue at full load
+204	A turbine blade broke off.
+205	The crankcase oil mist alarm has sounded. The bearing temperature is rising fast.
+206	Read the oil mist detector
+207	The density in compartment three is above the limit.
+208	Read the scavenge air pressure
+209	Main bearing no. 3 is starting to seize
+210	A hot bearing turns oil into mist. Oil mist can explode from a spark.
+211	Stop the engine, wait for it to cool and replace the bearing
+212	After half an hour the crankcase was opened and the bearing was replaced.
+213	Call a tug and get towed to port
+214	The tug towed the ship to the nearest port.
+215	Open the crankcase door at once and look
+216	The hot oil mist ignited when air got in.
+217	Water in the fuel
+218	The engine speed keeps rising and falling. The fuel pressure is unstable.
+219	Take a sample from the bottom of the service tank
+220	One third of the sample is water.
+221	All are low and unstable.
+222	Water does not burn. All cylinders cool down, and speed and pressure fluctuate.
+223	Switch to the other tank, drain the water and run the separator
+224	The speed settled once the clean tank was in use.
+225	Slow down and wait for the water to run out
+226	The engine stopped twice, then recovered.
+227	Increase the throttle
+228	The fuel pumps and injectors corroded.
+229	{1} {2} {3}, normal range {4} to {5}
+230	Time lost
+231	Cost
+232	Fault repaired
+233	The repair was expensive
+234	{0} hours
+235	{0} days
+236	Best solution:
+237	New fault
+238	Engine fault
+239	The green arc shows the normal range.
+240	Checks
+241	Each check takes one hour.
+242	How will you repair it?
+243	What is causing the fault?
+244	Correct diagnosis:
+245	No. The wrong part was taken apart and three hours were lost.
+246	Back to the list
+247	Leave it to the chief engineer
+250	The chief engineer found the fault, but the repair took a little longer
+251	best {0}
+252	Emergency drills
+253	Do the right things in the right order against the clock.
+254	Practise untimed (90 points at most)
+255	Engine room
+256	Read the gauges, find the cause and choose the repair. {2} / {3} faults solved.
+257	Give me a fault
+258	Start

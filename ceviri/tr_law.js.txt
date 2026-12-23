@@ -1,0 +1,66 @@
+Islak yük talebi
+P&I
+Alıcı, yükün deniz suyuyla ıslandığını söylüyor ve tam bedelini istiyor.
+Gemi Bf 10 fırtınadan geçti. Ambar kapakları sefer öncesi ultrasonik testten geçmiş, kayıtlar tam.
+Kapak lastikleri yıpranmış, son test iki yıl önce yapılmış. Jurnalde boşluklar var.
+Denizin tehlikesi savunmasını kullan
+Kulübe bildir, sorumluluk sınırından uzlaş
+Kulübe sormadan tamamını kabul et
+Lahey-Visby Kuralları’nda taşıyan, sefer başında gemiyi denize elverişli kılmak için gereken özeni göstermek zorundadır. Bu özen kanıtlanamazsa denizin tehlikesi savunması tutmaz. Sorumluluk koli başına 666,67 SDR ya da kilo başına 2 SDR ile sınırlıdır, yüksek olan uygulanır.
+Geç gelen hasar talebi
+Yük alıcısının avukatı, eski bir seferdeki eksik yük için dava dilekçesi gönderdi.
+Yük 14 ay önce teslim edilmiş. Süre uzatımı verilmemiş, daha önce dava açılmamış.
+Yük 14 ay önce teslim edilmiş. Kulüp o sırada yazılı olarak altı ay süre uzatımı vermiş.
+Zamanaşımı itirazında bulun
+Kulüple birlikte esastan savun ve uzlaş
+Hemen öde, kapansın
+Lahey-Visby’de yük taleplerinde dava süresi teslimden itibaren bir yıldır. Taraflar süreyi anlaşarak uzatabilir. Yazılı uzatma verildiyse itiraz düşer.
+Karaya oturma ve yük hasarı
+Gemi kısa süre karaya oturdu, yük geç ve hasarlı teslim edildi. Yük sahipleri sizi sorumlu tutuyor.
+Zabit dönüş noktasını kaçırmış. Haritalar güncel, sefer planı eksiksiz, mürettebat ehliyetli.
+Sefer planında haritadaki uyarı işaretlenmemiş. Eksik, gemi limandan kalkarken de varmış.
+Seyir hatası (nautical fault) savunmasını kullan
+Denize elverişsizliği kabul et, sınırdan uzlaş
+Suçu kılavuz kaptana at
+Lahey-Visby, kaptanın ve mürettebatın seyir hatasından doğan yük hasarında taşıyanı sorumlu tutmaz. Ancak kusurlu sefer planı gemiyi baştan elverişsiz kılar. İngiliz Yüksek Mahkemesi 2021’de CMA CGM Libra davasında böyle karar verdi.
+Müşterek avarya mı?
+H&M
+Seferdeki olaydan sonra büyük bir masraf doğdu. Kimin ödeyeceği tartışılıyor.
+Ambarda yangın çıktı. Kaptan gemiyi ve yükü kurtarmak için ambarı bilerek suya boğdu, römorkör çağırdı.
+Ağır deniz güverte donanımını kopardı. Kimse bilerek bir fedakârlık yapmadı, ortak tehlike yoktu.
+Müşterek avarya ilan et, yükten garanti topla
+Hasarı tekne sigortasından iste
+Masrafı kiracıya fatura et
+York-Anvers Kuralları’na göre müşterek avarya için ortak tehlike, bilerek yapılan olağanüstü fedakârlık ve makul davranış gerekir. O zaman gemi, yük ve navlun kurtulan değerleri oranında paylaşır. Kazayla oluşan hasar özel avaryadır, sahibinde kalır.
+Çatışma: kusur kimde?
+Açık denizde, iyi görüşte başka bir ticaret gemisiyle çatıştınız. Avukatlar kusur oranını soruyor.
+Diğer gemi sancak tarafınızdan geliyordu. Siz rotanızı değiştirmediniz.
+Diğer gemi iskele tarafınızdan geliyordu ve yol vermedi. Siz rotanızı korudunuz, son anda manevra yaptınız.
+Kusurun büyüğünü karşı tarafa yükle
+Kusurun büyüğünü kabul edip uzlaş
+Yarı yarıya bölüş
+COLREG Kural 15’e göre aykırı geçişte diğer gemiyi sancağında gören yol verir. Kural 17, yol hakkı olan geminin rotasını ve hızını korumasını, çatışma kaçınılmaz görünürse manevra yapmasını ister. Kusur oranı buna göre dağıtılır.
+Sürastarya anlaşmazlığı
+Kiracı, sürastarya faturanızı ödemiyor ve limandaki kayıp sürenin sayılmaması gerektiğini söylüyor.
+Kaybın yarısı yağmur. Sözleşme “weather working day”, yağmur saatleri imzalı SOF’ta yazılı.
+Kaybın nedeni terminalin vinç arızası. Sözleşmede arıza istisnası yok, SOF imzalı.
+Faturanın tamamında diret
+Yağmur sürelerini düş, kalanı iste
+Müşteri küsmesin, vazgeç
+WWD şartında yağmur süresi staryadan sayılmaz. Yazılı istisna yoksa kiracının sorumlu olduğu vinç arızası sayılır. “Once on demurrage, always on demurrage” ilkesi gereği sürastarya başlayınca istisnalar da kural olarak uygulanmaz.
+Bozuk yakıt
+Son alınan yakıt filtreleri tıkadı, ana makine güç kaybetti. Laboratuvar, yakıtı standart dışı buldu.
+Numuneler manifoldda alınmış, iki tarafça mühürlenip imzalanmış. İhbar süresi dolmamış.
+Mühürlü numune yok ve sözleşmedeki ihbar süresi geçmiş.
+Tedarikçiye ihbar çek, zararı iste
+Yakıtı boşalt, temizini al, masrafı üstlen
+Karıştırıp yakmaya devam et
+Yakıt teslim notu ve mühürlü numune, talebin temel kanıtıdır. Satış şartları kalite ihbarı için çoğu zaman yalnız birkaç gün tanır.
+Gemide kaçak yolcu
+Kalkıştan bir gün sonra zincirlikte iki kaçak yolcu bulundu.
+Sağlıkları iyi, kimlik belgeleri yok. Sonraki liman altı gün uzakta.
+Biri yaralı. Önceki limanda ISPS kontrol listesi doldurulmuş.
+Limana kadar kayda geçirmeden sakla
+Kulübe, bayrak devletine ve sonraki limana bildir
+Derhâl geri dön, limana bırak
+FAL Sözleşmesi insani muamele, belgeleme ve erken bildirim ister. P&I kulübü bakım ve geri gönderme masrafını karşılar, bildirilmeyen olayda teminat tehlikeye girer.

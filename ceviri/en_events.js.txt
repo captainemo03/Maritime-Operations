@@ -1,0 +1,184 @@
+1	Tropical cyclone
+2	Central pressure is falling fast and the system is crossing your route. The 34-knot wind radius is 280 miles from the ship.
+3	Change course and pass well clear of the storm
+4	Slow down and wait for the system to pass
+5	Keep course and speed
+6	The bow and deck fittings suffered heavy weather damage and the ship went for repairs.
+7	The 1-2-3 rule: allow an error of 100, 200 and 300 miles in the 24, 48 and 72-hour forecasts and keep the ship outside the 34-knot wind area.
+8	Winter storm
+9	A deep low brings Bf 10 winds and a significant wave height of 7 metres. The ship is slamming heavily.
+10	Go around at a lower latitude
+11	Slow down and take the sea on the bow
+12	Keep the schedule at full speed
+13	Slamming deformed the bow plating.
+14	Slowing down on purpose in heavy seas reduces both slamming and fuel per mile.
+15	Rogue wave
+16	The Agulhas current is meeting a south-westerly swell. Abnormally high waves are possible in the area.
+17	Move inshore, inside the 200 m depth line
+18	Slow down and stay in the current
+19	Use the speed of the current
+20	A single giant wave hit the forecastle and damaged the foredeck.
+21	In a south-westerly storm off South Africa, seafarers are advised to leave the current and move inside the 200-metre line.
+22	Dense fog
+23	Visibility is below 0.3 miles. The radar shows heavy fishing traffic.
+24	Slow to a safe speed, post a lookout and sound fog signals
+25	Anchor and wait for it to clear
+26	Keep your speed on radar
+27	The ship touched a fishing boat. Nobody was killed and an investigation was opened.
+28	COLREG Rule 19 requires a safe speed in restricted visibility. Radar does not replace a lookout.
+29	Icebergs and sea ice
+30	The ice patrol reports icebergs on your route. Night is falling.
+31	Pass south of the reported ice limit
+32	Go slowly by day and stop at night
+33	Stay on course
+34	An underwater ice spur tore open the forepeak.
+35	About nine tenths of an iceberg is under water. SOLAS requires a safe speed or a change of course near ice.
+36	Deck icing
+37	The air is at -9 °C. Spray freezes on deck and stability is falling.
+38	Slow down and take the wind astern
+39	Break the ice with the crew
+40	Carry on
+41	The deck fittings were damaged by the weight of the ice.
+42	Ice high on the ship raises the centre of gravity and reduces GM.
+43	Waterspout and thunderstorm
+44	A waterspout under a cumulonimbus cloud is 4 miles ahead. Lightning is striking.
+45	Steer at right angles to its path
+46	Clear the deck and slow down
+47	Lightning knocked out the navigation electronics.
+48	Waterspouts usually move slowly. Moving away at 90 degrees to their path is the safest manoeuvre.
+49	Sandstorm
+50	The khamsin wind has cut visibility to 500 metres. Canal convoys are on hold.
+51	Wait at the anchorage
+52	Join the convoy with an extra tug
+53	Join the convoy as usual
+54	The crosswind pushed the ship to the canal bank and it grounded briefly.
+55	On high-sided ships, crosswind and bank effect together make steering difficult in a narrow canal.
+56	Volcanic ash
+57	An ash cloud is spreading over the route after an eruption. Floating pumice has been seen.
+58	Go around on the windward side of the ash
+59	Change the filters and pass slowly
+60	Ash blocked the turbocharger and the sea water cooling.
+61	Pumice blocks the sea chests, while ash wears out air filters and turbocharger blades.
+62	Tsunami warning
+63	A magnitude 8.1 earthquake struck under the sea. The warning centre expects the wave at the coast within 90 minutes.
+64	Head out to deep water
+65	Stay at the coastal anchorage with two anchors
+66	Keep your course and follow the warning
+67	The wave rose in shallow water and tore the ship off its anchor.
+68	In the open sea a tsunami is usually lower than one metre. It rises in shallow water. Deep water is the safe place.
+69	Monsoon sea
+70	The south-west monsoon brings 5-metre waves on the beam. Heavy rolling strains the cargo.
+71	Choose a course that reduces rolling
+72	Change speed to leave the resonance
+73	The lashings failed and the ship waited to correct the list.
+74	Synchronous rolling occurs when the wave encounter period gets close to the ship’s natural roll period. A change of course or speed breaks it.
+75	Favourable current
+76	The main axis of an ocean current is close to your route. The weather service predicts a gain of 1.5 knots.
+77	Join the axis of the current
+78	Keep your course
+79	Currents such as the Gulf Stream and Kuroshio save fuel and time in the right direction and cost both in the wrong one.
+80	Distress call at sea
+81	A Mayday came in on channel 16. The liferaft of a sinking boat is 9 miles away with three people in it. You are the nearest ship.
+82	Divert and pick them up with the rescue boat
+83	Inform the rescue centre and stand by until the helicopter comes
+84	Inform the centre and carry on
+85	It turned out that the people in distress did not get enough help, and the flag state opened an investigation.
+86	SOLAS Chapter V Regulation 33: a master who learns that people are in distress at sea must proceed at full speed to help, unless this puts the ship in serious danger. If the ship cannot go, the reason is entered in the logbook.
+87	Whale migration
+88	A group of whales was seen on the migration route. The seasonal speed limit is 10 knots.
+89	Slow down to 10 knots
+90	Keep your speed
+91	The speed violation was recorded and a fine was issued.
+92	A seasonal 10-knot limit protects the North Atlantic right whale off the US east coast.
+93	Geomagnetic storm
+94	A solar flare has brought the northern lights south. The GNSS position is off by many metres.
+95	Check the position by radar, celestial navigation and soundings
+96	Continue with GPS
+97	The position error ended with the ship touching a shoal.
+98	Never rely on a single source of position. Cross-check with at least two independent methods.
+99	Parametric rolling
+100	Long head seas keep changing the stability of the wide stern. Rolling reached 25 degrees within a few cycles.
+101	Change course and speed together
+102	Only slow down
+103	Keep the schedule
+104	The lashing gear broke and part of the cargo was damaged or lost overboard.
+105	Parametric rolling can develop when the wave encounter period is about half of the roll period. The best answer is an early change of speed and course.
+106	Sloshing in the tanks
+107	Rolling is moving the liquid in the tanks. Tank pressure and boil-off are rising.
+108	Take a course that reduces rolling
+109	Balance the cargo between tanks and slow down
+110	The tank internals were damaged by sloshing.
+111	Sloshing loads grow in partly filled tanks. That is why membrane LNG ships have limited filling ranges.
+112	Extreme heat wave
+113	The air is at 43 °C with almost no wind. Ventilation and cooling systems are at their limit.
+114	Turn to a course with wind and start the backup unit
+115	Increase ventilation and keep your course
+116	The temperature limit was exceeded and the cargo owner claimed damages.
+117	Livestock ships monitor the wet bulb temperature. In calm and humid air a ship may change course for a while to get ventilation.
+118	Pirate boats
+119	Three fast boats are closing in from 2 miles astern. One carries a ladder.
+120	Go full speed, zigzag, call for help and send the crew to the citadel
+121	Turn on the fire hoses and keep your course
+122	They may be fishermen, just watch
+123	Pirates boarded and took over the bridge.
+124	The industry BMP guide recommends high speed, manoeuvres, razor wire and a citadel. 51 incidents were reported worldwide in the first nine months of 2026. All eight hijacked ships were taken by Somali pirates and 90 seafarers were held hostage.
+125	Missile threat in a war zone
+126	The maritime security centre reports that a merchant ship was hit 30 miles away.
+127	Leave the area and wait for an escorted convoy
+128	Pass at night, blacked out and far from the coast
+129	Keep the schedule and pass by day
+130	The ship was hit. The fire is out and the crew is safe. It is being towed to a repair port.
+131	War risks are excluded from the hull policy. The insurer is told before the ship enters a listed area and an extra premium is paid for each voyage.
+132	Port state control inspection
+133	The inspectors are on board, checking fire doors, the lifeboat and the emergency generator. They noted a few deficiencies.
+134	Fix the deficiencies in port at once
+135	Make temporary repairs and ask for time
+136	Object to the findings
+137	The ship was detained. It could not sail until the deficiencies were fixed and inspected again.
+138	The Paris MoU carried out 16,474 inspections in 2025 and detained 688 ships, a rate of 4.18%. Fire safety was the most common deficiency. A detained ship also loses value in the eyes of charterers.
+139	Lightning, liquid cargo stopped
+140	Lightning was seen within 5 miles of the terminal. Because of flammable vapour, everyone is discussing the cargo operation.
+141	Stop the pumps and close the manifold
+142	Reduce the rate and continue in closed mode
+143	Flames were seen at the vent mast and put out. The terminal held the ship for inspection.
+144	ISGOTT recommends stopping flammable cargo operations and closing vents when a thunderstorm is near.
+145	Strong wind at the berth
+146	The wind is 25 m/s. The high-sided ship is being pushed off the berth and the cranes are at their limit.
+147	Stop the cranes and add mooring lines
+148	Hold the ship with a tug and work more slowly
+149	Keep working
+150	The hanging load swung and damaged the crane and the deck.
+151	Wind force grows with the square of wind speed. The large side area of container ships and car carriers quickly increases mooring loads.
+152	Heavy rain
+153	Cargo work stopped because of rain. The forecast shows two more days of it.
+154	Wait and keep the cargo dry
+155	Work between the showers
+156	A cargo damage claim came in for wet cargo.
+157	Under “weather working day” terms, time lost to rain does not count as laytime, but the carrier may still be liable for damaged cargo.
+158	Risk of cargo liquefaction
+159	A sample taken from the stockpile after rain has a moisture content very close to the transportable moisture limit (TML).
+160	Stop loading and ask for an independent test
+161	Do a can test and load from the dry pile
+162	Accept the shipper’s declaration
+163	The cargo turned to liquid during the voyage. The ship listed dangerously and was taken to a port of refuge.
+164	The moisture of IMSBC Code Group A cargoes must not exceed the TML. Liquefaction of nickel ore and bauxite has caused ships to be lost.
+165	Long swell in port
+166	A long-period swell is moving the ship at the berth and the lines are tight.
+167	Leave the berth and wait outside
+168	Take extra lines and a tug
+169	Continue cargo work
+170	A line parted and the hull struck the berth.
+171	The snap-back zone of a parting line is one of the main causes of deck accidents.
+172	Low water
+173	Drought has reduced the river draught by 40 cm. The under-keel clearance is not enough for the planned cargo.
+174	Wait for the tide and higher water
+175	Transfer part of the cargo to barges
+176	Pass with minimum clearance
+177	The ship grounded in the river and was refloated by tugs.
+178	Every centimetre of lost draught means as many tons of cargo as the TPC. Squat also grows with speed.
+179	The Strait is closed to traffic
+180	The Istanbul Strait is closed in both directions because of a strong north-easterly wind and snow.
+181	Wait for your turn at anchor
+182	Book a tug and pilot for priority at reopening
+183	The anchor dragged and the ship had to anchor again.
+184	Strait passages can be suspended when visibility drops below 0.5 miles or the current gets very strong.

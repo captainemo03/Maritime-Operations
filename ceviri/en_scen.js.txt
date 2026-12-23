@@ -1,0 +1,123 @@
+1	The 2008 freight crash
+2	The highest dry bulk rates in history, then a fall of more than 90% within months.
+3	China cannot get enough ore
+4	Dry bulk rates are at record levels and so are ship values. Everyone is buying ships.
+5	The BDI broke its record
+6	The Baltic Dry Index reached 11,793 points on 20 May 2008. Capesize rates briefly hit 233,000 dollars a day.
+7	Lehman Brothers collapsed
+8	Panic began on 15 September and banks are not opening letters of credit. There is cargo, but no payment guarantee.
+9	Freight crashed
+10	The BDI fell to 663 points in early December. Many ships cannot even cover their operating costs.
+11	Charterers are walking away
+12	Ships fixed at high rates are being returned early. Piracy is rising in the Gulf of Aden.
+13	China’s stimulus package worked
+14	Iron ore imports are recovering and rates are close to break-even.
+15	Old ships go for scrap
+16	Oversupply continues. Those with cash are buying ships cheaply.
+17	A cautious recovery
+18	The market has left the bottom behind, but new ships are about to be delivered.
+19	Companies that fixed long charters at the top and borrowed little survived. Those that bought ships on credit at the top went under.
+20	The pandemic and the container boom
+21	The standstill of 2020, the record container rates of 2021 and the sharp turn at the end of 2022.
+22	Outbreak in Wuhan
+23	Chinese factories closed and container sailings are being cancelled.
+24	The world shut down
+25	Ports do not allow crew changes. Cheap oil is being stored in tankers.
+26	The age of shopping from home
+27	Consumers spend on goods, not services, and container demand is back.
+28	No empty containers to be found
+29	Boxes piled up in the wrong ports and freight is rising fast.
+30	Ever Given in Suez
+31	The 400-metre ship ran aground on 23 March 2021. The canal stayed closed for six days.
+32	Port queues
+33	Ships are waiting at anchor off California and rates have multiplied.
+34	Charterers fix for years
+35	Container ships are being chartered for several years at record rates.
+36	Record congestion
+37	The effective supply of ships is low and every voyage takes longer.
+38	The SCFI passed 5,000
+39	The Shanghai container index peaked in January 2022. War broke out in the Black Sea in February.
+40	Fuel broke its record
+41	Low-sulphur fuel went above a thousand dollars per ton.
+42	Demand hit the brakes
+43	Warehouses are full and container freight falls every week.
+44	The bubble burst
+45	In December 2022 the SCFI is 74% below its peak. Charter rates fell to a third within months.
+46	Those who fixed long charters in the boom were protected from the fall at the end of 2022. Those who bought ships at peak prices lost value.
+47	Suez closed, the Red Sea crisis
+48	One year of normal trade, then attacks in the Red Sea and a fleet sailing around the Cape.
+49	A calm start
+50	The container market has come down from its pandemic peak. Suez is working at full capacity.
+51	The canal is close to a record
+52	Suez transits peaked in the spring of 2023.
+53	Low water in Panama
+54	Gatun Lake is low and the number of transits is being cut.
+55	First attacks in the Red Sea
+56	Merchant ships were targeted in November and December. The big lines began to leave Suez.
+57	The fleet turned to the Cape
+58	Asia to Europe takes about 10 days longer. The war risk premium shot up.
+59	Suez transits fell by 70%
+60	By June 2024 container ships had almost left the Gulf of Aden. Traffic around the Cape rose by 89%.
+61	The long way swallows ships
+62	The detour raised demand for container ships by about 12%.
+63	New ships close the gap
+64	Newly delivered ships are pushing rates down and the canal is still risky.
+65	When the canal closes, demand for ships rises without more cargo because ton-miles grow. The winners were those who changed their routes and fuel plans quickly. In reality the canal stayed officially open. In the game it counts as closed to merchant ships.
+67	Storm season
+68	One low after another is crossing the oceans. Heavy weather is twice as likely.
+69	Port strike in northern Europe
+70	Workers walked out at North Sea and Baltic ports. Expect a 5-day delay at every port.
+71	Port strike in the Mediterranean
+72	A 4-day queue has formed at Mediterranean and Black Sea ports.
+73	Big rise in fuel prices
+74	A refinery outage made ship fuel 40% more expensive. Recalculate your speed.
+75	The Suez Canal is closed
+76	Transits have stopped. Routes now go around the Cape and the supply of ships is tighter.
+77	Drought in Panama
+78	There is no water left in Gatun Lake. In the game the canal is closed for now.
+79	Freight crash
+80	Industrial production stopped. Rates fell by 35% in every ship group.
+81	Demand boom
+82	Stocks ran out and buyers are looking for ships. Rates rose by 40%.
+83	Credit crisis
+84	Banks cut their limits and added 4 points to interest. Some charterers broke long charters.
+85	Piracy alert
+86	Attacks increased in the Gulf of Aden, the Gulf of Guinea and the Singapore Strait. Do not forget to choose a security package.
+87	The war risk premium shot up
+88	The extra premium for passing the Red Sea and Hormuz rose to 1% of the ship’s value.
+89	Port inspection campaign
+90	Port states started strict inspections with a focus on fire safety. Badly maintained ships will be detained.
+91	Ever Given blocked the canal
+92	Ships heading for Suez wait six days.
+93	Port congestion
+94	The average queue at North American ports is 6 days.
+95	Quarantine
+96	Health checks at European and Asian ports take 2 days.
+97	Red Sea crisis
+98	Suez is not considered safe. All ships sail around the Cape.
+99	Freight left on the table
+100	The charterer could have paid more. Open your first counter high, give reasons and be patient until the final offer.
+101	A better cargo was missed
+102	When choosing a cargo, compare the TCEs in the whole list, not just the freight.
+103	Wrong speed
+104	Try different speeds to find the highest TCE. Slow down when fuel is expensive and speed up in a strong market.
+105	Idle ship
+106	Find a cargo or a time charter for every ship before the quarter closes.
+107	Unnecessary risk
+108	Half a day gained in an incident does not cover the cost of an accident.
+109	Missed laycan
+110	Add a weather margin to the ballast time and avoid cargoes you may be late for.
+111	Signing a wrong bill of lading
+112	Before signing, compare the document with the draft survey, the contract and the statement of facts. Have wrong fields corrected.
+113	Clean bill of lading against a letter of indemnity
+114	Write the remark on the document. An LOI is invalid in most courts and also costs you your P&I cover.
+115	Contract not performed
+116	Load the cargoes you signed for on time and keep a ship for the long-term contract.
+117	Wrong defence
+118	Read the facts first. With the same damage, the seaworthiness of the ship changes the result.
+119	Cash shortage and expensive debt
+120	Keep at least one quarter of costs in cash and consider selling a ship before you go to the loan shark.
+121	Ship detained in port
+122	Raise the maintenance level and fix deficiencies without arguing with the inspector.
+123	Risky passage without protection
+124	Take at least the BMP measures when crossing a pirate area.

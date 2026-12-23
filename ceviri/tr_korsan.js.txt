@@ -1,0 +1,71 @@
+Özel timler gece gemiye indi, korsanlar silah bıraktı.
+Savaş gemisi ve helikopter gemiyi kuşattı, korsanlar teslim oldu.
+Operasyon geri çekildi. Korsanlar kalenin kapısını kırdı, mürettebat artık rehin.
+Operasyon geri çekildi. İki denizci yaralandı, korsanlar fidyeyi yükseltti.
+Korsanlar {0} istiyor. Pazarlık uydu telefonuyla yürüyecek.
+Kaptanla konuştunuz, herkes hayatta. Ailelere haber verildi.
+Hemen yüksek teklif verdiniz. Korsanlar daha fazlasını koparacaklarını düşündü ve anlaşmadan caydı.
+Para paraşütle denize bırakıldı. Korsanlar saydı ve gemiden ayrıldı.
+Teklife güldüler ve telefonu kapattılar. Gemide hava gerildi.
+Teklifi az buldular ama konuşmaya devam ediyorlar.
+Artışınız küçüldü. Paranızın bittiğine inanmaya başladılar, anlaşma yakın.
+Çok yakınsınız. Sözcünün sesi yumuşadı.
+{0} korsan bölgesinden tedbirsiz geçti ve kaçırıldı
+Fidye
+Müzakereci ve hukuk
+Paranın teslimi
+Hasar onarımı
+Mürettebat tazminatı ve bakım
+K&R sigortası ödedi
+Mürettebat kalede beklerken donanma gemiyi geri aldı.
+Donanma rehineleri kurtardı.
+Fidye ödendi, gemi serbest.
+Olayın maliyeti
+Kaybedilen gelir, {1} gün
+Toplam
+Gemi kurtuldu
+Esaret
+{2} gün
+Ödenen fidye
+Mürettebat
+Mart 2024’te Somali açıklarında kaçırılan Ruen’i Hint donanması geri aldı, 35 korsan teslim oldu ve 17 denizci sağ kurtuldu. Aynı ay kaçırılan Abdullah ise korsanlara göre 5 milyon dolar fidyeyle bırakıldı. Gerçekte pazarlık haftalar, bazen aylar sürer. Oyunda süreler kısaltıldı.
+Yok
+Yaralı
+Sağ
+K&R poliçeniz {0} muafiyetin üstündeki fidye, müzakere, teslim ve mürettebat giderini ödedi. Gelir kaybını ödemez.
+K&R sigortanız olsaydı fidye, müzakereci ve teslim giderinin büyük bölümünü sigorta öderdi.
+{2} gün, başarı ihtimali {3}{4}
+Donanmadan gece baskını iste
+Donanma kuşatsın, teslim çağrısı yapsın
+. Rehineler yaralanabilir
+. Rehineler için daha güvenli
+Gemi kaçırıldı
+{0} Şirketin kriz masası sizi bekliyor.
+Günlük gelir kaybı
+K&R sigortası
+Ne yapacaksınız?
+Donanma, bütün mürettebat kaledeyken gemiye çok daha rahat çıkar. Rehine varsa her baskın can riski taşır.
+Korsanlar köprüüstünde. Mürettebat makineyi durdurdu ve kaleye (citadel) kilitlendi, telsizle konuşabiliyorlar.
+Korsanlar köprüüstünde ve mürettebat kaleye yetişemedi. Yirmi iki denizci rehin.
+Kalede
+Rehin
+Var
+Kaleden çıksınlar, pazarlığa başla
+Müzakereci tut, fidye pazarlığına başla
+Mürettebat rehin düşer. Donanma varken önerilmez.
+Pahalı ve uzun sürer ama mürettebat için en öngörülebilir yol.
+Fidye pazarlığı
+İstenen
+Geçen süre
+Mürettebatın durumu
+Teklifiniz
+Teklifi ilet, {10} gün geçer
+İyi
+Yorgun
+Kötü
+Çok kötü
+Önceki teklifler: {0}.
+İpucu: Düşük başlayın ve artışları her turda küçültün. Hemen yüksek teklif vermek iştahı açar.
+Yaşam kanıtı iste, ailelere haber ver
+Süre almaz, {0}. Moral yükselir, para verilmeden önce herkesin sağ olduğu bilinir.
+Savaş gemisi ve helikopter yola çıktı

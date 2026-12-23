@@ -1,0 +1,258 @@
+Makine dairesinde yangın
+Yangın
+Yakıt borusu çatladı, ana makinenin üstünde alev var. Duman yaşam mahalline ilerliyor.
+Yangın söndü, bölme soğuyana kadar kapalı kalacak.
+Yangın yaşam mahalline sıçradı.
+Genel alarmı çal, köprüüstüne haber ver
+Yedi kısa bir uzun işaret herkesi toplanma yerine çağırır.
+Yakıt pompalarını durdur, hızlı kapama valflerini kapat
+Yakıt kesilmeden yangın beslenmeye devam eder.
+Toplanma yerinde herkesi say
+CO₂ basmadan önce içeride kimse kalmadığı bilinmeli.
+Havalandırmayı durdur, damperleri kapat
+Oksijen azalır, basılan gaz da içeride kalır.
+Komşu bölmeleri suyla soğut
+Isı perdeden geçip yan bölmeyi tutuşturabilir.
+Bölmeye CO₂ bas
+Gaz insanı da boğar. Sayım bitmeden ve damperler kapanmadan basılmaz.
+Bölmeyi kapalı tut, ısıyı dışarıdan izle
+Erken açılan kapı yangını yeniden başlatır.
+Kapıyı açıp alevlere bak
+Açılan kapı yangına oksijen verir.
+Yanan yakıta düz su sık
+Su yanan yakıtı yayar. Yakıt yangınında köpük ya da gaz kullanılır.
+Çatışma sonrası su alma
+Yatma
+Sancak bordada, su kesiminin altında yırtık var. Gemi sancağa yatmaya başladı.
+Su girişi denetim altında, gemi doğruldu.
+Pompalar yetişmedi, gemi güvenli açıyı aştı.
+Makineyi durdur
+İlerleyen gemide su yırtıktan daha hızlı girer.
+Genel alarmı çal
+Herkes toplanır, hasar ekibi hazırlanır.
+Su geçirmez kapıları kapat
+Su tek bölmede kalırsa gemi yüzmeye devam eder.
+Bütün tankları ve sintineleri iskandil et
+Hangi bölmenin ne hızla dolduğu ancak ölçümle bilinir.
+Su alan bölmeye pompa bağla
+Pompa doğru bölmeye bağlanmalı. Önce ölçüm gerekir.
+Stabilite hesabıyla balast düzelt
+Yanlış tanka alınan su yatmayı artırabilir. Önce ölçüm yapılır.
+Kıyıya konum ve durum bildir
+Yardım yolda olursa kaptanın seçenekleri artar.
+Tam yolla en yakın limana git
+Hız arttıkça su girişi artar, perdeler zorlanır.
+Ölçmeden iskele tanklarını doldur
+Gemi birden öbür yana yatabilir. Önce iskandil ve hesap gerekir.
+Denize adam düştü
+Uzaklık
+Güverte tayfası sancak bordadan denize düştü. Su 14 derece, gemi 13 knot hızla ilerliyor.
+Kazazede kurtarma botuna alındı, bilinci açık.
+Kazazede gözden kayboldu, arama saatler sürecek.
+“Denizde adam var, sancak!” diye bağır, gözünü ayırma
+İki dakikada gemi 800 metre uzaklaşır. Bir kişi yalnız kazazedeyi göstermeli.
+Işıklı ve dumanlı can simidi at
+Duman, dönüşte yeri gösterir.
+GPS’te MOB tuşuna bas
+Düşme yeri kayda geçer.
+Dümeni kazazede tarafına bas, Williamson dönüşü yap
+Kıç kazazededen uzaklaşır, gemi kendi izine döner.
+Üç uzun düdük çal, Oscar bayrağını çek
+Yakındaki gemiler denizde adam olduğunu anlar.
+Kurtarma botunu ve ekibini hazırla
+Bot gemi yaklaşmadan hazır olmalı.
+Gemiyi yavaşlat, botu indir ve kazazedeyi yatay al
+Soğuk sudan dik çıkarılan kişinin tansiyonu düşebilir.
+Arkasından denize atla
+Kurtarılacak kişi sayısı ikiye çıkar.
+Hemen tam yol geri ver
+Çalışan pervane kazazedeyi içine çekebilir, gemi de durana kadar uzaklaşır.
+Gemiyi terk
+Batma
+Su alan bölmeler arttı, gemi kurtarılamayacak. Kaptan gemiyi terk emrini verdi.
+Herkes filikalarda ve sayım tamam. Yardım yolda.
+Gemi, filikalar inmeden aşırı yattı.
+Mayday ve DSC tehlike çağrısı gönder
+Konum, gemi adı ve kişi sayısı ilk çağrıda verilir.
+Can yeleği ve daldırma elbisesi giydir
+Soğuk su boğulmadan önce öldürür.
+Filika başında sayım yap
+Eksik kişi varsa filika indirilmeden aranır.
+EPIRB ve SART cihazlarını al
+EPIRB uyduya, SART arama gemisinin radarına yer bildirir.
+Filikayı indir, sırayla bin
+Sayım bitmeden inen filika geride adam bırakır.
+Can sallarını denize at
+Devrilen filikanın yedeğidir.
+Halatı kes, gemiden uzaklaş ve bir arada kal
+Batan gemi çevresindekileri içine çekebilir. Toplu grup daha kolay bulunur.
+Kamaradan eşyaları topla
+Eşya için dönen kişi çıkışı bulamayabilir.
+Yüksek bordadan hemen suya atla
+Yüksekten atlamak son çaredir. Önce filika, sonra sal.
+%
+Henüz değil. Önce “{0}”. {1}
+Yeniden dene
+Tatbikat listesi
+Sonuca dön
+Sefere devam et
+Puan
+Süre
+Yanlış karar
+Doğru sıra
+Eğitimli mürettebat bu seferin kalanında kaza riskini %{0} azaltır.
+Hızlı müdahale hasarı {0} azalttı.
+Yanlış kararlar
+Doğru işti ama sırası gelmemişti.
+süresiz
+Doğru işleri doğru sırayla seçin. Her yanlış karar 8 saniye götürür.
+Kaptana bırak
+Tatbikattan çık
+Devir
+Egzoz ısısı, ortalama
+°C
+En sıcak silindir
+Ceket suyu
+Yağ basıncı
+Ana yatak
+Yakıt ısısı
+Yakıt basıncı
+Süpürme havası
+Yakıt enjektörü
+Makine sarsıntılı çalışıyor, bacadan kara duman çıkıyor.
+Silindirleri tek tek ölç
+4 numaralı silindir 488 °C, diğerleri 370 °C civarında.
+Yağ filtresine bak
+Filtre temiz, basınç normal.
+Yakıt tankını boşaltıp bak
+Yakıtta su yok.
+4 numaralı yakıt enjektörü bozuk
+Ceket suyu pompası durmuş
+Yağ filtresi tıkalı
+Türboşarj kirli
+Yalnız bir silindirin ısısı yükselmişse sorun o silindirdedir. Damlatan enjektör yakıtı iyi püskürtemez, yakıt geç yanar.
+Makineyi durdur, yedek enjektörü tak
+Yedek enjektör dört saatte takıldı.
+O silindirin yakıtını kes, yavaşla
+Gemi düşük güçle limana kadar gitti.
+Hiçbir şey yapma, hızı koru
+Piston tepesi yandı, denizde piston söküldü.
+Ceket suyu pompası
+Yüksek ısı alarmı çaldı. Makine kendiliğinden yavaşlıyor.
+Soğutma suyu basıncını oku
+Basınç yarıya düşmüş. Pompa motoru sıcak ve ses yapıyor.
+Yakıt ısıtıcısına bak
+Yakıt ısısı normal.
+Yatakları elle kontrol et
+Yataklar normal sıcaklıkta.
+Ceket suyu pompası arızalı
+Yakıta su karışmış
+Ana yatak sarmış
+Bütün silindirlerin suyu birden ısınıyorsa sorun ortak devrededir. Basınç da düşükse pompaya bakılır.
+Yedek pompaya geç, arızalıyı sök
+Yedek pompa hemen devreye girdi.
+Makineyi soğuyana kadar durdur
+Gemi on dokuz saat sürüklendi.
+Deniz suyunu doğrudan gömleğe ver
+Ani soğuma silindir gömleğini çatlattı.
+Yağ filtresi
+Yağlama yağı basıncı düşüyor. Durdurma sınırına az kaldı.
+Filtrenin iki yanındaki basınç farkını oku
+Fark normalin üç katı.
+Karterde yağ seviyesine bak
+Seviye normal, kaçak yok.
+Türboşarj devrini oku
+Devir normal.
+Karterde yağ bitmiş
+Yakıt ısıtıcısı arızalı
+Yağ yerinde ama basınç düşükse yolda engel vardır. Filtre basınç farkı bunu gösterir.
+Çift filtrenin temiz tarafına geç
+Vana çevrildi, basınç yerine geldi.
+Makineyi durdur, filtreyi temizle
+Filtre yedi saatte temizlendi.
+Filtreyi devre dışı bırak
+Süzülmeyen yağ yatakları çizdi.
+Yakıt ısıtıcısı
+Devir düşüyor, yakıt pompaları zorlanıyor.
+Viskozite ölçerini oku
+31 cSt. Normali 12 ile 15 arası.
+Soğutma suyuna bak
+Isı ve basınç normal.
+Hepsi biraz yüksek, aralarında fark yok.
+Yakıt ısıtıcısı arızalı, yakıt koyulaşmış
+Ağır yakıt ısıtılmazsa koyulaşır. Pompa zorlanır, basınç çıkar, püskürtme bozulur.
+Dizele geç, ısıtıcının buhar vanasını onar
+Makine dizelle çalışırken vana onarıldı.
+Yavaşla, limana böyle git
+Soğuk yakıtla ancak yarım güç alınabildi.
+Yakıt basıncını daha da yükselt
+Yakıt pompasının pistonu sıkıştı.
+Türboşarj
+Hız düştü, tüketim arttı, baca kara duman atıyor.
+Türboşarj devrini ve titreşimini ölç
+Devir düşük, titreşim biraz yüksek.
+Yakıt ısısına bak
+Yağ basıncını oku
+Basınç normal.
+Türboşarj kirli, hava yetersiz
+Bütün silindirler birlikte ısınıyor ve süpürme havası düşükse makine hava alamıyordur.
+Hızı düşür, türbini yıkayarak temizle
+Yıkama sonrası hava basıncı yerine geldi.
+Bir sonraki limanda bakımını yaptır
+Gemi yavaş gitti, servis limanda geldi.
+Tam yükte devam et
+Türbin kanadı koptu.
+Karter yağ buharı alarmı çaldı. Yatak ısısı hızla yükseliyor.
+Yağ buharı ölçerini oku
+Üçüncü bölmede yoğunluk sınırın üstünde.
+Süpürme havasını oku
+3 numaralı ana yatak sarmaya başlamış
+Isınan yatak yağı buharlaştırır. Yağ buharı kıvılcımla patlayabilir.
+Makineyi durdur, soğumasını bekle, yatağı değiştir
+Yarım saat beklendi, karter açıldı ve yatak değişti.
+Römorkör çağır, limana çektir
+Römorkör gemiyi en yakın limana çekti.
+Karter kapağını hemen açıp bak
+Sıcak yağ buharı hava alınca parladı.
+Yakıtta su
+Devir bir yükselip bir düşüyor. Yakıt basıncı oynak.
+Servis tankının dibinden numune al
+Numunenin üçte biri su.
+Hepsi düşük ve oynak.
+Su yanmaz. Bütün silindirler soğur, devir ve basınç oynar.
+Diğer tanka geç, suyu dipten boşalt, ayırıcıyı çalıştır
+Temiz tanka geçilince devir oturdu.
+Yavaşla, suyun bitmesini bekle
+Makine iki kez durdu, sonra toparladı.
+Gazı artır
+Yakıt pompaları ve enjektörler paslandı.
+{1} {2} {3}, normali {4} ile {5} arası
+Kaybedilen süre
+Maliyet
+Arıza giderildi
+Onarım pahalıya geldi
+{0} saat
+{0} gün
+En iyi yol:
+Yeni arıza
+Makine arızası
+Yeşil yay normal aralığı gösterir.
+Kontroller
+Her kontrol bir saat sürer.
+Nasıl onaracaksınız?
+Arızanın nedeni ne?
+Doğru teşhis:
+Değil. Yanlış parça söküldü, üç saat gitti.
+Listeye dön
+Başmühendise bırak
+xBal
+xLad
+Başmühendis arızayı buldu, onarım biraz uzadı
+en iyi {0}
+Acil durum tatbikatları
+Saate karşı doğru işleri doğru sırayla yapın.
+Süresiz çalış (en çok 90 puan)
+Makine dairesi
+Göstergeleri okuyun, nedeni bulun, onarımı seçin. {2} / {3} arıza çözüldü.
+Arıza ver
+Başla

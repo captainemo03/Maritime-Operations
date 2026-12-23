@@ -1,0 +1,3 @@
+INPUT	izle.js
+Konşimento	ui.js
+NAVLUN	ui.js

@@ -1,0 +1,159 @@
+60	You read the instruction back. This is how the other side knows you understood.
+63	Nobody can tell what you understood. Instructions are always repeated.
+66	You were given permission, nobody asked you to wait.
+67	Under the SMCP, instructions and advice are read back. Words such as “OK” and “bye bye” carry no information on the radio.
+73	Side and height were read back correctly. The pilot can board safely.
+76	Wrong side. The pilot boat would come to the opposite side.
+79	Which side and what height? Neither was given.
+80	Pilots are most often injured on the ladder. SOLAS V/23 regulates its condition and rigging.
+85	Digits one by one and “decimal” leave no room for confusion.
+88	The port needs a number to work out the under-keel clearance.
+91	You answered about the length. The question was about the draught.
+92	In the SMCP, numbers are read digit by digit and the point is spoken as “decimal”. 10.5 metres becomes “one zero decimal five metres”.
+98	Both the prohibition and the place were repeated.
+101	“Do not” was missed. Another ship may be coming the other way.
+104	VTS instructions organise the traffic. A pilot booking does not change that.
+105	A message that starts with “Instruction” is an order from the authority. “Advice” is a recommendation and “Warning” reports a danger.
+111	This is exactly what Rule 15 asks for. Turn early and clearly.
+114	The other ship is on your starboard side. You are the one who must give way.
+117	Turning to port and passing ahead of a ship on your starboard side is the most dangerous option.
+118	COLREG Rule 15: in a crossing situation, the ship that has the other on its starboard side gives way and avoids passing ahead. A radio agreement does not replace the rules.
+125	You are the stand-on ship. Rule 17 asks you to keep your course and speed.
+128	An unexpected move upsets the plan of the give-way ship.
+131	Rule 17 tells you not to turn to port for a ship on your port side.
+132	COLREG Rule 17: the stand-on ship keeps its course and speed. It also manoeuvres if the other ship’s action alone cannot prevent a collision.
+138	Rule 14: both ships turn to starboard.
+141	The two ships may turn into each other.
+144	Nobody has priority in a head-on situation.
+145	COLREG Rule 14: two power-driven ships meeting head-on both turn to starboard and pass port to port. One short blast signals a turn to starboard.
+151	The ship being overtaken keeps its course and the overtaking ship keeps clear.
+154	A race keeps the two ships side by side for a long time.
+156	You would cut across the bow of the overtaking ship.
+157	COLREG Rule 13: the overtaking ship keeps clear until it is finally past and clear. In close passing, suction develops between the ships.
+163	You give way to a restricted ship.
+166	A cable ship cannot move away while laying cable.
+169	The cable and towed gear may be under water.
+170	COLREG Rule 18: a power-driven ship gives way to ships not under command, restricted in their ability to manoeuvre, fishing or sailing. By day a restricted ship shows ball, diamond, ball.
+175	You identified yourself and kept clear of the side with the nets.
+178	You would pass right over the nets and they would wrap around your propeller.
+181	You give way to a ship that is fishing.
+182	Rule 18 gives way to ships engaged in fishing. A caller without your ship’s name uses position and direction, but you should always say your own name.
+188	The three basic measures for fog.
+191	Radar does not show every small boat.
+194	Mayday is only for grave and imminent danger.
+195	“Securite” is a navigation or weather warning, “Pan-Pan” is an urgent situation, and “Mayday” means imminent danger to life or ship. Two cables are about 370 metres.
+201	You confirmed the message and stayed on the frequency.
+204	The Aurora is not sinking. A wrong priority sends rescue teams out for nothing.
+207	Urgent messages are followed on channel 16.
+208	Pan-Pan is for urgent situations without danger to life yet. It ranks after Mayday and before Securite.
+210	{0}, this is VTS. Your ... [static] ... knots ... [static] ... reporting point. Over.
+211	Part of the message was lost in static.
+214	Saying that you did not understand is the safest way.
+217	You said “yes” to an instruction you did not understand.
+220	The meaning is close, but the SMCP phrase is “say again”.
+221	In the SMCP, “Say again” asks for a repetition. “Repeat” stresses important words: “Do not, repeat, do not overtake.”
+226	Letters were read with the phonetic alphabet and digits one by one.
+227	The phonetic alphabet keeps letters from being confused.
+228	The letters were read plainly.
+229	B, C, D and T sound alike on the radio. Use the phonetic alphabet.
+232	That was not the question.
+233	The first letters of a call sign show the flag state. TC is a prefix assigned to Türkiye.
+238	The warning was repeated and an action was given.
+241	A sailing vessel should not impede ships in the lane, but you still have to avoid a collision.
+244	The warning was left unanswered.
+245	Under Rule 10, small craft and sailing vessels must not impede ships following a traffic lane. This does not free the large ship from its duty to keep a safe speed and avoid collision.
+251	You moved to a working channel and channel 16 stayed free.
+254	Channel 16 is for distress and calling. It is not for chatting.
+257	A listening watch on channel 16 is kept at all times.
+258	VHF channel 16 (156.8 MHz) is for distress, safety and calling. After a short call, the conversation continues on a working channel.
+265	A clear answer that can be checked.
+268	The warship is collecting information so that it can help.
+271	The question was not answered.
+272	Ships entering a risk area report to UKMTO voluntarily. If an attack is reported, the navy already knows how well the ship is prepared.
+277	The advice was read back with the number.
+280	Large whales often do not move away from ships.
+283	The radio is no place for jokes.
+284	Ship strikes are one of the main causes of death for large whales. Below 10 knots a strike is far less likely to be fatal.
+290	An honest and quick answer. Have your Oil Record Book ready.
+293	The ship may be detained at the next port.
+296	MARPOL Annex I allows oily water overboard only below 15 ppm and while under way.
+297	Under MARPOL Annex I, bilge water may not be pumped out until it has passed through the filtering equipment and is below 15 ppm. The rules are stricter in special areas and polar waters.
+298	Radio, channel {0}
+299	What do you answer?
+300	Correct answer
+301	This answer is wrong
+302	Leave the call to the second officer
+303	Listen to the call again
+304	Your radio record: {1} / {2} correct.
+57	
+59	
+62	
+65	
+70	
+72	
+75	
+78	
+82	
+84	
+87	
+90	
+95	
+97	
+100	
+103	
+108	
+110	
+113	
+116	
+121	
+124	
+127	
+130	
+135	
+137	
+140	
+143	
+148	
+150	
+153	
+155	
+160	
+162	
+165	
+168	
+172	
+174	
+177	
+180	
+185	
+187	
+190	
+193	
+198	
+200	
+203	
+206	
+213	
+216	
+224	
+231	
+235	
+237	
+240	
+243	
+248	
+250	
+253	
+256	
+261	
+264	
+267	
+270	
+274	
+276	
+279	
+282	
+287	
+289	
+292	
+295	

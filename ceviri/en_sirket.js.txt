@@ -1,0 +1,57 @@
+1	Staff master
+2	No extra pay and no special skill.
+3	Captain Selin Aras
+4	Cautious. Lowers accident risk by 22%, passages take 2% longer.
+5	Captain Mert Tunalı
+6	In a hurry. Passages are 4% shorter, accident risk rises by 15% and fatigue increases.
+7	Captain Olga Petrenko
+8	Fuel expert. Lowers main engine fuel by 5%.
+9	Captain Lucia Fernandes
+10	Team leader. Raises morale by 9 points every quarter and fatigue builds up slowly.
+11	Captain Erik Halvorsen
+12	Heavy weather expert. Lowers accident risk at sea by 35%.
+13	Captain Grace Lim
+14	Port and inspection expert. Lowers risk in port by 45%.
+15	Conventional fuel
+16	Methanol (from natural gas)
+17	Green methanol
+18	Dry cargo rates
+19	Tanker rates
+20	Container rates
+21	Fuel price (VLSFO)
+22	Up
+23	Flat
+24	Down
+25	Loading programmes in Brazil and Australia are full and ships are wanted for coal and ore.
+26	Grain exporters brought forward cargoes from the coming months and there are fewer open bulkers.
+27	Ore stocks at Chinese ports are at their lowest level in three years.
+28	Steel makers postponed shipments and more bulkers are waiting at the terminals.
+29	Grain buyers slowed their purchases because of high freight.
+30	Shipyards are delivering one bulker after another.
+31	Dry bulk brokers: cargo and ships balance each other.
+32	Buyers and sellers are both waiting in the dry market.
+33	Refineries finished their maintenance season and crude purchases are speeding up.
+34	Long routes dominate cargoes out of the Gulf and the list of open tankers is shorter.
+35	Oil companies started to charter tankers for storage.
+36	Producer countries hinted at export cuts and tanker owners are nervous.
+37	Refineries went into unplanned shutdowns and product cargoes fell.
+38	The number of tankers waiting for cargo in the Gulf is at its highest in months.
+39	Weekly movement in the tanker market is limited.
+40	The oil export programme is the same as last month.
+41	Retailers ordered their season stock early and container bookings are full.
+42	The big lines are looking for container ships to charter.
+43	Queues at Far East ports got longer and effective container capacity fell.
+44	Lines are cancelling sailings and container demand is weak.
+45	Giant container ships are joining the fleet and capacity exceeds demand.
+46	Warehouses are full and importers stopped new orders.
+47	Container lines did not change their tariffs.
+48	Container rates are normal for the season.
+49	Refinery failures are reducing the supply of low-sulphur fuel.
+50	Oil stocks shrank faster than expected and fuel suppliers withdrew their list prices.
+51	Oil producers tend to raise their quotas and fuel tanks are full.
+52	A new refinery is starting up and low-sulphur fuel is becoming plentiful.
+53	Fuel suppliers do not expect a price change.
+54	The oil price is moving in a narrow range.
+55	Broker report
+56	Port agency
+57	Rumour

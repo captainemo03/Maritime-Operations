@@ -1,0 +1,762 @@
+Oca
+Şub
+Mar
+Nis
+May
+Haz
+Tem
+Ağu
+Eyl
+Eki
+Kas
+Ara
+{0}. çeyrek {1}
+{0} dwt
+Gemi grubu
+WS {0}
+rooms/{0}/saves/{1}
+Kayıt gönderilemedi, bağlantıyı kontrol edin
+Kopyalandı
+Kopyalanamadı, metni elle seçin
+Senaryo
+Serbest piyasa, 2027
+Kendi senaryonu yaz
+Seviye
+Başlangıç filosu
+{2}, {3} çeyrek
+4 çeyrek
+8 çeyrek
+12 çeyrek
+Rehberli: hesap hazır
+Uzman: hesabı ben yaparım
+Kaptan Defne oyunu anlatsın
+Evet, ilk turlarda
+Hayır
+Şirket adı
+Oyun kodu
+Aynı kodu giren herkes aynı piyasayı, yükleri ve havayı görür.
+Şirketi kur
+Devam et: {0}, {1}
+Aynı bilgisayarda
+Oda kur
+Odaya katıl
+Oyuncular (en az iki)
+Oyunu başlat
+Sırayla oynanır. Turunu bitiren bilgisayarı sonrakine verir.
+{0}. oyuncunun şirketi
+{1}. şirket
+Devam et: {0}
+Odayı kur ve katıl
+Herkes kendi bilgisayarından oynar. Son oyuncu turunu bitirince tur kendiliğinden kapanır.
+Oda kodu
+Takım olarak katıl
+Eğitmen: oda kur
+Odayı kur
+Bu ekranda takımları izler ve turları kapatırsınız.
+Takım adı
+Her takım tek bir bilgisayardan oynar. Yükü ilk bağlayan alır.
+Odaya dön: {0}
+İki gemi ve banka kredisiyle bir denizcilik şirketi kurun. Yükü bulun, navlunu hesaplayın, kiracıyla pazarlık edin ve gemiyi limana sağ salim ulaştırın. Nakit biterse şirket batar.
+Tek başına
+Arkadaşlarla
+Sınıf
+Operasyon
+Piyasa
+Sözleşme
+Rakipler
+Hukuk{0}
+Rapor
+Rehber
+Nakit
+Borç
+İtibar
+Oda
+İflas
+Oyun bitti
+Tur {0} / {1}
+Tefeci
+Oyundan çık
+Odadan çık
+Yeni oyun
+Teslim edildi
+Turu bitir
+Turu teslim et
+Çeyreği kapat
+Tur
+{1}Beyaz girdaplar {2} ayının fırtına bölgeleri.
+Filo haritası
+Beyaz çizgi balast, kırmızı çizgi yüklü sefer.
+Sonuçları Rapor sekmesinde bulabilirsiniz.
+{0} bu çeyrek dolu, {1} tarihinde {2} limanında boşalacak. {3}
+Bütün gemiler dolu, çeyreği kapatabilirsiniz.
+Başka bir gemi seçin.
+{0} için yükler
+Sırala
+Laycan
+Yakınlık
+{2} yük uygun. {3} yükün laycan süresine yetişilemiyor, {4} yük bu gemiye uymuyor.
+Tahminî TCE
+Laycan {8} – {9}, balast {10} mil
+Sözleşme yükü:
+Bu gemi için yetişilebilir yük yok. Zaman çarterine verebilirsiniz.
+Filo ve yükler
+{0} hukuk dosyası karar bekliyor.
+Çeyrek kapanmadan yanıtlamazsanız aleyhinize sonuçlanır.
+Dosyaları aç
+Kondisyon {7}
+kirada, {0} sonuna kadar
+dolu, {0}
+{0} açık
+Karbon notu {0}
+{0}, {1} sonuna kadar
+Kiralık
+Çıplak kiralık
+Balast rotası
+Yüklü rota
+{2}, {3} mil
+{3} – {4}. Laycan {5} – {6}. {7}. Sözleşme: {8}. Kiracı {9}.
+Sefer planı
+Balast hızı
+{11} knot
+Yüklü hız
+{15} knot
+Navlun varsayımı ({23})
+Yük listesi
+Starya yükleme ve boşaltma için toplam {0} saat
+Yükleme {0}, boşaltma {1} {2}/gün, WWD SHINC, toplanabilir starya
+Bu mevsimde rota üzerindeki riskler: {0}.
+Bu mevsimde rota genelde sakin.
+Güvenlik paketi, korsan bölgesi
+Kaçırma ve fidye sigortası (K&R), {2}
+gün başına
+{2}, OPEX dahil
+Sefer kârı
+{5} gün
+Yakıt: VLSFO {33}, HSFO {34}, MGO {35} $/t. ECA payı balastta {36}, yüklüde {37}. Tahmin sürastarya içermez.
+Rota kapalı kanaldan geçiyor.
+Başka yük seçin.
+Bu hızla laycan kaçıyor.
+Balast hızını artırın.
+Liman gecikmesi: {0} gün. Grev ve kuyruk staryadan sayılmaz.
+Sözleşme yüklemesini onayla
+Kiracıyla pazarlığa başla
+Balast {0} mil
+Laycan bekleme
+Yüklü seyir {0} mil
+Boşaltma
+Toplam sefer
+Gelir
+Yük alımı (sınır: {0})
+Brüt navlun, {0} {1}{2}
+Komisyon %{0}
+Sefer giderleri
+Seyir yakıtı, {0} t{1}
+Liman yakıtı, {0} t
+Liman masrafları
+Kanal ve boğaz ücretleri
+Savaş riski primi (Kızıldeniz, Hürmüz)
+AB ETS, {0} t CO₂
+FuelEU Maritime bedeli
+FuelEU fazlasının satışı
+Tank, güverte hazırlığı
+Ambar temizliği
+, güvenlik
+ve diğer
+Net sefer geliri
+OPEX, {0} $/gün
+Toplam sefer süresi (gün)
+Seyir günü = mil ÷ (knot × 24) × 1,04. Liman günü = yük ÷ günlük hız + 0,5.
+Brüt navlun ($)
+Yük alımı × navlun.
+Toplam yakıt gideri ($)
+Her bacak için gün × tüketim, ECA içi MGO, dışı VLSFO fiyatıyla. Liman yakıtını ekleyin.
+TCE ($/gün)
+(Brüt navlun − komisyon − sefer giderleri) ÷ toplam gün.
+Veriler
+Hesabınız
+Yüzde 3 sapma kabul edilir. Yukarıdaki hız ve navlun varsayımına göre hesaplayın.
+Hesabı kontrol et
+Balast mesafe, ECA payı
+{0} mil, {1}
+Yüklü mesafe, ECA payı
+Hava payı
+%4
+{0}/gün
+Boşaltma hızı
+Liman manevra payı
+0,5 gün / liman
+Tüketim balast, yüklü
+{0} / {1} t/gün
+Liman tüketimi (bekleme dahil)
+t/gün
+HSFO (scrubber)
+VLSFO, MGO
+$/t
+{0} / {1} $/t
+Liman yakıtı
+MGO
+VLSFO
+Komisyon toplam
+Kanal ve boğaz
+Savaş riski primi
+AB ETS
+Diğer
+artır
+Teklif ver
+{4} {5} kabul et
+Gerekçe sun
+Doğru gerekçe kiracının tavanını yükseltir, yanlış olan sabrını azaltır.
+Sürastarya $/gün
+Adres kom. %
+{0} {1} kabul et
+Reddet
+Fixture recap, {0}
+{14} gün
+Komisyon
+%{15}
+Çarter partiyi imzala ve sefere çık
+Sürastarya, dispeç
+, dispeç yok
+Başka yük ara
+Sefer hesabı
+Kiracının sabrı
+{1} tur
+Pazarlıktan çekil
+Bu şartlarla TCE
+Piyasa TCE
+Başabaş
+Balast seyri
+Yüklü seyir
+{0}.{1}, {2} zabitin vardiyası
+üçüncü
+Göstergeler
+Denize dön
+Harita
+{1}, {2}, seferin {3}. günü
+Gemi saati {4}
+K
+G
+, {0}, Bf {1}
+Yükleme evrakı
+Yanaşma manevrası
+Su çekimi
+{8} {9}/gün
+Yüklenen
+Gemide kalan
+artıyor
+azalıyor
+Çalışan ambar
+Tamamlanan
+Yükleyici ambarları sırayla dolduruyor.
+Vinçler yükü ambara indiriyor.
+Vinçler ağır parçaları ambara indiriyor.
+Yük, güverteye kaydırılıp bağlanıyor.
+Rıhtım vinçleri konteynerleri istif planına göre diziyor.
+Yükleme kolları tanklara ürün basıyor.
+Yükleme kolları tanklara ham petrol basıyor.
+Yükleme kolları tanklara kimyasal basıyor.
+Soğutulmuş gaz yükleme kollarından tanklara akıyor.
+Eksi 162 derecedeki LNG küresel tanklara akıyor.
+Araçlar rampadan gemiye sürülüyor.
+Treylerler rampadan gemiye giriyor.
+Paletler soğutmalı ambarlara iniyor.
+Hayvanlar iskeleden bölmelere alınıyor.
+Yolcular iskeleden gemiye biniyor.
+yükün yüzeyi ıslak
+bazı ambalajlar yırtık
+iki sandıkta ezilme var
+boyada taşıma çizikleri var
+üç konteynerin mührü eksik
+numunede su izi var
+gemi ve sahil ölçümü farklı
+numunede renk farkı var
+on iki araçta çizik var
+bir treylerin brandası yırtık
+bir partide ısı yüksek
+dört hayvan topallıyor
+bagaj sayısı eksik
+Bilet geliri kalkışta alınır.
+Navlun henüz ödenmedi, varışta ödenecek.
+Hazırlık bildirimi (NOR)
+{0} tarihinde verildi, starya başladı.
+Olaylar tutanağı (SOF)
+Yükleme {0} gün sürdü, {1} günü bitti.
+Ullage raporu
+Yolcu manifestosu
+İstif planı (bay plan)
+Veteriner sağlık sertifikası
+{0} teyit edildi.
+Bagaj teslim tutanağı
+Yük teslim makbuzu (mate’s receipt)
+Şerh var: {0}.
+Şerh yok, yük görünürde iyi durumda.
+Taşıma sözleşmesi
+Evrak masası
+Yükleme bitti. Gemi kalkmadan önce belgeler tamamlanır.
+Taşıyan
+Yolcu
+Kalkış, varış
+Şerhi ne yapacaksınız?
+Şerhi belgeye yaz ve imzala
+Taşıyan korunur. Yükleten memnun olmaz, itibar biraz düşer.
+Garanti mektubu (LOI) al, temiz imzala
+Yükleten memnun kalır. Alıcı hasar talebi açarsa zararı siz ödersiniz.
+{0} imzala ve kalk
+Konşimentoyu
+Belgeyi
+Süre etkisi
+{3}{4} gün
+Ek maliyet
+Hasar var
+Süre kazanıldı
+Emniyetle geçildi
+Karar uygulandı.
+Gemi ve yük zarar görmeden yoluna devam ediyor.
+Hasarla mücadeleyi ben yöneteyim
+{2}, Bf {3}. {4}
+Güvenlik: {0}.
+Mürettebat eğitimi ve gemi kondisyonu riski değiştirir.
+Süre {2}{3} gün{4}{5}
+, maliyet {0}
+, kaza riski {0}
+, risk {0}
+düşük
+yüksek
+Tahminî süre
+{8} gün
+Hız balast, yüklü
+{9} / {10} knot
+{11} / {12} t/gün
+{13} gün
+Sahneyi sürükleyerek döndürün, tekerlek veya iki parmakla yakınlaşın.
+Yük boşaltılıyor.
+Halatlar alındı, römorkörler gemiyi rıhtımdan açıyor.
+Kılavuz kaptan gemide, römorkörler gemiyi rıhtıma yanaştırıyor.
+Yanaşmayı ben yapacağım
+Hasar
+Acil durum tatbikatı yap
+Tatbikat puanı {0}. Kaza riski %{1} azaldı.
+Sürastarya geliri
+Dispeç ödemesi
+Olay ve hasar maliyeti
+Kiracı talebi
+Süre farkı
+{1}, {2} – {3}. En büyük etken: {4} ({5}).{6}{7}
+Gerçekleşen TCE
+Tahmin
+Gerçek
+Starya hesabı
+Tanınan {19} gün, kullanılan {20} gün. {21}
+Filoya dön
+Seferi tekrar izle
+Sefer tahminin üstünde
+Sefer tahminin altında
+Laycan kaçırıldığı için kiracı navlunun %3’ünü kesti.
+Alıcı hasar talebi açtı. Temiz konşimento imzaladığınız ve garanti mektubu mahkemede geçmediği için zararı siz ödediniz.
+Sefer günü
+Navlun, net
+Liman ve kanal
+AB ETS ve FuelEU
+Diğer ve hasar
+{0} gün aşım × {1} = {2} sürastarya alacağı.
+{0} gün erken bitti. {1}
+{0} × {1} = {2} dispeç borcu.
+Bu sözleşmede dispeç ödenmez.
+Makine arızası.
+{0}, {1} gün ve {2}.
+Karşılaşılan olaylar
+Hasar, {0}
+Bu seferde kayda değer bir olay yaşanmadı.
+Bu seferden bir hukuk dosyası doğdu.
+Dosyayı aç
+Şirket kararları kapandı.
+Yönetim
+Gemiler
+Tersane
+Rıhtım
+Finans
+Şirket kararları
+Öz sermaye {0}, filo piyasa değeri {1}, borç oranı {2}.
+İkinci el gemi piyasası
+Alımlarda bedelin %60’ı krediyle karşılanır.
+{1}, {2} yaş, kondisyon {3}, {4}
+Bakım düzeyi
+Gemiyi sat
+{0}, günlük {1}
+kiralık
+çıplak kiralık
+piyasa değeri {0}
+Asgari
+Yüksek
+{1}. {2}, {3} gün
+Takılı
+Yaptır
+, {1}, {2} yaş{3}
+{4}, teslim {5}. Bedel {6}, peşin {7}
+, LNG çift yakıt
+, metanol çift yakıt
+Alındı
+Finansman
+Yıllık faiz %{0}. Her çeyrek anaparanın %2’si geri ödenir. Kullanılabilir kredi {1}.
+2 mn $ kredi al
+2 mn $ borç öde
+Mürettebat eğitimi
+Filo için çeyreklik {1}. Kaza riskini düşürür.
+Hava rotalama hizmeti
+Abone ol, gemi başına çeyreklik $9.000
+Olay sıklığını azaltır ve kararlarda kaza riskini yüzde olarak gösterir.
+Yakıt riskinden korunma
+Sabitlenen pay
+%{4}
+Seferde yakıt fiyatı tahminden sapabilir. Sabitlenen paya ton başına 6 $ prim ödenir.
+Temel
+Üst düzey
+Çeyrekte %25 faiz alır. Gelecek çeyreğin sonunda parasını ister, ödenmezse gemiye el koyar.
+{4} al
+En fazla: {7}
+Yıllığa çevrilince bileşik faiz %144 olur. İlk borçta itibar {9} puan düşer. Gerçek hayatta tefecilik suçtur. Oyun, pahalı borcun şirketi nasıl batırdığını gösterir.
+Borç {0}. Vade: {1} sonu.
+{1} öde
+Nakit krizi
+Kasada {0} açık var. Mürettebat, yakıt ve banka taksiti ödenmeden yeni sefer bağlanamaz. Açığı kapatın.
+Bankadan {3} kredi
+Tefeciden {10} borç
+İflası kabul et
+Banka en fazla {0} veriyor, açığı kapatmıyor
+Yıllık faiz %7,25, en ucuz yol
+Bankadan kalan {1} limiti kullan
+Gerisini başka yoldan bulmanız gerekir
+{2} gemisini {3} bedelle sat
+Son gemi satılamaz
+Acele satışta değer %10 düşer
+{1} rıhtımını {2} bedelle sat
+Acele satışta değer düşer
+Tefeci en fazla {0} veriyor
+Çeyreklik faiz %25, gelecek çeyreğin sonunda tamamı istenir
+Şirket battı
+{1}, {2} içinde iflas etti.
+Neden:
+Kalan çeyrekler sıfır puan sayılır.
+Son raporu gör
+Sırayı devret
+Gemiler zamanın yalnızca {0} kadarında çalıştı.
+TCE ortalaması piyasanın {0} düzeyinde kaldı.
+Faize toplam {0} ödendi{1}.
+sharkInt
+, bunun {0} kadarı tefeci faizi
+Hasar, talep ve ek masraflar {0} tuttu.
+Rakamlar ne diyor?
+Bu gemi için takımlara açık bir teklifiniz var. Yük bağlayabilirsiniz, ama uzun kiraya vermek için önce teklifi geri çekin.
+Başka sözleşmeler, {0}
+Zaman esaslı kiralamada (time charter) yakıt ve hava riski kiracıda kalır. Uzun vade, kirayı bugünden sabitler.
+{1} gün, günlük {2}
+Kiraya ver
+Çeyrek sonuna kadar
+Çıplak gemi kiralama, {0} çeyrek
+Günlük {1}. Mürettebat, bakım ve OPEX kiracıya geçer.
+Yeni sözleşme yapılamaz.
+Sözleşmeler
+Spot piyasa her çeyrek değişir. Uzun sözleşme gelirinizi sabitler, piyasa yükselirse kazancı da sınırlar.
+Yürüyen sözleşmeler
+Uzun vadeli taşıma sözleşmesi (COA)
+Gelecek çeyrekten başlayarak her çeyrek bir yükleme yaparsınız, gemiyi siz seçersiniz. Yükleme kaçarsa navlunun %12’si ceza ve itibar kaybı doğar.
+Çıplak gemi kiralayın (bareboat)
+Gemiyi satın almadan işletirsiniz. Mürettebat, bakım ve kira size aittir, dönem bitince gemi geri verilir. En fazla iki gemi.
+Çeyrekte bir yükleme, {1} – {2}. Navlun {3} {4}{5}. Yapılan {6}, kaçan {7}.{8}
+, yakıt endeksli
+Bu çeyrek yüklendi.
+Bu çeyrek henüz yüklenmedi.
+{1}, günlük {2}, {3} sonuna kadar
+Çıplak kirada
+Zaman çarterinde
+Henüz uzun sözleşmeniz yok.
+{1} yükleme. Bugünkü spot navlun {2} {3}.
+Sabit {5}
+Yakıt endeksli {7}
+Kalan süre yeni bir uzun sözleşme için kısa.
+Kalan süre kısa.
+, 6 yaş
+{1} çeyrek, günlük kira {2}, OPEX {3}. Piyasa kirası {4}
+{0} alacak
+Olgular:
+Alacağınız
+Talep
+{0} sigortası kapsamında
+Sigorta kapsamı dışında
+Seçiminiz: {7}.{8}
+{9}. Avukat masrafı {10}.
+doğru savunma
+zayıf savunma
+, yanıt verilmediği için aleyhe sonuçlandı
+Bu olgularda doğrusu: {0}.
+Tahsil edilen {0}
+Dosyanın bedeli {0}, şirketin ödediği {1}{2}
+, kalanını sigorta karşıladı
+. Kulübün onayı alınmadığı için sigorta ödemedi
+Hukuk ve sigorta
+Sigorta kararları
+P&I (sorumluluk) ve H&M (tekne) sigortanız var. Muafiyet, her dosyada sizin ödeyeceğiniz kısımdır.
+Düşük muafiyet filo için çeyrekte {3} ek prim ister. Muafiyet dosya başına yaklaşık {4}, standartta {5}.
+Hukuki koruma (FD&D)
+Çeyrekte {7}. Avukat masraflarını karşılar.
+{0} dosya karar bekliyor. Olguları okuyup savunmanızı seçin.
+Karar bekleyen dosya yok. Seferlerden sonra hasar, çatışma ve sürastarya dosyaları buraya düşer.
+Düşük muafiyet
+Standart muafiyet
+Kapanan dosyalar
+{0}, {1}: {2} savunma
+İyi yapılanlar:
+Hata
+Kez
+Kayıp
+Kayda değer hata yok.
+{0}⏎İyi: {1}⏎{2}
+- {0} ({1} kez, {2}): {3}. {4}
+- Hata yok
+Navlun karneleri, oda {0}⏎⏎{1}
+Karneler
+Takımlar tur teslim ettikçe güncellenir.
+Bütün karneleri kopyala
+Sınıfın ortak hataları
+Toplam kayıp
+{2} karnesi
+Kriz çıkar
+Seçtiğiniz kriz bütün takımların piyasasını hemen değiştirir ve ekranlarına haber olarak düşer. Yanlış basmamak için ikinci bir onay istenir.
+Süren krizler:
+{3} çeyrek
+{0}: onay için tekrar basın
+{0} bütün takımlara gönderildi
+Kriz: {0}
+NAVLUN;{0};{1};{2};{3};{4};{5}/{6}
+Henüz kapanan çeyrek yok
+Gemilerinize yük bağlayın, sonra üstteki “Çeyreği kapat” düğmesine basın. Sıralama, puan ve mali tablolar burada görünür.
+Finans puanı düşük: kârı, nakit tamponunu ve borç oranını gözden geçirin.
+Filo kullanım oranı {0}. Çeyreği kapatmadan boş gemileri bağlayın.
+TCE piyasanın altında kaldı. Balast mesafesini kısaltın ve daha sıkı pazarlık edin.
+{0} kaza yaşandı. Daha güvenli kararlar ve mürettebat eğitimi puanı yükseltir.
+Karbon yoğunluğu notu {0}. Hızı düşürün, karina temizliği yaptırın veya balastı azaltın.
+Kasa {0} açık verdi.
+Operasyon sekmesinde çözüm seçmeden yeni sefer bağlayamazsınız.
+Nakit çok azaldı. Bir kötü sefer kasayı eksiye düşürebilir.
+Tefeci borcu ödenmediği için {0} gemisine el koydu.
+Tefeciye {0} ödendi, borç kapandı.
+Piyasa tahmininizde {0} / {1} doğru.
+{0} mürettebatı {1}. Şirket sekmesinden personeli değiştirin.
+çok yorgun
+{0} kira süresi dolduğu için sahibine döndü.
+Yeni kriz: {0}.
+Bağlayıp yüklemediğiniz {0} fikstür için itibar kaybettiniz.
+Çeyrek puanı {1} / 100. Net sonuç
+Şirket sıralaması
+Toplam kâr
+TCE / piyasa
+Gelir tablosu
+Çeyreği aşan seferlerin geliri ve gideri gün oranında bölünür. Banka anapara taksiti ({42}) kâra değil, nakde yansır.
+Ortalama TCE
+Piyasa endeksine oran
+Filo kullanımı
+Özsermaye getirisi, çeyrek
+%{46}
+Borç oranı
+Karbon yoğunluğu notu (CII)
+Kaza sayısı
+Çeyreğin seferleri
+Sefer
+Tahmin TCE
+Gerçek TCE
+Karneniz
+Karneyi kopyala
+{0} teslim edildi
+Oyun bitti: {0}. sıra
+{0}: {1}. sıradasınız
+Sıralama, tur kapanınca güncellenir.
+Ticari başarı
+Müşteri
+Emniyet ve çevre
+Yeni oyun başlat
+Nakit krizini çöz
+{0}. tura geç
+(devralındı)
+Navlun ve kira geliri
+Savaş riski, ETS, FuelEU, diğer
+OPEX
+Boşta yakıt
+Bakım ve havuz
+Mürettebat, eğitim ve hava hizmeti
+Genel yönetim
+Kiralanan gemilerin kirası
+Ek sigorta primi
+Hukuk dosyaları
+Hukuk dosyaları, alacak
+Sözleşme cezası
+Rıhtım geliri, net
+Satış ve devralma kârı
+Ortaklıklardan kâr payı
+FAVÖK
+Amortisman
+Banka faizi
+Tefeci faizi
+Ortaklara ödenen kâr payı
+Net kâr
+Doğru telsiz cevabı
+Doğru hesap
+Çıplak kira
+Zaman çarteri
+Bu dönemin dersi
+Sınıf sıralaması
+Eğitmen: gelen satırları karşılaştır
+Her satıra bir oyuncu yapıştırın
+Satırlar düz metindir, oyuncu tarafından değiştirilebilir. Resmî not için ekranı da kontrol edin.
+Sonuç satırınızı kopyalayıp eğitmene gönderin.
+Sonuç satırını kopyala
+NAVLUN
+Kod
+Hesap
+Geçerli satır bulunamadı.
+Bir tur nasıl oynanır
+Operasyon’da gemiyi seçin, size uygun bir yükü açın.
+Hız ve rotayı ayarlayıp sefer hesabını okuyun.
+Navlun, sürastarya ve komisyon için pazarlık edin.
+Çarter partiyi imzalayın, yüklemeyi izleyin, konşimentoyu imzalayıp kalkın.
+Yolda doğa olaylarında karar verin.
+Gemilerin günü dolunca çeyreği kapatın, raporu inceleyin.
+Çok oyunculu
+Arkadaşlarla:
+aynı bilgisayarda sırayla oynayın ya da biriniz oda kursun, diğerleri kodla katılsın. Eğitmen gerekmez, son oyuncu bitirince tur kapanır.
+Sınıf:
+eğitmen oda kurar, takımlar kodla katılır. Herkes aynı yük havuzunu görür ve yükü ilk bağlayan alır. Bağlanan navlunlar Piyasa’daki fikstür haberlerinde görünür. Bağladığınız yükü yüklemezseniz itibar kaybedersiniz.
+Kavramlar ve formüller
+Güvenlik ve denetim
+Gerçek senaryolar
+Boğazlar ve kanallar
+Doğa olayları
+Verilerin kaynağı
+Mesafeler Eurostat deniz ağı üzerinden hesaplanmıştır, kıyılar Natural Earth verisidir. Boğaz geçişinde net ton başına 6,70 $ (1 Temmuz 2026 tarifesi) kullanılır. Kira, yakıt, liman ve kanal ücretleri ile gemi değerleri öğretim için seçilmiş temsilî rakamlardır. Şirketler ve kişiler kurgudur. Gerçek bir fikstürde güncel tarifeleri kullanın.
+Yeni oyun ekranına dön
+Gemi ve yük türleri
+Oyunda 22 gemi sınıfı var. Her gemi kendi yük türünü taşır.
+Konteyner, araç, Ro-Ro ve kruvaziyer gemileri gerçekte çoğunlukla düzenli hat veya bilet geliriyle çalışır. Oyunda hepsi tek sefer için kiralanır, böylece hesaplar karşılaştırılabilir.
+Nakit, tefeci ve iflas
+Kasa çeyrek sonunda eksiye düşerse kriz çıkar: kredi, gemi satışı veya tefeci. Banka, filo değerinin en fazla %65’i kadar kredi verir. Tefeci çeyrekte %25 faiz ister ve ödenmezse gemiye el koyar. Borç varlıkların %97’sini aşarsa ya da açık kapanmazsa şirket batar.
+NOR gemi hazır olduğunda verilir ve staryayı başlatır. SOF limandaki her olayı saatiyle kaydeder. Mate’s receipt yükün durumunu gösterir, konşimento ona göre düzenlenir. Şerhli yüke temiz konşimento vermek için alınan garanti mektubu, çoğu mahkemede geçersizdir.
+Tankerlerde navlun, rotanın flat rate değerinin yüzdesi olarak konuşulur. WS 100 flat rate’in kendisidir. Oyundaki flat değerleri temsilîdir, resmî Worldscale tarifesi değildir.
+TCE (Time Charter Equivalent)
+(Brüt navlun − komisyon − sefer giderleri) ÷ toplam sefer günü. Farklı seferleri günlük kazançla karşılaştırır. OPEX ve finansman düşülmez.
+(Sefer giderleri + OPEX × gün) ÷ (yük × (1 − komisyon)). Pazarlıkta bu değerin altına inmek zarar demektir.
+Yük alımı ve istif faktörü
+Üç sınırdan küçüğü geçerlidir: tonaj (DWT − yakıt, su, kumanya), liman çekimi (her santimetre için TPC kadar ton) ve ambar hacmi (m³ ÷ istif faktörü).
+Starya, sürastarya, dispeç
+Starya, kiracıya yükleme ve boşaltma için tanınan süredir. Aşılırsa armatör sürastarya alır, erken biterse kuru yükte yarı oranla dispeç öder. Tanker ve hat gemilerinde dispeç yoktur. WWD şartında yağmur süresi sayılmaz.
+Hız ve yakıt
+Sevk yakıtı hızın yaklaşık küpüyle artar. 14 knottan 12 knota inmek günlük sevk yakıtını yaklaşık %37 düşürür, ancak sefer uzar. Zayıf piyasada ve pahalı yakıtta yavaş seyir öne çıkar.
+ECA ve AB ETS
+Emisyon kontrol alanında scrubber yoksa MGO yakılır. Oyunda Akdeniz, Baltık, Kuzey Denizi ve Kuzey Amerika kıyıları ECA’dır. AB ve AEA limanları arasında emisyonun %100’ü, tek ucu AB olan seferde %50’si için karbon izni teslim edilir.
+Mürettebat, yorgunluk ve moral
+Her sefer yorgunluğu artırır, hızlı seyir ve olaylar bunu hızlandırır. Personel değişimi ekibi dinlendirir. Moral; bakım, eğitim, kaza ve yorgunluktan etkilenir. İkisi birlikte kaza riskini yaklaşık %20 azaltabilir ya da %60 artırabilir. Gerçekte dinlenme süreleri MLC ve STCW ile sınırlıdır: 24 saatte en az 10, yedi günde en az 77 saat.
+Karbon notu (CII)
+CII, 5.000 GT ve üzeri gemilere yılda bir verilen A–E notudur. AER = CO₂ ÷ (DWT × mil). İzin verilen düzey her yıl düşer: 2027 için %13,6, 2030 için %21,5. Üç yıl üst üste D ya da bir yıl E alan gemi düzeltici eylem planı hazırlar. Oyunda not her çeyrek yenilenir. Kira ve faiz farkları oyunun varsayımıdır.
+LNG, metanol ve FuelEU
+LNG’nin CO₂ katsayısı 2,75, metanolün 1,375, VLSFO’nun 3,151 ton/ton. Metanolün enerjisi yarı yarıya az olduğu için iki kat ton yakılır. LNG motorlarında yanmadan kaçan metan ayrıca hesaba girer. FuelEU, AB seferlerinde enerjinin sera gazı yoğunluğunu 91,16 g/MJ düzeyine göre 2025’te %2, 2030’da %6 düşürmeyi ister. Fazlası olan gemi havuzda satabilir. IMO’nun küresel Net-Sıfır Çerçevesi Aralık 2026 itibarıyla kabul edilmedi, oyunda yer almaz. Fiyatlar ve dönüşüm bedelleri temsilîdir.
+Konşimento denetimi
+Yükleme bitince acentenin yazdığı konşimentoyu diğer belgelerle karşılaştırın. Hatalı alana dokunup düzelttirin. Gemi adı, miktar, liman, tarih ve navlun kaydı en sık hata yapılan yerlerdir. Hatalı belge bankadan döner ve masrafı size çıkar.
+Tatbikat ve makine arızası
+Denizdeyken “Acil durum tatbikatı yap” düğmesi çıkar. İyi puan, o seferin kalanında kaza riskini %25’e kadar azaltır. Kazadan sonra hasarla mücadeleyi siz yönetirseniz masraf yarıya kadar iner.
+Bakımsız gemide makine daha sık bozulur. Göstergelerde yeşil yayın dışına çıkan değere bakın, nedeni bulun, sonra onarımı seçin.
+Tersane ve rıhtım
+Şirket ekranındaki Tersane bölümünde geminin boyunu, makinesini, yük donanımını, yakıtını ve rengini seçersiniz. Gemi gelecek çeyrek denize iner.
+Rıhtım bölümünde bir limanda kendi yerinizi satın alırsınız. Gemileriniz orada beklemez ve az masraf öder, rakipler size ücret öder. Kapasite boş kalırsa rıhtım zarar eder.
+Telsiz (VHF)
+Çağrılar IMO standart denizcilik terimleriyle (SMCP) yapılır. Kural: kendini tanıt, talimatı geri oku, anlamadıysan “Say again” de. Kanal 16 tehlike ve çağrı kanalıdır. Doğru cevap itibarı biraz artırır.
+Harfler: {0}.
+Piyasa tahmini
+Haberlerin üç kaynağı var. Broker raporu yaklaşık %90, liman ajansı %72, kulis bilgisi %50 doğrudur. Çelişen haberde güvenilir kaynağa ağırlık verin.
+Ortaklık, kiralama ve devralma
+Ortak olduğunuz şirketin kârından pay alırsınız, şirket batarsa payınız sıfırlanır. Zaman çarteriyle kiraladığınız gemide işletme gideri sahibinindir. Devralmada filo ve borç birlikte gelir. Takım odasında teklifler bütün takımlara açılır, ilk kabul eden alır.
+Puanlama
+Her çeyrek 100 puan: finans 40 (özsermaye getirisi, likidite, borç oranı), ticari başarı 25 (TCE’nin piyasaya oranı, filo kullanımı), müşteri 15 (itibar), emniyet ve çevre 20 (kaza, karbon yoğunluğu). Sıralama çeyrek ortalamasıyla yapılır.
+Sözleşme türleri
+Yolculuk çarterinde tek yük için navlun alınır, yakıtı ve limanı armatör öder. Zaman çarterinde gemi günlük kirayla verilir, yakıtı kiracı öder. COA’da belirli aralıklarla belirli miktarda yük taşınır, gemi serbesttir. Çıplak kiralamada kiracı gemiyi kendi mürettebatıyla işletir.
+P&I, H&M, FD&D
+P&I kulübü üçüncü kişilere karşı sorumluluğu, H&M teknenin kendi hasarını, FD&D hukuk masraflarını karşılar. Oyunda muafiyet her dosyada bir kez düşülür. Metinler öğretim içindir, hukuki görüş değildir.
+Gemi kaçırılırsa ne olur?
+Mürettebat güvenli kaleye (citadel) kapanabilirse donanma gemiye rahat çıkar. Rehine varsa baskın riskli olur, çoğu armatör müzakereciyle fidye pazarlığı yapar.
+(kidnap and ransom) fidye, müzakereci, teslim ve mürettebat giderini {0} muafiyetin üstünde öder. Gelir kaybını ödemez. Sefer planında, rota korsan bölgesinden geçiyorsa çıkar.
+Kiralar dönemin gidişini izler, düzeyler oyuna göre ölçeklenmiştir. Çevre kuralları bugünkü gibidir.
+{0} {1} gün kiraya verildi
+{0} çıplak kiraya verildi
+Taşıma sözleşmesi imzalandı
+Doğrusu {0}. {1}
+{0} gemi boşta. Yine de kapatmak için tekrar basın
+yapıldı
+{0} satılacak. Onay için tekrar basın
+{0} {1} bedelle satıldı
+rooms/{0}/claims/s-{1}-{2}
+Çeyrekte %25 faiz. Onay için tekrar basın
+Tefeciden {0} alındı
+{0} ödendi
+Tefeci borcu kapandı
+Şirket kapanacak. Onay için tekrar basın
+Yönetim nakit açığını kapatmadı ve iflas istedi
+Bağlanılıyor…
+Bağlantı uzun sürüyor, bekleniyor…
+Bu sayfada ortak veri kullanılamıyor. claude.ai’de oturum açın ya da sınıf sunucusunu kullanın.
+Yazma yetkiniz yok. Sayfanın sahibi paylaşım menüsünden size Contributor yetkisi vermeli.
+Oda bağlantısı kesildi. Sayfayı yenileyip odaya dönün
+Oda bulunamadı ya da başka bir bilgisayarda kuruldu.
+Oda kurulamadı, yeniden deneyin.
+Oda kodu yalnızca harf ve rakamdan oluşur.
+Bu kodla bir oda yok.
+Bu bir lig kodu. Ana ekrandaki “Turnuva ve lig” düğmesini kullanın.
+{0}/saves/{1}
+Takım adını yazın.
+Oyun başladı, yeni oyuncu alınmıyor.
+Odaya bağlanılamadı, yeniden deneyin.
+Teslim gönderilemedi, yeniden deneniyor
+Tur kapatıldı, kararlarınız olduğu gibi işlendi
+Yükü {0} bağladı
+Üzgünüz, yükü az önce {0} ile bağladık.
+başka bir takım
+rooms/{0}/claims/{1}
+Bağlantı koptu, teyit gelmedi. Yeniden kabul edin.
+Bağlantı kurulamadı
+Fikstür haberleri
+Bu çeyrekte henüz bağlanan yük yok.
+Durum
+Hazır
+İflas etti
+Teslim etti
+Oynuyor
+Oda kodu: {0}
+{0} oyuncu bekleniyor
+Bu kodu arkadaşlarınıza verin. Herkes gelince oyunu başlatın.
+Oyunu odayı kuran başlatır.
+Son oyuncu turunu bitirince sonuçlar açılır.
+Kendi raporumu gör
+Biri oyundan ayrıldıysa beklemeden devam edebilirsiniz.
+Beklemeden turu kapat
+Eğitmen bekleniyor
+Son tur teslim edildi
+Tur teslim edildi
+{0} odasına katıldınız. Oyun, eğitmen başlatınca açılır.
+Eğitmen turu kapatınca sonuçlar ve sıralama açılır.
+Bekleme
+Takımlar “Takımlar” bölümünden bu kodla katılsın. Herkes gelince oyunu başlatın, sonradan yeni takım alınmaz.
+Birinci:
+{0} / {1} takım teslim etti
+Turu kapattığınızda teslim etmeyen takımların kararları olduğu gibi işlenir, süren seferler emniyetli seçeneklerle biter.
+Son turu kapat ve oyunu bitir
+Turu kapat, {0}. tura geç
+Takımlar
+Henüz katılan yok.
+Sıralama
+(sonuç bekleniyor)
+Takımların gemileri
+Konumlar tur teslimlerinde güncellenir.
+{0} takım teslim etmedi. Yine de kapatmak için tekrar basın
+En az iki oyuncu yazın.
+{0}/saves/p{1}
+{0}/teams/p{1}
+Sıra: {0}
+{1}. tur. Bilgisayarı {2} oyuncusuna verin. Diğerleri ekrana bakmasın.
+Hazırım, turumu aç
+[data-a="{0}"]

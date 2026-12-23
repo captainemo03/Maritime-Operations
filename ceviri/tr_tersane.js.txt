@@ -1,0 +1,92 @@
+Boy
+Kısa
+Az yük taşır, ucuzdur, küçük limanda rahattır.
+Standart
+Uzun
+%8 fazla yük taşır. Yakıt, kanal ve bedel artar.
+Ekonomik
+%12 az yakar, en yüksek hızı 2 knot düşer.
+Güçlü
+En yüksek hızı 1,5 knot artar, %6 fazla yakar.
+Yük donanımı
+Hızlı
+Yükleme ve boşaltma %30 hızlanır.
+Karbon notu iyileşir, bedel %12 artar.
+Karbon notu iyileşir, bedel %18 artar.
+Tuzla
+Yalova
+MV
+Tarayıcınız 3D görüntüyü açamadı. Oyun yine de oynanabilir.
+aynı
+%$1
+Sizin geminiz
+Fark
+Kapasite
+Taşıma (dwt)
+Yakıt, {0} knot, t/gün
+En yüksek hız, knot
+Yükleme hızı
+OPEX, $/gün
+Bedel, mn $
+Yeni gemi tasarla
+Gemi gelecek çeyreğin başında denize iner. Bedelin %60’ı krediyle karşılanır.
+Gemi tipi
+Gövde rengi
+Gemi adı (boş bırakılırsa biz veririz)
+Örnek: Karadeniz Yıldızı
+Sipariş ver, peşin {6}
+Mavi
+Kırmızı
+Yeşil
+Siyah
+Turuncu
+Mor
+Son çeyrekte sipariş verilemez, gemi yetişmez.
+Filo en çok sekiz gemi olabilir.
+Kasada {0} var, peşinat yetmiyor.
+{0} tersanesi üç ayda teslim eder.
+{0} denize inmeye hazır
+{1} tersanesi töreni sizin için bekletiyor.
+Töreni izle
+Geç
+{0} denize iniyor
+{1} tersanesi. {2}, {3} metre boyunda.
+Şişe baş bodoslamada kırıldı, gemiye adı verildi.
+Takozlar söküldü, gemi yağlanmış kızakta kaymaya başladı.
+Kıç önce yüzdü, gemi suya girdi.
+Zincirler gemiyi yavaşlattı, römorkörler halat aldı.
+Neden kıç önce?
+Kıç geniştir, suya girince çabuk yüzer. Baş kızakta kalırken geminin dengesi böyle korunur.
+Filoya katıldı, devam et
+Töreni geç
+İzmir’in petrol ve demir limanı
+Karadeniz tahılı buradan çıkar
+Avrupa’nın en yoğun limanı
+Körfez’in petrol ve kimya merkezi
+Şeker ve soya limanı
+Asya’nın aktarma ve ikmal merkezi
+Dünyanın en büyük konteyner limanı
+Kızıldeniz’in ortasında
+Ümit Burnu yolunun durağı
+Kömür terminali
+Kendi rıhtımınız
+Rıhtım sahibi olunca gemileriniz o limanda sıra beklemez, liman masrafının dörtte birini öder ve daha hızlı yüklenir. Boş zamanlarda rakiplerden rıhtım ücreti alırsınız.
+Satılık rıhtımlar
+En çok iki rıhtım alınır. Bedelin yarısı krediyle karşılanır.
+Değeri {1}, {2} vinç hattı
+Rıhtım ücreti
+Piyasa canlıyken pahalı, durgunken ucuz tarife daha çok kazandırır. Beklenen doluluk {4}.
+Sat, {10}
+{0}: {1} gemi yanaştı{2}. Net
+, aralarında {0} gemileri vardı
+İkinci hat kurulu
+İkinci vinç hattı kur, {0}
+{1}. Bedel {2}, peşin {3}
+Satın al
+Sipariş geri alınamaz. Onay için tekrar basın
+{0} siparişi verildi, gelecek çeyrek denize iniyor
+Rıhtım satın alınacak. Onay için tekrar basın
+{0} rıhtımı artık sizin
+İkinci vinç hattı kuruldu
+Rıhtım satılacak. Onay için tekrar basın
+Rıhtım {0} bedelle satıldı

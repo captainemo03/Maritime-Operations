@@ -1,0 +1,184 @@
+Tropik siklon
+Merkez basıncı hızla düşüyor ve sistem rotanızı kesiyor. 34 knot rüzgâr yarıçapı gemiye 280 mil mesafede.
+Rotayı değiştir, fırtınanın uzağından geç
+Hızı düşür, sistemin geçmesini bekle
+Rotada ve hızda devam et
+Baş taraf ve güverte donanımı ağır deniz hasarı aldı, gemi onarıma çekildi.
+1-2-3 kuralı: 24, 48 ve 72 saatlik tahminlerde 100, 200 ve 300 millik hata payı bırakılır ve gemi 34 knot rüzgâr alanının dışında tutulur.
+Kış fırtınası
+Derin alçak basınç Bf 10 rüzgâr ve 7 metre belirgin dalga getiriyor. Gemi başa ağır vuruyor.
+Daha alçak enlemden dolaş
+Hızı düşür, baş omuzluktan al
+Takvimi koru, tam yol devam et
+Dövünme (slamming) baş bodoslamada deformasyon yaptı.
+Ağır denizde gönüllü hız düşürme, hem dövünmeyi hem de birim mile düşen yakıtı azaltır.
+Haydut dalga
+Agulhas akıntısı güneybatı soluğanıyla çarpışıyor. Bölgede anormal yüksek dalga riski var.
+Kıyıya, 200 m derinlik hattının içine gir
+Hızı düşür, akıntıda kal
+Akıntının hızından yararlan
+Tek bir dev dalga baş kasaraya çarptı, baş güverte zarar gördü.
+Güney Afrika açıklarında güneybatılı fırtınada denizcilere akıntının dışına, 200 metre hattının içine geçmeleri önerilir.
+Yoğun sis
+Görüş 0,3 milin altına indi. Radar ekranında yoğun balıkçı trafiği var.
+Emniyetli hıza düş, gözcü ve sis işareti
+Demirle ve açılmasını bekle
+Radarla hızı koru
+Bir balıkçı teknesiyle temas oldu. Can kaybı yok, soruşturma açıldı.
+COLREG Kural 19, kısıtlı görüşte emniyetli hız ister. Radar gözcünün yerini tutmaz.
+Buzdağı ve deniz buzu
+Buz karakolu rotanız üzerinde buzdağları bildirdi. Gece karanlığı yaklaşıyor.
+Bildirilen buz sınırının güneyinden geç
+Gündüz yavaş geç, gece dur
+Rotada devam et
+Su altı buz çıkıntısı baş pikte yırtılma yaptı.
+Buzdağının hacminin yaklaşık onda dokuzu su altındadır. SOLAS buz bölgesinde emniyetli hız veya rota değişikliği ister.
+Güverte buzlanması
+Hava -9 °C. Serpinti güvertede donuyor, stabilite azalıyor.
+Hızı kes, rüzgârı kıçtan al
+Mürettebatla buz kır
+Devam et
+Güverte donanımı buz yükünden hasar gördü.
+Yukarıda biriken buz ağırlık merkezini yükseltir ve GM değerini küçültür.
+Hortum ve oraj
+Kümülonimbus tabanından inen su hortumu 4 mil önünüzde. Yıldırım düşüyor.
+Hareket yönüne dik rota ver
+Güverteyi boşalt, yavaşla
+Yıldırım seyir elektroniğini devre dışı bıraktı.
+Su hortumu genellikle yavaş ilerler. İlerleme yönüne 90 derece uzaklaşmak en güvenli manevradır.
+Kum fırtınası
+Hamsin rüzgârı görüşü 500 metreye düşürdü. Kanal konvoyları bekletiliyor.
+Demir sahasında bekle
+İlave römorkörle konvoya gir
+Konvoya normal koşulda gir
+Yan rüzgâr gemiyi kanal kenarına itti, kısa süreli oturma yaşandı.
+Yüksek bordalı gemilerde yan rüzgâr ve kıyı etkisi birleşince dar kanalda dümen kontrolü zorlaşır.
+Yanardağ külü
+Patlama sonrası kül bulutu rotanın üzerine yayılıyor. Yüzen pomza taşları görüldü.
+Kül alanının rüzgârüstünden dolaş
+Filtreleri değiştir, yavaş geç
+Kül turboşarj ve deniz suyu soğutmasını tıkadı.
+Pomza kinistin sandıklarını tıkar, kül ise hava filtrelerini ve turboşarj kanatlarını aşındırır.
+Tsunami uyarısı
+Denizaltında 8,1 büyüklüğünde deprem. Merkez, 90 dakika içinde kıyıya varış bekliyor.
+Derin suya, açığa çık
+Kıyı demir sahasında kal, iki demir at
+Rotayı koru, uyarıyı izle
+Sığ suda yükselen dalga gemiyi demirden kopardı.
+Tsunami açık denizde çoğunlukla bir metreden alçaktır, sığ suda yükselir. Güvenli yer derin sudur.
+Muson denizi
+Güneybatı musonu bordadan 5 metre dalga getiriyor. Sert yalpa yükü zorluyor.
+Yalpayı azaltacak rota ver
+Hızı değiştir, periyottan çık
+Yük güvenliği bozuldu, gemi yatmayı düzeltmek için bekledi.
+Dalga karşılaşma periyodu geminin doğal yalpa periyoduna yaklaşırsa senkron yalpa oluşur. Rota veya hız değişikliği bunu bozar.
+Elverişli akıntı
+Okyanus akıntısının ana ekseni rotanıza yakın. Meteoroloji servisi 1,5 knot katkı öngörüyor.
+Akıntı eksenine gir
+Rotayı koru
+Gulf Stream ve Kuroshio gibi akıntılar doğru yönde yakıt ve zaman kazandırır, ters yönde kaybettirir.
+Denizde tehlike çağrısı
+Kanal 16’dan Mayday geldi. Batan bir teknenin can salı 9 mil ötede, içinde üç kişi var. En yakın gemi sizsiniz.
+Rotadan sap, kurtarma botuyla al
+Kurtarma merkezine bildir, helikopter gelene kadar bekle
+Merkeze bildir ve yola devam et
+Tehlikedekilere yeterli yardım yapılmadığı anlaşıldı, bayrak devleti soruşturma açtı.
+SOLAS Bölüm V Kural 33: Denizde tehlikedeki kişilerden haber alan kaptan, gemisini ciddi tehlikeye atmadan tam yolla yardıma gitmek zorundadır. Gidemiyorsa nedenini jurnale yazar.
+Balina göçü
+Göç yolunda balina sürüsü görüldü. Mevsimsel hız sınırı 10 knot.
+10 knota düş
+Hızı koru
+Hız ihlali kaydedildi ve ceza kesildi.
+ABD doğu kıyısında Kuzey Atlantik gerçek balinası için mevsimsel 10 knot sınırı uygulanır.
+Jeomanyetik fırtına
+Güneş patlaması kutup ışıklarını güneye indirdi. GNSS konumu metrelerce sapıyor.
+Mevkiyi radar, göksel seyir ve iskandille doğrula
+GPS ile devam et
+Mevki hatası sığlığa temasla sonuçlandı.
+Tek bir mevki kaynağına güvenilmez. En az iki bağımsız yöntemle çapraz kontrol yapılır.
+Parametrik yalpa
+Baştan gelen uzun dalgalar geniş kıç formunda stabiliteyi periyodik olarak değiştiriyor. Yalpa birkaç devirde 25 dereceye çıktı.
+Rota ve hızı birlikte değiştir
+Yalnız hızı düşür
+Takvimi koru
+Bağlantı donanımı koptu, yükün bir bölümü hasar gördü veya denize düştü.
+Dalga karşılaşma periyodu yalpa periyodunun yaklaşık yarısıysa parametrik yalpa gelişebilir. En etkili çözüm hız ve rotayı erkenden değiştirmektir.
+Tankta çalkantı
+Yalpa, tanklardaki sıvıyı salındırıyor. Tank basıncı ve boil-off yükseliyor.
+Yalpayı azaltacak rotaya geç
+Yükü tanklar arasında dengele, yavaşla
+Tank içi donanım çalkantı yükünden hasar gördü.
+Kısmi dolu tanklarda çalkantı yükü artar. Membran tanklı LNG gemilerinde izin verilen doluluk aralıkları bu yüzden sınırlıdır.
+Aşırı sıcak dalgası
+Hava 43 °C ve neredeyse rüzgârsız. Havalandırma ve soğutma sistemleri sınırda çalışıyor.
+Rüzgâr alacak rotaya dön, yedek üniteyi çalıştır
+Havalandırmayı artır, rotayı koru
+Sıcaklık sınırı aşıldı, yük sahibi hasar talebinde bulundu.
+Canlı hayvan taşımasında ıslak termometre sıcaklığı izlenir. Sakin ve nemli havada gemi rotasını havalandırma için geçici olarak değiştirebilir.
+Korsan botları
+Üç hızlı bot 2 mil arkadan yaklaşıyor. Birinde merdiven görülüyor.
+Tam yol ver, zikzak yap, yardım çağır, mürettebatı kaleye al
+Yangın hortumlarını aç, rotayı koru
+Balıkçı olabilir, yalnızca izle
+Korsanlar güverteye çıktı ve köprüüstünü ele geçirdi.
+Sektörün BMP rehberi yüksek hız, manevra, jiletli tel ve güvenli kale (citadel) önerir. 2026’nın ilk dokuz ayında dünyada 51 olay bildirildi. Sekiz geminin tamamını Somalili korsanlar kaçırdı, 90 denizci rehin alındı.
+Savaş bölgesinde füze tehdidi
+Deniz güvenlik merkezi, 30 mil ötede bir ticaret gemisinin vurulduğunu bildirdi.
+Bölgeden çekil, eskortlu konvoyu bekle
+Gece, karartmayla ve kıyıdan uzak geç
+Programı bozma, gündüz geç
+Gemi isabet aldı. Yangın söndürüldü, mürettebat sağ. Onarım limanına çekiliyor.
+Savaş rizikoları tekne poliçesinin dışındadır. Listelenen bölgeye girmeden sigortacıya bildirilir ve sefer başına ek prim ödenir.
+Liman devleti denetimi
+Denetçiler gemiye çıktı. Yangın kapıları, can filikası ve acil durum jeneratörüne bakıyorlar. Birkaç eksik yazıldı.
+Eksikleri limanda hemen gider
+Geçici onarım yap, süre iste
+Bulgulara itiraz et
+Gemi tutuldu. Eksikler giderilip yeniden denetlenene kadar kalkış izni verilmedi.
+Paris MoU 2025’te 16.474 denetim yaptı ve 688 gemiyi tuttu, oran %4,18. En sık eksik yangın güvenliğindeydi. Tutulan gemi kiracıların gözünde de değer kaybeder.
+Yıldırım, sıvı yük durdu
+Terminalin 5 mil yakınında yıldırım görüldü. Yanıcı buhar nedeniyle yük operasyonu tartışılıyor.
+Pompaları durdur, manifoldu kapat
+Debiyi düşür, kapalı devre sürdür
+Havalandırma direğinde alev görüldü, söndürüldü. Terminal gemiyi inceleme için bekletti.
+ISGOTT, yakında elektrikli fırtına varken yanıcı yük elleçlemesinin durdurulmasını ve havalandırma açıklıklarının kapatılmasını önerir.
+Rıhtımda kuvvetli rüzgâr
+Rüzgâr 25 m/s. Yüksek bordalı gemi rıhtımdan açılıyor, vinçler çalışma sınırında.
+Vinçleri durdur, halatları takviye et
+Römorkörle bastır, çalışmayı yavaşlat
+Çalışmaya devam et
+Askıdaki yük savruldu, vinç ve güverte hasar gördü.
+Rüzgâr kuvveti hızın karesiyle artar. Konteyner ve araç gemilerinin geniş yan alanı halat yüklerini hızla büyütür.
+Sağanak yağmur
+Yağmur nedeniyle elleçleme durdu. Hava raporu iki gün daha yağış veriyor.
+Bekle, yükü kuru tut
+Yağış aralarında çalış
+Islanan yük için kargo hasar talebi geldi.
+“Weather working day” şartında yağmurla kaybedilen süre staryadan sayılmaz, ancak yük hasarının sorumluluğu taşıyana dönebilir.
+Yük sıvılaşması riski
+Yağmur sonrası yığından alınan numunede nem, taşınabilir nem sınırına (TML) çok yakın.
+Yüklemeyi durdur, bağımsız test iste
+Kutu testi yap, kuru yığından yükle
+Yükleten beyanını kabul et
+Yük sefer sırasında akışkanlaştı. Gemi tehlikeli biçimde yattı ve sığınma limanına alındı.
+IMSBC Kodu Grup A yüklerde nem TML değerini aşamaz. Nikel cevheri ve boksit sıvılaşması gemi kayıplarına yol açmıştır.
+Limanda uzun soluğan
+Uzun periyotlu soluğan rıhtımda gemiyi hareket ettiriyor, halatlar gergin.
+Rıhtımdan ayrıl, açıkta bekle
+Ek halat ve römorkör al
+Elleçlemeye devam et
+Halat koptu, borda rıhtıma vurdu.
+Kopan halatın geri savrulma alanı güverte kazalarının başlıca nedenlerindendir.
+Düşük su seviyesi
+Kuraklık nehir çekimini 40 cm düşürdü. Planlanan yükle kanal altı açıklık yetersiz.
+Gelgit ve su artışını bekle
+Bir kısmı mavnaya aktar
+Asgari açıklıkla geç
+Gemi nehirde karaya oturdu, römorkörlerle yüzdürüldü.
+Her santimetre çekim kaybı TPC kadar ton yük demektir. Squat da hızla birlikte artar.
+Boğaz trafiğe kapandı
+Kuvvetli poyraz ve kar nedeniyle İstanbul Boğazı çift yönlü kapatıldı.
+Demirde sıranı bekle
+Açılışta öncelik için römorkör ve kılavuz ayır
+Demir taradı, yeniden demirleme gerekti.
+Görüş 0,5 milin altına inerse veya akıntı çok kuvvetlenirse Boğaz geçişleri durdurulabilir.

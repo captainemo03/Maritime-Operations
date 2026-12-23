@@ -1,0 +1,4 @@
+3	Course
+4	Wind
+6	Roll {0}°
+7	Pitch {0}°

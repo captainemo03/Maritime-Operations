@@ -1,0 +1,50 @@
+1	Suez Canal
+2	The ship has taken its place in the convoy. It follows the ship ahead between sandy banks.
+3	The canal is 193 km long and the transit takes 11 to 16 hours.
+4	The speed is about 8 knots. Going faster erodes the banks and pulls the ship towards them.
+5	The bridge at El Qantara has a clearance of 70 metres.
+6	Why is a ship pulled to one side when it speeds up in narrow water?
+7	The water between ship and bank speeds up and its pressure falls. The stern is pulled to the bank and the bow turns the other way. This is called bank effect.
+8	Panama Canal, Gatun locks
+9	The ship is entering the lock. When the gates close, water will flow in and the ship will rise one step.
+10	Three steps lift ships to Gatun Lake, about 26 metres above sea level.
+11	The old locks are 33.5 metres wide, the new ones 55 metres.
+12	No pumps are used to fill the lock. The water flows from the lake by its own weight.
+13	Why does the canal reduce the permitted draught in the dry season?
+14	Every transit drains fresh water from the lake. When the lake falls, ships have to pass with less cargo.
+15	The pilot is on the bridge. The ship is turning between the current and the city traffic.
+16	It is about 31 km long and about 700 metres wide at its narrowest point.
+17	The sharpest turn is at Yeniköy, about 80 degrees.
+18	The surface current flows from the Black Sea to the Marmara, with a counter-current below it.
+19	Why is it harder to turn a ship with the current from astern?
+20	A rudder works with the water that flows over it. A following current raises the speed over ground but not the flow over the rudder, so the turn needs more distance.
+21	Singapore
+22	Gibraltar
+23	Fujairah
+26	Anchoring
+27	The berth is busy and the ship is waiting its turn at the anchorage. The chain paid out is several times the water depth. What really holds the ship is the weight of the chain on the seabed.
+28	Bunkering
+29	The bunker barge is alongside. The hose is connected to the manifold, the tanks are measured and a sealed sample is taken.
+30	Ahead
+31	On the bow
+32	On the beam
+33	On the quarter
+34	Slow
+35	Balanced order
+36	The holds are filled in three rounds, alternating between the middle and the ends. The loader moves more often.
+37	One pass from bow to stern
+38	The loader moves less and saves 0.3 days. The hull is strained amidships.
+39	Port first, then starboard
+40	The loader works without turning and saves 0.3 days. The ship lists to one side.
+41	Half astern
+42	Slow astern
+43	Slow ahead
+44	Half ahead
+45	Soft berthing
+46	The ship touched the fenders without leaving a mark. Little tug time was used.
+47	Safe berthing
+48	The contact stayed within the acceptable limit.
+49	Hard berthing
+50	The fender and the hull are damaged. The company pays for the repair.
+51	The pilot took over
+52	The manoeuvre went beyond the safety limit. An extra tug was called and the ship was berthed again.

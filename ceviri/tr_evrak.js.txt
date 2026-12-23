@@ -1,0 +1,227 @@
+Wheat in bulk
+dökme buğday
+Corn in bulk
+dökme mısır
+Iron ore fines in bulk
+dökme demir cevheri
+Steam coal in bulk
+dökme kömür
+Raw sugar in bulk
+dökme ham şeker
+Urea in bulk
+dökme üre
+Soybeans in bulk
+dökme soya fasulyesi
+Meridyen Trading
+Delta Mills Co.
+Nile Foods S.A.E.
+Northgate Commodities
+Anadolu Sanayi A.Ş.
+Kestrel Grain
+Bosphorus Imports Ltd.
+Orient Resources
+Levant Steel Works
+Konşimento
+Bill of Lading
+Hazırlık bildirimi
+Notice of Readiness
+Olaylar tutanağı
+Statement of Facts
+Starya cetveli
+Laytime Statement
+Yükün gemide olduğunu gösteren kıymetli evrak. Bir hata, bankanın ödemeyi durdurmasına yeter.
+Geminin yüke hazır olduğunu bildirir. Starya saati bu belgeyle işlemeye başlar.
+Limandaki her saatin kaydı. Sürastarya hesabı buna dayanır.
+NOR ve SOF saatlerinden kullanılan staryayı ve sürastaryayı çıkarır.
+Yıldız Denizcilik
+{0} mt
+Shipper
+Yükleten
+Yükleten, yükü gemiye teslim eden satıcıdır.
+Consignee
+Alıcı
+To order of {0}
+Emre yazılı alıcı yanlışsa yükü başkası çekebilir.
+Vessel
+Yük bu gemide değilse belge hiçbir şey ispat etmez.
+Port of loading
+Yükleme limanı
+Akreditif yükleme limanını birebir ister.
+Port of discharge
+Boşaltma limanı
+Taşıyan yükü konşimentoda yazan limanda teslim etmekle yükümlüdür.
+Gross weight
+Brüt ağırlık
+Ağırlık draft survey ile aynı olmalı. Fazla yazılan her ton için taşıyan sorumlu tutulur.
+Number of originals
+Asıl nüsha sayısı
+Uygulamada üç asıl düzenlenir ve sayısı belgede yazar.
+Freight
+Navlun kaydı
+Freight prepaid
+Freight payable as per charter party
+Freight collect
+Freight free
+Navlun ödendi. Belge bunu göstermeli, yoksa alıcıdan ikinci kez istenir.
+Navlun henüz ödenmedi. “Prepaid” yazarsanız alıcıdan navlun isteme hakkınız zayıflar.
+Charter party dated
+Çarter parti tarihi
+Konşimento doğru çarter partiye bağlanmazsa şartları taşıyanı korumaz.
+Shipped on board
+Yükleme tarihi
+Tarih, yüklemenin bittiği gündür. Geriye tarih atmak dolandırıcılık sayılır.
+To
+Kime
+NOR yükleme limanında yükletene ya da kiracıya verilir.
+Yanlış gemi adıyla verilen NOR geçersiz sayılabilir.
+Port
+Liman
+Gemi hangi limana vardıysa NOR orada verilir.
+Arrived at
+Varış saati
+Varış saati seyir jurnaliyle aynı olmalı.
+Notice tendered at
+Bildirimin verildiği saat
+Gemi varmadan verilen NOR geçersizdir, starya hiç başlamayabilir.
+Cargo to load
+Yüklenecek yük
+Yükün cinsi ve miktarı sözleşmeyle aynı yazılır.
+Condition
+Hazırlık durumu
+Ready in all respects to load
+Ready after hold cleaning
+Ready on arrival of spare parts
+Gemi her bakımdan hazır değilse NOR geçersizdir. Ambarlar önce temizlenir.
+Laytime to commence
+Staryanın başlayacağı saat
+Sözleşmeye göre starya, NOR verildikten 12 saat sonra başlar.
+Bildirim doğru sözleşmeye dayanmalı.
+Vessel arrived
+Gemi vardı
+Varış saati jurnalle aynı olmalı.
+NOR tendered
+NOR verildi
+NOR saati kayarsa bütün starya hesabı kayar.
+Pilot on board
+Kılavuz gemiye çıktı
+Kılavuz, halatlar bağlanmadan önce gemide olmalı.
+All fast
+Halatlar bağlandı
+Gemi bağlanmadan yükleme başlayamaz.
+Holds passed inspection
+Ambarlar uygun bulundu
+Ambar kontrolü yüklemeden önce yapılır.
+Loading commenced
+Yükleme başladı
+Yükleme, ambarlar uygun bulunmadan başlamış görünemez.
+Stopped due to rain
+Yağmur nedeniyle durdu
+Duruş uzun yazılırsa kiracı fazladan süre kazanır, siz sürastarya kaybedersiniz.
+Loading resumed
+Yükleme yeniden başladı
+Loading completed
+Yükleme bitti
+Starya yükleme bitince durur. Erken yazılan saat sürastaryayı düşürür.
+Cargo loaded
+Yüklenen miktar
+Miktar draft survey ile aynı olmalı.
+Sürastarya
+Dispeç
+Laytime allowed
+Tanınan starya
+Yük ÷ günlük hız × 24 saat = {0} ÷ {1} × 24.
+Laytime commenced
+Starya başladı
+NOR saatine 12 saatlik bekleme süresi eklenir.
+Laytime ended
+Starya bitti
+Starya geminin kalkışında değil, yüklemenin bitişinde durur.
+Gross time
+Geçen toplam süre
+Bitiş saatinden başlangıç saati çıkarılır.
+Rain excluded
+Düşülen yağmur süresi
+Yağmurla geçen süre staryadan sayılmaz.
+Time used
+Kullanılan starya
+Toplam süreden yağmur süresi düşülür.
+Time on demurrage
+Time saved
+Aşılan süre
+Kazanılan süre
+Kullanılan süre ile tanınan süre arasındaki farktır.
+Amount due
+Tutar
+Aşılan gün × günlük sürastarya.
+Kazanılan gün × sürastaryanın yarısı. Dispeç armatörden kiracıya ödenir.
+Çarter parti
+{0}, laycan {1} – {2}
+Satıcı (yükleten)
+{0}, emre yazılı
+Limanlar
+Yük
+Draft survey
+{0} ton
+Yükleme
+{0} saatinde bitti
+Navlun
+Kiracı navlunun tamamını ödedi
+Henüz ödenmedi, çarter partiye göre varışta ödenecek
+{0} ton {1}
+Seyir jurnali
+Varış {0}. Ambarlar temiz ve kuru. Bildirim varıştan yarım saat sonra verildi.
+Starya
+NOR verildikten 12 saat sonra başlar
+Güverte jurnali
+{0} vardık. Yarım saat sonra NOR verdik. {1} kılavuz geldi, bir buçuk saat sonra halatlar bağlandı. Bir saat içinde ambarlar uygun bulundu. {2} yükleme başladı. {3} yağmur bastırdı, {4} saat durduk. {5} yükleme bitti.
+Yük ve hız
+{0} ton, günde {1} ton
+NOR
+{0}, starya 12 saat sonra başlar
+{0} başladı, {1} bitti
+Yağmur
+{0} – {1}, starya sayılmaz
+Kalkış
+günde {0}, dispeç yarısı
+Boş alan kaldı
+Seçin
+Bir belge seçin. Önce hazır belgedeki hataları bulun, sonra aynı belgeyi kendiniz doldurun. Her seferinde yeni bir gemi ve yük gelir.
+Hataları bul
+Belgeyi doldur
+Belge listesi
+Elinizdeki bilgiler
+{0}: doldurun
+{0}: hataları bulun
+{0} alan doğru, {1} alan yanlış.
+Bütün alanlar doğru.
+{0} hatanın {1} tanesini buldunuz{2}.
+, {0} doğru alanı da hatalı saydınız
+Bilgilere bakın ve her alan için doğru kaydı seçin.
+Belgeyi bilgilerle karşılaştırın. Hatalı gördüğünüz her alana dokunun.
+Yeni belge
+Açıklamalar
+Doğrusu: {0}. {1}
+Yazan {0}, doğrusu {1}. {2}
+Bu alan doğruydu.
+Belgeyi teslim et
+Denetimi bitir
+Gemi adı yanlış yazılmıştı
+Miktar
+Miktar draft survey ile aynı değildi
+Boşaltma limanı yanlış yazılmıştı
+Yükleme tarihi geriye yazılmıştı
+Navlun ödenmeden “ödendi” yazılmıştı
+Umut
+Navlun ödendi
+Çarter partiye göre ödenecek
+İMZALANDI
+Konşimentoyu yukarıdaki belgelerle karşılaştırın. Hatalı alana dokunup düzelttirin. Hatalı belge imzalarsanız masrafı size çıkar.
+{0} alanı düzelttir
+İyi yakaladınız.
+{0}. Acente belgeyi düzeltti.
+İşaretlediğiniz alanlarda hata yoktu.
+Acente belgeyi boşuna yeniden yazdı ve 400 $ istedi.
+{0} konşimentosu: {1}
+Konşimentoda gözden kaçan hata:
+{0}. Banka belgeyi reddetti, düzeltme {1} tuttu.
+[data-v="{0}"][data-a=ev-m]

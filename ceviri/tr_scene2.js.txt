@@ -1,0 +1,7 @@
+500 23px Barlow, sans-serif
+700 37px "Barlow Condensed", "Arial Narrow", sans-serif
+Rota
+Rüzgâr
+Bf
+Yalpa {0}°
+Baş kıç {0}°

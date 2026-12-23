@@ -1,0 +1,63 @@
+Kadrolu kaptan
+Ek ücreti ve özel becerisi yok.
+Kaptan Selin Aras
+Temkinli. Kaza riskini %22 azaltır, seyir %2 uzar.
+Kaptan Mert Tunalı
+Aceleci. Seyir %4 kısalır, kaza riski %15 ve yorgunluk artar.
+Kaptan Olga Petrenko
+Yakıt uzmanı. Ana makine yakıtını %5 düşürür.
+Kaptan Lucia Fernandes
+Ekip lideri. Morali her çeyrek 9 puan yükseltir, yorgunluk yavaş birikir.
+Kaptan Erik Halvorsen
+Ağır hava ustası. Denizdeki kaza riskini %35 azaltır.
+Kaptan Grace Lim
+Liman ve denetim uzmanı. Limandaki riski %45 azaltır.
+Geleneksel yakıt
+Metanol (doğal gazdan)
+Yeşil metanol
+Kuru yük kiraları
+Tanker kiraları
+Konteyner kiraları
+Yakıt fiyatı (VLSFO)
+Yükselir
+Yatay kalır
+Düşer
+Brezilya ve Avustralya yükleme programları doldu, kömür ve cevher için gemi aranıyor.
+Tahıl ihracatçıları gelecek ayların yüklerini öne çekti, boş dökme gemi azalıyor.
+Çin limanlarında cevher stokları üç yılın en düşük düzeyinde.
+Çelik üreticileri sevkiyatı erteledi, iskelelerde bekleyen dökme gemi sayısı arttı.
+Tahıl alıcıları yüksek navlun nedeniyle alımı yavaşlattı.
+Tersanelerden art arda dökme yük gemisi teslim ediliyor.
+Dökme yük brokerleri: yük ile gemi sayısı birbirini dengeliyor.
+Kuru yük piyasasında alıcı da satıcı da bekliyor.
+Rafineriler bakım dönemini bitirdi, ham petrol alımı hızlanıyor.
+Körfez çıkışlı yüklerde uzun rotalar öne çıktı, boş tanker listesi kısaldı.
+Petrol şirketleri depolama için tanker kiralamaya başladı.
+Üretici ülkeler ihracatı kısma sinyali verdi, tanker sahipleri tedirgin.
+Rafineriler plansız duruşa geçti, ürün yükleri azaldı.
+Körfez’de yük bekleyen tanker sayısı son ayların zirvesinde.
+Tanker piyasasında haftalık hareket sınırlı.
+Petrol ihracat programı geçen ayla aynı.
+Perakendeciler sezon stoğunu erken sipariş etti, konteyner yer rezervasyonları doldu.
+Büyük hatlar kiralık konteyner gemisi arıyor.
+Uzak Doğu limanlarında kuyruk uzadı, etkin konteyner kapasitesi düştü.
+Hat şirketleri boş seferleri iptal ediyor, konteyner talebi zayıf.
+Dev konteyner gemileri filoya katılıyor, kapasite talebi aşıyor.
+Depolar dolu, ithalatçılar yeni siparişi durdurdu.
+Konteyner hatları tarifelerini değiştirmedi.
+Konteyner kiralarında sezon normali korunuyor.
+Rafineri arızaları düşük kükürtlü yakıt arzını daraltıyor.
+Petrol stokları beklenenden hızlı eridi, yakıt tedarikçileri liste fiyatını kaldırdı.
+Petrol üreticileri kotayı artırma eğiliminde, yakıt depoları dolu.
+Yeni rafineri devreye giriyor, düşük kükürtlü yakıt bollaşıyor.
+Yakıt tedarikçileri fiyat değişikliği beklemiyor.
+Petrol fiyatı dar bir aralıkta geziniyor.
+Broker raporu
+Liman ajansı
+Kulis bilgisi
+İmbat
+Meltem
+Yakamoz
+Pruva
+Akıntı
+Marmara

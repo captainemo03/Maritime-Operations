@@ -1,0 +1,106 @@
+1	Bunkering, {0}
+2	Go to the next step
+3	Normal speed
+4	3x speed
+5	Show canal, strait, anchorage and bunkering scenes
+6	I will do the berthing manoeuvre
+7	I will answer the radio calls
+8	Volume
+9	{0} hit the berth at {1} m/s
+10	Distance to berth
+12	Approach speed
+13	{2} m/s
+14	Distance to position
+16	Speed ahead {6} knots, angle {7}° {8}. The wind is pushing {9}.
+17	moving away
+18	below 0.15 at contact is good
+19	overshot
+20	towards the berth
+21	away from the berth
+22	off the berth
+23	onto the berth
+24	Contact speed
+25	{6} min
+26	Why does it matter?
+27	Impact energy grows with the square of speed. If the berthing speed doubles, the load on the fender is four times higher.
+28	Make fast and continue
+29	Saved
+30	Berthing at {0}
+31	Bring the ship parallel to the yellow marks and touch the berth gently.
+32	Engine
+33	Rudder
+34	Stern tug
+35	Bow tug
+36	Push moves the ship towards the berth. The arrow keys control the engine and the rudder. The white shadows show where the ship will be during the next minute.
+37	Leave the manoeuvre to the pilot
+38	The ship starts to move when you touch a control.
+39	Pull
+40	Stop
+41	Push
+43	Where do you take the waves from?
+44	{5} The natural roll period of the ship is {6} seconds.
+45	Rolling
+46	Pitching
+47	Slamming
+48	Accident risk with this heading: {0}.{1}
+49	{0} percent lower
+50	{0} percent higher
+51	Slow speed costs {0} days.
+52	Try it, the ship reacts at once. The heading you choose changes the risk of the options below.
+53	The surveyor stopped the loading: {0}. {1} cost and 0.35 days of delay.
+54	the bending moment reached {0} percent of the limit
+55	the ship listed {0}°
+56	{0} was loaded in the wrong order
+57	The single-pass plan stayed within the limits on this ship and saved 0.3 days.
+58	Loading order
+59	Loading has started, so the order can no longer be changed.
+60	Cross-section of the ship
+61	Trim {9} m {10}, list {11}° {12}, GM {13} m.
+62	Bending moment
+63	{0}%
+64	by the head
+65	by the stern
+66	to starboard
+67	Departure from {0}
+68	The tugs are pulling the ship off the berth.
+69	Berthing at {0}
+70	{0}. Contact speed {1} m/s, {2} {3}.
+71	The pilot and tugs berthed the ship.
+72	What would happen to the load on the fender if the berthing speed had doubled?
+73	Energy grows with the square of speed, so the load would be four times higher.
+74	discharge
+75	loading
+76	discharged
+77	loaded
+78	Why are the holds filled in rounds and not one after the other?
+79	If one hold is full and the next is empty, the hull bends and shears. Rounds balance the cargo and keep the bending moment below the limit.
+80	Nothing special happened on this leg.
+81	Decision: {0}. {1} Time {2}{3} days, cost {4}.
+82	The ship continued safely.
+83	What would you have done here?
+84	{0}, replay
+85	Voyage replay
+86	Close the replay
+87	Position in the scene
+88	Next
+89	Chapters
+90	Question for the class: {0}
+91	Pause
+92	Play
+93	Half speed
+95	Damage or error
+96	Voyage replays
+97	Watch a finished voyage again chapter by chapter and pause whenever you like.
+98	, damage
+99	Show the voyages in class
+100	Pause at the critical moment and put the question to the class.
+101	Outside
+103	Bridge
+104	Deck
+105	Underwater
+106	Side
+107	Top view
+108	Turn sound on or off
+109	Sound
+110	Sound on
+111	Sound off

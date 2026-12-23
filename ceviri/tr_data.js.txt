@@ -1,0 +1,571 @@
+Handysize
+Ultramax
+Kamsarmax
+Capesize
+Koster
+Çok amaçlı (MPP)
+Ağır yük gemisi
+Feeder konteyner
+Panamax konteyner
+Ultra büyük konteyner
+Kimyasal tanker
+MR ürün tankeri
+Aframax tanker
+Suezmax tanker
+VLCC
+LPG gemisi (VLGC)
+LNG gemisi
+Araç gemisi (PCTC)
+Ro-Ro
+Soğutmalı (reefer)
+Canlı hayvan gemisi
+Kruvaziyer
+Demir cevheri
+Kömür
+Buğday
+Mısır
+Soya fasulyesi
+Boksit
+Klinker
+Rulo sac
+Hurda
+Üre
+Fosfat
+Ham şeker
+Nikel cevheri
+Tuz
+Alçı taşı
+Odun yongası
+Petrokok
+Kereste
+Torba çimento
+Mermer blok
+Kâğıt rulo
+İnşaat demiri
+Torba un
+Torba gübre
+Rüzgâr türbini parçaları
+Fabrika ekipmanı
+Lokomotif ve vagon
+Sondaj platformu
+Petrokimya modülü
+Liman vinçleri
+Açık deniz rüzgâr temeli
+Dolu konteyner
+TEU
+Ağır konteyner
+Boş konteyner
+Reefer konteyner karışık
+Motorin
+Benzin
+Jet yakıtı
+Nafta
+Ham petrol
+Fuel oil
+Palm yağı
+Sülfürik asit
+Metanol
+Kostik soda
+Ayçiçek yağı
+Paraksilen
+LPG (propan, bütan)
+m³
+Amonyak
+LNG
+Otomobil
+araç
+Elektrikli otomobil
+İş makinesi ve kamyon
+Treyler
+Kamyon ve treyler karışık
+Muz
+Dondurulmuş et
+Narenciye
+Dondurulmuş balık
+Canlı sığır
+baş
+Canlı koyun
+Kruvaziyer yolcusu
+Lüks tur yolcusu
+Kuru dökme yük
+Genel kargo ve proje
+Konteyner
+Tanker
+Gaz taşıyıcı
+Ro-Ro ve araç
+Soğutmalı, canlı hayvan, yolcu
+GENCON
+HEAVYCON
+Sefer bazlı kiralama
+ASBATANKVOY
+ASBAGASVOY
+LNGVOY
+LIVESTOCKVOY
+Kruvaziyer sefer kiralaması
+wheat cnd dam
+wheat cnd isk
+wheat var ali
+corn cnd tar
+steel isk rav
+steel isk rot
+clink isk kam
+clink ali nol
+scrap rot ali
+scrap nor isk
+urea dam rou
+urea dam san
+phos cas rou
+phos jor san
+phos aqa mun
+sugar san cas
+sugar san dam
+corn ros cas
+wheat rou cas
+wheat ham dur
+coal cor ali
+steel qin hai
+steel pho sin
+clink hai chi
+urea sin mom
+wheat kwi sin
+sugar dur sin
+salt kwi hai
+steel kas nol
+wheat van kas
+soy ros dam
+scrap ham ali
+corn cnd qin
+wheat cnd sin
+corn nol tar
+soy nol dam
+corn nol cnd
+scrap rot isk
+scrap nor ali
+coal nor tar
+coal pbo ali
+coal pbo rot
+clink isk nol
+phos jor par
+phos aqa par
+sugar san mun
+soy san qin
+corn san ali
+corn san hai
+baux kam tar
+coal rba mun
+coal tab mun
+coal tab hai
+coal tab gua
+nickel tab qin
+steel qin rot
+steel qin ali
+coal new kas
+wheat van hai
+clink hai par
+steel pho nol
+corn nol kas
+soy nol qin
+corn nol rot
+soy san rot
+corn san dam
+coal nor rot
+coal nor mun
+coal pbo isk
+coal rba tar
+coal tab qin
+coal new pho
+wheat van qin
+baux kam rot
+ore nar rot
+wheat rot qin
+ore tub isk
+coal van pho
+petc hou mun
+petc hou isk
+gyps tar nyc
+chip van kas
+ore hed qin
+ore hed pho
+ore hed kas
+ore tub qin
+ore pdm qin
+ore pdm rot
+ore tub rot
+coal new qin
+coal rba rot
+ore rba qin
+ore pdm kas
+coal rba pho
+timber cnd isk
+cement isk cnd
+marble ali rav
+rebar isk cnd
+flour mer dam
+fert cnd ali
+timber gda rou
+paper gda rou
+rebar ali pir
+marble isk dam
+cement pir kus
+fert dam cnd
+flour ist aqa
+timber cnd dam
+rebar ist var
+cement ali tar
+marble ali bar
+wind ham isk
+wind qin ham
+plant ham jea
+plant kas hou
+rail bar mer
+wind sha nol
+plant rav bon
+rail ham mom
+timber gda mer
+paper gda nyc
+rebar isk hou
+marble ali sha
+plant ist aqa
+wind tar cas
+fert dam mom
+rail sha san
+paper van sha
+rebar mer nyc
+rig sin san
+rig sin hou
+modul pho hou
+modul sha gla
+crane sha rot
+crane sha mer
+jacket sha rot
+jacket bar ham
+rig rot bon
+modul tab rla
+crane sha nyc
+rig pho jea
+jacket jea rot
+modul rav kas
+box pir ist
+box pir cnd
+box ist bar
+box mer dam
+boxr kas sha
+box sin tab
+box sha pho
+box rot gda
+boxh ist pir
+box ham gda
+boxe gda rot
+boxe cnd pir
+box sin hai
+boxr gye mia
+box jea mun
+boxh mun jea
+box mia cor
+boxe nyc mia
+box bar cas
+boxr mer rav
+box sha ist
+boxh ist nyc
+box mer nyc
+box rot nyc
+boxe nyc rot
+box sin mun
+boxh san rot
+box sha dur
+box jea pir
+boxr dur rot
+box kas lax
+boxe lax kas
+box sha san
+boxh bar san
+box sha sin
+box ham san
+boxr kwi sha
+box sha rot
+box sha ham
+box sha lax
+boxe rot sha
+boxe lax sha
+box sha nyc
+boxh nyc sha
+box sin rot
+boxh rot sin
+box sha pir
+boxe pir sha
+box pho lax
+boxr lax kas
+box sha bar
+palm sin rot
+palm tab mun
+palm tab ist
+acid pho cas
+acid ali jor
+meth hou rot
+meth jea sha
+caus hou san
+caus rot ist
+sunf cnd bar
+sunf cnd mun
+xyl pho sha
+xyl sin sha
+meth hou ist
+palm tab qin
+sunf mer dam
+caus kas new
+acid rot nol
+gasoil rot ist
+gasoil hou rot
+gasoil hou san
+gasol rot nyc
+gasol ali nyc
+jet jea rot
+jet pho lax
+naph dam pho
+gasoil mun mom
+gasoil ali cas
+gasol sin tab
+gasol sin new
+gasoil yan rot
+naph hou kas
+jet fuj ist
+gasoil cey rav
+gasol tar nyc
+gasoil pho new
+crude cey bar
+crude cey rav
+crude bon rot
+crude hou rot
+crude yan ali
+fuel rot sin
+fuel hou nyc
+crude cor hou
+crude rta mun
+fuel fuj sin
+crude cey ali
+crude hou tar
+crude bon tar
+fuel tar fuj
+crude pbo hou
+crude nar rot
+crude bon bar
+crude cey qin
+crude bon mun
+crude yan rot
+crude cey rot
+crude hou pho
+crude san qin
+crude bon ali
+crude rta ali
+crude tub rot
+crude rta qin
+crude rta kas
+crude rta pho
+crude bon qin
+crude hou qin
+crude yan mun
+crude rta rot
+crude yan qin
+crude fuj pho
+crude tub qin
+lpg hou rot
+lpg hou kas
+lpg hou sha
+lpg rta kas
+lpg rta mun
+lpg rla qin
+lpg fuj tab
+nh3 rta mun
+nh3 hou rot
+lpg nyc rot
+lpg yan ist
+lpg kwi kas
+lpg hou cas
+nh3 dam pho
+lng rla kas
+lng rla mun
+lng rla rot
+lng hou rot
+lng hou kas
+lng gla kas
+lng gla pho
+lng bon tar
+lng bon ist
+lng hou ali
+lng kwi kas
+lng nor rot
+lng tab pho
+lng dam bar
+lng hou ist
+car kas lax
+car kas rot
+car pho rot
+car pho nyc
+ev sha rot
+ev sha bar
+ev sha ist
+ev sha san
+car ham nyc
+car ham sha
+car ist nyc
+heavyv kas new
+heavyv ham jea
+car mer dam
+car kas jea
+car bar nyc
+heavyv nyc rba
+ev sha new
+trail mer rav
+trail ist bar
+trail ist rav
+truck bar ist
+truck rav mer
+trail rot gda
+truck gda rot
+trail ham rot
+trail bar cas
+truck cas bar
+trail pir ist
+truck mer dam
+trail ali tar
+truck rot ham
+trail sam cnd
+truck jea mun
+trail dam mer
+truck tar ali
+banana gye rot
+banana gye nyc
+banana gye mer
+banana gye kas
+banana cor rot
+meat san jea
+meat san sha
+meat new kas
+meat ros rot
+citrus dur rot
+citrus mer cnd
+citrus dam rot
+citrus dur kas
+fish nar cas
+fish kas sha
+fish cas bon
+banana cor ham
+citrus bar gda
+cattle san isk
+cattle san dam
+cattle ros ist
+sheep cnd aqa
+sheep cnd yan
+cattle kwi tab
+cattle kwi hai
+sheep kwi jea
+cattle tar dam
+cattle bar cas
+sheep mom yan
+cattle cor dam
+sheep cnd jea
+cattle rou dam
+cattle ros mer
+cattle new hai
+pax bar kus
+pax kus pir
+pax mia cor
+paxl mia bar
+pax bar mia
+paxl kus aqa
+pax pir ist
+pax ist bar
+paxl sin kas
+pax sin hai
+pax sha kas
+paxl rot nar
+pax rot gda
+pax nyc mia
+paxl nyc rot
+pax van lax
+paxl jea sin
+pax jea mun
+paxl bar nar
+pax bar pir
+Ürün ve ham petrol tankeri
+Büyük tanker
+Kimyasal ve ürün tankeri
+Büyük konteyner
+Koster ve çok amaçlı
+Çok amaçlı ve ağır yük
+LPG ve LNG
+Ro-Ro ve araç gemisi
+Soğutmalı ve canlı hayvan
+Kruvaziyer ve Ro-Ro
+Büyük dökme yük
+Hatice Demir
+Anadolu Ticaret
+Uzun ilişki arar, sabırlıdır.
+Marcus Vogel
+Nordhafen Commodities
+Rakamla konuşur, gerekçe ister.
+Lin Wei
+Jinhai Resources
+Düşük açar, yavaş yükselir.
+Rafael Souza
+Costa Verde Trading
+Acelesi var, hızlı kapatmak ister.
+Priya Nair
+Malabar Logistics
+Sert pazarlıkçıdır, sık sık son teklif der.
+Poyraz Denizcilik
+Hızlı büyüme, yüksek borç
+Lodos Lines
+Spot piyasada saldırgan
+Karayel Shipping
+Temkinli, az borçlu
+Meltem Marine
+Çevre ve kalite odaklı
+Keşişleme Hat
+Düşük maliyet, bakımda tutumlu
+MV Kuzey Yıldızı
+MV Mavi Umut
+MV Barbaros Rüzgârı
+MV Ege Şafağı
+MV Karadeniz İncisi
+MV Pusula
+MV Akdeniz Ruhu
+MV Sakarya
+MV Deniz Feneri
+MV Martı
+MV Yakamoz
+MV İmbat
+Güney Amerika soya rekoltesi rekor kırdı
+Panamax ve Ultramax talebi arttı.
+Çin çelik üretimini kıstı
+Demir cevheri taşımaları yavaşladı, Capesize navlunları geriledi.
+Batı Afrika boksit sevkiyatı hızlandı
+Uzun mesafeli yükler tonaj arzını sıkılaştırdı.
+Kızıldeniz’de güvenlik uyarısı
+Savaş riski primi yükseldi. Ümit Burnu rotaları ton-mil talebini artırdı.
+Petrol fiyatı sert düştü
+Yakıt ucuzladı, hızlı seyir yeniden cazip.
+Rafineri arızaları yakıtı pahalandırdı
+Düşük kükürtlü yakıt primi açıldı. Yavaş seyir öne çıkıyor.
+Tersaneler yeni gemi teslimatını artırdı
+Filo arzı talebin önüne geçti.
+Karadeniz’de bereketli hasat
+Handysize ve Ultramax için bölgesel talep canlı.
+Liman tıkanıklıkları uzadı
+Bekleyen gemiler etkin arzı düşürdü. Starya şartlarına dikkat.
+Küresel sanayi üretimi yavaşladı
+Kuru yük talebi genel olarak zayıf.
+Hindistan kömür stoklarını yeniliyor
+Hint Okyanusu yükleri arttı.
+OPEC+ üretimi artırdı
+Ham petrol yükleri çoğaldı, büyük tanker navlunları yükseldi.
+Tüketim malı ithalatı canlandı
+Perakendeciler stok yapıyor. Konteyner ve araç gemisi talebi güçlü.
+Kuzey yarımkürede sert kış
+Isınma talebi LNG ve LPG taşımalarını hızlandırdı.
+Konteyner filosuna çok sayıda yeni gemi katıldı
+Arz fazlası kiraları geriletti.
+Rüzgâr enerjisi projeleri hızlandı
+Çok amaçlı ve ağır yük gemileri aranıyor.
+Piyasa dengeli seyrediyor
+Belirgin bir arz veya talep şoku yok.

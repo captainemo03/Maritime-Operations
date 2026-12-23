@@ -1,0 +1,193 @@
+1	Beginner
+2	Intermediate
+3	Expert
+4	First voyage
+5	Fix a cargo for a ship and finish the voyage with a profit.
+7	{0} voyages finished
+8	Hard bargain
+9	Fix two cargoes at a freight rate at least 4% above the charterer’s first offer.
+11	{0} / 2 cargoes
+12	Full fleet
+13	Close a quarter with at least 90% fleet utilisation and no accident.
+15	last utilisation {0}
+16	no quarter closed yet
+17	True to your word
+18	Sign a contract of affreightment and carry two liftings without missing one.
+20	{0} / 2 liftings
+21	Clean fleet
+22	Get an A or B fleet carbon rating in two quarters in a row and make a profit in both.
+24	last rating {0}
+25	Market reader
+26	Read the news and make at least ten correct market forecasts.
+28	{0} / 10 correct
+29	Hostage crisis
+30	Your ship is being hijacked in the Gulf of Aden. Free the crew without a ransom, or for less than half of the first demand.
+32	{0} ransom paid
+33	Radio operator
+34	Answer at least six radio calls correctly during voyages.
+36	{0} / 6 correct
+37	Document expert
+38	Catch at least three errors in the bills of lading you sign during voyages.
+40	{0} / 3 errors caught
+41	Safety officer
+42	Score at least 70 in all four emergency drills. You can do them during a voyage or in the Drills tab.
+44	{0} / 4 drills
+45	Out of the 2008 crisis
+46	Finish the 2008 scenario with at least 40 points, without going bankrupt or using the loan shark.
+47	{0} points
+48	Calculation expert
+49	Solve at least twelve voyage calculation questions at Expert level and get 80% of them right.
+51	{0} / {1} correct
+52	Industry leader
+53	Finish eight quarters in first place.
+55	rank {0}
+56	Mission complete: {0}
+57	✓ Mission complete
+58	Mission
+59	You can keep playing if you like.
+60	{0} Status: {1}.
+61	Back to the training centre
+62	Try again from the training centre
+63	Candidate
+64	Shipping
+67	Gross and net freight
+68	A cargo of {0} tons is fixed at ${1} per ton. Total commission is {2}%. What is the net freight after commission, in dollars?
+69	Gross freight = cargo × rate = {0} × {1} = ${2}
+70	Commission = {0} × {1}% = ${2}
+71	Net freight = {0} − {1} = ${2}
+72	Sailing time
+73	The distance between two ports is {0} nautical miles. The ship makes {1} knots. How many days does the passage take without a weather margin?
+74	days
+75	Distance per day = {0} × 24 = {1} miles
+76	Time = {0} ÷ {1} = {2} days
+77	Fuel cost
+78	The ship burns {1} tons a day for {0} days at sea and {3} tons a day for {2} days in port. Fuel costs ${4} per ton. What is the total fuel cost in dollars?
+79	Fuel at sea = {0} × {1} = {2} tons
+80	Fuel in port = {0} × {1} = {2} tons
+81	Cost = ({0} + {1}) × {2} = ${3}
+82	Laytime
+83	For a cargo of {0} tons the loading rate is {1} tons a day and the discharge rate is {2} tons a day. How many days is the reversible laytime?
+84	Loading laytime = {0} ÷ {1} = {2} days
+85	Discharge laytime = {0} ÷ {1} = {2} days
+86	Total = {0} + {1} = {2} days
+87	Demurrage and despatch
+88	Laytime allowed is {0} days and time used is {1} days. Demurrage is ${2} a day and despatch is half of that. What is the owner’s result in dollars? Use a minus sign if the owner pays despatch.
+89	Difference = {0} − {1} = {2}{3} days
+90	Time was exceeded, so the owner earns demurrage.
+91	Work finished early, so the owner pays despatch at half rate.
+92	Demurrage = {0} × {1} = ${2}
+93	Despatch = {0} × {1} = ${2}, so −${3} for the owner
+94	Cargo intake
+95	The ship’s DWT is {0} tons, fuel, water and stores are {1} tons and the hold volume is {2} m³. The stowage factor of the cargo is {3} m³/ton. How many tons can the ship load at most?
+96	Weight limit = {0} − {1} = {2} tons
+97	Volume limit = {0} ÷ {1} = {2} tons
+98	The smaller one applies ({0}): {1} tons
+99	TCE calculation
+100	Cargo {0} tons, freight ${1} per ton, total commission {2}%. Fuel ${3}, ports and canals ${4}. The voyage takes {5} days. What is the TCE in dollars per day?
+101	$/day
+102	Net freight = {0} × {1} × (1 − {2}%) = ${3}
+103	Voyage costs = {0} + {1} = ${2}
+104	TCE = ({0} − {1}) ÷ {2} = ${3} per day
+105	Speed and fuel (cube rule)
+106	The ship burns {1} tons of propulsion fuel a day at {0} knots. Under the cube rule, how many tons a day does it burn at {2} knots?
+107	tons/day
+108	Speed ratio = {0} ÷ {1} = {2}
+109	Cube of the ratio = {0}
+110	Fuel = {0} × {1} = {2} tons/day
+111	Break-even freight
+112	Voyage costs are ${0}, OPEX is ${1} a day and the voyage takes {2} days. The cargo is {3} tons and total commission is {4}%. What is the lowest freight rate, in $/ton, that avoids a loss?
+113	$/ton
+114	OPEX = {0} × {1} = ${2}
+115	Total to be covered = {0} + {1} = ${2}
+116	Cargo share after commission = {0} × (1 − {1}%) = {2}
+117	Break-even freight = {0} ÷ {1} = ${2} per ton
+118	EU ETS cost
+119	The ship burns {1} tons of VLSFO between {0}. Take 3.15 as the CO₂ factor. A carbon allowance costs ${2} per ton. What is the ETS cost in dollars?
+120	two EU ports
+121	an EU port and a port outside the EU
+122	CO₂ = {0} × {1} = {2} tons
+123	Both ends are in the EU, so 100% of emissions count.
+124	Only one end is in the EU, so 50% of emissions count.
+125	Cost = {0} × {1}% × {2} = ${3}
+127	{0} tons of crude oil are fixed at WS {1}. The flat rate of the route is ${2} per ton. What is the gross freight in dollars?
+128	Freight per ton = {0} × {1} ÷ 100 = ${2}
+129	Gross freight = {0} × {1} = ${2}
+130	Carbon intensity (AER)
+131	In one year the ship burned {0} tons of VLSFO and sailed {1} miles. Its DWT is {2} and the CO₂ factor is {3}. What is the AER in grams of CO₂ / (dwt × mile)?
+132	Transport capacity = {0} × {1} = {2} billion dwt-miles
+133	AER = {0} × 1,000,000 ÷ ({1} × {2}) = {3} g
+134	The canal or the Cape?
+135	The Cape of Good Hope route is {0} miles longer than the Suez route. The ship burns {2} tons a day at {1} knots, fuel costs ${3} per ton and the ship is worth ${4} a day. The canal toll is ${5}. How many dollars does the canal save? Use a minus sign for a loss.
+136	Extra time = {0} ÷ ({1} × 24) = {2} days
+137	Extra cost of the Cape route = {0} × ({1} × {2} + {3}) = ${4}
+138	Saving = {0} − {1} = {2}${3}
+139	The canal is cheaper.
+140	The Cape is cheaper.
+141	en-US
+142	Enter a number first
+143	Exam result: {0} / 100
+144	Topic
+145	Result
+146	New exam
+147	Congratulations, you passed the {0} level exam.
+148	You need 70 to pass. Practise the topics you got wrong and try again.
+149	Correct
+150	Wrong
+151	Back to missions
+152	Back to exercises
+153	Your answer ({4})
+154	Rounding differences up to 1% are accepted.
+155	Leave the exam
+156	Topic list
+157	{0} exam, question {1} / 10
+158	{0} / {1} correct in this round
+159	Check
+160	. Answer: {0} {1}
+161	Solution
+162	Next step
+163	Show the first step
+164	Next question
+165	New question
+166	A question answered with help does not count as correct, but you learn from it.
+171	{0} level certificate, {1}
+172	Instructor
+173	CERTIFICATE OF ACHIEVEMENT
+174	Navlun Shipping Company Management Game
+175	has completed the {0} level.
+176	Completed missions:
+177	Freight calculation exam: {0} / 100
+178	Date
+179	Verification code:
+180	This certificate shows achievement in the game. It does not replace an official certificate of competency.
+183	navlun-certificate-{0}.png
+184	The image could not be saved, you can take a screenshot
+185	{0} level
+186	{1} missions done (at least 3), exam {2}
+187	{4}Level exam
+188	Ten freight calculation questions, pass mark 70
+189	Take the exam
+190	not taken yet
+191	Play again
+192	Show the certificate
+193	Full name for the certificate
+194	Get the certificate
+195	Training centre
+196	Save as image
+197	Print
+198	Main screen
+199	Missions
+200	Exercises
+201	Documents
+202	Drills
+203	Verify a certificate
+204	Choose a topic or start with a mix. Every question has new numbers. The solution opens step by step after your answer.
+205	Mixed questions
+206	Check here whether the name on a certificate matches its verification code.
+207	Full name
+208	Verification code
+209	Verify
+210	The code catches typing errors and changed names. The game runs in the browser, so this does not replace an official record.
+211	There are three levels. Finish three missions and the exam in a level to get a certificate in your name. Missions are single player and progress is saved in this browser.
+212	The code matches this name:
+213	{0} level, {1}
+214	The code does not match this name.

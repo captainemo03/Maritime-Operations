@@ -1,0 +1,132 @@
+1	Welcome! I am Captain Defne. I spent thirty years at sea and ten at the chartering desk. {0} is in your hands now.
+2	There is {0} in the bank account. You also owe the bank {1}. An idle ship eats money, so our job is to keep the ships working.
+3	These are your ships. Select one and the cargoes that suit it appear below.
+4	Each row shows the cargo, the ports and the charterer’s first price. Tap a cargo and we will do the calculation together.
+5	Which cargo should I choose?
+6	You are playing at Expert level, so you calculate the TCE yourself. Start with a cargo that has a short ballast leg.
+7	A cargo with a high TCE is usually good. Also check whether you can find a new cargo at the port it goes to.
+8	What is laycan?
+9	It is the range of dates when the ship must be ready at the load port. If you are late, the charterer can cancel the contract.
+10	This is the voyage calculation, the heart of the business. We take commission and all voyage costs off the income and divide by days. The result is the TCE.
+11	Remember the break-even freight. If you go below it in the negotiation, you lose money.
+12	Change the speed here. Going slowly saves fuel but makes the voyage longer. Look for the speed with the highest TCE.
+13	Why the cube of speed?
+14	Water resistance grows very quickly with speed. Doubling the speed takes about eight times the propulsion power.
+15	What is an ECA?
+16	An emission control area. There you burn expensive low-sulphur fuel.
+17	If you are happy with the calculation, let us call the charterer.
+18	At Expert level you do the calculation. Take the data from the table and work out the time, the freight, the fuel and the TCE.
+19	A 3 percent difference is fine. Check when you finish and I will show you the formula for anything wrong.
+20	The charterer opened low, which is normal. Ask for a bit more, but do not make them slam the door. Every offer uses up patience.
+21	Freight is not the only topic. Demurrage and commission are money too. You can give on one and take on another.
+22	A good argument makes you stronger. If it is not true, the charterer loses patience.
+23	What is demurrage?
+24	It is the daily amount the charterer pays you when they use more than the agreed time in port.
+25	When should I accept?
+26	If the TCE is close to the market and the charterer’s patience is down to two, accepting is wise.
+27	We have a deal! The fixture recap sums up all agreed terms. Read them one by one before you sign.
+28	The ship sails when you sign. Let us watch the loading together.
+29	We lost this cargo. It happens, do not worry. We could have fixed it by moving closer a little earlier. Back to the list.
+30	Let go all lines! The ship is going empty to the load port. This is called the ballast leg. It burns fuel but earns no freight.
+31	You can drag the scene to turn it. If you do not want to wait, go to the next step.
+32	This is my favourite moment. The cargo goes in and the ship sinks deeper. Watch the draught.
+33	The laytime clock is running. If loading takes longer than the contract allows, you earn demurrage.
+34	The cargo is on board, but the ship cannot sail before the paperwork is done. These four documents protect you for the whole voyage.
+35	The bill of lading is like a title deed for the cargo. Whoever holds this paper collects the cargo at the port.
+36	Why is the NOR important?
+37	It says the ship is ready. The laytime clock starts with it. If you give it late, you lose money.
+38	If you have read the documents, sign them and let us heave up the anchor.
+39	Careful! The deck officer saw a defect in the cargo and wrote it on the mate’s receipt.
+40	The shipper wants a clean bill of lading. They offer a letter of indemnity and promise to pay if there is trouble. Courts often do not recognise such a letter.
+41	The master decides, and that means you.
+42	The tugs are pulling and the berth is moving away. We are sailing laden now and earning freight.
+43	We are facing this: {0}. No panic. Every option costs you time, money or risk.
+44	The safe way is usually slower. But one accident takes away both the three days you gained and your reputation.
+45	This is the result of your decision. Read the “Why does it matter?” box below. You will meet it in exams and on the bridge.
+46	We have arrived. The cargo is coming off and the ship is slowly rising. The voyage account closes when discharge ends.
+47	Here are the estimate and the result side by side. An owner who finds out where the difference came from makes a better offer next time.
+48	{0} is free now. An idle ship still costs crew, insurance and fuel. Find a cargo for it too.
+49	If there is no suitable cargo, put it on time charter. It earns less, but the charterer carries the risk.
+50	All ships are busy, well done. Now we can close the quarter and look at the result.
+51	We closed the first quarter with a profit. A good start!
+52	The first quarter closed with a loss. Do not lose heart, let us find out why.
+53	The score is not only about profit. Finance, commercial success, customers and safety count together. Work on the shortest bar.
+54	Read the income statement from top to bottom. You will see where the money melts away.
+55	The second round is starting. The market has changed, so read the news. The cargoes are new too.
+56	The Company tab has crew training, maintenance and ship purchases. Take a look there as well.
+57	This is where long-term decisions are made. Training reduces accidents and maintenance reduces fuel. Both cost cash up front.
+58	Choose a master for every ship. A tired crew makes mistakes, so let them rest in time.
+59	You will see Fikret at the very bottom, handing out easy money. You did not hear it from me, but stay away from him.
+60	A rival is not always an enemy. Sometimes you charter their ship, sometimes you become partners.
+61	Buying a company with debt can make you big or sink you. Look at your cash first.
+62	The daily index is at the top. The news below whispers about the next quarter, but do not believe all of it.
+63	Choose a direction for dry cargo, tankers, containers and fuel. If you are right, the market hears your name.
+64	If the index is rising, fix short voyages so that your next cargo pays more. If it is falling, fix long ones.
+65	Look at the cash, it is running low. Even a profitable company goes under without cash. Do not take risky cargo this round.
+66	The cash is negative. This is the longest night in an owner’s life. Let us stay calm.
+67	Go to the bank first. If that fails, sell a ship. The loan shark is the last resort, he charges a quarter of the loan as interest every quarter.
+68	So you took {0} from Fikret. Do not forget the due date. If you do not pay, he takes the ship straight from the berth.
+69	You are playing the {0} scenario. {1}
+70	I lived through this period. Even if you know how it ends, the timing is hard. Read the news every quarter.
+71	Single voyages leave you at the mercy of the market. Here you can fix your income for months.
+72	If you sign a contract of affreightment, you must carry that cargo every quarter. Do not sign if you cannot spare a ship.
+73	What does fuel-indexed mean?
+74	If fuel gets more expensive the freight goes up, if it gets cheaper the freight goes down. You share the fuel risk with the charterer.
+75	What is a bareboat charter?
+76	You rent out only the ship. Crew, maintenance and insurance are all on the charterer.
+77	We have a case. Think like a lawyer and read the facts first.
+78	With the same damage, the answer turns around depending on whether the ship was well maintained. Never admit liability before asking the club.
+79	It is quiet here, good. A lower deductible means you pay less in each case, but the premium goes up.
+80	The bridge is yours, captain! If the boats carry ladders, they are not fishermen.
+81	Speed and manoeuvres are our best weapons. The security package you bought before sailing pays off now.
+82	The crew is in the citadel, and that is good news. The navy can act freely while the door is shut.
+83	They must not leave the citadel. There is water, food and a radio inside.
+84	The crew has been taken hostage. No rushing now, only cool heads.
+85	A siege takes longer, but with hostages on board it is safer than a night raid.
+86	What if we pay nothing?
+87	The navy cannot always get there in time. Many owners ended up at the negotiating table.
+88	This is like a freight negotiation, but there are people at stake. Start low and make each increase smaller.
+89	As your increases shrink, they believe your money is running out. Ask for proof of life first.
+90	Everyone is going home. The rest is accounting.
+91	Look at the table. It shows what protection and K&R insurance are worth before you enter a pirate area.
+92	The radio is calling. The language at sea is standard English.
+93	Look for the answer that repeats the instruction exactly. Vague words lead to accidents.
+94	Why do we not say “OK”?
+95	The other side cannot know what you understood. Reading back reveals a misunderstanding at once.
+96	This is a war zone. No freight is worth the lives of the crew.
+97	Port inspectors are on board. Fixing the deficiency is almost always cheaper than arguing.
+98	To be ready next time, check the maintenance level in the Company tab.
+99	We are in the Suez Canal. We keep our distance from the ship ahead, there is no overtaking here.
+100	Why so slow?
+101	If we go fast our wash eats away the banks and the ship is pulled to the side. Eight knots is enough.
+102	Try the drone camera and see the convoy from above.
+103	We are entering the lock. There is less than a metre on each side, and those small locomotives keep us in the middle.
+104	Watch the water rise once the gates close. There are no pumps, the water comes from the lake by its own weight.
+105	The Istanbul Strait! I have passed it so many times, and I still go up to the bridge every time.
+106	Ferries cross ahead of us and the current pushes from astern. That is why we take a pilot.
+107	The berth is busy, so we are anchoring. Waiting costs money too. That is why arriving early for the laycan is expensive.
+108	We are taking bunkers. Do not let the barge go before the sample bottle is sealed. If the fuel is bad, it is your only proof.
+109	You have the helm, captain. Take the speed off first. This ship is not a car with brakes.
+110	When you are close, push with both tugs together, then stop or pull in the last metres. The ship keeps moving by itself.
+111	Why does the rudder do so little?
+112	A rudder does not work without water flowing over it. A short kick ahead pushes water onto it and turns the bow.
+113	What do I do about the wind?
+114	If it blows onto the berth, slow down early. If it blows off the berth, the tugs must push longer.
+115	The lines are fast. Next time, reduce your approach speed well before contact.
+116	We are facing this: {0}. First turn the ship towards the waves and see the rolling for yourself.
+117	Waves on the beam roll the ship most. Taking them head-on at speed makes the ship slam. Then make your decision below.
+118	Mayday! There is one rule at sea: life comes before everything.
+119	We have lost the company. Even the best in this trade have gone under once. Look at the numbers and find where it broke.
+120	Then let us start again. This time I will speak up more.
+121	All quarters are finished. It was good to work with you, captain. Open the report and read your decisions once more from the start.
+122	How is it going? My short checklist: are the ships busy, is the TCE close to the market, is there cash for three months?
+123	Ask Captain Defne
+124	Ask the captain
+125	Captain Defne
+126	Close
+127	Mute
+128	Read aloud
+129	OK
+130	Continue
+131	News of a crisis: {0}. {1}
+132	Do your plans again. All your rivals got the same news.

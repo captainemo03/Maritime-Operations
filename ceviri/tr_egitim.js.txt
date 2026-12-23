@@ -1,0 +1,214 @@
+Başlangıç
+Orta
+Uzman
+İlk sefer
+Bir gemiye yük bağlayın ve seferi kârla bitirin.
+GOREV1
+{0} sefer bitti
+Sıkı pazarlık
+Kiracının ilk teklifinden en az %4 yüksek navlunla iki yük bağlayın.
+GOREV2
+{0} / 2 yük
+Dolu filo
+Bir çeyreği filo kullanımı en az %90 ve kaza olmadan kapatın.
+GOREV3
+son kullanım {0}
+çeyrek kapanmadı
+Sözüne sadık
+Uzun vadeli bir taşıma sözleşmesi imzalayın ve kaçırmadan iki yükleme yapın.
+GOREV4
+{0} / 2 yükleme
+Temiz filo
+Üst üste iki çeyrek filo karbon notunu A ya da B yapın ve ikisinde de kâr edin.
+GOREV5
+son not {0}
+Piyasa okuru
+Haberleri okuyup en az on doğru piyasa tahmini yapın.
+GOREV6
+{0} / 10 doğru
+Rehine krizi
+Geminiz Aden Körfezi’nde kaçırılıyor. Mürettebatı fidye ödemeden ya da ilk istenenin yarısından azını ödeyerek kurtarın.
+KORSAN1
+{0} fidye ödendi
+Telsiz operatörü
+Seferlerde gelen telsiz çağrılarından en az altısına doğru cevap verin.
+GOREV10
+{0} / 6 doğru
+Evrak ustası
+Seferlerde imzaladığınız konşimentolardaki en az üç hatayı yakalayın.
+GOREV11
+{0} / 3 hata yakalandı
+Emniyet zabiti
+Dört acil durum tatbikatının hepsinden en az 70 alın. Tatbikatları seferde ya da Tatbikat sekmesinde yapabilirsiniz.
+GOREV12
+{0} / 4 tatbikat
+2008 krizinden çıkış
+2008 senaryosunu batmadan ve tefeciye gitmeden, en az 40 puanla bitirin.
+puan {0}
+Hesap ustası
+Uzman seviyesinde en az on iki sefer hesabı sorusunu çözün, %80’i doğru olsun.
+GOREV8
+{0} / {1} doğru
+Sektör lideri
+Sekiz çeyreği sıralamada birinci bitirin.
+GOREV9
+sıra {0}
+Görev tamamlandı: {0}
+✓ Görev tamamlandı
+Görev
+İsterseniz oyuna devam edin.
+{0} Durum: {1}.
+Eğitim merkezine dön
+Eğitim merkezinden yeniden deneyin
+Aday
+Denizcilik
+GOREV7
+KORSAN
+Brüt ve net navlun
+{0} ton yük, ton başına {1} $ navlunla bağlandı. Toplam komisyon %{2}. Komisyondan sonra kalan net navlun kaç dolardır?
+Brüt navlun = yük × navlun = {0} × {1} = {2} $
+Komisyon = {0} × %{1} = {2} $
+Net navlun = {0} − {1} = {2} $
+Seyir süresi
+İki liman arası {0} deniz mili. Gemi {1} knot hızla gidiyor. Hava payı eklemeden seyir kaç gün sürer?
+gün
+Bir günde alınan yol = {0} × 24 = {1} mil
+Süre = {0} ÷ {1} = {2} gün
+Yakıt gideri
+Gemi {0} gün seyirde günde {1} ton, {2} gün limanda günde {3} ton yakıt tüketiyor. Yakıtın tonu {4} $. Toplam yakıt gideri kaç dolardır?
+Seyir yakıtı = {0} × {1} = {2} ton
+Liman yakıtı = {0} × {1} = {2} ton
+Gider = ({0} + {1}) × {2} = {3} $
+Starya süresi
+{0} ton yük için yükleme hızı günde {1} ton, boşaltma hızı günde {2} ton. Toplanabilir starya kaç gündür?
+Yükleme staryası = {0} ÷ {1} = {2} gün
+Boşaltma staryası = {0} ÷ {1} = {2} gün
+Toplam = {0} + {1} = {2} gün
+Sürastarya ve dispeç
+Tanınan starya {0} gün, kullanılan süre {1} gün. Sürastarya günde {2} $, dispeç bunun yarısı. Armatörün sonucu kaç dolardır? Dispeç ödeyecekse eksi yazın.
+Fark = {0} − {1} = {2}{3} gün
+Süre aşıldı, armatör sürastarya alır.
+Süre erken bitti, armatör yarı oranla dispeç öder.
+Sürastarya = {0} × {1} = {2} $
+Dispeç = {0} × {1} = {2} $, armatör için −{3} $
+Yük alımı
+Geminin DWT değeri {0} ton, yakıt, su ve kumanya {1} ton, ambar hacmi {2} m³. Yükün istif faktörü {3} m³/ton. Gemi en çok kaç ton yük alır?
+Tonaj sınırı = {0} − {1} = {2} ton
+Hacim sınırı = {0} ÷ {1} = {2} ton
+Küçük olan geçerlidir ({0}): {1} ton
+TCE hesabı
+{0} ton yük, {1} $/ton navlun, toplam komisyon %{2}. Yakıt {3} $, liman ve kanal {4} $. Sefer {5} gün. TCE günde kaç dolardır?
+$/gün
+Net navlun = {0} × {1} × (1 − %{2}) = {3} $
+Sefer giderleri = {0} + {1} = {2} $
+TCE = ({0} − {1}) ÷ {2} = {3} $/gün
+Hız ve yakıt (küp kuralı)
+Gemi {0} knot hızda günde {1} ton sevk yakıtı harcıyor. Küp kuralına göre {2} knot hızda günde kaç ton harcar?
+ton/gün
+Hız oranı = {0} ÷ {1} = {2}
+Oranın küpü = {0}
+Yakıt = {0} × {1} = {2} ton/gün
+Başabaş navlun
+Sefer giderleri {0} $, OPEX günde {1} $, sefer {2} gün. Yük {3} ton, toplam komisyon %{4}. Zarar etmemek için gereken en düşük navlun kaç $/tondur?
+$/ton
+OPEX = {0} × {1} = {2} $
+Karşılanması gereken toplam = {0} + {1} = {2} $
+Komisyon sonrası yük payı = {0} × (1 − %{1}) = {2}
+Başabaş navlun = {0} ÷ {1} = {2} $/ton
+AB ETS maliyeti
+Gemi {0} arasında {1} ton VLSFO yakıyor. CO₂ katsayısı 3,15 olsun. Karbon izninin tonu {2} $. ETS maliyeti kaç dolardır?
+iki AB limanı
+bir AB limanı ile AB dışındaki bir liman
+CO₂ = {0} × {1} = {2} ton
+İki uç da AB’de olduğu için emisyonun %100’ü sayılır.
+Tek uç AB’de olduğu için emisyonun %50’si sayılır.
+Maliyet = {0} × %{1} × {2} = {3} $
+Worldscale
+{0} ton ham petrol WS {1} ile bağlandı. Rotanın flat rate değeri {2} $/ton. Brüt navlun kaç dolardır?
+Ton başına navlun = {0} × {1} ÷ 100 = {2} $
+Brüt navlun = {0} × {1} = {2} $
+Karbon yoğunluğu (AER)
+Gemi bir yılda {0} ton VLSFO yaktı ve {1} mil gitti. DWT değeri {2}, CO₂ katsayısı {3}. AER kaç gram CO₂ / (dwt × mil) olur?
+Taşıma kapasitesi = {0} × {1} = {2} milyar dwt-mil
+AER = {0} × 1.000.000 ÷ ({1} × {2}) = {3} g
+Kanal mı, Ümit Burnu mu?
+Ümit Burnu yolu Süveyş yolundan {0} mil uzun. Gemi {1} knot hızla günde {2} ton yakıt harcıyor, yakıtın tonu {3} $, geminin günlük değeri {4} $. Kanal ücreti {5} $. Kanaldan geçmek kaç dolar kazandırır? Zarar ettiriyorsa eksi yazın.
+Ek süre = {0} ÷ ({1} × 24) = {2} gün
+Burun yolunun ek maliyeti = {0} × ({1} × {2} + {3}) = {4} $
+Kazanç = {0} − {1} = {2}{3} $
+Kanal daha ucuz.
+Ümit Burnu daha ucuz.
+tr-TR
+Önce bir sayı yazın
+Sınav sonucu: {0} / 100
+Konu
+Sonuç
+Yeni sınav
+Tebrikler, {0} seviyesinin sınavını geçtiniz.
+Geçmek için 70 gerekiyor. Yanlış konuları alıştırmada çalışıp yeniden deneyin.
+Doğru
+Yanlış
+Görevlere dön
+Alıştırmalara dön
+Yanıtınız ({4})
+%1’e kadar yuvarlama farkı kabul edilir.
+Sınavdan çık
+Konu listesi
+{0} sınavı, soru {1} / 10
+Bu turda {0} / {1} doğru
+Kontrol et
+. Yanıt: {0} {1}
+Çözüm
+Sonraki adım
+İlk adımı göster
+Sonraki soru
+Yeni soru
+Yardım alınan soru doğru sayılmaz, ama öğretir.
+NV{0}-{1}-{2}
+T12:00:00
+Barlow Condensed,Arial Narrow,Arial,sans-serif
+Barlow,Segoe UI,Arial,sans-serif
+{0} seviyesi başarı belgesi, {1}
+Eğitmen
+BAŞARI BELGESİ
+Navlun Denizcilik Şirketi Yönetim Oyunu
+{0} seviyesini tamamlamıştır.
+Bitirilen görevler:
+Navlun hesabı sınavı: {0} / 100
+Tarih
+Doğrulama kodu:
+Bu belge oyundaki başarıyı gösterir. Resmî yeterlik belgesi yerine geçmez.
+<svg
+<svg width="{0}" height="{1}"
+navlun-belge-{0}.png
+Resim kaydedilemedi, ekran görüntüsü alabilirsiniz
+{0} seviyesi
+{1} görev bitti (en az 3), sınav {2}
+{4}Seviye sınavı
+On navlun hesabı sorusu, geçme notu 70
+Sınava gir
+henüz yapılmadı
+Yeniden oyna
+Belgeyi göster
+Belgede yazacak ad soyad
+Belgeyi al
+Eğitim merkezi
+Resim olarak kaydet
+Yazdır
+Ana ekran
+Görevler
+Alıştırma
+Evrak
+Tatbikat
+Belge doğrula
+Konu seçin ya da karışık başlayın. Her sorunun sayıları yenidir. Yanıttan sonra çözüm adım adım açılır.
+Karışık sorular
+Belgedeki ad ve doğrulama kodu birbirini tutuyor mu, buradan bakabilirsiniz.
+Ad soyad
+Doğrulama kodu
+Doğrula
+Kod yazım hatasını ve isim değişikliğini yakalar. Oyun tarayıcıda çalıştığı için resmî kayıt yerine geçmez.
+Üç seviye var. Her seviyede üç görevi ve sınavı bitiren kişi adına başarı belgesi alır. Görevler tek kişiliktir, ilerleme bu tarayıcıda saklanır.
+Kod bu adla uyumlu:
+{0} seviyesi, {1}
+Kod bu adla uyuşmuyor.

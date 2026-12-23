@@ -1,0 +1,172 @@
+{0} $/t
+{0}{1}%
+{4}, günlük değerler
+{5} Dikey çizgiler çeyrek başlarıdır. Grafikte gezinerek günlük değeri okuyun.
+Haber akışı
+Günlük kira endeksleri
+Her sınıf için ortalama zaman çarteri kazancı, $/gün. Oyun değerleridir.
+Yakıt ve karbon
+Bu çeyrek
+Önceki
+Savaş riski primi, gemi değerinin
+%{13}
+Bir ton VLSFO’nun enerjisi için 0,84 ton LNG ya da 2,06 ton metanol gerekir. Metanolün ton fiyatı bu yüzden yanıltıcıdır.
+Karbon izni
+{1} $/t
+Dolar/ton.
+Uzun dönem ortalaması 1.000 puan.
+Geçen tahmin: {0} / {1} doğru
+{0}: {1}. Tahmininiz “{2}”,
+doğru
+yanlış
+Haberler gelecek çeyreğe dair ipucu taşır. Broker raporu çoğunlukla doğrudur, kulis bilgisi sık sık yanıltır.
+Son çeyrekte gelecek haberi yok.
+Gelecek çeyrek için tahmininiz
+Haberleri okuyup yönü seçin. %4’ten küçük değişim yatay sayılır. Sonuç çeyrek kapanınca gelir, her doğru tahmin itibarı 0,6 puan artırır.{0}
+Bugüne kadar {0} / {1} doğru.
+{4} endeksi
+VLSFO, $/t
+HSFO, $/t
+MGO, $/t
+LNG, $/t
+Metanol, $/t
+Yeşil metanol, $/t
+AB karbon izni, $/t CO₂
+Yorgunluk
+Moral
+Kaptan ve mürettebat
+Uzun ve hızlı seferler yorgunluğu artırır. Yorgun ya da mutsuz ekip daha çok kaza yapar. Moral 25’in altına inerse mürettebat iş yavaşlatır ve yükleme üç gün uzar.
+Kaptan
+{2} kaptanı
+Kaza riskine etkisi:
+Personeli değiştir
+{12}, 2 gün
+Prim ve internet
+{15}, moral +14
+, çeyrekte {0}
+çok iyi
+zayıf
+Karbon notu ve yeşil dönüşüm
+Gemi
+Yakıt
+Not
+Not, son çeyrekte taşınan kapasite ve mil başına çıkan CO₂’ye göre verilir. A ve B notlu gemi zaman çarterinde %2–4 fazla, D ve E notlu gemi %5–12 eksik kira alır. {1} Üst üste üç D ya da tek E, düzeltici eylem planı ister.
+Çift yakıtlı yeni gemiyi tersanede kendiniz tasarlayabilirsiniz.
+Tersaneye git
+LNG çift yakıt
+Metanol çift yakıt
+Geleneksel
+Filo notunuz banka faizini yılda {0} puan düşürüyor.
+Filo notunuz banka faizini yılda {0} puan artırıyor.
+Filo A ya da B alırsa banka faizi düşer.
+{2}, {3} $/t
+Hız ve karbon seçenekleri
+Hız
+TCE
+CO₂
+{1} Not yalnızca bu seferi gösterir, boş dönüş de sayılır.
+{0} knot{1}
+{3} t
+yavaş seyir
+en kazançlı
+Seçili
+Seç
+Bu seferde en kazançlı hız aynı zamanda en temiz hız.
+Yavaş seyir {0} ton CO₂ azaltır, günlük kazancı {1} düşürür.
+Oyun tamamlandı
+Şirketler arası işlemler kapandı.
+Takımlar arası işler
+Rakipler ve ortaklar
+Yürüyen ilişkiler
+, {1} pay
+Ödenen {2}, bugüne kadar gelen kâr payı {3}{4}
+Şirket battı, pay değerini yitirdi.
+ortağınız, {1} pay
+Getirdiği nakit {2}, ödenen kâr payı {3}
+, {1} şirketinden kiralık
+Günlük {2}, {3} sonuna kadar
+devralındı, {1}
+{2} gemi filoya katıldı{3}
+, {0} gemi satıldı
+Rakibe ortak olabilir, gemisini kiralayabilir, zora düşerse şirketini satın alabilirsiniz.
+Şirketler
+Rakiplerden kiralık gemi
+Zaman çarteriyle kiralarsınız. İşletme ve mürettebat sahibinde kalır, siz yakıtı ve limanı ödersiniz. Kira, gemi boş yatsa da işler.
+Şirketinize yatırımcı alın
+devralındı
+borç sıkıntısında
+{0} gemi: {1}. {2}
+Son çeyrek kârı {0}, borç oranı {1}.
+Henüz mali tablo yok.
+Ortaksınız
+%20 ortak ol, {0}
+Şirketi satın al, {2} nakit
+{0} borcu da üstlenirsiniz. Filo değeri {1}, {2} gemi filonuza katılır{3}.{4}
+, kalanı satılır
+Filonuz dolu.
+Nakit yetmiyor.
+Devralma sonrası borcunuz bankanın sınırını aşıyor.
+{2}, {3} çeyrek, günlük {4}. Piyasa {5}
+Kirala
+Bu çeyrek teklif yok.
+{0} şirketinizin {1} payı için {2} öneriyor. Nakit hemen gelir ve geri ödenmez, ama kârlı her çeyrekte kârın {3} kadarı ortağa gider.
+En fazla %40 pay satılabilir
+Teklifi kabul et
+Öz sermaye düşük olduğu için yatırımcı çıkmıyor.
+Takım
+{0} teklifinizi kabul etti
+II
+, {1}, {2} yaş
+Kiralık, {3} çeyrek, günlük {4}. Piyasa {5}. Gelecek çeyrek başlar
+Satılık, {3}, %40’ı peşin. Piyasa değeri {4}. Gelecek çeyrek teslim
+{0} ortaklık
+{1} karşılığında, oyun sonuna kadar her kârlı çeyrekte kârın {2} kadarı
+Diğer takımlara gemi kiralayın ya da satın, ortak alın, batan rakibin filosunu devralın. Kiralama ve satış gelecek çeyreğin başında geçerli olur.
+Gelen teklifler
+Teklifleriniz
+Kabul et
+Bu çeyrek açık teklif yok.
+Banka {1} gemilik filoyu {2} bedelle satıyor, değeri {3}. %40’ı peşin. İlk alan takım kazanır.
+Filonuzda yer yok
+Filoyu devral
+{0} kabul etti
+Geri çekildi
+Geri çek
+Bu çeyrek teklif vermediniz.
+Son çeyrekte yeni teklif verilemez.
+Yeni teklif
+Teklifi bütün takımlara aç
+Gemi kirala
+Gemi sat
+Ortak al
+Satılacak pay (%)
+İstenen nakit (bin $)
+Öz sermayeniz {1}. Toplam pay satışı %40’ı geçemez.
+Süre (çeyrek)
+Günlük kira ($)
+Bedel (bin $)
+Son geminizi satamazsınız.
+Teklif edilebilecek boş gemi yok.
+Toplam pay satışı %40’ı geçemez
+Pay %5–40, nakit en az 100 bin $ olmalı
+Fiyat piyasadan çok uzak
+rooms/{0}/deals/{1}
+Teklif açıldı
+Gönderilemedi, yeniden deneyin
+rooms/{0}/deals/{1}-r
+Bağlantı kurulamadı, yeniden deneyin
+Anlaşma yapıldı
+Başka bir takım daha hızlı davrandı
+Teklif bu arada kabul edildi
+rooms/{0}/deals/dev-{1}
+Filo devralındı
+{0}: dinlenmiş ekip gemide
+{0}: moral yükseldi
+{0} ortağı oldunuz
+Borcu da üstlenirsiniz. Onay için tekrar basın
+{0} devralındı
+Kirayı her durumda ödersiniz. Onay için tekrar basın
+{0} filoya katıldı
+Pay satışı geri alınamaz. Onay için tekrar basın
+{0} ortağınız oldu
+Filo hemen devralınır. Onay için tekrar basın

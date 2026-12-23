@@ -1,0 +1,58 @@
+2	Unnamed
+3	{0}, {1} quarters
+4	Open market, {0} quarters
+5	Tournament and league
+6	Schools and companies compete over a season. Every week everyone plays alone in the same market with the same cargoes. The first finished game counts and goes into the table.
+7	Join a league
+8	Create a league
+9	My leagues
+10	Code {1}
+11	Open
+12	League name
+13	Example: Spring Freight League
+14	Number of weeks
+15	Create the league
+16	League code
+18	Your company name
+19	School or organisation (optional)
+20	Join
+21	{0} points
+22	Not open yet
+23	Missed
+24	Start again
+25	Play
+26	{1} League code
+27	Copy
+28	Weeks
+29	Table
+30	The season is over.
+31	Week {0} is being played.
+32	Champion: {0}
+33	Rank {1}. {2} league points.
+34	Week {0}
+35	This week {1} / {2} companies have finished their game. A closed week does not open again.
+36	Close week {0} and open the next
+37	End the season
+38	Company
+39	Avg.
+40	League points by weekly rank: {2}. Everyone after that gets 1 point.
+41	Nobody has joined yet. Share the league code.
+42	Schools and organisations
+43	Name
+44	The best three companies of each organisation count.
+45	Play too
+46	School or organisation
+47	Open market, 4 quarters
+48	{1}, {2} quarters
+49	A league code starts with the letter L.
+51	There is no league with this code.
+53	The league connection was lost, reload the page
+54	Could not connect to the league, try again.
+56	The league could not be created, try again.
+58	{0}, week {1}
+59	The result could not be sent. It will be tried again when the league page opens.
+60	Your result is in the league table.
+61	The result goes into the league table when this game ends.
+62	Open the league table
+63	A closed week does not open again. Press again to confirm
+64	Could not save, try again

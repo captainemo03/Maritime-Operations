@@ -18,7 +18,7 @@ const SCEN = [
     news:[['Sakin bir başlangıç','Konteyner piyasası pandemi zirvesinden döndü. Süveyş dolu dolu çalışıyor.'],['Kanal rekora yakın','Süveyş geçişleri 2023 ilkbaharında zirveye ulaştı.'],['Panama’da su az','Gatun Gölü düşük, geçiş sayısı kısılıyor.'],['Kızıldeniz’de ilk saldırılar','Kasım ve aralıkta ticaret gemileri hedef alındı. Büyük hatlar Süveyş’i bırakmaya başladı.'],['Filo Ümit Burnu’na döndü','Asya ile Avrupa arası yaklaşık 10 gün uzadı. Savaş riski primi fırladı.'],['Süveyş geçişleri %70 azaldı','2024 haziranında konteyner gemileri Aden Körfezi’nden neredeyse çekildi. Ümit Burnu trafiği %89 arttı.'],['Uzun yol gemi yutuyor','Dolaşma konteyner gemisi talebini yaklaşık %12 artırdı.'],['Yeni gemiler açığı kapatıyor','Teslim edilen gemiler kiraları aşağı çekiyor, kanal hâlâ riskli.']],
     ders:'Kanal kapanınca yük artmadan gemi talebi artar, çünkü ton-mil büyür. Kazananlar rotayı ve yakıt hesabını hızla değiştirenlerdi. Gerçekte kanal resmen açık kaldı, oyunda ticarî gemilere kapalı sayılır.' },
 ];
-const scenOf = id => SCEN.find(s => s.id === id) || null;
+const scenOf = id => SCEN.find(s => s.id === id) || (id?.startsWith?.('X:') ? scenDec(id) : null);
 /* Krizler. dur: kaç çeyrek sürer (etki her çeyrek yarılanır, kapanmalar sürer). tc: gruba göre kira çarpanı */
 const SHOCKS = {
   storm:{ n:'Fırtına mevsimi', d:'Okyanuslarda alçak basınçlar art arda geliyor. Ağır hava olasılığı iki katına çıktı.', dur:1, storm:2.1 },
@@ -47,6 +47,7 @@ const ERRS = {
   bos:['Boş bekleyen gemi','Çeyrek kapanmadan her gemiye yük ya da zaman çarteri bulun.'],
   risk:['Gereksiz risk','Olaylarda kazanılan yarım gün, kazanın bedelini karşılamaz.'],
   laycan:['Laycan kaçırma','Balast süresine hava payı ekleyin, geç kalma ihtimali olan yükü almayın.'],
+  evrak:['Hatalı konşimento imzalamak','İmzadan önce belgeyi draft survey, sözleşme ve tutanakla karşılaştırın. Hatalı alanı düzelttirin.'],
   loi:['Garanti mektubuyla temiz konşimento','Şerhi belgeye yazın. LOI çoğu mahkemede geçersizdir ve P&I sigortasını da düşürür.'],
   soz:['Yerine getirilmeyen sözleşme','İmzaladığınız taşımayı zamanında yükleyin, uzun vadeli sözleşmeye gemi ayırın.'],
   hukuk:['Yanlış savunma','Önce olguları okuyun. Aynı hasarda geminin denize elverişliliği sonucu değiştirir.'],

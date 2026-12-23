@@ -1,0 +1,78 @@
+Çöküş
+Zayıf
+Patlama
+Ucuz
+Pahalı
+Rahat
+Zor
+strikeN
+strikeM
+Hepsi aynı
+Dökme yük
+Gaz
+Genel yük
+En az 60 puan
+Sıralamada birinci ol
+Kazasız bitir
+Her çeyrek kâr et
+Tefeciye gitme
+Karbon notu C’nin altına düşmesin
+Kasada en az 10 milyon dolar kalsın
+Filoda en az üç gemi olsun
+Adsız senaryo
+Piyasa çöktü
+Piyasa zayıf
+Sakin bir çeyrek
+Kiralar yükseliyor
+Kiralar rekor düzeyde
+Gemi çok, yük az. Nakdinizi koruyun.
+Kiracılar bekliyor, pazarlık zor.
+Arz ve talep dengede.
+Kiracılar gemi arıyor.
+Uzun kira bağlamak için iyi bir zaman olabilir.
+Eğitmenin yazdığı senaryo.
+Kiralar {0} düzeyde, yakıt {1}.
+Yakıt pahalı, hızınızı yeniden hesaplayın.
+Kararlarınızı arkadaşlarınızla karşılaştırın. Hangi çeyrekte nakit tuttunuz, hangisinde risk aldınız?
+Senaryonun hedefleri
+Hedefler son çeyrekte sayılır.
+Senaryolarım
+Filoyu, piyasayı ve krizleri seçin. Senaryo kodunu öğrencilerinizle paylaşın ya da odayı bu senaryoyla kurun.
+Yeni senaryo yaz
+Kodla ekle
+Senaryo kodu
+X:…
+Ekle
+{1} çeyrek, {2}
+Kodu kopyala
+Düzenle
+Sil
+Senaryo adı
+Örnek: Kriz masası
+Başlangıç yılı
+Oyuncuya kısa açıklama
+Çeyrekler
+Hedefler (en çok üç)
+Oyun sonunda gösterilecek ders
+Kaydet
+Kaydet ve oyna
+Senaryoyu düzenle
+Yeni senaryo
+Gemi yok
+{0}. gemi
+Banka borcu
+Piyasadan en çok etkilenen
+çeyrek
+Haber başlığı (isteğe bağlı)
+Kiralar
+Kriz yok
+Kriz
+En çok üç hedef seçilir
+Önce senaryoya bir ad verin
+Senaryo kaydedilemedi
+Senaryo seçildi. Şirket adını yazıp başlayın
+Senaryo silinecek. Onay için tekrar basın
+Senaryo kaydedildi
+[data-sk="{0}"]
+Bu kod okunamadı. Kodun tamamını yapıştırın
+Senaryo eklendi
