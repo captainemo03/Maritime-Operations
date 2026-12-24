@@ -32,6 +32,10 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Canlı piyasa ekranı ve piyasa tahmini
 - Eğitmen için hazır ders planları, notları tablo olarak indirme, ekranda terim açıklamaları
 - Tur sonunda sınıfa sorulacak üç soru, kapanan turun gerçek sonuçlarından üretilir
+- Limanlar: depolar, ışıklı liman tabelası, trafik kulesi, yük treni, yüke göre silo, açık saha, kapalı depo ya da konteyner istif vinçleri, balıkçı barınağı, tarama gemisi ve römorkörle gelen gemi
+- Vinç kamerası: yüklemeyi vinç operatörünün gözünden izleme
+- Liman hizmetleri: fazla mesai, tecrübeli acente, tekne temizliği ve personel izni
+- Liman rehberinde 61 limanın kendine özgü bilgisi
 - Öğle raporu: mevki, günlük yol, ortalama hız, yakıt, ETA ve laycan payı
 - Kuzey Denizi, Meksika Körfezi, Basra Körfezi ve Batı Afrika açıklarında petrol platformları, ılık denizde uçan balıklar
 - Kuzey ışıkları: yüksek enlemde, açık gecede
@@ -84,7 +88,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `events.js`, `scen.js`, `law.js` | Olaylar, senaryolar ve krizler, hukuk dosyaları |
 | `sirket.js`, `korsan.js` | Mürettebat, yakıtlar, tahmin, ortaklık, kaçırma ve kurtarma |
 | `engine.js` | Piyasa, sefer hesabı, pazarlık, puanlama |
-| `scene.js`, `scene2.js`, `scene3.js`, `scene4.js`, `scene5.js`, `scene6.js` | 3D sahne, geçişler, kameralar ve çevre |
+| `scene.js`, `scene2.js`, `scene3.js`, `scene4.js`, `scene5.js`, `scene6.js`, `scene7.js` | 3D sahne, geçişler, kameralar ve çevre |
 | `man.js` | Yanaşma, denizde salınım ve yükleme dengesi hesapları |
 | `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
 | `evrak.js`, `acil.js`, `senaryo.js` | Evrak masası, tatbikat ve makine dairesi, senaryo yazma |
@@ -94,6 +98,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `ders.js`, `rapor.js`, `gazete.js`, `sozluk.js` | Ders planları, faaliyet raporu, Navlun Postası, terim açıklamaları |
 | `net.js` | Oda ve takım bağlantısı |
 | `ek.js`, `egitim.js` | Piyasa, rakipler, eğitim merkezi ekranları |
+| `hizmet.js` | Liman hizmetleri ve liman notları |
 | `guide.js`, `izle.js`, `ui.js` | Kaptan Defne, izleme ekranları, oyun ekranları |
 
 Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk metinleri hukuki görüş değildir.

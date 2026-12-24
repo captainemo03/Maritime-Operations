@@ -267,7 +267,9 @@ function planEvents(G,s,cg,c){
   { const z=rng(G.seed,cg.id,'psc'), leg=z()<.5?'load':'dis', P=PORT[leg==='load'?cg.load:cg.disch], strict=P.eu||['med','nwe','bal','use','usg','nop'].includes(P.basin)?1:.55; if (z()<(.03+clamp((84-s.cond)/60,0,.4))*strict*(M.psc||1)&&!ev.some(e=>e.leg===leg)) ev.push({id:'psc',leg,t:.35,pos:[P.lon,P.lat]}); }
   const o={bal:0,load:1,lad:2,dis:3}; return ev.sort((a,b)=>o[a.leg]-o[b.leg]||a.t-b.t);
 }
-const optRisk = (G,s,o) => o.r*clamp(1.25-G.crew*.13+(82-s.cond)/120,.45,1.6)*crewRisk(s,['load','dis'].includes(G.active?.events[G.active.i]?.leg))*(o.sec?SEC[G.active?.opt.sec||0].k:1)*(G.active?.hv||1)*(1-(G.active?.tat||0)/400);
+// acentenin etkisi yalnız kendi limanındaki olaylarda geçerlidir
+const hzRisk = v => v?.hz?.[v.events?.[v.i]?.leg]?.acente ? .7 : 1;
+const optRisk = (G,s,o) => o.r*clamp(1.25-G.crew*.13+(82-s.cond)/120,.45,1.6)*crewRisk(s,['load','dis'].includes(G.active?.events[G.active.i]?.leg))*(o.sec?SEC[G.active?.opt.sec||0].k:1)*(G.active?.hv||1)*(1-(G.active?.tat||0)/400)*(['load','dis'].includes(G.active?.events[G.active.i]?.leg)?hzRisk(G.active):1);
 
 /* ---------- Sefer ---------- */
 function startVoyage(G,s,cg,terms,opt){

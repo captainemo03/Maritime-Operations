@@ -1,5 +1,5 @@
 // Kolay mod: bölümler çeyrek çeyrek açılır. Gerçek piyasa verisi: eğitmenin girdiği rakamlar oyunun başlangıcı olur.
-const EZQ = { con:1, gem:1, al:1, rel:2, law:2, eks:2, ter:3, trm:3 }; // hangi bölüm kaçıncı çeyrekte açılır
+const EZQ = { con:1, gem:1, al:1, rel:2, hiz:1, law:2, eks:2, ter:3, trm:3 }; // hangi bölüm kaçıncı çeyrekte açılır
 const EZT = ['', "The Contracts tab and the Ships and Buy/sell sections under Company are now open. You can grow the fleet and lock in income for longer.","The Legal and Rivals tabs are now open. From here on you will also meet radio calls, document errors and legal cases.","The Shipyard and Terminals are now open. You have the whole game at hand."];
 const acik = k => !G?.ez||G.over||G.q>=(EZQ[k]??0);
 const ezNote = () => !G.ez||G.q>3||G.over?'':`<div class="note"><b>${G.q?"New sections are open":"Easy mode"}</b><br>${G.q?EZT[G.q]:"This quarter you learn only to find cargo, calculate and negotiate. The other sections open one by one in later quarters."}${G.q<3&&!R?" <button class=\"lnk\" data-a=\"ez-x\">Open everything now</button>":''}</div>`;

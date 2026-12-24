@@ -101,8 +101,8 @@
     pl.nb=X.boat(150,24,'#2b4f7a','cont'); g.add(pl.nb); pl.nl=lit(pl.nb,150,22,20); pl.pi=X.boat(18,5.6,'#d9551a','ferry'); g.add(pl.pi); cyl(g,mat('#e6e9e4'),400,24,-104,3,2.2,40,12); pl.rd=box(g,mat('#c2311d'),400,46,-104,14,1.4,1);
   }
   function stepPort(dt,night){ const P=C.port; if (!P.visible) return; if (!pl) portLife(); const S=C.S, m=calm?.35:1, t=C.time*m; pl.city.emissiveIntensity=night*1.1; pl.lamps.forEach(h=>h.material.opacity=night*.85); pl.rd.rotation.y+=dt*1.6*m; pl.b.forEach((b,i)=>{ b.rotation.z=Math.sin(C.time*1.2+i)*.06; b.position.y=Math.sin(C.time*.9+i*1.7)*.4; });
-    pl.tr.forEach((q,i)=>{ const d=i%2?1:-1, L=860, x=((t*(9+i%3*2)+i*151)%L)-L/2; q.position.set(d*x,4.3,i%2?-74:-81); q.rotation.y=d>0?0:Math.PI; q.userData.hl.visible=night>.35; q.userData.cg.visible=(Math.floor((t*(9+i%3*2)+i*151)/L)+i)%3>0; });
-    pl.fk.forEach((q,i)=>{ const u=t*.22+i*2.1, x=-150+i*150+Math.sin(u)*46; q.position.set(x,4.3,-52-i*5); q.rotation.y=Math.cos(u)>0?0:Math.PI; });
+    pl.tr.forEach((q,i)=>{ const d=i%2?1:-1, L=860, x=((t*(9+i%3*2)+i*151)%L)-L/2; q.position.set(d*x,4.3,i%2?-46:-51); q.rotation.y=d>0?0:Math.PI; q.userData.hl.visible=night>.35; q.userData.cg.visible=(Math.floor((t*(9+i%3*2)+i*151)/L)+i)%3>0; });
+    pl.fk.forEach((q,i)=>{ const u=t*.22+i*2.1, x=-150+i*150+Math.sin(u)*46; q.position.set(x,4.3,-55-i*3); q.rotation.y=Math.cos(u)>0?0:Math.PI; });
     pl.w.forEach((q,i)=>{ if (i<5){ const k=Math.sin(t*.4+i)*.3; q.position.set(-S.L*.3+i*S.L*.15,4.3,-23.5-(i%2)); q.rotation.y=-1.57+k; step(q,0); } else { const d=i%2?1:-1, L=520, x=((t*(1.8+i%3*.4)+i*67)%L)-L/2; q.position.set(d*x,4.3,-24.5-(i%4)*1.7); q.rotation.y=d>0?0:Math.PI; step(q,t+i); } });
     const free=S.L<270; pl.nb.visible=free; if (free){ pl.nb.position.set(-(S.L/2+110),Math.sin(C.time*.5)*.25,-3); pl.nl.forEach(q=>q.visible=night>.35); } pl.pi.position.set(cur.dep?-P.position.x+S.L*.18:180+Math.sin(t*.13)*120,Math.sin(C.time*1.6)*.35,cur.dep?S.B/2+46-P.position.z:120+Math.sin(t*.09)*40); pl.pi.rotation.y=cur.dep?0:Math.cos(t*.13)>0?0:Math.PI; }
 
