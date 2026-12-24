@@ -26,6 +26,7 @@ const IKN={
   ds:'<path d="M4 18a9 9 0 1116 0"/><path d="M12 15l4-5M7 14h.1M9 9.500h.1M17.5 14h.1"/>',
   map:'<path d="M3 6.500l6-2.5 6 2.5 6-2.500v13.500l-6 2.5-6-2.5-6 2.500z"/><path d="M9 4v13.500M15 6.500V20"/>',
   foto:'<path d="M3 7.500h4.500L9 5h6l1.5 2.500H21V19H3z"/><circle cx="12" cy="13" r="3.5"/>',
+  tam:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   yon:'<path d="M4 7h9M18 7h2M4 12h2M11 12h9M4 17h7M16 17h4"/><circle cx="15.5" cy="7" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="13.5" cy="17" r="2"/>',
   al:'<path d="M4 8.500h15l-3.5-4M20 15.500H5l3.5 4"/>',
   kim:'<path d="M5 21V3.500M5 4.500h13.500l-3 4 3 4H5"/>',

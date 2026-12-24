@@ -55,6 +55,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
 - Borsa: toplam kâr 25 milyon doları geçince halka arz, temettü ve ortak güveni, kendi hissesini geri alma, rakip şirket ve liman hisseleri
+- Telefon ve tablette dikey ve yatay oyun, sürüklenen bölme tutamağı, destekleyen tarayıcıda yatay tam ekran
 - Tersanede gemi tasarımı, denize indirme töreni, kendi rıhtımını satın alma
 - Turnuva ve lig: haftalık yarış, şirket ve okul puan tablosu
 - Türkçe ve İngilizce, açılış ekranındaki düğmeyle değişir
@@ -141,6 +142,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
+- **Yatay ekran** (`dokun.js`, `style.css` sonu): yatay telefon düzeni 600 piksel ve altı yükseklikte açılır. Deneme: `testler/yat.js`, `yat2.js`, `yat3.js`.
 - **Borsa** (`borsa.js`): eşik `BOE`, hisse alınabilen limanlar `BOL` listesinde. Deneme: `testler/bor_t.js`, denge: `testler/bor_sim.js`.
 - **Gemi çeşitliliği** (`scene2.js`, `scene3.js`, `alim.js`): denizde ve limanda LNG, LPG, dökme yük, tanker, araç gemisi, kruvaziyer ve ağır yük gemisi. Al sat sayfasında tür resimli düğmelerle seçilir. Deneme: `al_t.js`.
 - **Sözleşme bozma** (`fesih.js`): gemi laycan'ı kaçırırsa, yük rıhtımda yoksa ya da kiracı kirayı ödemezse oyuncu olguları okuyup karar verir. Haksız fesih tazminat doğurur. Deneme: `testler/fs_t.js`, denge: `testler/fs_sim.js`.

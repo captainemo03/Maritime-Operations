@@ -3420,5 +3420,10 @@
 "Ortaklar memnun değil.": "Shareholders are unhappy.",
 "Borsa sayfasından güveni yükseltin.": "Raise their confidence on the Exchange page.",
 "Al, {0}": "Buy, {0}",
-"Al, {1}": "Buy, {1}"
+"Al, {1}": "Buy, {1}",
+"Yatay tam ekran": "Landscape full screen",
+"Tam ekrandan çık": "Leave full screen",
+"Tam ekran": "Full screen",
+"3D görüntünün eni": "Width of the 3D view",
+"Bu tarayıcı tam ekrana izin vermiyor": "This browser does not allow full screen"
 }
