@@ -170,7 +170,7 @@ function makeCargoes(seed,q,m,n=18,classes=[0,1,2,3]){
     const r=rng(seed,'cg',q,c,i), [cg,load,disch]=pick(r,TRADES[c]).split(' ');
     const sh=SHIPS[c], it=intake(sh,cg,load,disch), g=it.q>9000?500:it.q>2500?100:it.q>600?10:5, qty=Math.max(g,Math.floor(it.q*(.93+r()*.05)/g)*g);
     const a=Math.round(q*DAYQ-4+i/n*92+r()*8), t={cg,load,disch,qty};
-    const mr=solveRate(c,t,m,m.tc[c]*(SHIPS[c].prem??1.13)*1.08*(1+norm(r)*.09));
+    const mr=solveRate(c,t,m,m.tc[c]*((SHIPS[c].prem??1.13)*1.08+.25)*(1+norm(r)*.09));
     const pe=Math.floor(r()*PERSONAS.length), P=PERSONAS[pe], resv=mr*(1.02+r()*.09);
     const r2=v=>Math.round(v/500)*500, r3=v=>Math.max(g,Math.round(v/g)*g), liq=isTank(c);
     out.push({ id:`${q}-${c}-${i}`, c, ...t, lay:[a,a+10+Math.floor(r()*6)], lr:liq?r3(qty/1.3):r3(handling(c,cg,load)*.88), dr:liq?r3(qty/1.7):r3(handling(c,cg,disch,1)*.88),
@@ -192,12 +192,12 @@ function fits(s,cg){
 const homePort = (c,i) => ({11:'ali',12:'cey',13:'cey',14:'rta',15:'hou',16:'rla',9:'sha',10:'sin',6:'sin',17:'kas',19:'san',20:'cnd',21:'bar',3:'rot'})[c] ?? (i?'cnd':'isk');
 // eski kayıtları yeni gemi listesine taşı
 function migrate(g){ if(g){ g.shocks??=[]; g.coa??=[]; g.cases??=[]; g.err??=[]; g.ins??={ded:1,fdd:0}; g.scen??=null; addAlt(g.seed,g.market||[]); } if (g?.v===1){ const m=makeMarket(g.seed); g.market.forEach((q,i)=>{ q.tc=SHIPS.map((_,c)=>q.tc[c]??m[i].tc[c]); }); g.rivals.forEach(R=>{ R.fleet=SHIPS.map((_,c)=>R.fleet[c]||0); }); g.start=[0,1]; g.v=2; } return g?.v===2?g:null; }
-function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,px=null}){
+function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,px=null,zor=0}){
   const S=scenOf(scen), market=px&&!S?pxMarket(makeMarket(seed,scen),px):makeMarket(seed,scen); if (S) rounds=S.rounds; if (S?.fleet) fleet=S.fleet;
   const G={ v:2, company, seed, rounds, expert, pool, scen, shocks:[], coa:[], cases:[], ins:{ded:1,fdd:0}, err:[], q:0, market, cash:0, loan:0, start:fleet, rep:70, crew:1, wx:true, hedge:0, next:2,
     ships:fleet.map((c,i)=>newShip(c,SHIPNAMES[i],[9,6,8][i],homePort(c,i),0)), voyages:[], taken:{}, nego:{}, hist:[], log:[], calcPts:[0,0], qx:{} , sold:{}};
   G.ships.forEach(s=>s.book=shipValue(s,market[0])); const fv=G.ships.reduce((a,s)=>a+s.book,0); G.cash=Math.round(fv*.13/1e5)*1e5; G.loan=Math.round(fv*(S?.lv??.58)/1e5)*1e5; G.eq0=equity(G); scenShock(G);
-  if (ez) G.ez=G.kol=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); addIkmal(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
+  if (ez) G.ez=G.kol=1; if (zor) G.zor=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); addIkmal(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
   return G;
 }
 const mk = G => G.market[Math.min(G.q,QUARTERS-1)];
@@ -207,7 +207,7 @@ const owned = G => G.ships.filter(s=>!s.bb), valOf = (G,m) => owned(G).reduce((a
 function cargoesFor(G,s){
   G._c = G._c&&G._c.q===G.q ? G._c : {q:G.q,c:{}};
   const t=cls(s).types, near=SHIPS.filter(c=>c.types.some(x=>t.includes(x))).map(c=>c.id), l=near.flatMap(c=>G._c.c[c]??=(x=>G.solo?rkApply(G,c,x):x)(makeCargoes(G.seed,G.q,mk(G),G.pool,[c])));
-  return [...coaDue(G),...l].filter(c=>!G.taken[c.id]&&c.lay[1]>=s.avail);
+  return [...coaDue(G),...l].filter(c=>!G.taken[c.id]&&c.lay[1]>=s.avail&&(c.coa||!G.zor||rng(G.seed,c.id,'kapan')()>.3));
 }
 const defOpt = s => { const v=s?cls(s).def:12.5; return {kb:v,kl:v,rb:0,rl:0,...(s?.up?.lng?{fu:'lng'}:{})}; };
 
@@ -293,8 +293,8 @@ function startVoyage(G,s,cg,terms,opt){
   const m=mk(G), est=calc(s,cg,terms,opt,m), r=rng(G.seed,cg.id,'act'); audit(G,s,cg,terms,opt,est);
   G.taken[cg.id]='biz';
   const v={ id:'v'+G.log.length+'-'+cg.id, ship:s.id, cls:s.cls, cg, terms, opt, q:G.q, est:strip(est), events:planEvents(G,s,cg,est), i:0, from:s.port, snap:{...s,up:{...s.up}}, m:{...m,news:0},
-    A:{ xBal:est.dBal*(r()*.07-.02), xLad:est.dLad*(r()*.07-.02), fBal:0, fLad:0, cost:0, claim:0, excl:exDelay(m,cg.load)+exDelay(m,cg.disch),
-      load:portDelay(m,cg.load)+(est.dLoad-portDelay(m,cg.load))*(.88+r()*.5)+(r()<.3?r()*3:0), dis:portDelay(m,cg.disch)+(est.dDis-portDelay(m,cg.disch))*(.88+r()*.5)+(r()<.3?r()*3:0),
+    A:{ xBal:est.dBal*(r()*.07-.03), xLad:est.dLad*(r()*.07-.03), fBal:0, fLad:0, cost:0, claim:0, excl:exDelay(m,cg.load)+exDelay(m,cg.disch),
+      load:portDelay(m,cg.load)+(est.dLoad-portDelay(m,cg.load))*(.84+r()*.36)+(r()<.25?r()*2.4:0), dis:portDelay(m,cg.disch)+(est.dDis-portDelay(m,cg.disch))*(.84+r()*.36)+(r()<.25?r()*2.4:0),
       vlsfo:m.vlsfo*(1+(norm(r)*.09+.01)*(1-G.hedge/100))+G.hedge/100*6 }, log:[], remark:r()<.4, strike:(s.mor??70)<25, cond:0, rep:0, inc:0, pts:{b:est.b.pts,l:est.l.pts}, mil:[est.b.nm,est.l.nm], st:'sail' };
   if (est.l.fl&16) v.kut=1;
   if (est.bk) v.bkn=Math.round(est.tce-calc(s,cg,terms,{...opt,bk:undefined},m).tce);
@@ -473,8 +473,8 @@ function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve 
 function rivalQuarter(G,R,i,m){
   if (R.bust!=null){ const z=R.hist[R.hist.length-1], h={k:{roe:0,eq:0,cash:0,loan:0,debt:1,tce:0,rep:R.rep,inc:0,aer:0,cii:'C',liq:0,...z?.k,profit:0,tceIx:0,util:0},score:{fin:0,com:0,cus:0,env:0,sum:0},fleet:0}; R.hist.push(h); return h; }
   const T=RIVALS[i], r=rng(G.seed,'rv',G.q,i); let net=0,opex=0,val=0,dep=0,idx=0,cl=0,inc=0,ov=0;
-  const age=9+G.q*.25, util=clamp((G.kol?.82:.86)+norm(r)*.06+(T.skill-1)*.3,.65,.98);
-  R.fleet.forEach((n,c)=>{ for(let j=0;j<n;j++){ const ix=clamp(T.skill*(G.kol?.84:.905)+norm(r)*.12,.5,1.35); let t=m.tc[c]*ix*90*util; if (r()<T.risk){ inc++; t-=(150e3+r()*350e3)*scale(c); }
+  const age=9+G.q*.25, util=clamp((G.zor?.94:G.kol?.82:.86)+norm(r)*.06+(T.skill-1)*.3,.65,.98);
+  R.fleet.forEach((n,c)=>{ for(let j=0;j<n;j++){ const ix=clamp(T.skill*(G.zor?1.03+.01*G.q:G.kol?.84:.905)+norm(r)*.12,.5,1.35); let t=m.tc[c]*ix*90*util; if (r()<T.risk*(G.zor?.45:1)){ inc++; t-=(150e3+r()*350e3)*scale(c); }
     net+=t; idx+=ix; cl++; ov+=gcost(c)+175e3*scale(c); opex+=90*SHIPS[c].opex*1.07; const v=shipValue({cls:c,age,cond:82},m); val+=v; dep+=v*.012; } });
   const over=ov, intr=R.loan*.0725/4, profit=net-opex-over-intr-dep, eq0=R.cash+val+dep-R.loan;
   R.cash+=net-opex-over-intr-R.loan*AMORT; R.loan*=1-AMORT; if (R.cash<0){ R.loan+=(-R.cash+5e5)*1.05; R.cash=5e5; } if (R.loan>(val+R.cash)*.8) R.bust=G.q;

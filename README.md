@@ -134,3 +134,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Albüm** (`album.js`): 61 limanın pulları, unvanlar ve yeni dönüm noktaları.
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
+- **Sade ekran** (`ui.js`): üstte beş sekme, ana ekranda yalnız o turda yapılacak işler, yük listesinde "Piyasanın üstünde" ile "Zarar eder" arasında etiketler, sefer sonunda kâr ya da zararın düz cümleyle nedeni. Test: `sa_t.js`.
+- **Zor mod**: rakipler az hata yapar, her çeyrek ustalaşır ve iyi yüklerin yaklaşık üçte birini önce kapar. Denge: `node denge.js 12 1 zor`.
+- **Yük ve gecikme dengesi**: `node zarar.js 8` her filo için yüklerin piyasaya oranını, tahminî ve gerçekleşen TCE farkını yazar.
+- **İnternet sayfası**: `index.html`, `sw.js` ve `manifest.webmanifest` dosyalarını `site.py` üretir. GitHub Pages `main` dalının kök klasörünü yayınlar. Test: `site_t.js`.
