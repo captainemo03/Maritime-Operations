@@ -42,7 +42,7 @@ const tmPrice = (G,p) => Math.round((7e6+PORT[p].rate*3e6)*(.9+rng(G.seed,'tm',p
 const tmVal = (G,t) => Math.round(t.c*(.88+.1*clamp(tmIdx(mk(G)),.5,1.6))/1e5)*1e5, tmSum = G => (G.term||[]).reduce((a,t)=>a+t.b,0);
 const tmOcc = (G,t,q,k=t.f) => { const m=G.market[Math.min(q,QUARTERS-1)], r=rng(G.seed,'tmo',t.p,q); return clamp(tmIdx(m)*(.88+r()*.24)*TAR[k][2],0,.97)*(m.delay?.[PORT[t.p].basin]?.35:1); };
 const tmNet = (t,occ) => t.c*(.07*TAR[t.f][1]*occ-.024);
-function ownSync(G){ const m=mk(G); if (G.term?.length) m.own=Object.fromEntries(G.term.map(t=>[t.p,t.l])); else delete m.own; G._c=null; }
+function ownSync(G){ const m=mk(G); if (G.term?.length) m.own=Object.fromEntries(G.term.map(t=>[t.p,t.l])); else delete m.own; const z=G.brs?borInd(G):{}; if (Object.keys(z).length) m.his=z; else delete m.his; G._c=null; }
 function tmBuy(G,p){ const c=tmPrice(G,p); G.term??=[]; if (G.term.length>=2||G.term.some(t=>t.p===p)||G.cash<c*.5||G.over) return null; G.cash-=c*.5; G.loan+=c*.5; const t={p,c,b:c,l:1,f:1,n:[]}; G.term.push(t); ownSync(G); return t; }
 function tmUp(G,i){ const t=G.term[i], c=Math.round(t.c*.35/1e5)*1e5; if (!t||t.l>1||G.cash<c) return 0; G.cash-=c; t.c+=c; t.b+=c; t.l=2; ownSync(G); return c; }
 function tmSell(G,i){ const t=G.term[i]; if (!t) return 0; const p=Math.round(tmVal(G,t)*(G.crisis?.88:.97)/1e5)*1e5; G.cash+=p; G.qx.gain=(G.qx.gain||0)+p-t.b; G.term.splice(i,1); ownSync(G); settle(G); return p; }

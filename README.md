@@ -54,6 +54,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
+- Borsa: toplam kâr 25 milyon doları geçince halka arz, temettü ve ortak güveni, kendi hissesini geri alma, rakip şirket ve liman hisseleri
 - Tersanede gemi tasarımı, denize indirme töreni, kendi rıhtımını satın alma
 - Turnuva ve lig: haftalık yarış, şirket ve okul puan tablosu
 - Türkçe ve İngilizce, açılış ekranındaki düğmeyle değişir
@@ -110,6 +111,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
 | `evrak.js`, `acil.js`, `senaryo.js` | Evrak masası, tatbikat ve makine dairesi, senaryo yazma |
 | `tersane.js`, `lig.js` | Gemi tasarımı ve rıhtım, turnuva ve lig |
+| `borsa.js` | Halka arz, temettü, rakip şirket ve liman hisseleri |
 | `alim.js`, `rakip.js`, `kolay.js` | Gemi alım satımı ve şirket kimliği, rakip hamleleri, kolay mod ve gerçek piyasa verisi |
 | `en/` | İngilizce sürüm, `ceviri/` klasöründeki araçla Türkçe dosyalardan üretilir |
 | `ders.js`, `rapor.js`, `gazete.js`, `sozluk.js` | Ders planları, faaliyet raporu, Navlun Postası, terim açıklamaları |
@@ -139,6 +141,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
+- **Borsa** (`borsa.js`): eşik `BOE`, hisse alınabilen limanlar `BOL` listesinde. Deneme: `testler/bor_t.js`, denge: `testler/bor_sim.js`.
 - **Gemi çeşitliliği** (`scene2.js`, `scene3.js`, `alim.js`): denizde ve limanda LNG, LPG, dökme yük, tanker, araç gemisi, kruvaziyer ve ağır yük gemisi. Al sat sayfasında tür resimli düğmelerle seçilir. Deneme: `al_t.js`.
 - **Sözleşme bozma** (`fesih.js`): gemi laycan'ı kaçırırsa, yük rıhtımda yoksa ya da kiracı kirayı ödemezse oyuncu olguları okuyup karar verir. Haksız fesih tazminat doğurur. Deneme: `testler/fs_t.js`, denge: `testler/fs_sim.js`.
 - **Gerçek davalar** (`dava.js`): olay okunur, karar önce tahmin edilir, sonra mahkemenin kararı ve kaynağı açılır. Yeni dava eklerken adı, yılı ve kararı kaynaktan doğrulayın.

@@ -134,7 +134,7 @@ function calc(s, cg, terms, opt, m, act){
   const covT=(tB*cov(s.port,cg.load)+tL*cov(cg.load,cg.disch)+tPL*P[cg.load].eu+tPD*P[cg.disch].eu);
   const co2e=F.ets*covT, ets=co2e*m.eua, feu=covT*F.feu;
   // liman, kanal ve sigorta
-  const pk=p=>m.own?.[p]?.25:1, da=(P[cg.load].da*pk(cg.load)+P[cg.disch].da*pk(cg.disch))*1e3*sh.dk*(m.pc||1);
+  const pk=p=>m.own?.[p]?.25:m.his?.[p]??1, da=(P[cg.load].da*pk(cg.load)+P[cg.disch].da*pk(cg.disch))*1e3*sh.dk*(m.pc||1);
   const can=(r,k)=>(r.fl&1?sh.suez*k:0)+(r.fl&2?sh.panama*k:0)+(r.fl&4?sh.nt*6.7:0)+(r.fl&16?sh.gt*5:0);
   const canal=can(b,.85)+can(l,1);
   const wr=x=>(x.fl&1?1:0)+(x.fl&8?1:0), war=(wr(b)+wr(l))*shipValue(s,m)*m.war/100;
@@ -202,7 +202,7 @@ function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,
 }
 const mk = G => G.market[Math.min(G.q,QUARTERS-1)];
 const qEnd = G => (G.q+1)*DAYQ;
-function equity(G){ return G.cash-G.loan-krTop(G)-(G.shark||0)+(G.stk||[]).reduce((a,x)=>a+(x.dead?0:x.p),0)+G.ships.reduce((a,s)=>a+(s.bb?0:s.book),0)+tmSum(G); }
+function equity(G){ return G.cash-G.loan-krTop(G)-(G.shark||0)+(G.stk||[]).reduce((a,x)=>a+(x.dead?0:x.p),0)+G.ships.reduce((a,s)=>a+(s.bb?0:s.book),0)+tmSum(G)+(G.brs?borTop(G):0); }
 const owned = G => G.ships.filter(s=>!s.bb), valOf = (G,m) => owned(G).reduce((a,s)=>a+shipValue(s,m),0)+tmSum(G);
 function cargoesFor(G,s){
   G._c = G._c&&G._c.q===G.q ? G._c : {q:G.q,c:{}};
@@ -409,7 +409,7 @@ function sharkPay(G,x){ x=Math.min(x,G.shark||0,Math.max(0,G.cash)); G.shark=(G.
 function settle(G){ if (G.crisis&&G.cash>=0) G.crisis=null; else if (G.crisis) G.crisis.need=-G.cash; }
 function goBust(G,why){ G.bust={q:G.q,why}; G.over=true; G.crisis=null; G.active=null; }
 // karar verilmeden tur kapanırsa: önce banka, sonra tefeci, yetmezse iflas
-function autoRescue(G){ if (G.cash>=0) return settle(G); borrow(G,-G.cash*1.05); if (G.cash<0) sharkBorrow(G,-G.cash*1.05); if (G.cash<0) goBust(G,'Nakit açığı kapatılamadı'); }
+function autoRescue(G){ if (G.cash<0&&G.brs) borHepsi(G); if (G.cash>=0) return settle(G); borrow(G,-G.cash*1.05); if (G.cash<0) sharkBorrow(G,-G.cash*1.05); if (G.cash<0) goBust(G,'Nakit açığı kapatılamadı'); }
 function sharkCollect(G){ // vade günü tahsilat
   if (!G.shark||G.q<G.sharkDue) return null; const out={ paid:sharkPay(G,G.shark), ship:null };
   // ilk ödenmeyen vadede dayak ve bir çeyrek ek süre, ikincisinde gemiye el koyma
@@ -428,7 +428,8 @@ function closeQuarter(G,profits){
   if (typeof fkKapat==='function') fkKapat(G);
   if (G.solo) rkShut(G);
   if (typeof krkKapat==='function') krkKapat(G); if (typeof ptKapat==='function') ptKapat(G); if (typeof yhKapat==='function') yhKapat(G);
-  const law=G.qx.law||0, rv=G.rivals.map((x,i)=>rivalQuarter(G,x,i,mk(G))), fc0=Object.fromEntries(Object.keys(FCK).map(k=>[k,idxOf(mk(G),k)])), stkIn=stakeIncome(G,profits), tm=tmQuarter(G), qc=G.qx.crew||0;
+  if (G.brs) brsX(G); const law=G.qx.law||0, rv=G.rivals.map((x,i)=>rivalQuarter(G,x,i,mk(G))), fc0=Object.fromEntries(Object.keys(FCK).map(k=>[k,idxOf(mk(G),k)])), stkIn=stakeIncome(G,profits), tm=tmQuarter(G), qc=G.qx.crew||0;
+  if (G.brs) borKapat(G);
   const m=mk(G), q0=G.q*DAYQ, q1=q0+DAYQ, L={gross:0,comm:0,dem:0,fuel:0,ports:0,canal:0,war:0,ets:0,other:0,claim:0,net:0};
   let crewC=0, hire=0, ins=0, idleC=0, vd=0, sd=0, opex=0, idleCost=0, maint=G.qx.maint||0, dep=0, tcePairs=0, tceIdx=0, co2=0, cap=0, inc=0, refd=0;
   const units=[...G.ships.map(s=>({s,cls:s.cls,id:s.id,from:Math.max(s.bought,q0),to:q1})),...(G.qx.gone||[])];
@@ -464,6 +465,7 @@ function closeQuarter(G,profits){
   if (kr.length) rec.kr=kr; if (!G.bust) rec.shark=sharkCollect(G);
   if (!G.bust&&debt>.97) goBust(G,'Borç, şirketin bütün varlıklarını aştı; banka filoya el koydu');
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,'Kasa çeyrek sonunda eksiye düştü'); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
+  if (G.brs?.ipo&&!G.bust){ rec.tmt=borTemettu(G,profit); if (G.brs.uy>=2&&G.q+1<G.rounds){ goBust(G,'Ortaklar iki çeyrek üst üste memnun kalmadı. Payınız yarının altında olduğu için genel kurul yönetimi değiştirdi'); G.bust.yk=1; } }
   rec.rivals=rv;
   G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof fkYeni==='function') fkYeni(G); if (typeof trTeslim==='function') trTeslim(G); return rec;
 }

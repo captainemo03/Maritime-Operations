@@ -50,6 +50,7 @@ const GZO = {
 function gzHaber(q){ const now=gzSh(q), old=q?gzSh(q-1):[], m=G.market[q], L=[];
   for (const id of now.sort((a,b)=>(b==='savas')-(a==='savas'))) { const S=SHOCKS[id], sur=old.includes(id); L.push({ k:GZK[id]||'piyasa', id, t:sur?id==='savas'?'Körfez’de savaş sürüyor':`Sürüyor: ${S.n}`:S.n, d:S.d, o:GZO[id] }); }
   if (old.includes('savas')&&!now.includes('savas')) L.push({ k:'savas', t:'Körfez’de ateşkes', d:'Taraflar silahları susturdu. Sigortacılar ek primi indirdi, tankerler Hürmüz’e geri dönüyor.' });
+  if (q&&G.brs?.ipo?.q===q-1) L.push({ k:'piyasa', t:`${esc(G.company)} halka açıldı`, d:`Şirketin ${pct(G.brs.ipo.n/100)} payı borsada satıldı. Yatırımcılar şimdi temettü bekliyor.` });
   L.push({ k:gzKonu(m.news.t+' '+m.news.d), t:m.news.t, d:m.news.d }); return L; }
 // Süper Denizler Ligi: güncel lig takımlarının uydurma adları. Fikstür ve sonuçlar oyun kodundan gelir, herkes aynı sonucu görür.
 const GZT17 = ['Aslansaray','Kanarbahçe','Karakartal','Fırtınaspor','Kenanpaşa','Buğdayşehir','Eyvanspor','Güztepe','Dinçlerbirliği','Samyelispor','Çaydanlıkspor','Etliekmekspor','Pişmaniyespor','Baklavaspor','Alanyazspor','Leblebispor','Cağkebapspor'];

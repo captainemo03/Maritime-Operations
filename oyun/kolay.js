@@ -1,6 +1,6 @@
 // Kolay mod: bölümler çeyrek çeyrek açılır. Gerçek piyasa verisi: eğitmenin girdiği rakamlar oyunun başlangıcı olur.
-const EZQ = { con:1, gem:1, al:1, rel:2, hiz:1, law:2, eks:2, ter:1, trm:3, yol:2 }; // hangi bölüm kaçıncı çeyrekte açılır
-const EZT = ['', 'Diğer menüsündeki Sözleşme ile Şirket içindeki Gemiler, Al sat ve Tersane bölümleri açıldı. Artık filoyu büyütebilir, geliri uzun vadeyle sabitleyebilirsiniz.','Diğer menüsünde Hukuk ve Rakipler açıldı. Bundan sonra telsiz çağrıları, belge hataları ve hukuk dosyaları da karşınıza çıkar. Şirket içinde yolcu hatlarını da deneyebilirsiniz.','Şirket içinde Rıhtım açıldı. Oyunun bütün bölümleri artık elinizin altında.'];
+const EZQ = { con:1, gem:1, al:1, rel:2, hiz:1, law:2, eks:2, bor:2, ter:1, trm:3, yol:2 }; // hangi bölüm kaçıncı çeyrekte açılır
+const EZT = ['', 'Diğer menüsündeki Sözleşme ile Şirket içindeki Gemiler, Al sat ve Tersane bölümleri açıldı. Artık filoyu büyütebilir, geliri uzun vadeyle sabitleyebilirsiniz.','Diğer menüsünde Hukuk ve Rakipler açıldı. Bundan sonra telsiz çağrıları, belge hataları ve hukuk dosyaları da karşınıza çıkar. Şirket içinde yolcu hatlarını ve borsayı da deneyebilirsiniz.','Şirket içinde Rıhtım açıldı. Oyunun bütün bölümleri artık elinizin altında.'];
 const acik = k => !G?.ez||G.over||G.q>=(EZQ[k]??0);
 const ezNote = () => !G.ez||G.q>3||G.over?'':`<div class="note"><b>${G.q?'Yeni bölümler açıldı':'Kolay mod'}</b><br>${G.q?EZT[G.q]:'Bu çeyrek yalnız yük bulmayı, hesabı ve pazarlığı öğrenirsiniz. Diğer bölümler sonraki çeyreklerde sırayla açılır.'}${G.q<3&&!R?' <button class="lnk" data-a="ez-x">Hepsini şimdi aç</button>':''}</div>`;
 
