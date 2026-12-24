@@ -84,6 +84,8 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Konteyner hattı: uğrak limanı, gemi sayısı, haftalık kalkış ve boş konteyner dengesi
 - Liman devleti denetimi: denetçiden önce gemiyi gezip eksikleri giderme
 - Yakıt vadelisi ve korunma grafiği
+- Tur başı gazetesi: son dakika, savaş, piyasa ve spor haberleri. Oyunda kendiliğinden savaş, grev ve kanal kapanması çıkabilir
+- Zayıf ağda takım oyunu: karar bilgisayarda yedeklenir, bağlantı dönünce teslim kendiliğinden gider
 
 ## Kaynak kod
 

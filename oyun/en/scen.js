@@ -32,6 +32,7 @@ const SHOCKS = {
   credit:{ n:"Credit crisis", d:"Banks cut their limits and added 4 points to interest. Some charterers broke long charters.", dur:3, ltv:.5, ir:.04 },
   piracy:{ n:"Piracy alert", d:"Attacks increased in the Gulf of Aden, the Gulf of Guinea and the Singapore Strait. Do not forget to choose a security package.", dur:2, pir:4 },
   war:{ n:"The war risk premium shot up", d:"The extra premium for passing the Red Sea and Hormuz rose to 1% of the ship’s value.", dur:2, war:1 },
+  savas:{ n:"War breaks out in the Gulf", d:"Merchant ships came under fire in the Strait of Hormuz. The additional premium rose to 1% of the ship's value, fuel became 25% dearer, and tanker and gas carrier hire went up.", dur:2, war:1, b:1.25, tc:{ def:1, tank:1.3, gas:1.25 } },
   psc:{ n:"Port inspection campaign", d:"Port states started strict inspections with a focus on fire safety. Badly maintained ships will be detained.", dur:1, psc:3 },
   // yalnızca senaryolarda
   ever:{ n:"Ever Given blocked the canal", d:"Ships heading for Suez wait six days.", dur:1, swait:6, hid:1 },

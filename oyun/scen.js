@@ -32,6 +32,7 @@ const SHOCKS = {
   credit:{ n:'Kredi krizi', d:'Bankalar limitleri kıstı ve faize 4 puan ekledi. Bazı kiracılar uzun kiraları bozdu.', dur:3, ltv:.5, ir:.04 },
   piracy:{ n:'Korsanlık alarmı', d:'Aden Körfezi, Gine Körfezi ve Singapur Boğazı’nda saldırılar arttı. Güvenlik paketi seçmeyi unutmayın.', dur:2, pir:4 },
   war:{ n:'Savaş riski primi fırladı', d:'Kızıldeniz ve Hürmüz geçişlerinde ek prim gemi değerinin %1’ine çıktı.', dur:2, war:1 },
+  savas:{ n:'Körfez’de savaş çıktı', d:'Hürmüz Boğazı’nda ticaret gemilerine ateş açıldı. Ek sigorta primi gemi değerinin %1’ine çıktı, yakıt %25 pahalandı, tanker ve gaz gemisi kiraları yükseldi.', dur:2, war:1, b:1.25, tc:{ def:1, tank:1.3, gas:1.25 } },
   psc:{ n:'Liman denetimi kampanyası', d:'Liman devletleri yangın güvenliğine odaklanan sıkı bir denetim başlattı. Bakımsız gemi tutulur.', dur:1, psc:3 },
   // yalnızca senaryolarda
   ever:{ n:'Ever Given kanalı tıkadı', d:'Süveyş’ten geçecek gemiler altı gün bekliyor.', dur:1, swait:6, hid:1 },

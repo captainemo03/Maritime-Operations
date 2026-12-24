@@ -22,7 +22,8 @@ const Net = (() => {
     const again = async f => { try { return await f(); } catch(e) { if (e?.code !== 'unavailable') throw e; await new Promise(r => setTimeout(r, 400+Math.random()*800)); return f(); } };
     return { kind:'claude', me, write:can !== false,
       get: async p => (await again(() => db.doc(p).get())).data(), set: (p,d) => again(() => db.doc(p).set(d)),
-      claim: async (p,d) => { const ref = db.doc(p), a = await again(() => ref.acquire({ holder:me+Math.random(), ttlMs:8000 })); if (!a.acquired) return false; const s = await ref.get(); if (s.data()?.t) return s.data().t === me; await ref.set(d); return true; },
+      claim: async (p,d) => { const ref = db.doc(p), a = await again(() => ref.acquire({ holder:me+Math.random(), ttlMs:8000 })); if (!a.acquired) { for (let i=0;i<6;i++) { const x = (await ref.get()).data(); if (x?.t) return x.t === me; await new Promise(r => setTimeout(r, 350)); } throw new Error('busy'); }
+        const s = await ref.get(); if (s.data()?.t) return s.data().t === me; await ref.set(d); return (await ref.get()).data()?.t === me; },
       doc: (p,cb,bad) => db.doc(p).onSnapshot(s => { if (s.exists) cb(s.data()); }, err(bad)),
       col: (p,cb,bad) => db.collection(p).onSnapshot(s => cb(s.docs.map(d => ({ id:d.id, data:d.data() }))), err(bad)) };
   }

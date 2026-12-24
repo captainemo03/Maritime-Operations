@@ -12,6 +12,10 @@ SÖZ MV İmbat
 data.js: MV İmbat
 SÖZ Ç
 gazete.js: Ç
+gazete.js REGEX /savaş|güvenlik|\bwar\b|security/i
+gazete.js REGEX /petrol|yakıt|OPEC|\boil\b|fuel/i
+gazete.js REGEX /kış|fırtına|winter|storm/i
+gazete.js REGEX /süveyş|panama|kanal|suez|canal/i
 izle.js REGEX /ı/g
 rapor.js REGEX /ı/g
 SÖZ cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);

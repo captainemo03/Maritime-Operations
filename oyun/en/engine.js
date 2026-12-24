@@ -48,6 +48,9 @@ function applyShock(G,id,q,key){
   if (id==='credit') for (const v of G.voyages) if (v.tc&&v.end>qEnd(G)+1&&rng(G.seed,v.id,'kredi')()<.35){ const f=(qEnd(G)-v.start)/(v.end-v.start); for (const z in v.act) if (typeof v.act[z]==='number'&&z!=='tce') v.act[z]*=f; v.end=qEnd(G); const s=G.ships.find(x=>x.id===v.ship); if (s) s.avail=v.end; (G.notes??=[]).push(`The charterer who held ${v.ship} on a long charter went bankrupt. The ship comes back at the end of the quarter.`); }
   G._c=null; return true;
 }
+// Kendiliğinden çıkan olaylar: oyun koduna bağlıdır, aynı odadaki bütün takımlarda aynı çeyrekte çıkar
+const SONDK = ['savas','savas','savas','piracy','strikeN','strikeM','fuel','storm','suez','panama'];
+function sonDakika(G){ if (!G.hb||G.scen||G.shocks.filter(s=>s.key[0]==='r').length>=Math.ceil(G.rounds/4)) return null; const r=rng(G.seed,'sondakika',G.q); if (r()>.3) return null; const id=pick(r,SONDK); return !G.shocks.some(s=>s.id===id)&&applyShock(G,id,G.q,'r'+G.q)?id:null; }
 const scenShock = G => { const S=scenOf(G.scen), id=S?.sh[G.q]; return id&&applyShock(G,id,G.q,'s'+G.q) ? id : null; };
 // starya dışı bekleme: grev ve karantina sayılmaz, rıhtım kuyruğu sayılır (WIBON)
 const exDelay = (m,p) => m.wib?.[PORT[p].basin]?0:portDelay(m,p);
@@ -455,7 +458,7 @@ function closeQuarter(G,profits){
   if (!G.bust&&debt>.97) goBust(G,"Debt exceeded all company assets and the bank seized the fleet");
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,"Cash was negative at the end of the quarter"); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
   rec.rivals=rv;
-  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); return rec;
+  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); return rec;
 }
 function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve çevre 20
   const f=(x,a,b)=>clamp((x-a)/(b-a),0,1);
