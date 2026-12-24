@@ -318,10 +318,11 @@ function resolveEvent(G,oi){
   return res;
 }
 function finishVoyage(G){
+  if (G.active.fs&&G.active.fs.r!=='dev') return fesBitir(G);
   signBL(G,'claused');
   const v=G.active, s=G.ships.find(x=>x.id===v.ship), m=v.m||G.market[v.q];
   let c=calc(s,v.cg,v.terms,v.opt,m,v.A);
-  v.late=c.arrive>v.cg.lay[1]&&c.arrive>v.est.arrive; if (c.arrive>v.cg.lay[1]) { v.late=true; v.A.claim+=c.gross*.03; v.rep-=3; addErr(G,'laycan',c.gross*.03,`${v.ship} ${PORT[v.cg.load].name} limanına geç vardı`); c=calc(s,v.cg,v.terms,v.opt,m,v.A); }
+  v.late=c.arrive>v.cg.lay[1]&&c.arrive>v.est.arrive; if (c.arrive>v.cg.lay[1]) { const pc=v.lpc=v.fs?.pc??.03; v.late=true; v.A.claim+=c.gross*pc; v.rep-=pc?3:1; addErr(G,'laycan',c.gross*pc,`${v.ship} ${PORT[v.cg.load].name} limanına geç vardı`); c=calc(s,v.cg,v.terms,v.opt,m,v.A); }
   v.act=strip(c); v.st='done'; v.start=s.avail; v.end=s.avail+c.days;
   s.port=v.cg.disch; s.avail=v.end; s.cond=clamp(s.cond-v.cond-c.days*.035,30,100); crewVoyage(G,s,v,c);
   G.rep=clamp(G.rep+v.rep+(v.inc||v.late?0:1.6),5,100);
@@ -424,6 +425,7 @@ const ciiLetter = x => x<.86?'A':x<.94?'B':x<1.06?'C':x<1.18?'D':'E';
 function closeQuarter(G,profits){
   for (const c of G.cases||[]) if (c.st==='open'){ const C=CASES.find(x=>x.id===c.k), w=[0,1,2].sort((a,b)=>caseCost(G,c,b).own-caseCost(G,c,a).own)[0]; resolveCase(G,c.id,w); c.auto=1; }
   if (G.crisis){ autoRescue(G); if (G.bust) return null; }
+  if (typeof fkKapat==='function') fkKapat(G);
   if (G.solo) rkShut(G);
   if (typeof krkKapat==='function') krkKapat(G); if (typeof ptKapat==='function') ptKapat(G); if (typeof yhKapat==='function') yhKapat(G);
   const law=G.qx.law||0, rv=G.rivals.map((x,i)=>rivalQuarter(G,x,i,mk(G))), fc0=Object.fromEntries(Object.keys(FCK).map(k=>[k,idxOf(mk(G),k)])), stkIn=stakeIncome(G,profits), tm=tmQuarter(G), qc=G.qx.crew||0;
@@ -463,7 +465,7 @@ function closeQuarter(G,profits){
   if (!G.bust&&debt>.97) goBust(G,'Borç, şirketin bütün varlıklarını aştı; banka filoya el koydu');
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,'Kasa çeyrek sonunda eksiye düştü'); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
   rec.rivals=rv;
-  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); return rec;
+  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof fkYeni==='function') fkYeni(G); return rec;
 }
 function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve çevre 20
   const f=(x,a,b)=>clamp((x-a)/(b-a),0,1);
