@@ -123,3 +123,10 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Görüntü** (`scene9.js`, `scene10.js`): düşük, orta, yüksek ve kendiliğinden kalite ayarı, ışık taşması, yansıma, sis kümeleri, kameradaki damlalar ve gemi ayrıntıları. Test: `g9.js`, `gd.js`.
 - **Kısa filmler** (`film.js`): ilk kalkış, kaza, gemiye el konması ve denize indirme. Test: `fl_t.js`.
 - **Ortak görünüm** (`simge.js`): simgeler, gemi siluetleri, katlanır bölümler. Ekran görüntüsü: `ek_t.js`. Düğme adı çakışması denetimi: `cak.js`.
+- **Liman çevresi** (`scene11.js`): sokaklı şehir, evler, parklar, tarlalar, ormanlar, marina, demiryolu ve tren, sokak trafiği. Ekran görüntüsü: `g9.js`.
+- **Olaylı karakterler** (`karakter.js`): Kaptan Cemal, Acente Niko, Ebru Tan ve Hasan Usta. 16 olay vardır, kararın sonucu bir ya da iki çeyrek sonra gelir.
+- **Patronun hayatı** (`patron.js`): maaş, kâr payı, ofis, ev ve tekne. Zor günde patron kendi malını satıp şirkete para koyabilir.
+- **Yolcu hatları** (`yolcu.js`): beş feribot ve üç kruvaziyer hattı. Bilet fiyatı, sefer sayısı, hizmet ve mevsim sonucu belirler. Kâr tablosu: `yhsim.js`.
+- **Albüm** (`album.js`): 61 limanın pulları, unvanlar ve yeni dönüm noktaları.
+- **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
+- Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.

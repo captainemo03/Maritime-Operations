@@ -1,5 +1,8 @@
 // Simgeler, gemi siluetleri ve katlanır bölümler: bütün ekranlar aynı çizgi kalınlığını ve aynı kutuyu kullanır.
 const IKN={
+  pat:'<circle cx="12" cy="7.500" r="4"/><path d="M4 21c0-5 3.500-7.500 8-7.500s8 2.500 8 7.500M12 13.500l-1.500 3L12 20l1.500-3.500z"/>',
+  yol:'<path d="M2.500 15h19l-2.500 5H5z"/><path d="M5 15v-4h12l2 4M8 11V7h7v4M11.500 7V4M8 13h.1M11 13h.1M14 13h.1"/>',
+  alb:'<path d="M5 3h14v18H5zM9 3v18"/><path d="M12.500 8h3.500M12.500 12h3.500"/>',
   ops:'<path d="M3 14.5h18l-2.4 5H5.6z"/><path d="M6 14.5V9.5h5v5M11 11h6v3.500M8.5 9.500V5"/>',
   mkt:'<path d="M3 4v16h18"/><path d="M6.5 15l4-5 3.5 3 5.5-7"/>',
   con:'<path d="M6 3h8.500L19 7.500V21H6z"/><path d="M14 3v5h5M9 12.500h7M9 16.500h4.5"/>',

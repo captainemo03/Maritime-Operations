@@ -83,7 +83,7 @@ const Guide = (() => {
   const last = () => answered == null && i >= cur.length - 1;
   function mini(){ if (!ctx) return hide(); el.hidden = false; el.className = 'mini'; stage.append(el); document.body.classList.remove('talk'); el.innerHTML = `<button data-g="ask" aria-label="Kaptan Defne’ye sor">${art}<span>Kaptana sor</span></button>`; cur = null; clear(); stop(); }
   function say(scroll = true){
-    const L = cur[i], text = answered ?? L.t, m = mark(L.h); const pn = scroll && m?.closest('#panel'); if (pn) { const a = m.getBoundingClientRect(), b = pn.getBoundingClientRect(); if (a.top < b.top || a.top > b.bottom - (innerWidth < 861 ? 250 : 60)) m.scrollIntoView({ block: innerWidth < 861 ? 'start' : 'nearest' }); }
+    sec(); const L = cur[i], text = answered ?? L.t, m = mark(L.h); const pn = scroll && m?.closest('#panel'); if (pn) { const a = m.getBoundingClientRect(), b = pn.getBoundingClientRect(); if (a.top < b.top || a.top > b.bottom - (innerWidth < 861 ? 250 : 60)) m.scrollIntoView({ block: innerWidth < 861 ? 'start' : 'nearest' }); }
     el.hidden = false; el.className = 'open talk'; document.querySelector('#app').append(el); document.body.classList.add('talk');
     el.innerHTML = `<div class="fig">${art}</div><div class="bub"><header><b>Kaptan Defne</b>${voice ? `<button data-g="voice" aria-pressed="${on}">${on ? 'Sesi kapat' : 'Sesli anlat'}</button>` : ''}<button data-g="close">Kapat</button></header><p class="sr" role="status">${text}</p><p class="tx" aria-hidden="true"><span></span><span class="gh"></span></p><div class="row">${(answered == null && L.q || []).map((q,k) => `<button data-g="q" data-k="${k}">${q[0]}</button>`).join('')}<button class="pri" data-g="next">${last() ? 'Tamam' : 'Devam'}</button></div></div>`;
     const [a,b] = el.querySelectorAll('.tx span'); let n = matchMedia('(prefers-reduced-motion:reduce)').matches ? text.length : 0; clearInterval(timer);
@@ -92,17 +92,17 @@ const Guide = (() => {
   /* Ses: yalnızca oyuncu isterse. claude.ai sesi ya da cihazın Türkçe sesi kullanılır. */
   let speaking = false;
   const idle = () => { speaking = false; el.classList.remove('talk'); };
-  const trVoice = () => window.speechSynthesis?.getVoices().find(v => /^tr/i.test(v.lang));
   function stop(){ speaking = false; try { voice?.stop(); } catch(e) {} }
-  function speak(t){ stop(); speaking = true; el.classList.add('talk'); voice.speak(t).then(idle, e => { if (e?.code === 'not_granted') { voice = null; on = false; } idle(); }); }
-  const device = () => { if (!voice && trVoice()) voice = { speak:t => new Promise((ok,no) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; u.voice = trVoice(); u.pitch = 1.05; u.onend = ok; u.onerror = no; speechSynthesis.speak(u); }), stop:() => speechSynthesis.cancel() }; };
-  if (window.speechSynthesis) { device(); speechSynthesis.addEventListener?.('voiceschanged', device); }
-  window.claude?.use?.('tts').then(t => { if (t) voice = { speak:x => t.speak(x), stop:() => t.stop() }; }).catch(() => {});
+  function speak(t){ stop(); speaking = true; el.classList.add('talk'); voice.speak(t).then(idle, e => { if (e?.code === 'not_granted') { voice = null; on = false; ek = null; } idle(); }); }
+  // Cihazda bu dilin sesi varsa o kullanılır ve kendiliğinden açıktır. Yoksa claude.ai sesi yalnız oyuncu isterse konuşur
+  const dev = { speak:t => Anlat.oku(t), stop:() => Anlat.dur() }; let ek = null;
+  const sec = () => { voice = Anlat.var() ? dev : ek; if (voice === dev) on = Anlat.on; };
+  window.claude?.use?.('tts').then(t => { if (t) ek = { speak:x => t.speak(x), stop:() => t.stop() }; }).catch(() => {});
   el.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g;
     if (g === 'next') { if (answered != null) answered = null; if (i >= cur.length - 1) return mini(); i++; say(); }
     if (g === 'q') { answered = cur[i].q[b.dataset.k][1]; cur[i].q.splice(b.dataset.k,1); const keep = i; say(false); i = keep; }
     if (g === 'close') { const s = state(); if (s?.G.tut) s.G.tut.off = 1; mini(); }
-    if (g === 'voice') { on = !on; if (!on) stop(); say(false); }
+    if (g === 'voice') { on = !on; if (on && !Ses.on) Ses.set(1); if (voice === dev) Anlat.set(on); if (!on) stop(); say(false); }
     if (g === 'ask') { const s = state(); if (!s?.G) return; if (s.G.tut) delete s.G.tut.off; else s.G.tut = {}; open(s, TALK[s.key] ? s.key : 'idle', s.tip?.()); } });
   let state = () => null;
   function open(s,key,tip){ cur = key === 'idle' && tip ? [{ t:tip }] : TALK[key](s); if (tip && key !== 'idle') (cur[0].q ??= []).push(['Şimdi ne yapmalıyım?', tip]); i = 0; answered = null; say(); }

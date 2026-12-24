@@ -170,7 +170,7 @@ function makeCargoes(seed,q,m,n=18,classes=[0,1,2,3]){
     const r=rng(seed,'cg',q,c,i), [cg,load,disch]=pick(r,TRADES[c]).split(' ');
     const sh=SHIPS[c], it=intake(sh,cg,load,disch), g=it.q>9000?500:it.q>2500?100:it.q>600?10:5, qty=Math.max(g,Math.floor(it.q*(.93+r()*.05)/g)*g);
     const a=Math.round(q*DAYQ-4+i/n*92+r()*8), t={cg,load,disch,qty};
-    const mr=solveRate(c,t,m,m.tc[c]*(SHIPS[c].prem??1.13)*(1+norm(r)*.09));
+    const mr=solveRate(c,t,m,m.tc[c]*(SHIPS[c].prem??1.13)*1.08*(1+norm(r)*.09));
     const pe=Math.floor(r()*PERSONAS.length), P=PERSONAS[pe], resv=mr*(1.02+r()*.09);
     const r2=v=>Math.round(v/500)*500, r3=v=>Math.max(g,Math.round(v/g)*g), liq=isTank(c);
     out.push({ id:`${q}-${c}-${i}`, c, ...t, lay:[a,a+10+Math.floor(r()*6)], lr:liq?r3(qty/1.3):r3(handling(c,cg,load)*.88), dr:liq?r3(qty/1.7):r3(handling(c,cg,disch,1)*.88),
@@ -197,7 +197,7 @@ function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,
   const G={ v:2, company, seed, rounds, expert, pool, scen, shocks:[], coa:[], cases:[], ins:{ded:1,fdd:0}, err:[], q:0, market, cash:0, loan:0, start:fleet, rep:70, crew:1, wx:true, hedge:0, next:2,
     ships:fleet.map((c,i)=>newShip(c,SHIPNAMES[i],[9,6,8][i],homePort(c,i),0)), voyages:[], taken:{}, nego:{}, hist:[], log:[], calcPts:[0,0], qx:{} , sold:{}};
   G.ships.forEach(s=>s.book=shipValue(s,market[0])); const fv=G.ships.reduce((a,s)=>a+s.book,0); G.cash=Math.round(fv*.13/1e5)*1e5; G.loan=Math.round(fv*(S?.lv??.58)/1e5)*1e5; G.eq0=equity(G); scenShock(G);
-  if (ez) G.ez=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); addIkmal(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
+  if (ez) G.ez=G.kol=1; if (px&&!S) G.px=px.d||'1'; addAlt(seed,market); if (!S) addKuyruk(seed,market); addIkmal(seed,market); G.rivals=RIVALS.map(r=>({ n:r.n, fleet:SHIPS.map((_,c)=>fleet.filter(x=>x===c).length), cash:G.cash, loan:G.loan, rep:70, cum:0, profit:0, hist:[] }));
   return G;
 }
 const mk = G => G.market[Math.min(G.q,QUARTERS-1)];
@@ -404,7 +404,7 @@ const SHARK = { n:"Bahattin the Loan Shark", r:.25, cap:.15, rep:6 };
 const fleetVal = G => valOf(G,mk(G)), ltvOf = G => mk(G).ltv??LTV;
 const bankRoom = G => Math.max(0,krSer(G)*ltvOf(G)-G.loan), sharkRoom = G => Math.max(0,fleetVal(G)*SHARK.cap-(G.shark||0));
 function sharkBorrow(G,x){ x=Math.min(x,sharkRoom(G)); if (x<=0||G.over) return 0; if (!G.shark){ G.sharkDue=G.q+1; G.rep=clamp(G.rep-SHARK.rep,5,100); } G.shark=(G.shark||0)+x; G.cash+=x; G.sharkN=(G.sharkN||0)+1; settle(G); return x; }
-function sharkPay(G,x){ x=Math.min(x,G.shark||0,Math.max(0,G.cash)); G.shark=(G.shark||0)-x; G.cash-=x; if (G.shark<1){ G.shark=0; G.sharkDue=null; G.sharkUz=0; } return x; }
+function sharkPay(G,x){ x=Math.min(x,G.shark||0,Math.max(0,G.cash)); G.shark=(G.shark||0)-x; G.cash-=x; if (G.shark<1){ G.shark=0; G.sharkDue=null; G.sharkUz=0; if (x) G.bahTam=1; } return x; }
 function settle(G){ if (G.crisis&&G.cash>=0) G.crisis=null; else if (G.crisis) G.crisis.need=-G.cash; }
 function goBust(G,why){ G.bust={q:G.q,why}; G.over=true; G.crisis=null; G.active=null; }
 // karar verilmeden tur kapanırsa: önce banka, sonra tefeci, yetmezse iflas
@@ -425,6 +425,7 @@ function closeQuarter(G,profits){
   for (const c of G.cases||[]) if (c.st==='open'){ const C=CASES.find(x=>x.id===c.k), w=[0,1,2].sort((a,b)=>caseCost(G,c,b).own-caseCost(G,c,a).own)[0]; resolveCase(G,c.id,w); c.auto=1; }
   if (G.crisis){ autoRescue(G); if (G.bust) return null; }
   if (G.solo) rkShut(G);
+  if (typeof krkKapat==='function') krkKapat(G); if (typeof ptKapat==='function') ptKapat(G); if (typeof yhKapat==='function') yhKapat(G);
   const law=G.qx.law||0, rv=G.rivals.map((x,i)=>rivalQuarter(G,x,i,mk(G))), fc0=Object.fromEntries(Object.keys(FCK).map(k=>[k,idxOf(mk(G),k)])), stkIn=stakeIncome(G,profits), tm=tmQuarter(G), qc=G.qx.crew||0;
   const m=mk(G), q0=G.q*DAYQ, q1=q0+DAYQ, L={gross:0,comm:0,dem:0,fuel:0,ports:0,canal:0,war:0,ets:0,other:0,claim:0,net:0};
   let crewC=0, hire=0, ins=0, idleC=0, vd=0, sd=0, opex=0, idleCost=0, maint=G.qx.maint||0, dep=0, tcePairs=0, tceIdx=0, co2=0, cap=0, inc=0, refd=0;
@@ -472,8 +473,8 @@ function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve 
 function rivalQuarter(G,R,i,m){
   if (R.bust!=null){ const z=R.hist[R.hist.length-1], h={k:{roe:0,eq:0,cash:0,loan:0,debt:1,tce:0,rep:R.rep,inc:0,aer:0,cii:'C',liq:0,...z?.k,profit:0,tceIx:0,util:0},score:{fin:0,com:0,cus:0,env:0,sum:0},fleet:0}; R.hist.push(h); return h; }
   const T=RIVALS[i], r=rng(G.seed,'rv',G.q,i); let net=0,opex=0,val=0,dep=0,idx=0,cl=0,inc=0,ov=0;
-  const age=9+G.q*.25, util=clamp(.88+norm(r)*.06+(T.skill-1)*.3,.65,.98);
-  R.fleet.forEach((n,c)=>{ for(let j=0;j<n;j++){ const ix=clamp(T.skill*.93+norm(r)*.12,.5,1.35); let t=m.tc[c]*ix*90*util; if (r()<T.risk){ inc++; t-=(150e3+r()*350e3)*scale(c); }
+  const age=9+G.q*.25, util=clamp((G.kol?.82:.86)+norm(r)*.06+(T.skill-1)*.3,.65,.98);
+  R.fleet.forEach((n,c)=>{ for(let j=0;j<n;j++){ const ix=clamp(T.skill*(G.kol?.84:.905)+norm(r)*.12,.5,1.35); let t=m.tc[c]*ix*90*util; if (r()<T.risk){ inc++; t-=(150e3+r()*350e3)*scale(c); }
     net+=t; idx+=ix; cl++; ov+=gcost(c)+175e3*scale(c); opex+=90*SHIPS[c].opex*1.07; const v=shipValue({cls:c,age,cond:82},m); val+=v; dep+=v*.012; } });
   const over=ov, intr=R.loan*.0725/4, profit=net-opex-over-intr-dep, eq0=R.cash+val+dep-R.loan;
   R.cash+=net-opex-over-intr-R.loan*AMORT; R.loan*=1-AMORT; if (R.cash<0){ R.loan+=(-R.cash+5e5)*1.05; R.cash=5e5; } if (R.loan>(val+R.cash)*.8) R.bust=G.q;

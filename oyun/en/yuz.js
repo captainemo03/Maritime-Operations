@@ -4,6 +4,7 @@ const YUZ = (() => {
   const K = {
     hatice:{s:'#e2b08a',h:'#7d7a78',hs:'topuz',c:'#6a2f4b',c2:'#f1e6d8',g:1,age:1}, marcus:{s:'#efc9ad',h:'#c9a35a',hs:'kisa',c:'#2f3b46',c2:'#e9eef0',t:'#7a8f3a',g:1}, lin:{s:'#eac39c',h:'#16181a',hs:'kisa',c:'#1f3550',c2:'#fff',t:'#9c2c2c'}, rafael:{s:'#c98f64',h:'#2a1c14',hs:'kivir',c:'#e9e2d0',c2:'#7fb3a6',b:1}, priya:{s:'#b57b50',h:'#1a1210',hs:'uzun',c:'#c2571d',c2:'#f3d9a4',bin:1},
     poyraz:{s:'#dda27a',h:'#3a2a20',hs:'geri',c:'#17324a',c2:'#fff',t:'#c2311d',b:1}, lodos:{s:'#e6b38f',h:'#a8492f',hs:'uzun',c:'#0f5a55',c2:'#f4efe6'}, karayel:{s:'#e3b795',h:'#d9d9d6',hs:'kel',c:'#4a4f57',c2:'#fff',t:'#2f6f8f',g:1,age:1,bk:1}, meltem:{s:'#d9a47c',h:'#4a2f20',hs:'topuz',c:'#2f7a55',c2:'#eef7ef'}, kesis:{s:'#c99a78',h:'#5a5a58',hs:'kisa',c:'#6b5a3c',c2:'#efe6cf',bk:1,age:1},
+    cemal:{s:'#c98f6a',h:'#e2e0da',hs:'kisa',c:'#13202c',c2:'#fff',t:'#13202c',b:1,age:1,cap:'#f2f2ec'}, niko:{s:'#d9a274',h:'#1d1512',hs:'geri',c:'#8a6a2c',c2:'#f7efdb',bk:1,gold:1}, ebru:{s:'#e8b995',h:'#6e2f1c',hs:'uzun',c:'#7a2a4a',c2:'#f4e9ea',g:1}, hasan:{s:'#c78e66',h:'#3b3a38',hs:'kel',c:'#b5552a',c2:'#e8d9c0',bk:1,age:1},
     patron:{s:'#e2b08a',h:'#4a3626',hs:'kisa',c:'#17324a',c2:'#fff',t:'#1b7f8c'},
     fikret:{s:'#cf9871',h:'#121416',hs:'geri',c:'#15181b',c2:'#8c1d2b',bk:1,gold:1,sc:1}, usta:{s:'#d39d74',h:'#8d8a84',hs:'kisa',c:'#2f5fa0',c2:'#2f5fa0',bk:1,cap:'#e8b820'}, denetci:{s:'#e8bd9a',h:'#6b4a30',hs:'kisa',c:'#0b4a55',c2:'#fff',t:'#0b2a32',g:1},
   };
