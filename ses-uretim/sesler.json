@@ -1,0 +1,174 @@
+{
+ "model": "eleven_v4",
+ "bicim": "mp3_44100_64",
+ "ayni_anda": 2,
+ "ayar": {},
+ "okunus": {
+  "tr": [
+   [
+    "TCE",
+    "te ce e"
+   ],
+   [
+    "FFA",
+    "fe fe a"
+   ],
+   [
+    "COA",
+    "ce o a"
+   ],
+   [
+    "ECA",
+    "e ce a"
+   ],
+   [
+    "LOI",
+    "le o i"
+   ],
+   [
+    "LNG",
+    "le ne ge"
+   ],
+   [
+    "K&R",
+    "ka er"
+   ],
+   [
+    "P&I",
+    "pi end ay"
+   ],
+   [
+    "NOR",
+    "nor"
+   ],
+   [
+    "LPG",
+    "le pe ge"
+   ],
+   [
+    "GNSS",
+    "ge ne se se"
+   ],
+   [
+    "IMDG",
+    "ay em di ci"
+   ],
+   [
+    "TML",
+    "te me le"
+   ]
+  ],
+  "en": []
+ },
+ "ses": {
+  "tr": {
+   "def": {
+    "id": ""
+   },
+   "cemal": {
+    "id": ""
+   },
+   "niko": {
+    "id": ""
+   },
+   "ebru": {
+    "id": ""
+   },
+   "hasan": {
+    "id": ""
+   },
+   "fikret": {
+    "id": ""
+   },
+   "patron": {
+    "id": ""
+   },
+   "hatice": {
+    "id": ""
+   },
+   "marcus": {
+    "id": ""
+   },
+   "lin": {
+    "id": ""
+   },
+   "rafael": {
+    "id": ""
+   },
+   "priya": {
+    "id": ""
+   },
+   "poyraz": {
+    "id": ""
+   },
+   "lodos": {
+    "id": ""
+   },
+   "karayel": {
+    "id": ""
+   },
+   "meltem": {
+    "id": ""
+   },
+   "kesis": {
+    "id": ""
+   }
+  },
+  "en": {
+   "def": {
+    "id": ""
+   },
+   "cemal": {
+    "id": ""
+   },
+   "niko": {
+    "id": ""
+   },
+   "ebru": {
+    "id": ""
+   },
+   "hasan": {
+    "id": ""
+   },
+   "fikret": {
+    "id": ""
+   },
+   "patron": {
+    "id": ""
+   },
+   "hatice": {
+    "id": ""
+   },
+   "marcus": {
+    "id": ""
+   },
+   "lin": {
+    "id": ""
+   },
+   "rafael": {
+    "id": ""
+   },
+   "priya": {
+    "id": ""
+   },
+   "poyraz": {
+    "id": ""
+   },
+   "lodos": {
+    "id": ""
+   },
+   "karayel": {
+    "id": ""
+   },
+   "meltem": {
+    "id": ""
+   },
+   "kesis": {
+    "id": ""
+   },
+   "telsiz": {
+    "id": ""
+   }
+  }
+ }
+}

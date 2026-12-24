@@ -7,7 +7,7 @@ const callSign = v => { const h=[...v.ship].reduce((a,c)=>a*31+c.charCodeAt(0)>>
 const spell = s => [...s].map(c=>/\d/.test(c)?SAYI[c]:PH[c]).join(' ');
 const vs = v => v.ship.replace(/^MV /,'').toLocaleUpperCase('en-US').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'I');
 const enP = p => ENP[p]||PORT[p].name; // liman adının İngilizcesi
-const ENP = { ist:'Ambarli', isk:'Iskenderun', ali:'Aliaga', cnd:'Constanta', dam:'Damietta', cas:'Casablanca', aqa:'Aqaba', kus:'Kusadasi', pir:'Piraeus', bar:'Barcelona', lax:'Los Angeles', nyc:'New York', fuj:'Fujairah', sha:'Shanghai' };
+const ENP = { gen:' ', ist:'Ambarli', isk:'Iskenderun', ali:'Aliaga', cnd:'Constanta', dam:'Damietta', cas:'Casablanca', aqa:'Aqaba', kus:'Kusadasi', pir:'Piraeus', bar:'Barcelona', lax:'Los Angeles', nyc:'New York', fuj:'Fujairah', sha:'Shanghai' };
 const VHF = [
   { id:'dep', yer:'dep', from:(v,p)=>`${enP(p)} Port Control`, ch:12, en:(v,p)=>`${vs(v)}, this is ${enP(p)} Port Control. You have permission to leave the berth. Report when clear of the breakwater. Over.`, tr:"",
     o:[[(v,p)=>`${enP(p)} Port Control, this is ${vs(v)}. I have permission to leave the berth. I will report when clear of the breakwater. Over.`,"","You read the instruction back. This is how the other side knows you understood."],['OK, thank you, bye bye.',"","Nobody can tell what you understood. Instructions are always repeated."],['Roger, I will wait at the berth.',"","You were given permission, nobody asked you to wait."]],
@@ -68,6 +68,8 @@ const VHF = [
     edu:"Under MARPOL Annex I, bilge water may not be pumped out until it has passed through the filtering equipment and is below 15 ppm. The rules are stricter in special areas and polar waters." },
 ];
 const vtxt = (x,v,p) => typeof x==='function'?x(v,p):x;
+// Hazır ses kaydında gemi ve liman adı geçmez, çağrının geri kalanı aynıdır
+const vhfSoz = (x,v) => vtxt(x.en,{...v,ship:'Motor vessel'},'gen').replace(/\[(parazit|static)\]/g,'').replace(/MOTOR VESSEL/g,'Motor vessel').replace(/\s+/g,' ').replace(/ ([.,])/g,'$1').trim();
 const vhfOf = id => VHF.find(x=>x.id===id);
 // seferdeki bir uğrak için çağrı seç
 function vhfPick(G,v,yer,la,lo){ const h=la!=null&&(box(la,lo,-5,16,43,62)||box(la,lo,-4,7,-6,11)), seen=v.vh||[], old=G.vhf?.s||{}; const L=VHF.filter(x=>(x.yer===yer||yer==='near'&&x.yer==='sea'||yer==='sea'&&h&&x.yer==='hra')&&!seen.includes(x.id)); if (!L.length) return null; if (h){ const u=L.find(x=>x.yer==='hra'); if (u&&!old.ukm) return u; }
@@ -77,9 +79,9 @@ function vhfScore(G,v,id,ok){ const z=G.vhf??={ok:0,n:0,s:{}}; z.n++; z.s[id]=(z
 /* ---------- Ekran ---------- */
 const vhfWho = (x,v,p) => x.fromX||vtxt(x.from,v,p);
 function vhfOpen(yer){ if (prefs.vhf===0||!sail||sail.vhf||sail.ev) return false; const v=sail.v, l=ORD[sail.li], p=yer==='dep'?(l==='bal'?v.from:v.cg.load):l==='bal'||l==='load'?v.cg.load:v.cg.disch, [lo,la]=posOf(), x=vhfPick(G,v,yer,la,wrap(lo)); if (!x) return false;
-  (v.vh??=[]).push(x.id); const r=rng(G.seed,v.cg.id,'vs',x.id), o=[0,1,2].sort(()=>r()-.5); sail.vhf={x,p,o,a:null}; if (sail.map) toggleMap(); if (x.sp) X3.meet?.(x.sp); Ses.talk(vtxt(x.en,v,p).replace(/\[parazit\]/g,'')); render(true); hudSail(); panel.scrollTop=0; return true; }
+  (v.vh??=[]).push(x.id); const r=rng(G.seed,v.cg.id,'vs',x.id), o=[0,1,2].sort(()=>r()-.5); sail.vhf={x,p,o,a:null}; if (sail.map) toggleMap(); if (x.sp) X3.meet?.(x.sp); Ses.talk(vtxt(x.en,v,p).replace(/\[(parazit|static)\]/g,''),vhfSoz(x,v)); render(true); hudSail(); panel.scrollTop=0; return true; }
 function vhfView(){ const {x,p,o,a}=sail.vhf, v=sail.v, z=G.vhf||{ok:0,n:0}; return `<h2>Radio, channel ${x.ch}</h2><div class="vhf ${a==null?'on':''}"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b lang="en">${esc(vhfWho(x,v,p))}</b><p lang="en">${esc(vtxt(x.en,v,p))}</p><p class="mut">${vtxt(x.tr,v,p)}</p></div>
   <h3>${a==null?"What do you answer?":x.o[a][3]==null&&a===0?"Correct answer":a===0?"Correct answer":"This answer is wrong"}</h3>${o.map(i=>{ const q=x.o[i]; return `<button class="opt ${a==null?'':i===0?'okk':i===a?'nok':''}" data-a="vhf" data-v="${i}" ${a==null?'':'disabled'}><span lang="en">${esc(vtxt(q[0],v,p))}</span><small>${q[1]}${a!=null&&(i===a||i===0)?`<br><b>${q[2]}</b>`:''}</small></button>`; }).join('')}
   ${a==null?`<button class="lnk" data-a="vhf-x">Leave the call to the second officer</button><button class="lnk" data-a="vhf-r">Listen to the call again</button>`:`<div class="note"><b>Why does it matter?</b><br>${x.edu}</div><p class="mut">Your radio record: ${z.ok} / ${z.n} correct.</p><button class="pri" data-a="vhf-x" style="width:100%">Continue the voyage</button>`}`; }
 const VH = { vhf(v){ const q=sail?.vhf; if (!q||q.a!=null) return; q.a=+v; Ses.hush(); Ses.ui(q.a===0); vhfScore(G,sail.v,q.x.id,q.a===0); if (q.a===0&&q.x.sp) X3.turn?.(); if (q.a===0&&q.x.id==='head') Ses.blasts('.'); save(); render(true); panel.scrollTop=0; },
-  'vhf-x'(){ if (!sail) return; sail.vhf=null; Ses.hush(); render(true); hudSail(); panel.scrollTop=0; }, 'vhf-r'(){ const q=sail?.vhf; if (q){ if (!Ses.on) Ses.set(1); Ses.talk(vtxt(q.x.en,sail.v,q.p).replace(/\[parazit\]/g,'')); } } };
+  'vhf-x'(){ if (!sail) return; sail.vhf=null; Ses.hush(); render(true); hudSail(); panel.scrollTop=0; }, 'vhf-r'(){ const q=sail?.vhf; if (q){ if (!Ses.on) Ses.set(1); Ses.talk(vtxt(q.x.en,sail.v,q.p).replace(/\[(parazit|static)\]/g,''),vhfSoz(q.x,sail.v)); } } };

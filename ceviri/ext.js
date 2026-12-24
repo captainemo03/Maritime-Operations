@@ -1,6 +1,6 @@
 // Çeviri birimlerini çıkarır ve uygular. node ext.js list | build
 const fs=require('fs'),path=require('path'),acorn=require('acorn');
-const D=path.join(__dirname,'..','oyun'),SKIP=new Set(['three.min.js','geo.js']);
+const D=path.join(__dirname,'..','oyun'),SKIP=new Set(['three.min.js','geo.js','sesdizin.js']);
 const files=fs.readdirSync(D).filter(f=>f.endsWith('.js')&&!SKIP.has(f));
 const ATTR=/((?:aria-label|title|placeholder|alt|label)=")([^"]*)(")/g;
 // Metni etiketlere böler; m(parça) çevrilmişini döndürür

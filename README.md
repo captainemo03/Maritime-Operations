@@ -139,7 +139,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Patronun hayatı** (`patron.js`): maaş, kâr payı, ofis, ev ve tekne. Zor günde patron kendi malını satıp şirkete para koyabilir.
 - **Yolcu hatları** (`yolcu.js`): beş feribot ve üç kruvaziyer hattı. Bilet fiyatı, sefer sayısı, hizmet ve mevsim sonucu belirler. Kâr tablosu: `yhsim.js`.
 - **Albüm** (`album.js`): 65 limanın pulları, unvanlar ve yeni dönüm noktaları.
-- **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
+- **Sesli anlatım** (`anlat.js`): rehber, karakterler, olaylar ve telsiz çağrıları `ses/` klasöründeki ElevenLabs kayıtlarından çalınır, kaydı olmayan sözü cihazın kendi sesi okur. Sahne ayarlarından kapatılır. Kayıt üretimi: `ses-uretim/OKU.md`.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
 - **Yatay ekran** (`dokun.js`, `style.css` sonu): yatay telefon düzeni 600 piksel ve altı yükseklikte açılır. Deneme: `testler/yat.js`, `yat2.js`, `yat3.js`.
