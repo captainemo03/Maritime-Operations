@@ -3309,9 +3309,9 @@
 "standart": "standard",
 "az": "less",
 "fazla": "more",
-"iyi": "good",
 "zayıf": "poor",
 "çok iyi": "very good",
 "{0} denize iniyor": "{0} is being launched",
-"{1}. {2}, {3} metre boyunda.": "{1}. {2}, {3} metres long."
+"{1}. {2}, {3} metre boyunda.": "{1}. {2}, {3} metres long.",
+"güvenilir": "reliable"
 }
