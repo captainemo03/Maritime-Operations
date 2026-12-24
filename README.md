@@ -1,5 +1,9 @@
 # Navlun
 
+## [▶ Oyunu oyna](https://claude.ai/artifact/GC6u3aPJYBHPx5hRu7n3F8)
+
+Bağlantı oyunun sayfasını açar. Sayfa şu an yalnız sahibine açıktır, başkalarının girmesi için sayfadaki Paylaş düğmesinden izin verilmelidir. İnternetsiz oynamak için bu depodaki `navlun-oyunu.html` dosyasını indirip tarayıcıda açın.
+
 Denizcilik öğrencileri ve şirket eğitimleri için Türkçe ve İngilizce navlun hesaplama ve denizcilik şirketi yönetim oyunu. Tarayıcıda çalışır, kurulum gerektirmez.
 
 ## Oynamak
