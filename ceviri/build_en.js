@@ -8,7 +8,7 @@ const left=new Set();
 // Araya yeni kod girince yer tutucu numaraları kayar. Bu yüzden sözler, numaralar sırayla yeniden verilerek de aranır.
 const NRM=s=>{ const m=[]; return [s.replace(/\{(\d+)\}/g,(_,d)=>{ let i=m.indexOf(d); if(i<0) i=m.push(d)-1; return `{${i}}`; }),m]; }, BY=new Map();
 for(const [k,v] of [...T,...Object.entries(LOW)]) if(/\{\d+\}/.test(k)&&v){ const [n,m]=NRM(k); if(!BY.has(n)) BY.set(n,v.replace(/\{(\d+)\}/g,(_,d)=>`{${m.indexOf(d)}}`)); }
-const tr=t=>{ if(T.has(t)) return T.get(t); if(t in LOW) return LOW[t]; if(/\{\d+\}/.test(t)){ const [n,m]=NRM(t); if(BY.has(n)) return BY.get(n).replace(/\{(\d+)\}/g,(_,i)=>`{${m[i]}}`); } if(/[ĞİŞğışÇçÖöÜü]/.test(t)) left.add('SÖZ '+t.slice(0,160)); return t; };
+const tr=t=>{ if(T.has(t)) return T.get(t); if(t in LOW) return LOW[t]; if(/\{\d+\}/.test(t)){ const [n,m]=NRM(t); if(BY.has(n)) return BY.get(n).replace(/\{(\d+)\}/g,(_,i)=>`{${m[i]}}`); } if(/[ĞİŞğışÇçÖöÜü]/.test(t)) left.add('SÖZ '+t.slice(0,4000)); return t; };
 const LOC=new Set(['toLocaleString','toLocaleLowerCase','toLocaleUpperCase','localeCompare','toLocaleDateString']);
 fs.mkdirSync(D+'/en',{recursive:true});
 units((fl,src,ast)=>{ for(const [a,b] of FILE[fl]||[]){ if(src.split(a).length!==2) throw `${fl}: ${a} ${src.split(a).length-1} kez`; src=src.replace(a,()=>b); } ast=require('acorn').parse(src,{ecmaVersion:'latest',sourceType:'script'});

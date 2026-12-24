@@ -61,10 +61,20 @@ const monthOf = day => Math.floor(day/30)%12;
 function routes(a,b){
   if (a===b) return [{ nm:60, eca:0, fl:0, pts:[[PORT[a].lon,PORT[a].lat],[PORT[a].lon,PORT[a].lat]] }];
   const f = ROUTES[a+b], raw = f || ROUTES[b+a];
-  return raw.map(([nm,eca,fl,g]) => { let p=[]; for (let i=0;i<g.length;i+=2) p.push([g[i]/10,g[i+1]/10]); if (!f) p.reverse(); return { nm, eca, fl, pts:p }; });
+  const K = kutupYol(a,b), R = raw.map(([nm,eca,fl,g]) => { let p=[]; for (let i=0;i<g.length;i+=2) p.push([g[i]/10,g[i+1]/10]); if (!f) p.reverse(); return { nm, eca, fl, pts:p }; });
+  return K ? [...R,K] : R;
 }
-const canalName = fl => [fl&1&&'Süveyş', fl&2&&'Panama', fl&4&&'İstanbul Boğazı', fl&8&&'Hürmüz'].filter(Boolean).join(' + ') || 'Açık deniz';
-function usable(sh, rs, m){ const ok = rs.filter(r => !(r.fl&2 && !sh.panama) && !(r.fl&1 && !sh.suez)), op = m?.close ? ok.filter(r => !(r.fl&m.close)) : ok; return op.length ? op : ok.length ? ok : rs; }
+/* Kuzey Deniz Rotası: Kuzey Avrupa ile Uzak Doğu arasında yaz sonu açılan yol. fl 16 ile işaretlenir. */
+const KBATI = { rot:[[4,52],[3.8,55]], ham:[[8.5,54],[6,56]], rou:[[.2,49.5],[1.5,51],[3,53.5]], nar:[[14.5,68.2]] }, KDOGU = { sha:[[126,32.5],[122.4,31.2]], qin:[[126,33.8],[122.6,35.4],[120.6,36]], pho:[[131,36.8],[129.5,36]], kas:[[142.4,36.4],[140.8,35.9]] };
+const KBUZ = [[19,71.4],[30,72.3],[48,74],[68,77.4],[88,77.6],[104,78.1],[122,77.4],[138,77.2],[155,75.4],[170,71.4],[179,70.3],[187,68.3],[191,66],[187.4,64.4],[183,61],[175,56],[163,50.4],[154,46.6]];
+const kutupYol = (a,b) => { const d=!!KBATI[a]&&!!KDOGU[b]; if (!d&&!(KBATI[b]&&KDOGU[a])) return null; const [w,e]=d?[a,b]:[b,a], P=x=>[PORT[x].lon,PORT[x].lat];
+  const p=[P(w),...KBATI[w],...(w==='nar'?[]:[[4.4,61.5],[11,67]]),...KBUZ,...(e==='kas'?[[146,41]]:[[146,42.6],[140.4,41.3],[136,39.2]]),...(['sha','qin'].includes(e)?[[131,36],[129.2,34.6]]:[]),...KDOGU[e],P(e)].map(q=>[q[0]>-20&&q[0]<0?q[0]:q[0],q[1]]);
+  let nm=0; for (let i=1;i<p.length;i++){ const r=Math.PI/180, x=Math.sin((p[i][1]-p[i-1][1])*r/2)**2+Math.cos(p[i][1]*r)*Math.cos(p[i-1][1]*r)*Math.sin((p[i][0]-p[i-1][0])*r/2)**2; nm+=2*3440*Math.asin(Math.sqrt(x)); }
+  if (!d) p.reverse(); return { nm:Math.round(nm*1.02), eca:3000, fl:16, pts:p }; };
+// geçiş koşulu: buz sınıfı, temmuz ile ekim arası ve su çekimi. m.kf karşılaştırma tablosunda koşulu kaldırır
+const KDRAFT = 15.6, kutupNo = (sh,m,s,day) => m?.kf ? '' : sh.draft>KDRAFT ? 'draft' : !s?.up?.ice ? 'sinif' : [6,7,8,9].includes(monthOf(day)) ? '' : 'mevsim';
+const canalName = fl => [fl&1&&'Süveyş', fl&2&&'Panama', fl&4&&'İstanbul Boğazı', fl&8&&'Hürmüz', fl&16&&'Kuzey Deniz Rotası'].filter(Boolean).join(' + ') || 'Açık deniz';
+function usable(sh, rs, m, s, day){ const ok = rs.filter(r => !(r.fl&16 && kutupNo(sh,m,s,day)) && !(r.fl&2 && !sh.panama) && !(r.fl&1 && !sh.suez)), op = m?.close ? ok.filter(r => !(r.fl&m.close)) : ok; return op.length ? op : ok.length ? ok : rs; }
 function along(pts, t){ // t 0..1, mesafeye göre konum
   const s=[0]; for (let i=1;i<pts.length;i++){ const k=Math.cos((pts[i][1]+pts[i-1][1])*Math.PI/360); s.push(s[i-1]+Math.hypot((pts[i][0]-pts[i-1][0])*k,pts[i][1]-pts[i-1][1])); }
   const d=t*s[s.length-1]; let i=1; while(i<s.length-1&&s[i]<d)i++;
@@ -80,7 +90,7 @@ function shipValue(s, m){ const c=cls(s), a=clamp(s.age/25,0,1); const idx=Math.
 function burn(s, kn, laden){ // t/gün: hızın küpüyle artan sevk + sabit yardımcı makine
   const c=cls(s), base=laden?c.lad:c.bal, aux=2.2;
   const foul=1+(100-s.cond)/100*.22;
-  return aux+(base-aux)*Math.pow(kn/c.v0,3)*foul*(s.up.esd?.93:1)*(kapOf(s).fuel||1);
+  return aux+(base-aux)*Math.pow(kn/c.v0,3)*foul*(s.up.esd?.93:1)*(s.up.ice?1.02:1)*(kapOf(s).fuel||1);
 }
 /* Yük alımı: çekim, hacim ve tonajdan hangisi önce sınırlarsa */
 function intake(sh, cg, load, disch){
@@ -96,10 +106,10 @@ function handling(clsId, cg, port, disch){ return SHIPS[clsId].hand*CARGOS[cg].h
 function calc(s, cg, terms, opt, m, act){
   // act verilirse gerçekleşen değerlerle (süre, fiyat) hesaplar
   const sh=cls(s), A=act||{}, P=PORT;
-  const rb=usable(sh,routes(s.port,cg.load),m), rl=usable(sh,routes(cg.load,cg.disch),m);
+  const rb=usable(sh,routes(s.port,cg.load),m,s,s.avail), rl=usable(sh,routes(cg.load,cg.disch),m,s,cg.lay[0]);
   const b=rb[Math.min(opt.rb||0,rb.length-1)], l=rl[Math.min(opt.rl||0,rl.length-1)];
   const it=intake(sh,cg.cg,cg.load,cg.disch), qty=big(cg.cg)?Math.floor(Math.min(it.q,cg.qty*1.1)):Math.floor(Math.min(it.q,cg.qty*1.1)/10)*10;
-  const blocked=!!(m.close&&((b.fl|l.fl)&m.close)), sw=x=>x.fl&1?m.swait||0:0, dl=act?0:portDelay(m,cg.load), dd=act?0:portDelay(m,cg.disch);
+  const blocked=!!(m.close&&((b.fl|l.fl)&m.close)), sw=x=>x.fl&1?m.swait||0:x.fl&16?1.5:0, dl=act?0:portDelay(m,cg.load), dd=act?0:portDelay(m,cg.disch);
   const bk=opt.bk&&(!opt.fu||opt.fu==='vlsfo')?ikmalAt(opt.bk,b,l,m):null, bd=bk?bk.dev/((bk.leg==='bal'?opt.kb:opt.kl)*24):0, bB=bk?.leg==='bal'?bd:0, bL=bk?.leg==='lad'?bd:0, bS=x=>bk?.leg===x?bd+bk.stop:0;
   const kd=kapOf(s).day||1, dBal=b.nm/(opt.kb*24)*1.04*kd+sw(b)+bS('bal')+(A.xBal||0), dLad=l.nm/(opt.kl*24)*1.04*kd+sw(l)+bS('lad')+(A.xLad||0);
   const arrive=s.avail+dBal, wait=Math.max(0,cg.lay[0]-arrive);
@@ -122,19 +132,19 @@ function calc(s, cg, terms, opt, m, act){
   const co2e=F.ets*covT, ets=co2e*m.eua, feu=covT*F.feu;
   // liman, kanal ve sigorta
   const pk=p=>m.own?.[p]?.25:1, da=(P[cg.load].da*pk(cg.load)+P[cg.disch].da*pk(cg.disch))*1e3*sh.dk*(m.pc||1);
-  const can=(r,k)=>(r.fl&1?sh.suez*k:0)+(r.fl&2?sh.panama*k:0)+(r.fl&4?sh.nt*6.7:0);
+  const can=(r,k)=>(r.fl&1?sh.suez*k:0)+(r.fl&2?sh.panama*k:0)+(r.fl&4?sh.nt*6.7:0)+(r.fl&16?sh.gt*5:0);
   const canal=can(b,.85)+can(l,1);
   const wr=x=>(x.fl&1?1:0)+(x.fl&8?1:0), war=(wr(b)+wr(l))*shipValue(s,m)*m.war/100;
   // navlun
   const gross=qty*terms.rate, comm=gross*(terms.comm+1.25)/100;
   const allowed=qty/cg.lr+qty/cg.dr+1, used=dLoad+dDis-(act?0:exDelay(m,cg.load)+exDelay(m,cg.disch))-(A.excl||0), over=used-allowed;
   const dem=act?(over>0?over*terms.dem:sh.desp?over*terms.dem/2:0):0;
-  const sec=opt.sec?SEC[opt.sec].c*((hra(b.pts)?1:0)+(hra(l.pts)?1:0)):0, kr=opt.kr&&(hra(b.pts)||hra(l.pts))?KRP:0, other=9000+sec+kr+(bk?bk.c:0)+(A.cost||0);
+  const sec=opt.sec?SEC[opt.sec].c*((hra(b.pts)?1:0)+(hra(l.pts)?1:0)):0, kr=opt.kr&&(hra(b.pts)||hra(l.pts))?KRP:0, kut=((b.fl|l.fl)&16)?Math.round(shipValue(s,m)*.0005):0, other=9000+sec+kr+kut+(bk?bk.c:0)+(A.cost||0);
   const costs=cSea+cPort+da+canal+war+ets+feu+other;
   const net=gross-comm+dem-(A.claim||0)-costs;
   const tce=net/days, opex=sh.opex*days;
   const co2=F.co2*(tB+tL+tPL+tPD);
-  return { b,l,it,bk,qty,dBal,wait,dLoad,dLad,dDis,days,arrive,late:arrive>cg.lay[1]||blocked,blocked,sec,fb,fl,tB,tL,tP:tPL+tPD,fuelT:tB+tL+tPL+tPD,cSea,cPort,co2e,ets,feu,fk,da,canal,war,gross,comm,allowed,used,over,dem,claim:A.claim||0,other,costs,net,tce,opex,co2,nm:b.nm+l.nm,
+  return { b,l,it,bk,kut,qty,dBal,wait,dLoad,dLad,dDis,days,arrive,late:arrive>cg.lay[1]||blocked,blocked,sec,fb,fl,tB,tL,tP:tPL+tPD,fuelT:tB+tL+tPL+tPD,cSea,cPort,co2e,ets,feu,fk,da,canal,war,gross,comm,allowed,used,over,dem,claim:A.claim||0,other,costs,net,tce,opex,co2,nm:b.nm+l.nm,
     be:(costs+opex)/(qty*(1-(terms.comm+1.25)/100)), start:s.avail, end:s.avail+days };
 }
 function solveRate(clsId, t, m, tce){ // piyasa TCE'sini veren navlun
@@ -264,7 +274,9 @@ function planEvents(G,s,cg,c){
     if (pool.length&&r()<.38){ let u=r()*pool.reduce((a,e)=>a+e.p,0),e=pool.find(z=>(u-=z.p)<=0)||pool[0]; ev.push({id:e.id,leg,t:.5,pos:[P.lon,P.lat]}); }
   }
   // liman devleti denetimi: bakımsız gemide daha sık ve daha sert
-  { const z=rng(G.seed,cg.id,'psc'), leg=z()<.5?'load':'dis', P=PORT[leg==='load'?cg.load:cg.disch], strict=P.eu||['med','nwe','bal','use','usg','nop'].includes(P.basin)?1:.55; if (z()<(.03+clamp((84-s.cond)/60,0,.4))*strict*(M.psc||1)&&!ev.some(e=>e.leg===leg)) ev.push({id:'psc',leg,t:.35,pos:[P.lon,P.lat]}); }
+  { const z=rng(G.seed,cg.id,'psc'), leg=z()<.5?'load':'dis', P=PORT[leg==='load'?cg.load:cg.disch], strict=P.eu||['med','nwe','bal','use','usg','nop'].includes(P.basin)?1:.55; if (z()<(.06+clamp((84-s.cond)/60,0,.4))*strict*(M.psc||1)&&!ev.some(e=>e.leg===leg)) ev.push({id:'psc',leg,t:.35,pos:[P.lon,P.lat]}); }
+  // Kuzey Deniz Rotası’nda buz sıkışması
+  if (c.l.fl&16){ const z=rng(G.seed,cg.id,'buz'); if (z()<.8){ const t=.42+z()*.14; ev.push({id:'buz',leg:'lad',t,pos:along(c.l.pts,t)}); } }
   const o={bal:0,load:1,lad:2,dis:3}; return ev.sort((a,b)=>o[a.leg]-o[b.leg]||a.t-b.t);
 }
 // acentenin etkisi yalnız kendi limanındaki olaylarda geçerlidir
@@ -279,6 +291,7 @@ function startVoyage(G,s,cg,terms,opt){
     A:{ xBal:est.dBal*(r()*.07-.02), xLad:est.dLad*(r()*.07-.02), fBal:0, fLad:0, cost:0, claim:0, excl:exDelay(m,cg.load)+exDelay(m,cg.disch),
       load:portDelay(m,cg.load)+(est.dLoad-portDelay(m,cg.load))*(.88+r()*.5)+(r()<.3?r()*3:0), dis:portDelay(m,cg.disch)+(est.dDis-portDelay(m,cg.disch))*(.88+r()*.5)+(r()<.3?r()*3:0),
       vlsfo:m.vlsfo*(1+(norm(r)*.09+.01)*(1-G.hedge/100))+G.hedge/100*6 }, log:[], remark:r()<.4, strike:(s.mor??70)<25, cond:0, rep:0, inc:0, pts:{b:est.b.pts,l:est.l.pts}, mil:[est.b.nm,est.l.nm], st:'sail' };
+  if (est.l.fl&16) v.kut=1;
   if (est.bk) v.bkn=Math.round(est.tce-calc(s,cg,terms,{...opt,bk:undefined},m).tce);
   if (v.strike){ v.A.load+=3; (G.notes??=[]).push(`${s.name} mürettebatı düşük moral nedeniyle iş yavaşlattı. Yükleme üç gün uzadı.`); }
   G.active=v; return v;
@@ -372,7 +385,7 @@ function sellShip(G,id,pr){ const s=G.ships.find(x=>x.id===id), p=pr||shipValue(
   G.cash+=p; settle(G); G.qx.gain=(G.qx.gain||0)+p-s.book; G.ships=G.ships.filter(x=>x!==s);
   (G.qx.gone??=[]).push({cls:s.cls,from:Math.max(s.bought,G.q*DAYQ),to:clamp(s.avail,G.q*DAYQ,qEnd(G)),id}); return p; }
 const UP = { hull:{n:'Havuz: karina temizliği ve yeni boya',c:s=>280e3*scale(s.cls),d:5,t:'Kondisyon +15, pas gider, yakıt azalır'}, esd:{n:'Enerji tasarruf donanımı',c:s=>700e3*scale(s.cls),d:9,t:'Sevk yakıtı %7 düşer'}, scr:{n:'Scrubber (egzoz yıkama)',c:s=>2.1e6*scale(s.cls),d:18,t:'Ucuz HSFO yakılabilir'},
-  lng:{n:'LNG çift yakıt dönüşümü',c:s=>5.2e6*scale(s.cls),d:26,alt:1,t:'LNG yakılabilir. CO₂ yaklaşık %27 düşer, ECA’da MGO gerekmez'}, met:{n:'Metanol çift yakıt dönüşümü',c:s=>3.4e6*scale(s.cls),d:21,alt:1,t:'Metanol ve yeşil metanol yakılabilir'} };
+  lng:{n:'LNG çift yakıt dönüşümü',c:s=>5.2e6*scale(s.cls),d:26,alt:1,t:'LNG yakılabilir. CO₂ yaklaşık %27 düşer, ECA’da MGO gerekmez'}, ice:{n:'Buz sınıfı güçlendirmesi (1A)',c:s=>1.9e6*scale(s.cls),d:16,t:'Kuzey Deniz Rotası temmuz ile ekim arasında açılır. Ağırlaşan tekne %2 fazla yakar'}, met:{n:'Metanol çift yakıt dönüşümü',c:s=>3.4e6*scale(s.cls),d:21,alt:1,t:'Metanol ve yeşil metanol yakılabilir'} };
 const upNo = (G,s,k) => { const u=UP[k]; return G.cash<u.c(s)||!!s.bb?.tc||(s.bb&&k!=='hull')||(k!=='hull'&&!!s.up[k])||s.avail>=qEnd(G)||(!!u.alt&&!!(s.up.lng||s.up.met)); };
 function upgrade(G,id,k){ const s=G.ships.find(x=>x.id===id), u=UP[k], c=u.c(s); if (upNo(G,s,k)) return false;
   G.cash-=c; s.avail+=u.d; s.book+=k==='hull'?0:c; if (k==='hull'){ s.cond=clamp(s.cond+15,0,98); G.qx.maint=(G.qx.maint||0)+c; } else s.up[k]=1; return true; }

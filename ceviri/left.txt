@@ -10,19 +10,42 @@ SÖZ MV Martı
 data.js: MV Martı
 SÖZ MV İmbat
 data.js: MV İmbat
-SÖZ çekildi
-engine.js: çekildi
 SÖZ Ç
 gazete.js: Ç
 izle.js REGEX /ı/g
 rapor.js REGEX /ı/g
 SÖZ cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
-      float dt=1./(1.+dist*.0035);float e=.6;v
+      float dt=1./(1.+dist*.0035);float e=.6;vec2 r1=w*.09+vec2(t*.35,t*.12),r2=w*.31-vec2(t*.5,-t*.3);
+      float n0=ns(r1)+.55*ns(r2);float nx=ns(r1+vec2(e*.3,0))+.55*ns(r2+vec2(e*.6,0));float nz=ns(r1+vec2(0,e*.3))+.55*ns(r2+vec2(0,e*.6));
+      vec3 n=normalize(vN+vec3(n0-nx,0,n0-nz)*(.35+wind*.55)*dt);
+      float f=.02+.98*pow(1.-max(dot(n,v),0.),5.);f=min(f,.85);vec3 rd=reflect(-v,n);
+      vec3 sky=mix(hor,top,smoothstep(0.,.55,abs(rd.y)));
+      float lit=.35+.65*max(sun.y,0.);
+      // geminin sudaki yansıması: yansıyan ışın bordaya ya da üst binaya çarpıyor mu
+      if(ship.z>.5&&dist<1400.){vec3 rr=normalize(mix(reflect(-v,normalize(vec3(n.x*.3,1.,n.z*.3))),rd,.45));float zs=sign(vP.z)*ship.y*.48,k=(zs-vP.z)/rr.z;
+        if(k>0.){vec3 h=vP+rr*k;float ed=2.+k*.03,in1=smoothstep(ship.x*.5+ed,ship.x*.5-ed,abs(h.x))*smoothstep(hul.x+ed,hul.x-ed,h.y),in2=smoothstep(hul.w+ed,hul.w-ed,abs(h.x-hul.y))*smoothstep(hul.z+ed,hul.z-ed,h.y);
+          in2*=1.-in1;vec3 rc=(mix(vec3(.4,.09,.07),hulC,smoothstep(hul.x*.18-ed*.4,hul.x*.18+ed*.4,h.y))*in1+vec3(.86,.88,.85)*in2)/(in1+in2+.0001);sky=mix(sky,rc*mix(lit*(sun.z*sign(vP.z)>0.?.95:.6),.12,night),max(in1,in2)*.82);f=max(f,max(in1,in2)*.3*smoothstep(70.,0.,k));}}
+      vec3 body=mix(deep,shal,clamp(.25+vH/(amp*2.6+1.2)*.55+pow(max(dot(-v.xz,sun.xz),0.),2.)*.2,0.,1.))*mix(lit,.16,night);
+      vec3 c=mix(body,sky,f);
+      // şehir ışıklarının sudaki uzun izleri
+      if(seh.y>.01){vec3 rr=normalize(mix(reflect(-v,vec3(0.,1.,0.)),rd,.3));float k=(seh.x-vP.z)/rr.z;if(k>0.){vec3 h=vP+rr*k;float q=ns(vec2(h.x*.055,7.))*.65+ns(vec2(h.x*.16,19.))*.35;c+=mix(vec3(1.,.6,.24),vec3(1.,.86,.62),ns(vec2(h.x*.03,3.)))*smoothstep(.46,.8,q)*smoothstep(120.,6.,h.y)*seh.y*max(f,.07)*1.2;}}
+      c+=sunC*pow(max(dot(rd,sun),0.),220.)*2.2*(1.-cloud)*(1.-night*.75);
+      c+=sunC*pow(max(dot(rd,sun),0.),18.)*.12*(1.-cloud);
+      float cr=smoothstep(.55,1.15,vH/(amp*1.15+.25))*smoothstep(.12,.6,wind);
+      float fo=cr*smoothstep(.34,.66,fbm(w*.16+vec2(t*.2,0)));
+      fo+=smoothstep(.72,.9,fbm(vec2(w.x*.03,w.y*.16)+t*.05))*smoothstep(.55,1.,wind)*.45;
+      fo+=smoothstep(.35,.9,vH/(abs(big.x)+.01))*step(4.,big.x)*fbm(w*.2)*1.1;
+      float L=ship.x*.5,B=ship.y*.5;float ax=vP.x/L;float hb=B*(ax>.6?sqrt(max(0.,1.-pow((ax-.6)/.4,2.))):1.);
+      float side=abs(vP.z)-hb;float near=smoothstep(9.,0.,side)*step(-1.03,ax)*step(ax,1.04);
+      fo+=near*(.25+.75*spd)*smoothstep(.3,.7,fbm(w*.35+t*.3))*ship.z;
+      float bk=(L*.92-vP.x);float vee=abs(abs(vP.z)-B*.55-bk*.24);fo+=step(0.,bk)*smoothstep(5.+bk*.02,0.,vee)*smoothstep(520.,0.,bk)*spd*.8*smoothstep(.35,.7,fbm(w*.2))*ship.z;
+      float aft=(-L-vP.x);fo+=step(0.,aft)*smoothstep(B*1.1+aft*.05,B*.35,abs(vP.z))*smoothstep(700.,0.,aft)*spd*.85*smoothstep(.28,.72,fbm(w*vec2(.05,.2)))*ship.z;
+      c=mix(c,vec3(.93,.97,.97)*mix(.35+.65*lit,.24,night),clamp(fo,0.,.92));
+      c+=flash*.25;
+      if(uw>.5){float up=abs(v.y);float ca=ns(w*.22+t*.5)*ns(w*.31-t*.4);c=mix(vec3(.02,.2,.26),vec3(.5,.86,.88),smoothstep(.15,.95,up+n0*.12))+ca*.35*up;c=mix(c,vec3(.9,.98,.98),clamp(fo,0.,.8)*.6);}
+      c=mix(c,fogC,1.-exp(-pow(dist*fogD,1.35)));gl_FragColor=vec4(c,1.);
+      #include
 scene.js: precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,t
-SÖZ İmbat
-sirket.js: İmbat
-SÖZ Akıntı
-sirket.js: Akıntı
 telsiz.js REGEX /İ/g
 telsiz.js REGEX /ı/g
 SÖZ Türkçe

@@ -34,8 +34,8 @@
       const vx=Math.cos(u.a)*v-own, vz=-Math.sin(u.a)*v; let ok=true; for (let s=0;s<90;s+=2){ const x=u.x+vx*s, z=u.z+vz*s; if (Math.abs(x)<(S.L+SZ[k])/2+40&&Math.abs(z)<S.B/2+SZ[k]*.12+(small?26:80)) ok=false; for (const q of traf) if (Math.hypot(x-(q.u.x+(Math.cos(q.u.a)*q.u.v-own)*s),z-(q.u.z-Math.sin(q.u.a)*q.u.v*s))<(SZ[k]+SZ[q.u.k])/2+30) ok=false; if (!ok) break; } if (!ok) continue;
       const F=!small&&k!=='ferry'&&X.flot?.length&&Math.random()<.6?X.flot[Math.random()*X.flot.length|0]:null, g=MAKE[k](F?.h), L=SZ[k]; if (F){ yazi(g,F,k); u.ad=F.n; } g.rotation.order='YXZ'; g.userData.w=wake(g,L,k==='cont'||k==='tank'||k==='bulk'?38:L*.24); g.userData.l=lit(g,L,small?6:30,small?9:L*.13+4); Object.assign(u,{k,v,ph:rnd(0,9)}); sea().add(g); traf.push({g,u}); return; } }
   const drop=q=>{ sea().remove(q.g); q.g.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); }); };
-  function stepTraffic(dt,night){ const ok=!X.k&&tgt.port<.3&&!X.man&&!cur.dep&&!X.quiet&&!X.hush&&cur.wave<4.4;
-    if (ok&&!on){ on=true; add(1); add(1); if (X.near>.2) add(1); tT=rnd(5,9); } if (!ok&&(X.k||X.man||X.hush||tgt.port>.3||cur.dep)){ on=false; while (traf.length) drop(traf.pop()); return; }
+  function stepTraffic(dt,night){ const ok=!X.k&&tgt.port<.3&&!X.man&&!cur.dep&&!X.quiet&&!X.hush&&!(X.buzVar?.()>.1)&&cur.wave<4.4;
+    if (ok&&!on){ on=true; add(1); add(1); if (X.near>.2) add(1); tT=rnd(5,9); } if (!ok&&(X.k||X.man||X.hush||X.buzVar?.()>.6||tgt.port>.3||cur.dep)){ on=false; while (traf.length) drop(traf.pop()); return; }
     if (ok&&(tT-=dt)<0){ tT=rnd(5,12); if (traf.length<(X.near>.2?5:3)) add(0); }
     if (tn>0){ tn-=dt; tgt.wdir=tn>0?.32*Math.sin(Math.min(1,(9-tn)/3)*1.57)*(tn<3?tn/3:1):0; traf.forEach(q=>{ if (q.u.hold) q.u.z+=(q.u.z<0?-1:1)*7*dt; }); }
     const own=cur.spd*11*(calm?.4:1), m=calm?.4:1; for (let i=traf.length-1;i>=0;i--){ const {g,u}=traf[i]; u.x+=(Math.cos(u.a)*u.v*m-own)*dt; u.z-=Math.sin(u.a)*u.v*m*dt; if (Math.abs(u.x)>1500||Math.abs(u.z)>1100){ drop(traf[i]); traf.splice(i,1); continue; }

@@ -77,6 +77,13 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - TCE köprüsü: sefer sonunda tahmin ile gerçek farkını süre, yakıt, sürastarya ve hasar adımlarıyla gösterir
 - Raporda gemi gemi kazanç, denizde rakiplerin kendi renkli ve adlı gemileri, kılavuz helikopteri
 - Rakiplerin kendi huyu vardır, oyuncunun kararlarına hamleyle karşılık verirler (tek kişilik oyun)
+- İlk sefer rehberi: yeni başlayan bir seferi on adımda, kaptanın yönlendirmesiyle bitirir
+- Sözleşme maddeleri: 23 madde tek tek incelenir, yanlış madde sonradan para kaybettirir, oyun boyunca iki joker hakkı vardır
+- Tahkim duruşması: altı dava, delil seçimi ve savunma. Sınıfta iki takım karşı karşıya gelir, hakem eğitmendir
+- Kutup seferi: buz sınıfı gemi, Kuzey Deniz Rotası karşılaştırması ve buz sıkışması
+- Konteyner hattı: uğrak limanı, gemi sayısı, haftalık kalkış ve boş konteyner dengesi
+- Liman devleti denetimi: denetçiden önce gemiyi gezip eksikleri giderme
+- Yakıt vadelisi ve korunma grafiği
 
 ## Kaynak kod
 

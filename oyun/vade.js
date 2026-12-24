@@ -10,7 +10,18 @@ function ffaSell(G,c,q,d){ const p=ffaFwd(G,c,q); if (!p||d>ffaRoom(G,c,q)||d<=0
 const ffaVal = (G,x) => (x.p-Math.round(ffaFwd(G,x.c,x.q)*1.005))*x.d; // bugün geri alınsa sonuç
 function ffaBuy(G,i){ const x=G.ffa?.[i]; if (!x||x.done||x.q<=G.q) return null; const v=ffaVal(G,x); x.done=1; x.v=v; x.e=mk(G).tc[x.c]; x.er=1; G.cash+=v; G.qx.ffa=(G.qx.ffa||0)+v; return v; }
 // Çeyrek kapanırken uzlaşma. Erken kapatılanın parası kasaya girmiştir, yalnız kâra yazılır.
-function ffaSettle(G){ let s=0; for (const x of G.ffa||[]) if (!x.done&&x.q===G.q){ x.e=mk(G).tc[x.c]; x.v=(x.p-x.e)*x.d; x.done=1; s+=x.v; } return s; }
+function ffaSettle(G){ let s=0; for (const x of G.ffa||[]) if (!x.done&&x.q===G.q){ x.e=mk(G).tc[x.c]; x.v=(x.p-x.e)*x.d; x.done=1; s+=x.v; } for (const x of G.yv||[]) if (!x.done&&x.q===G.q){ x.e=Math.round(mk(G).vlsfo); x.v=(x.e-x.p)*x.t; x.done=1; s+=x.v; } return s; }
+
+/* ---------- Yakıt vadelisi ---------- */
+// Armatör gelecek çeyreğin yakıt fiyatını bugünden alır. Fiyat yükselirse farkı alır, düşerse öder.
+function yakFwd(G,q){ const n=q-G.q, now=mk(G).vlsfo; if (n<1||q>=G.rounds) return 0; const r=rng(G.seed,'yakv',G.q,q), w=G.scen||G.px?now:600+(now-600)*Math.pow(.56,n); return Math.round(w*(1.002+r()*.012)); }
+// Çeyrekte beklenen tüketim: tasarım hızında, sürenin üçte ikisi seyir
+const yakIht = G => Math.round(G.ships.reduce((a,s)=>a+burn(s,cls(s).def,true)*DAYQ*.62,0)/50)*50;
+const yakAcik = (G,q) => (G.yv||[]).filter(x=>!x.done&&x.q===q).reduce((a,x)=>a+x.t,0);
+const yakRoom = (G,q) => Math.max(0,yakIht(G)-yakAcik(G,q));
+function yakAl(G,q,t){ const p=yakFwd(G,q); t=Math.round(t); if (!p||t<=0||t>yakRoom(G,q)) return null; const x={q,t,p:Math.round(p*1.006),f:G.q}; (G.yv??=[]).push(x); return x; }
+const yakVal = (G,x) => (Math.round(yakFwd(G,x.q)*.994)-x.p)*x.t;
+function yakSat(G,i){ const x=G.yv?.[i]; if (!x||x.done||x.q<=G.q) return null; const v=yakVal(G,x); x.done=1; x.v=v; x.e=Math.round(mk(G).vlsfo); x.er=1; G.cash+=v; G.qx.ffa=(G.qx.ffa||0)+v; return v; }
 
 /* ---------- Ekran ---------- */
 function ffaBox(){ const cs=[...new Set(G.ships.filter(s=>!s.bb).map(s=>s.cls))], qs=[G.q+1,G.q+2].filter(q=>q<G.rounds), op=(G.ffa||[]).map((x,i)=>({...x,i})).filter(x=>!x.done), dn=(G.ffa||[]).filter(x=>x.done).slice(-3).reverse(); U.ffd=FFL.includes(U.ffd)?U.ffd:90; const f=v=>(v<0?'−':'+')+usd(Math.abs(v));
