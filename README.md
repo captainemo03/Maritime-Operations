@@ -1,8 +1,8 @@
 # Navlun
 
-## [▶ Oyunu oyna](https://claude.ai/artifact/GC6u3aPJYBHPx5hRu7n3F8)
+## [▶ Oyunu oyna](https://captainemo03.github.io/Maritime-Operations/)
 
-Bağlantı oyunun sayfasını açar. Sayfa şu an yalnız sahibine açıktır, başkalarının girmesi için sayfadaki Paylaş düğmesinden izin verilmelidir. İnternetsiz oynamak için bu depodaki `navlun-oyunu.html` dosyasını indirip tarayıcıda açın.
+Oyun kendi internet sayfasında, tarayıcıda açılır. Hesap, kurulum ya da ücret gerekmez. Bir kez açıldıktan sonra internetsiz de çalışır. Kayıtlar oynadığınız tarayıcıda durur.
 
 Denizcilik öğrencileri ve şirket eğitimleri için Türkçe ve İngilizce navlun hesaplama ve denizcilik şirketi yönetim oyunu. Tarayıcıda çalışır, kurulum gerektirmez.
 
