@@ -11,6 +11,7 @@ data.js: MV Martı
 SÖZ MV İmbat
 data.js: MV İmbat
 SÖZ Ç
+ek.js: Ç
 gazete.js: Ç
 gazete.js REGEX /savaş|güvenlik|\bwar\b|security/i
 gazete.js REGEX /petrol|yakıt|OPEC|\boil\b|fuel/i
@@ -28,38 +29,79 @@ gazete.js: Cağkebapspor
 izle.js REGEX /ı/g
 kredi.js: Güven Bank
 rapor.js REGEX /ı/g
+SÖZ uniform float t,off,amp,ph[5];uniform vec2 rot;uniform vec3 big,ship;uniform float spd;varying vec3 vP;varying vec3 vN;varying float vH;
+      void main(){vec3 p=position;vec3 q=p;float dx=0.,dz=0.,h=0.;float fade=1.-smoothstep(1500.,3600.,length(p.xz));
+      #define W(d0,k,s,w,i) {vec2 d=vec2(rot.x*d0.x-rot.y*d0.y,rot.y*d0.x+rot.x*d0.y);float f=k*(p.x*d.x+p.z*d.y)+ph[i]+w*t;float A=amp*s*1.7;h+=A*sin(f);dx+=A*k*d.x*cos(f);dz+=A*k*d.y*cos(f);q.xz+=d*cos(f)*A*.75*fade;}
+      {0}
+      float g=big.x*exp(-pow((p.x-big.y)/big.z,2.));h+=g;dx+=g*-2.*(p.x-big.y)/(big.z*big.z);
+      // geminin baş dalgası ve omuzluktan açılan sırtı
+      {float L=ship.x*.5,B=ship.y*.5,b1=L*.96-p.x,bk=max(b1,0.),v=abs(p.z)-B*.62-bk*.3;h+=ship.z*spd*step(0.,b1)*1.5*exp(-v*v/(10.+bk*.5))*exp(-bk*.007);h-=ship.z*spd*.7*exp(-pow((p.x-L*.35)/(L*.3),2.))*smoothstep(B*2.4,B,abs(p.z));}
+      q.y=h*fade;vH=h;vN=normalize(vec3(-dx*fade,1.,-dz*fade));vP=q;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}
+scene.js: 
+      uniform float t,off,amp,ph[5];uniform vec2 rot;uniform vec3 big,ship;uniform float spd;varying vec3 vP;varying ve
 SÖZ cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
-      float dt=1./(1.+dist*.0035);float e=.6;vec2 r1=w*.09+vec2(t*.35,t*.12),r2=w*.31-vec2(t*.5,-t*.3);
-      float n0=ns(r1)+.55*ns(r2);float nx=ns(r1+vec2(e*.3,0))+.55*ns(r2+vec2(e*.6,0));float nz=ns(r1+vec2(0,e*.3))+.55*ns(r2+vec2(0,e*.6));
-      vec3 n=normalize(vN+vec3(n0-nx,0,n0-nz)*(.35+wind*.55)*dt);
-      float f=.02+.98*pow(1.-max(dot(n,v),0.),5.);f=min(f,.85);vec3 rd=reflect(-v,n);
-      vec3 sky=mix(hor,top,smoothstep(0.,.55,abs(rd.y)));
+      vec4 a0=texture2D(wt,mat2(.8,.6,-.6,.8)*w*.00193+t*.0012),a1=mix(texture2D(wt,w*.0061+t*vec2(.0045,.0022)),a0,smoothstep(150.,1100.,dist)*.8),a2=texture2D(wt,w.yx*vec2(.0247,-.0231)+t*vec2(-.011,.016)),a3=texture2D(wt,w*.093+t*vec2(.034,-.027));
+      float near1=1./(1.+dist*.0016),near2=1./(1.+dist*.006);
+      vec2 sl=(a1.xy-.5)*(.16+wind*.3)+(a2.xy-.5)*(.22+wind*.42)*near1+(a3.xy-.5)*(.19+wind*.22)*near2;
+      float L=ship.x*.5,B=ship.y*.5,bk=L*.92-vP.x,aft=-L-vP.x,az=abs(vP.z);
+      // Kelvin dümen suyu: omuzluktan açılan çapraz sırtlar ve arkadaki enine dalgalar
+      if(ship.z>.5&&spd>.05){float arm=az-B*.6-bk*.3,q=smoothstep(26.+bk*.05,0.,abs(arm+4.))*smoothstep(-10.,30.,bk)*smoothstep(1000.,120.,bk)*spd;sl+=vec2(.45,-.9*sign(vP.z))*cos(arm*.42+bk*.05)*q*.2;
+        float tr=smoothstep(0.,30.,aft)*smoothstep(1100.,120.,aft)*smoothstep(B*1.2+aft*.3,B*.5,az)*spd;sl.x+=cos(aft*.17-t*.4)*tr*.12;sl*=1.-.35*tr*smoothstep(B*1.3+aft*.05,B*.6,az);}
+      if(rain>.05&&dist<240.)sl+=(dam(w*.55)+dam(w*.9+4.3))*rain*.5*smoothstep(240.,40.,dist);
+      vec3 n=normalize(vN+vec3(-sl.x,0.,-sl.y));
+      float f=.02+.98*pow(1.-max(dot(n,v),0.),5.);f=min(f,mix(.82,.62,smoothstep(300.,2600.,dist)));vec3 rd=reflect(-v,n);rd.y=abs(rd.y);
+      vec3 sky=mix(hor,top,smoothstep(0.,.55,rd.y));sky+=sunC*pow(max(dot(rd,sun),0.),6.)*.16*dusk*(1.-cloud*.7);
       float lit=.35+.65*max(sun.y,0.);
-      // geminin sudaki yansıması: yansıyan ışın bordaya ya da üst binaya çarpıyor mu
-      if(ship.z>.5&&dist<1400.){vec3 rr=normalize(mix(reflect(-v,normalize(vec3(n.x*.3,1.,n.z*.3))),rd,.45));float zs=sign(vP.z)*ship.y*.48,k=(zs-vP.z)/rr.z;
-        if(k>0.){vec3 h=vP+rr*k;float ed=2.+k*.03,in1=smoothstep(ship.x*.5+ed,ship.x*.5-ed,abs(h.x))*smoothstep(hul.x+ed,hul.x-ed,h.y),in2=smoothstep(hul.w+ed,hul.w-ed,abs(h.x-hul.y))*smoothstep(hul.z+ed,hul.z-ed,h.y);
+      if(rfl>.5){ // gerçek yansıma: sahnenin aynadaki görüntüsü dalga eğimiyle bozulur
+        vec4 q=rfM*vec4(vP.x,vP.y*.3,vP.z,1.);vec2 uvr=q.xy/q.w,dd=vec2(sl.x*.35+vN.x*.18,sl.y*.5+vN.z*.3)*(.16+7./(dist+30.));vec4 r=vec4(0.);for(int i=0;i<4;i++){float k=float(i)-1.5;r+=texture2D(rfT,clamp(uvr+dd*(1.+k*.35)+vec2(0.,k*.0035),.002,.998));}r*=.25;
+        sky=mix(sky,r.rgb/max(r.a,.001),r.a);f=max(f,r.a*.16);}
+      else if(ship.z>.5&&dist<1400.){vec3 rr=normalize(mix(reflect(-v,normalize(vec3(n.x*.3,1.,n.z*.3))),rd,.45));float zs=sign(vP.z)*ship.y*.48,k=(zs-vP.z)/rr.z;
+        if(k>0.){vec3 h=vP+rr*k;float ed=2.+k*.03,in1=smoothstep(ship.x*.46+ed,ship.x*.46-ed,abs(h.x))*smoothstep(hul.x+ed,hul.x-ed,h.y),in2=smoothstep(hul.w+ed,hul.w-ed,abs(h.x-hul.y))*smoothstep(hul.z+ed,hul.z-ed,h.y);
           in2*=1.-in1;vec3 rc=(mix(vec3(.4,.09,.07),hulC,smoothstep(hul.x*.18-ed*.4,hul.x*.18+ed*.4,h.y))*in1+vec3(.86,.88,.85)*in2)/(in1+in2+.0001);sky=mix(sky,rc*mix(lit*(sun.z*sign(vP.z)>0.?.95:.6),.12,night),max(in1,in2)*.82);f=max(f,max(in1,in2)*.3*smoothstep(70.,0.,k));}}
-      vec3 body=mix(deep,shal,clamp(.25+vH/(amp*2.6+1.2)*.55+pow(max(dot(-v.xz,sun.xz),0.),2.)*.2,0.,1.))*mix(lit,.16,night);
+      float hh=clamp(vH/(amp*2.6+1.2),-1.,1.);
+      vec3 body=mix(deep,shal,clamp(.2+hh*.5+(a1.w-.5)*.35,0.,1.))*mix(lit,.16,night);
+      // güneşe bakarken dalga sırtından geçen ışık
+      float thru=pow(max(dot(-v.xz,normalize(sun.xz+.0001)),0.),2.)*smoothstep(-.05,.75,hh+(a2.w-.5)*.5)*(1.-cloud*.7)*(1.-night);body+=shal*vec3(.55,1.15,.95)*thru*.55*lit;
       vec3 c=mix(body,sky,f);
       // şehir ışıklarının sudaki uzun izleri
       if(seh.y>.01){vec3 rr=normalize(mix(reflect(-v,vec3(0.,1.,0.)),rd,.3));float k=(seh.x-vP.z)/rr.z;if(k>0.){vec3 h=vP+rr*k;float q=ns(vec2(h.x*.055,7.))*.65+ns(vec2(h.x*.16,19.))*.35;c+=mix(vec3(1.,.6,.24),vec3(1.,.86,.62),ns(vec2(h.x*.03,3.)))*smoothstep(.46,.8,q)*smoothstep(120.,6.,h.y)*seh.y*max(f,.07)*1.2;}}
-      c+=sunC*pow(max(dot(rd,sun),0.),220.)*2.2*(1.-cloud)*(1.-night*.75);
-      c+=sunC*pow(max(dot(rd,sun),0.),18.)*.12*(1.-cloud);
-      float cr=smoothstep(.55,1.15,vH/(amp*1.15+.25))*smoothstep(.12,.6,wind);
-      float fo=cr*smoothstep(.34,.66,fbm(w*.16+vec2(t*.2,0)));
-      fo+=smoothstep(.72,.9,fbm(vec2(w.x*.03,w.y*.16)+t*.05))*smoothstep(.55,1.,wind)*.45;
-      fo+=smoothstep(.35,.9,vH/(abs(big.x)+.01))*step(4.,big.x)*fbm(w*.2)*1.1;
-      float L=ship.x*.5,B=ship.y*.5;float ax=vP.x/L;float hb=B*(ax>.6?sqrt(max(0.,1.-pow((ax-.6)/.4,2.))):1.);
-      float side=abs(vP.z)-hb;float near=smoothstep(9.,0.,side)*step(-1.03,ax)*step(ax,1.04);
-      fo+=near*(.25+.75*spd)*smoothstep(.3,.7,fbm(w*.35+t*.3))*ship.z;
-      float bk=(L*.92-vP.x);float vee=abs(abs(vP.z)-B*.55-bk*.24);fo+=step(0.,bk)*smoothstep(5.+bk*.02,0.,vee)*smoothstep(520.,0.,bk)*spd*.8*smoothstep(.35,.7,fbm(w*.2))*ship.z;
-      float aft=(-L-vP.x);fo+=step(0.,aft)*smoothstep(B*1.1+aft*.05,B*.35,abs(vP.z))*smoothstep(700.,0.,aft)*spd*.85*smoothstep(.28,.72,fbm(w*vec2(.05,.2)))*ship.z;
-      c=mix(c,vec3(.93,.97,.97)*mix(.35+.65*lit,.24,night),clamp(fo,0.,.92));
-      c+=flash*.25;
-      if(uw>.5){float up=abs(v.y);float ca=ns(w*.22+t*.5)*ns(w*.31-t*.4);c=mix(vec3(.02,.2,.26),vec3(.5,.86,.88),smoothstep(.15,.95,up+n0*.12))+ca*.35*up;c=mix(c,vec3(.9,.98,.98),clamp(fo,0.,.8)*.6);}
-      c=mix(c,fogC,1.-exp(-pow(dist*fogD,1.35)));gl_FragColor=vec4(c,1.);
+      float sd=max(dot(rd,sun),0.),far=smoothstep(60.,1500.,dist);
+      c+=sunC*(pow(sd,mix(1100.,90.,far))*mix(3.6,1.3,far)+pow(sd,24.)*.13)*(1.-cloud)*(1.-night*.75);
+      float fm=a3.z*.55+a2.z*.75,fb=texture2D(wt,w*.045+3.7).z; // köpük dantelası
+      float cr=smoothstep(.42,1.05,vH/(amp*1.15+.25)+(a1.w-.5)*.9)*smoothstep(.1,.6,wind);
+      float fo=cr*smoothstep(.16,.75,fm+cr*.25);
+      fo+=smoothstep(.55,.95,texture2D(wt,vec2(w.x*.003,w.y*.022)+t*.004).z+a1.w*.35)*smoothstep(.55,1.,wind)*.4*(.4+fm);
+      fo+=smoothstep(.35,.9,vH/(abs(big.x)+.01))*step(4.,big.x)*(.35+fm);
+      float ax=vP.x/L;float hb=B*(ax>.6?sqrt(max(0.,1.-pow((
+scene.js: precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud,rfl,rain,dusk;uniform s
+SÖZ precision highp float;uniform vec3 sun,sunC,top,hor,fogC;uniform float uw,t,cloud,aur,night,fogD,flash,dusk,gain;varying vec3 d;{0}
+      void main(){vec3 n=normalize(d);float y=max(n.y,0.);vec3 c=mix(hor,top,pow(smoothstep(0.,.75,y),.65));
+      float s=max(dot(n,sun),0.);c+=sunC*((smoothstep(.99935,.99965,s)*7.+pow(s,900.)*2.5)*(1.-cloud)*(1.-night)+pow(s,10.)*.2*(1.-cloud*.8));c+=sunC*vec3(1.,.62,.38)*(pow(s,3.)*.34*exp(-y*3.5)+exp(-y*16.)*.12)*dusk*(1.-cloud*.75);
+      if(night>.02){vec2 g=vec2(atan(n.z,n.x)*260.,n.y*300.);float h=hash(floor(g));c+=step(.993,h)*fract(h*913.)*smoothstep(.5,.05,length(fract(g)-.5))*night*(1.-cloud)*.9;}
+      vec2 p=n.xz/(y+.12);float k=fbm(p*.9+t*.008);float k2=fbm(p*2.1-t*.012+k);float cv=smoothstep(1.02-cloud*.85,1.25-cloud*.6,k+k2*.55);
+      vec3 cc=mix(mix(vec3(1.),hor,.25),mix(vec3(.2,.24,.28),hor,.25),smoothstep(.35,1.,cloud));
+      // bulutun güneşe bakan yüzü aydınlık, altı gölgeli
+      float k3=fbm((p+sun.xz/(sun.y+.35)*.16)*.9+t*.008),lt=clamp(.5+(k-k3)*2.6,0.,1.);cc*=mix(vec3(.62,.67,.76),vec3(1.12,1.1,1.06),lt);cc=mix(cc,mix(vec3(.42,.36,.46),sunC*1.25,lt*.8+.2*pow(s,2.)),dusk*.62*(1.-cloud*.7));cc+=sunC*pow(s,24.)*.5*(1.-cv*.6)*(1.-night)*(1.-cloud);
+      cc=mix(cc,cc*.18,night);c=mix(c,cc*(.8+.3*k2),cv*smoothstep(.0,.14,y)*.95);c+=flash*cv*vec3(.6,.65,.85)*smoothstep(.45,.8,fbm(p*1.7+floor(t*3.)));
+      float ci=smoothstep(.5,.95,fbm(vec2(p.x*.5+p.y*.22,p.y*1.9)+3.))*smoothstep(.08,.35,y)*(1.-cv)*(1.-cloud);c=mix(c,mix(vec3(1.),sunC,.35+.4*dusk)*(1.-night*.85),ci*.34);
+      if(aur>.01){float a=0.;for(int i=0;i<3;i++){float fi=float(i);float x=p.x*.55+fi*.7+sin(p.y*.8+t*.12+fi)*.45;a+=exp(-abs(fract(x)-.5)*9.)*ns(vec2(p.x*7.+t*.35,fi));}
+        c+=aur*a*smoothstep(.05,.3,y)*smoothstep(1.,.5,y)*mix(vec3(.1,.95,.5),vec3(.55,.2,.85),smoothstep(.2,.75,y));}
+      c+=flash*vec3(.55,.6,.7)*(.4+cv);
+      c=mix(c,fogC,smoothstep(.25,-.02,n.y)*clamp(fogD*900.,.25,1.));c=mix(c,fogC,clamp((fogD-.0022)*160.,0.,.97));if(uw>.5)c=mix(fogC*.45,fogC,smoothstep(-.8,.2,n.y));
+      gl_FragColor=vec4(c*gain,1.);
       #include
-scene.js: precision highp float;uniform vec2 cx;uniform float uw,t,off,amp,wind,fogD,night,flash,spd,cloud;uniform vec3 sun,sunC,t
+scene.js: precision highp float;uniform vec3 sun,sunC,top,hor,fogC;uniform float uw,t,cloud,aur,night,fogD,flash,dusk,gain;varying
+SÖZ uniform sampler2D a,b;uniform float t,wet,asp,night,kop;
+        float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+        // mercekteki damlalar: küçük duranlar ve aşağı süzülenler
+        vec3 dam(vec2 p,float s,float slide){p*=s;float cx=floor(p.x);p.y+=slide*(t*(.25+h1(vec2(cx,2.))*.5)+h1(vec2(cx,5.))*9.);vec2 i=floor(p),f=fract(p)-.5;float r=h1(i),life=slide>0.?1.:smoothstep(0.,.08,fract(t*.09+r))*smoothstep(1.,.6,fract(t*.09+r));if(h1(i+9.)>wet*.3)return vec3(0.);vec2 c=f-(vec2(h1(i+1.),h1(i+2.))-.5)*.55;c.y*=slide>0.?.62:.85;float R=.1+.17*r,d=length(c);float m=smoothstep(R,R*.72,d)*life;return vec3(c*m/R,m);}
+        void main(){vec2 p=u;float ld=0.;if(wet>.02&&(kop<.5||(u.y>.29&&u.y<.83))){vec2 q=vec2(u.x*asp,u.y);vec3 d=dam(q,9.,0.)+dam(q+3.3,17.,0.)*.8+dam(q*vec2(1.6,.9)+7.7,13.,1.);p-=d.xy*.045;ld=clamp(d.z,0.,1.);p=clamp(p,.001,.999);}
+        vec3 c=texture2D(a,p).rgb+texture2D(b,p).rgb*(.2+.16*night);if(ld>0.)c=c*(1.+.18*ld)+.012*ld;
+        c*=1.16;vec3 x=max(c-.72,0.);c=min(c,.72)+x/(1.+x*2.6); // parlak yerler yumuşakça doyar
+        float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,1.2),0.);vec3 s=mix(c*12.92,1.055*pow(max(c,.0001),vec3(1./2.4))-.055,step(.0031308,c));s=mix(s,s*s*(3.-2.*s),.2);
+        vec2 e=u-.5;s*=1.-dot(e,e)*.34;s+=(h1(u*917.+fract(t))-.5)/255.;gl_FragColor=vec4(s,1.);}
+scene9.js: uniform sampler2D a,b;uniform float t,wet,asp,night,kop;
+        float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(
 telsiz.js REGEX /İ/g
 telsiz.js REGEX /ı/g
 SÖZ Türkçe

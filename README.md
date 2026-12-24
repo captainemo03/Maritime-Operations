@@ -120,3 +120,6 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Süper Denizler Ligi** (`gazete.js`): gazetenin spor sayfasında uydurma adlı 17 takım, haftanın sonuçları ve puan durumu.
 - **Broker rolü, yeni sürüm** (`broker.js` kurallar, `brmasa.js` ekranlar): on haftalık oyun. İngilizce ve kısaltmalı mailler karta işlenir, navlunla birlikte sürastarya, yükleme hızı, laycan ve komisyon konuşulur, fikstür özeti yazılır, ön koşullar süresi içinde kaldırılır, sürastarya hesaplanır ve komisyon tahsil edilir. Müşteri defteri, üç rakip broker, ekip ve uzmanlık vardır. Test: `br_t.js`, denge: `brsim.js`.
 - **Canlı pazarlık** (`canli.js`): sınıfta üçer kişilik gruplar. Armatör, kiracı ve broker kendi ekranından pazarlık eder, eğitmen izler ve gizli bilgileri sonunda açar. claude.ai sayfasında ve sınıf sunucusunda çalışır. Test: `cn_t.js srv|db`.
+- **Görüntü** (`scene9.js`, `scene10.js`): düşük, orta, yüksek ve kendiliğinden kalite ayarı, ışık taşması, yansıma, sis kümeleri, kameradaki damlalar ve gemi ayrıntıları. Test: `g9.js`, `gd.js`.
+- **Kısa filmler** (`film.js`): ilk kalkış, kaza, gemiye el konması ve denize indirme. Test: `fl_t.js`.
+- **Ortak görünüm** (`simge.js`): simgeler, gemi siluetleri, katlanır bölümler. Ekran görüntüsü: `ek_t.js`. Düğme adı çakışması denetimi: `cak.js`.

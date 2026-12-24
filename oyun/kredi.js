@@ -46,7 +46,7 @@ function krKapat(G){ const N=[], m=mk(G); if (!G.mort?.length) return N;
 // Gemi tutuklanır ve açık artırmayla satılır. Önce masraf ile mürettebat ücreti, sonra banka ödenir. Yetmezse kalan borç şirkette kalır.
 function krEl(G,k,s){ const p=shipValue(s,mk(G))*KRF.sat, g=p*KRF.mas, u=60e3*scale(s.cls), t=krTum(k), rest=p-g-u-t; G.mort=G.mort.filter(x=>x!==k); G.qx.elk=(G.qx.elk||0)+1; G.rep=clamp(G.rep-10,5,100);
   const o={ad:s.name,k:'el',p,g,u,t,rest,b:k.b}; if (owned(G).length<2){ goBust(G,'Kredi taksitleri ödenmedi, banka son gemiye de el koydu'); return o; }
-  G.ships=G.ships.filter(x=>x!==s); if (rest>=0) G.cash+=rest; else G.loan-=rest; return o; }
+  G.elk={ad:s.name,c:s.cls,dz:s.dz,kim:`${krB(k.b)?.n||'Banka'} gemiye el koydu`}; G.ships=G.ships.filter(x=>x!==s); if (rest>=0) G.cash+=rest; else G.loan-=rest; return o; }
 const krNot = o => ({ bit:`${o.ad} gemisinin kredisi bitti, ipotek kalktı.`, kac:`${o.ad} gemisinin taksiti ödenmedi. Geciken tutar ${mln(o.x)}. Bir sonraki taksit de kaçarsa banka gemiye el koyar.`, uy:`${o.ad} gemisinin değeri kredinin istediği oranın altına indi. Gelecek çeyrekte de düşük kalırsa banka ${mln(o.x)} erken ödeme ister.`, ta:`${o.ad} gemisinin değeri düşük kaldığı için banka ${mln(o.x)} erken ödeme aldı.`, fa:`${o.ad} için istenen erken ödeme yapılamadı. Banka faizi bir puan artırdı.`,
   el:`${krB(o.b)?.n} taksitler ödenmediği için ${o.ad} gemisine el koydu. Gemi açık artırmada ${mln(o.p)} etti. Satış masrafı ${mln(o.g)} ve mürettebat ücreti ${mln(o.u)} önce ödendi, bankanın alacağı ${mln(o.t)} idi. ${o.rest>=0?`Artan ${mln(o.rest)} kasanıza girdi.`:`Eksik kalan ${mln(-o.rest)} genel kredinize eklendi.`}` })[o.k];
 /* ---------- Şirket > Finans ekranı ---------- */

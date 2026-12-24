@@ -414,7 +414,7 @@ function sharkCollect(G){ // vade günü tahsilat
   // ilk ödenmeyen vadede dayak ve bir çeyrek ek süre, ikincisinde gemiye el koyma
   if (G.shark>0&&!G.sharkUz){ G.sharkUz=1; G.sharkDue=G.q+1; G.dov=G.q+1; G.dovG=1; G.rep=clamp(G.rep-3,5,100); out.dov=1; out.kal=G.shark; return out; }
   if (G.shark>0){ if (owned(G).length<2){ goBust(G,"The loan shark was not paid and seized the last ship"); return out; }
-    const s=owned(G).sort((a,b)=>!!krOf(G,a.id)-!!krOf(G,b.id)||shipValue(a,mk(G))-shipValue(b,mk(G)))[0], ip=krOf(G,s.id), v=shipValue(s,mk(G))*.7-(ip?krTum(ip):0); if (ip) G.mort=G.mort.filter(x=>x!==ip); out.ship=s.name; G.ships=G.ships.filter(x=>x!==s); const rest=v-G.shark; G.shark=0; G.sharkDue=null; if (rest>0){ G.cash+=rest; G.sharkUz=0; } else { G.shark=-rest; G.sharkDue=G.q+1; } G.rep=clamp(G.rep-6,5,100); }
+    const s=owned(G).sort((a,b)=>!!krOf(G,a.id)-!!krOf(G,b.id)||shipValue(a,mk(G))-shipValue(b,mk(G)))[0], ip=krOf(G,s.id), v=shipValue(s,mk(G))*.7-(ip?krTum(ip):0); if (ip) G.mort=G.mort.filter(x=>x!==ip); out.ship=s.name; G.elk={ad:s.name,c:s.cls,dz:s.dz,kim:'Tefeci Bahattin gemiye el koydu'}; G.ships=G.ships.filter(x=>x!==s); const rest=v-G.shark; G.shark=0; G.sharkDue=null; if (rest>0){ G.cash+=rest; G.sharkUz=0; } else { G.shark=-rest; G.sharkDue=G.q+1; } G.rep=clamp(G.rep-6,5,100); }
   return out; }
 
 /* ---------- Çeyrek kapanışı ---------- */
