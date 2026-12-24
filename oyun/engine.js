@@ -68,10 +68,10 @@ function routes(a,b){
   return K ? [...R,K] : R;
 }
 /* Kuzey Deniz Rotası: Kuzey Avrupa ile Uzak Doğu arasında yaz sonu açılan yol. fl 16 ile işaretlenir. */
-const KBATI = { rot:[[4,52],[3.8,55]], ham:[[8.5,54],[6,56]], rou:[[.2,49.5],[1.5,51],[3,53.5]], nar:[[14.5,68.2]] }, KDOGU = { sha:[[126,32.5],[122.4,31.2]], qin:[[126,33.8],[122.6,35.4],[120.6,36]], pho:[[131,36.8],[129.5,36]], kas:[[142.4,36.4],[140.8,35.9]] };
+const KBATI = { rot:[[4,52],[3.8,55]], ham:[[8.5,54],[6,56]], rou:[[.2,49.5],[1.5,51],[3,53.5]], nar:[[14.5,68.2]] }, KDOGU = { sha:[[126,32.5],[122.4,31.2]], qin:[[126,33.8],[122.6,35.4],[120.6,36]], pho:[[131,36.8],[129.5,36]], kas:[[142.4,36.4],[140.8,35.9]], nin:[[126,31.8],[122.9,30.2]], tia:[[126,33.8],[123.4,37.2],[120.6,38.5],[118.4,38.8]] };
 const KBUZ = [[19,71.4],[30,72.3],[48,74],[68,77.4],[88,77.6],[104,78.1],[122,77.4],[138,77.2],[155,75.4],[170,71.4],[179,70.3],[187,68.3],[191,66],[187.4,64.4],[183,61],[175,56],[163,50.4],[154,46.6]];
 const kutupYol = (a,b) => { const d=!!KBATI[a]&&!!KDOGU[b]; if (!d&&!(KBATI[b]&&KDOGU[a])) return null; const [w,e]=d?[a,b]:[b,a], P=x=>[PORT[x].lon,PORT[x].lat];
-  const p=[P(w),...KBATI[w],...(w==='nar'?[]:[[4.4,61.5],[11,67]]),...KBUZ,...(e==='kas'?[[146,41]]:[[146,42.6],[140.4,41.3],[136,39.2]]),...(['sha','qin'].includes(e)?[[131,36],[129.2,34.6]]:[]),...KDOGU[e],P(e)].map(q=>[q[0]>-20&&q[0]<0?q[0]:q[0],q[1]]);
+  const p=[P(w),...KBATI[w],...(w==='nar'?[]:[[4.4,61.5],[11,67]]),...KBUZ,...(e==='kas'?[[146,41]]:[[146,42.6],[140.4,41.3],[136,39.2]]),...(['sha','qin','nin','tia'].includes(e)?[[131,36],[129.2,34.6]]:[]),...KDOGU[e],P(e)].map(q=>[q[0]>-20&&q[0]<0?q[0]:q[0],q[1]]);
   let nm=0; for (let i=1;i<p.length;i++){ const r=Math.PI/180, x=Math.sin((p[i][1]-p[i-1][1])*r/2)**2+Math.cos(p[i][1]*r)*Math.cos(p[i-1][1]*r)*Math.sin((p[i][0]-p[i-1][0])*r/2)**2; nm+=2*3440*Math.asin(Math.sqrt(x)); }
   if (!d) p.reverse(); return { nm:Math.round(nm*1.02), eca:3000, fl:16, pts:p }; };
 // geçiş koşulu: buz sınıfı, temmuz ile ekim arası ve su çekimi. m.kf karşılaştırma tablosunda koşulu kaldırır

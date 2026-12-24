@@ -65,10 +65,10 @@
     A.tek2.forEach((q,i)=>{ q.position.y=Math.sin(C.time*1.1+i*1.7)*.2; }); A.tar.position.y=Math.sin(C.time*.7)*.2; A.tv.rotation.y=Math.sin(t*.22)*1.5;
     // havzaya römorkörlerle giren gemi
     A.gt+=dt*(calm?.4:1); const c=140, u=(A.gt%c)/c, gir=u<.5, w=gir?u*2:2-u*2, z=w*w*(3-2*w), gx=p.position.x-1900+z*1020, gz=p.position.z+250-z*60; const sh=!cur.dep; A.gel.visible=sh; A.rom.forEach(q=>q.visible=sh); if (sh){ A.gel.position.set(gx,Math.sin(C.time*.5)*.25,gz); A.gel.rotation.y=.06; A.rom.forEach((q,i)=>{ const a=i?-1:1; q.position.set(gx+a*62,Math.sin(C.time*1.5+i)*.3,gz+(i?24:-22)); q.rotation.y=(i?-1:1)*.35+Math.sin(C.time*.4+i)*.08; }); }
-    C.loaders.forEach((l,i)=>{ if (!l.userData.uy){ const b=X.glow('#ffb02e',.9); b.position.set(0,51,0); l.add(b); l.userData.uy=b; } l.userData.uy.visible=(C.time*1.4+i*.5)%1<.45; }); }
+    C.loaders.forEach((l,i)=>{ if (!l.userData.uy){ const b=X.glow('#ffb02e',.9); l.add(b); l.userData.uy=b; } l.userData.uy.position.y=l.userData.v?.ust||51; l.userData.uy.visible=(C.time*1.4+i*.5)%1<.45; }); }
   // vinç operatörünün gözünden ambar; vinci olmayan terminalde trafik kulesinden bakılır
   const cam0=X.cam; X.vincVar=()=>!!C.loaders[0]?.visible; X.cam=dt=>{ if (C.orbit.mode!=='vinc'||!C.port.visible||!A) return cam0(dt); const S=C.S, cam=C.cam, p=C.port.position, a=C.orbit.a-.75, e=(C.orbit.e-.16), l=C.loaders[0]; let hx=0;
-    if (l.visible){ hx=l.position.x; D.set(p.x+hx+7,p.y+l.position.y+27*l.scale.y,p.z-24); L.set(D.x-6+Math.sin(a)*60,S.D*.4-e*50,Math.max(-4,0)+Math.cos(a)*4); } else { D.set(p.x-300,54.6,p.z-57); L.set(Math.sin(a)*160-20,10-e*60,20); }
+    if (l.visible&&l.userData.v){ hx=l.position.x; const o=l.userData.v.goz(); D.set(p.x+hx+o[0],p.y+4+o[1],p.z-32+o[2]); L.set(D.x-6+Math.sin(a)*60,S.D*.4-e*50,Math.max(-4,0)+Math.cos(a)*4); } else { D.set(p.x-300,54.6,p.z-57); L.set(Math.sin(a)*160-20,10-e*60,20); }
     cam.position.copy(D); cam.up.set(0,1,0); cam.lookAt(L); cam.fov=l.visible?64:46; return true; };
   const base=X.step; X.step=(dt,n=0,dk=0)=>{ base(dt,n,dk); adim(dt,n); if (A&&C.port.visible) X.halogece(g0); };
 })();

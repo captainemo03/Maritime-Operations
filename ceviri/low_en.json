@@ -3313,5 +3313,21 @@
 "çok iyi": "very good",
 "{0} denize iniyor": "{0} is being launched",
 "{1}. {2}, {3} metre boyunda.": "{1}. {2}, {3} metres long.",
-"güvenilir": "reliable"
+"güvenilir": "reliable",
+"Araç ve Ro-Ro": "Vehicles and Ro-Ro",
+"Özel gemiler": "Special ships",
+"{0} ve üzeri": "from {0}",
+"İlan kalmadı": "No ships left",
+"{2} ilanları": "{2}: ships for sale",
+"Aradığınız gemi yok mu?": "Can't find the ship you want?",
+"Tersaneye yenisini yaptırabilirsiniz. Gemi inşa edilip teslim edilene kadar çalışmaz.": "You can have a new one built at a shipyard. It earns nothing until it is built and delivered.",
+"Taşıdığı yükler: {2}": "Carries: {2}",
+"Tersane kolay modda sonraki çeyreklerde açılır": "In easy mode the shipyard opens in later quarters",
+"Elleçlenen toplam yükte dünyanın en büyük limanıdır. Zhoushan adaları arasındaki derin su, dolu cevher gemilerini ve dev tankerleri alır.": "It is the world's largest port by total cargo handled. The deep water among the Zhoushan islands takes laden ore carriers and giant tankers.",
+"Pekin’in denize açılan kapısıdır. Bohai Körfezi’nin sığ kıyısında, taranmış uzun bir kanaldan girilir.": "It is Beijing's gateway to the sea. Ships enter through a long dredged channel on the shallow shore of the Bohai Sea.",
+"Yantian ve Shekou terminalleri Güney Çin fabrikalarının konteynerlerini yükler. Gemilerin çoğu buradan ABD ve Avrupa’ya gider.": "The Yantian and Shekou terminals load containers from the factories of southern China. Most ships sail from here to the US and Europe.",
+"Kwai Tsing terminalleri şehrin hemen yanındadır. Serbest limandır, kutuların çoğu burada başka gemiye aktarılır.": "The Kwai Tsing terminals stand right beside the city. It is a free port, and most boxes are transferred to another ship here.",
+"Genel kargo": "General cargo",
+"LNG ve LPG": "LNG and LPG",
+"Tasarla": "Design"
 }

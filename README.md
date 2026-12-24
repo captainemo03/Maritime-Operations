@@ -39,7 +39,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Limanlar: depolar, ışıklı liman tabelası, trafik kulesi, yük treni, yüke göre silo, açık saha, kapalı depo ya da konteyner istif vinçleri, balıkçı barınağı, tarama gemisi ve römorkörle gelen gemi
 - Vinç kamerası: yüklemeyi vinç operatörünün gözünden izleme
 - Liman hizmetleri: fazla mesai, tecrübeli acente, tekne temizliği ve personel izni
-- Liman rehberinde 61 limanın kendine özgü bilgisi
+- Liman rehberinde 65 limanın kendine özgü bilgisi
 - Öğle raporu: mevki, günlük yol, ortalama hız, yakıt, ETA ve laycan payı
 - Kuzey Denizi, Meksika Körfezi, Basra Körfezi ve Batı Afrika açıklarında petrol platformları, ılık denizde uçan balıklar
 - Kuzey ışıkları: yüksek enlemde, açık gecede
@@ -66,7 +66,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - On iki dönüm noktası rozeti
 - Oyun sonunda ödül kürsüsü
 - Rehberde arama ve terim sözlüğü
-- Liman rehberi: 61 limanın derinliği, yükleri, masrafı ve kuyruğu
+- Liman rehberi: 65 limanın derinliği, yükleri, masrafı ve kuyruğu
 - Çeyrek takvimi: her geminin seyir, liman, kira ve boş günleri
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
 - Seferleri tablo (CSV) olarak indirme: öğrenci hesabını elektronik tabloda yapar
@@ -100,6 +100,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `data.js`, `geo.js` | Gemiler, yükler, limanlar, dünya haritası |
 | `events.js`, `scen.js`, `law.js` | Olaylar, senaryolar ve krizler, hukuk dosyaları |
 | `insa.js` | Tersaneler, gemi tasarımı ekranı, teklif, pazarlık ve inşa sözleşmesi |
+| `vinc.js` | Rıhtım vinçleri: konteyner köprü vinci, tahıl yükleyicisi, kepçeli ve kancalı mobil liman vinci |
 | `fesih.js` | Sözleşme bozma: kaçan laycan, gelmeyen yük, ödenmeyen kira, uzun sözleşmeden çıkma |
 | `dava.js` | 13 gerçek denizcilik davası, kararları ve kaynak bağlantıları |
 | `sirket.js`, `korsan.js` | Mürettebat, yakıtlar, tahmin, ortaklık, kaçırma ve kurtarma |
@@ -134,10 +135,11 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Olaylı karakterler** (`karakter.js`): Kaptan Cemal, Acente Niko, Ebru Tan ve Hasan Usta. 16 olay vardır, kararın sonucu bir ya da iki çeyrek sonra gelir.
 - **Patronun hayatı** (`patron.js`): maaş, kâr payı, ofis, ev ve tekne. Zor günde patron kendi malını satıp şirkete para koyabilir.
 - **Yolcu hatları** (`yolcu.js`): beş feribot ve üç kruvaziyer hattı. Bilet fiyatı, sefer sayısı, hizmet ve mevsim sonucu belirler. Kâr tablosu: `yhsim.js`.
-- **Albüm** (`album.js`): 61 limanın pulları, unvanlar ve yeni dönüm noktaları.
+- **Albüm** (`album.js`): 65 limanın pulları, unvanlar ve yeni dönüm noktaları.
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
+- **Gemi çeşitliliği** (`scene2.js`, `scene3.js`, `alim.js`): denizde ve limanda LNG, LPG, dökme yük, tanker, araç gemisi, kruvaziyer ve ağır yük gemisi. Al sat sayfasında tür resimli düğmelerle seçilir. Deneme: `al_t.js`.
 - **Sözleşme bozma** (`fesih.js`): gemi laycan'ı kaçırırsa, yük rıhtımda yoksa ya da kiracı kirayı ödemezse oyuncu olguları okuyup karar verir. Haksız fesih tazminat doğurur. Deneme: `testler/fs_t.js`, denge: `testler/fs_sim.js`.
 - **Gerçek davalar** (`dava.js`): olay okunur, karar önce tahmin edilir, sonra mahkemenin kararı ve kaynağı açılır. Yeni dava eklerken adı, yılı ve kararı kaynaktan doğrulayın.
 - **Sade ekran** (`ui.js`): üstte beş sekme, ana ekranda yalnız o turda yapılacak işler, yük listesinde "Piyasanın üstünde" ile "Zarar eder" arasında etiketler, sefer sonunda kâr ya da zararın düz cümleyle nedeni. Test: `sa_t.js`.
