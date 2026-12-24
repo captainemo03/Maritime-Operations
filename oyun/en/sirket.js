@@ -117,7 +117,7 @@ function rivalLets(G){ return G.rivals.flatMap((R,i)=>{ if (R.bust!=null||R.sold
 function takeLet(G,k){ const o=rivalLets(G).find(x=>x.k===k); if (!o||G.cash<o.hire*30) return null; const s=tcIn(G,{cls:o.c,name:o.name,hire:o.hire,n:o.n,own:o.own}); if (s) (G.lets??=[]).push(k); return s; }
 // devralma: batan şirketin filosu indirimli, sıkışan şirket borcuyla birlikte alınır
 function takeoverOf(G,i){ const R=G.rivals[i]; if (!R||R.sold) return null; const v=rivalVal(G,R), ships=rivalShips(R), bust=R.bust!=null; if (!ships.length) return null;
-  const loan=bust?v*.5:Math.min(R.loan,v*.8), pay=bust?v*.36:Math.max(v*.06,(v+R.cash-R.loan)*1.12), cash=bust?0:R.cash; return { i, n:R.n, bust, ships, v, loan, pay, cash, keep:Math.min(ships.length,8-G.ships.length), ok:inTrouble(R)&&G.cash+cash>=pay&&(G.loan+loan)/(fleetVal(G)+v)<.78&&G.ships.length<8 }; }
+  const loan=bust?v*.5:Math.min(R.loan,v*.8), pay=bust?v*.36:Math.max(v*.06,(v+R.cash-R.loan)*1.12), cash=bust?0:R.cash; return { i, n:R.n, bust, ships, v, loan, pay, cash, keep:Math.min(ships.length,8-G.ships.length), ok:inTrouble(R)&&G.cash+cash>=pay&&(G.loan+krTop(G)+loan)/(fleetVal(G)+v)<.78&&G.ships.length<8 }; }
 function takeover(G,i){ const o=takeoverOf(G,i), R=G.rivals[i]; if (!o?.ok) return null; G.cash+=o.cash-o.pay; G.loan+=o.loan; const m=mk(G); let sold=0;
   o.ships.forEach((c,j)=>{ const v=shipValue({cls:c,age:9+G.q*.25,cond:80},m); if (j>=o.keep){ const x=v*.88; G.cash+=x; sold++; G.qx.gain=(G.qx.gain||0)-(v-x); return; }
     const nm=SHIPNAMES[G.next++%SHIPNAMES.length]+(G.next>SHIPNAMES.length?' II':''), s=newShip(c,nm,9+G.q*.25,homePort(c,j%2),G.q*DAYQ+6+j*2); s.cond=80; s.book=v; G.ships.push(s); });

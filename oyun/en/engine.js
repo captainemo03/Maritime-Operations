@@ -202,7 +202,7 @@ function newGame({company,seed,rounds,expert,pool=18,fleet=[0,1],scen=null,ez=0,
 }
 const mk = G => G.market[Math.min(G.q,QUARTERS-1)];
 const qEnd = G => (G.q+1)*DAYQ;
-function equity(G){ return G.cash-G.loan-(G.shark||0)+(G.stk||[]).reduce((a,x)=>a+(x.dead?0:x.p),0)+G.ships.reduce((a,s)=>a+(s.bb?0:s.book),0)+tmSum(G); }
+function equity(G){ return G.cash-G.loan-krTop(G)-(G.shark||0)+(G.stk||[]).reduce((a,x)=>a+(x.dead?0:x.p),0)+G.ships.reduce((a,s)=>a+(s.bb?0:s.book),0)+tmSum(G); }
 const owned = G => G.ships.filter(s=>!s.bb), valOf = (G,m) => owned(G).reduce((a,s)=>a+shipValue(s,m),0)+tmSum(G);
 function cargoesFor(G,s){
   G._c = G._c&&G._c.q===G.q ? G._c : {q:G.q,c:{}};
@@ -278,6 +278,8 @@ function planEvents(G,s,cg,c){
   }
   // liman devleti denetimi: bakımsız gemide daha sık ve daha sert
   { const z=rng(G.seed,cg.id,'psc'), leg=z()<.5?'load':'dis', P=PORT[leg==='load'?cg.load:cg.disch], strict=P.eu||['med','nwe','bal','use','usg','nop'].includes(P.basin)?1:.55; if (z()<(.06+clamp((84-s.cond)/60,0,.4))*strict*(M.psc||1)&&!ev.some(e=>e.leg===leg)) ev.push({id:'psc',leg,t:.35,pos:[P.lon,P.lat]}); }
+  // konteyner gemisine tehlikeli yük: istif planı
+  if (cat(s.cls)==='cont'&&(!G.ez||G.q>1)&&!ev.some(e=>e.leg==='load')&&rng(G.seed,cg.id,'imdg-v')()<.5){ const P=PORT[cg.load]; ev.push({id:'imdg',leg:'load',t:.3,pos:[P.lon,P.lat]}); }
   // Kuzey Deniz Rotası’nda buz sıkışması
   if (c.l.fl&16){ const z=rng(G.seed,cg.id,'buz'); if (z()<.8){ const t=.42+z()*.14; ev.push({id:'buz',leg:'lad',t,pos:along(c.l.pts,t)}); } }
   const o={bal:0,load:1,lad:2,dis:3}; return ev.sort((a,b)=>o[a.leg]-o[b.leg]||a.t-b.t);
@@ -384,8 +386,8 @@ function buyShip(G,c,ltv){
   const name=SHIPNAMES[G.next++%SHIPNAMES.length]+(G.next>SHIPNAMES.length?' II':'');
   G.cash-=l.price-loan; G.loan+=loan; delete l.sold; G.ships.push({...l,id:name,name,book:l.price,bought:l.avail}); G.sold[G.q+'-'+c]=1; return true;
 }
-function sellShip(G,id,pr){ const s=G.ships.find(x=>x.id===id), p=pr||shipValue(s,mk(G))*(G.crisis?.9:.98); if (s.avail>qEnd(G)||s.bb||owned(G).length<2) return 0;
-  G.cash+=p; settle(G); G.qx.gain=(G.qx.gain||0)+p-s.book; G.ships=G.ships.filter(x=>x!==s);
+function sellShip(G,id,pr){ const s=G.ships.find(x=>x.id===id), p=pr||shipValue(s,mk(G))*(G.crisis?.9:.98); if (s.avail>qEnd(G)||s.bb||owned(G).length<2||!krSatOk(G,id,p)) return 0;
+  G.cash+=p; krSat(G,id); settle(G); G.qx.gain=(G.qx.gain||0)+p-s.book; G.ships=G.ships.filter(x=>x!==s);
   (G.qx.gone??=[]).push({cls:s.cls,from:Math.max(s.bought,G.q*DAYQ),to:clamp(s.avail,G.q*DAYQ,qEnd(G)),id}); return p; }
 const UP = { hull:{n:"Dry dock: hull cleaning and fresh paint",c:s=>280e3*scale(s.cls),d:5,t:"Condition +15, rust gone, less fuel burnt"}, esd:{n:"Energy saving devices",c:s=>700e3*scale(s.cls),d:9,t:"Propulsion fuel falls by 7%"}, scr:{n:"Scrubber (exhaust gas cleaning)",c:s=>2.1e6*scale(s.cls),d:18,t:"Can burn cheap HSFO"},
   lng:{n:"LNG dual-fuel conversion",c:s=>5.2e6*scale(s.cls),d:26,alt:1,t:"Can burn LNG. CO₂ falls by about 27% and no MGO is needed in ECAs"}, ice:{n:"Ice class upgrade (1A)",c:s=>1.9e6*scale(s.cls),d:16,t:"The Northern Sea Route opens between July and October. The heavier hull burns 2% more"}, met:{n:"Methanol dual-fuel conversion",c:s=>3.4e6*scale(s.cls),d:21,alt:1,t:"Can burn methanol and green methanol"} };
@@ -394,13 +396,13 @@ function upgrade(G,id,k){ const s=G.ships.find(x=>x.id===id), u=UP[k], c=u.c(s);
   G.cash-=c; s.avail+=u.d; s.book+=k==='hull'?0:c; if (k==='hull'){ s.cond=clamp(s.cond+15,0,98); G.qx.maint=(G.qx.maint||0)+c; } else s.up[k]=1; return true; }
 // LTV: bankanın filo değerine göre kredi üst sınırı, AMORT: çeyreklik anapara taksiti
 const LTV=.65, AMORT=.02;
-function borrow(G,x){ const lim=fleetVal(G)*ltvOf(G); x=x>0?Math.min(x,lim-G.loan):-Math.min(-x,G.loan,Math.max(0,G.cash)); if (x>0&&lim<=G.loan) return 0; G.loan+=x; G.cash+=x; settle(G); return x; }
+function borrow(G,x){ const lim=krSer(G)*ltvOf(G); x=x>0?Math.min(x,lim-G.loan):-Math.min(-x,G.loan,Math.max(0,G.cash)); if (x>0&&lim<=G.loan) return 0; G.loan+=x; G.cash+=x; settle(G); return x; }
 
 /* ---------- Nakit krizi, tefeci ve iflas ---------- */
 // Tefeci: çeyreklik %25 faiz, bir sonraki çeyreğin sonunda tamamı istenir; ödenmezse gemiye el koyar.
 const SHARK = { n:"Stormy Fikret", r:.25, cap:.15, rep:6 };
 const fleetVal = G => valOf(G,mk(G)), ltvOf = G => mk(G).ltv??LTV;
-const bankRoom = G => Math.max(0,fleetVal(G)*ltvOf(G)-G.loan), sharkRoom = G => Math.max(0,fleetVal(G)*SHARK.cap-(G.shark||0));
+const bankRoom = G => Math.max(0,krSer(G)*ltvOf(G)-G.loan), sharkRoom = G => Math.max(0,fleetVal(G)*SHARK.cap-(G.shark||0));
 function sharkBorrow(G,x){ x=Math.min(x,sharkRoom(G)); if (x<=0||G.over) return 0; if (!G.shark){ G.sharkDue=G.q+1; G.rep=clamp(G.rep-SHARK.rep,5,100); } G.shark=(G.shark||0)+x; G.cash+=x; G.sharkN=(G.sharkN||0)+1; settle(G); return x; }
 function sharkPay(G,x){ x=Math.min(x,G.shark||0,Math.max(0,G.cash)); G.shark=(G.shark||0)-x; G.cash-=x; if (G.shark<1){ G.shark=0; G.sharkDue=null; } return x; }
 function settle(G){ if (G.crisis&&G.cash>=0) G.crisis=null; else if (G.crisis) G.crisis.need=-G.cash; }
@@ -410,7 +412,7 @@ function autoRescue(G){ if (G.cash>=0) return settle(G); borrow(G,-G.cash*1.05);
 function sharkCollect(G){ // vade günü tahsilat
   if (!G.shark||G.q<G.sharkDue) return null; const out={ paid:sharkPay(G,G.shark), ship:null };
   if (G.shark>0){ if (owned(G).length<2){ goBust(G,"The loan shark was not paid and seized the last ship"); return out; }
-    const s=owned(G).sort((a,b)=>shipValue(a,mk(G))-shipValue(b,mk(G)))[0], v=shipValue(s,mk(G))*.7; out.ship=s.name; G.ships=G.ships.filter(x=>x!==s); const rest=v-G.shark; G.shark=0; G.sharkDue=null; if (rest>0) G.cash+=rest; else { G.shark=-rest; G.sharkDue=G.q+1; } G.rep=clamp(G.rep-6,5,100); }
+    const s=owned(G).sort((a,b)=>!!krOf(G,a.id)-!!krOf(G,b.id)||shipValue(a,mk(G))-shipValue(b,mk(G)))[0], ip=krOf(G,s.id), v=shipValue(s,mk(G))*.7-(ip?krTum(ip):0); if (ip) G.mort=G.mort.filter(x=>x!==ip); out.ship=s.name; G.ships=G.ships.filter(x=>x!==s); const rest=v-G.shark; G.shark=0; G.sharkDue=null; if (rest>0) G.cash+=rest; else { G.shark=-rest; G.sharkDue=G.q+1; } G.rep=clamp(G.rep-6,5,100); }
   return out; }
 
 /* ---------- Çeyrek kapanışı ---------- */
@@ -443,18 +445,18 @@ function closeQuarter(G,profits){
   let pen=0; for (const c of G.coa||[]) if (G.q>=c.from&&G.q<c.from+c.n&&G.taken[`coa-${c.k}-${G.q}`]!=='biz'){ const x=c.qty*coaRate(G,c)*.12; pen+=x; c.miss++; G.rep=clamp(G.rep-5,5,100); addErr(G,'soz',x,`${CARGOS[c.cg].n} liftings under the long-term contract were missed`); }
   if (idleC>2e4) addErr(G,'bos',idleC,`${Math.round(sd-vd)} ship days were idle`);
   const crew=crewC+qc, wx=G.wx?9e3*G.ships.length:0, ga=G.ships.reduce((a,s)=>a+(s.bought<q1?gcost(s.cls):0),0);
-  const sharkInt=(G.shark||0)*SHARK.r, intr=G.loan*(.0725+(m.ir||0)+greenRate(G))/4+sharkInt; if (sharkInt) addErr(G,'nakit',sharkInt,`The loan shark charged $${Math.round(sharkInt/1e3)} thousand in interest this quarter`);
+  const sharkInt=(G.shark||0)*SHARK.r, intr=G.loan*(.0725+(m.ir||0)+greenRate(G))/4+sharkInt+krFaiz(G)+(G.qx.kr||0); if (sharkInt) addErr(G,'nakit',sharkInt,`The loan shark charged $${Math.round(sharkInt/1e3)} thousand in interest this quarter`);
   const ffa=ffaSettle(G), fft=ffa+(G.qx.ffa||0);
   const ebitda=L.net-opex-idleCost-maint-crew-wx-ga-hire-ins-pen-law+stkIn+tm+(G.qx.gain||0)+fft, give=Math.max(0,ebitda-dep-intr)*givenPc(G), profit=ebitda-dep-intr-give, eq0=G.eq0; for (const x of G.giv||[]) x.paid+=Math.max(0,ebitda-dep-intr)*x.pc;
-  G.cash+=L.net-opex-idleCost-(maint-(G.qx.maint||0))-(crew-qc)-wx-ga-hire-ins-pen+stkIn+ffa-give-(intr-sharkInt); if (sharkInt) G.shark+=sharkInt; const amort=G.loan*AMORT; G.cash-=amort; G.loan-=amort;
+  G.cash+=L.net-opex-idleCost-(maint-(G.qx.maint||0))-(crew-qc)-wx-ga-hire-ins-pen+stkIn+ffa-give-(intr-sharkInt-(G.qx.kr||0)); if (sharkInt) G.shark+=sharkInt; const amort=G.loan*AMORT; G.cash-=amort; G.loan-=amort; const kr=krKapat(G);
   for (const s of G.ships){ s.book*=1-clamp(.0085+s.age*.0004,0,.02); s.age+=.25; s.cond=clamp(s.cond+[-4,.8,3.2][s.maint],30,98); if (s.avail<q1) s.avail=q1; }
   G.back=G.ships.filter(s=>s.bb&&q1>=s.bb.end-1&&s.avail<=q1+1).map(s=>s.name); G.ships=G.ships.filter(s=>!G.back.includes(s.name));
   for (const x of G.stk||[]) if (x.r!=null&&G.rivals[x.r].bust!=null&&!x.dead) x.dead=1;
-  const eq=equity(G), roe=profit/Math.max(1e6,eq0), tceIx=tceIdx?tcePairs/tceIdx:0, util=sd?vd/sd:0, val=valOf(G,m), debt=(G.loan+(G.shark||0))/Math.max(1,G.cash+val), aer=refd?co2*1e6/refd:0;
-  const k={ profit,roe,eq,cash:G.cash,loan:G.loan,debt,tceIx,tce:vd?tcePairs/vd:0,util,rep:G.rep,inc,aer,cii:aer?ciiLetter(aer):'C',liq:G.cash/Math.max(1,(opex+intr+ga)) };
+  const eq=equity(G), roe=profit/Math.max(1e6,eq0), tceIx=tceIdx?tcePairs/tceIdx:0, util=sd?vd/sd:0, val=valOf(G,m), debt=(G.loan+krTop(G)+(G.shark||0))/Math.max(1,G.cash+val), aer=refd?co2*1e6/refd:0;
+  const k={ profit,roe,eq,cash:G.cash,loan:G.loan+krTop(G),debt,tceIx,tce:vd?tcePairs/vd:0,util,rep:G.rep,inc,aer,cii:aer?ciiLetter(aer):'C',liq:G.cash/Math.max(1,(opex+intr+ga)) };
   const score=points(k), rec={ q:G.q, L:{...L,hire,ins,pen,law,opex,idleCost,maint,crew,wx,ga,dep,intr,gain:G.qx.gain||0,ebitda,profit,sharkInt,amort,broken,stkIn,give,...(G.term?.length?{term:tm}:{}),...(fft?{ffa:fft}:{})}, k, score, fleet:G.ships.length };
   G.hist.push(rec);
-  rec.shark=sharkCollect(G);
+  if (kr.length) rec.kr=kr; if (!G.bust) rec.shark=sharkCollect(G);
   if (!G.bust&&debt>.97) goBust(G,"Debt exceeded all company assets and the bank seized the fleet");
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,"Cash was negative at the end of the quarter"); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
   rec.rivals=rv;

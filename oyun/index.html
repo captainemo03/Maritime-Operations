@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><title>Navlun denizcilik oyunu</title>
 <meta name="claude:search" content="Tarayıcıda oynanan Türkçe denizcilik şirketi yönetim oyunu. Oyuncu 22 gemi türüyle yük seçer, navlun ve TCE hesaplar, pazarlık eder, yüklemeyi 3D izler, fırtına ve korsanla karşılaşır, kanal ve boğazlardan geçer, gemiyi kendi yanaştırır, seferi tekrar izler. COA, zaman çarteri ve bareboat sözleşmesi yapar, hukuk dosyalarını savunur. 2008, pandemi ve Süveyş senaryoları, eğitmen kriz paneli ve hata karnesi vardır. Tek başına, arkadaşlarla ya da sınıfça oynanır.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css"></head><body>
 <div id="app" data-screen="start">
@@ -17,6 +17,6 @@
 <script>
 // Dil: ekrandaki seçim tarayıcıda saklanır. İngilizce dosyalar en/ klasöründedir.
 var NL='tr'; try { NL=localStorage.getItem('navlun-dil')||'tr'; } catch(e) {} if (/dil=(en|tr)/.test(location.hash)) NL=RegExp.$1;
-'data geo events scen senaryo law sirket korsan kolay rakip engine tersane alim vade man scene scene2 scene3 scene4 scene5 scene6 scene7 scene8 ses net guide izle hizmet kutup risk hat telsiz yuz acil denetim evrak ek egitim ilk lig ders tahkim sozles rapor gazete sozluk ui'.split(' ').forEach(f=>{ const x=document.createElement('script'); x.async=false; x.src=(NL==='en'&&f!=='geo'?'en/':'')+f+'.js'; document.body.append(x); });
+'data geo events scen senaryo law sirket korsan kolay rakip engine tersane alim vade kredi man scene scene2 scene3 scene4 scene5 scene6 scene7 scene8 ses net guide izle hizmet kutup risk hat telsiz yuz acil denetim tehlike evrak ek egitim ilk lig ders tahkim sozles rapor gazete sozluk broker dokun ui'.split(' ').forEach(f=>{ const x=document.createElement('script'); x.async=false; x.src=(NL==='en'&&f!=='geo'?'en/':'')+f+'.js'; document.body.append(x); });
 </script>
 </body></html>

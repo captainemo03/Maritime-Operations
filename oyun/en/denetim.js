@@ -27,7 +27,7 @@ const DNE = [
 const DNG = 1; // bir bölgeyi dolaşmak bir saat sürer
 let dn=null; const DNT="The ship was checked before the inspector came";
 // src: 'sef' gerçek sefer, 'egt' eğitim merkezi
-function dnStart(src){ drStop(); arzS=null; const v=src==='sef'?sail.v:null, s=v?G.ships.find(x=>x.id===v.ship):null, r=v?rng(G.seed,v.cg.id,'denetim'):Math.random, n=v?clamp(Math.round(3+(92-s.cond)/9+r()*2),3,9):5+Math.floor(r()*3), L=DNE.map((_,i)=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function dnStart(src){ drStop(); arzS=im=null; const v=src==='sef'?sail.v:null, s=v?G.ships.find(x=>x.id===v.ship):null, r=v?rng(G.seed,v.cg.id,'denetim'):Math.random, n=v?clamp(Math.round(3+(92-s.cond)/9+r()*2),3,9):5+Math.floor(r()*3), L=DNE.map((_,i)=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   const agir=L.filter(i=>DNE[i].a).slice(0,Math.max(1,Math.round(n*.45))), hafif=L.filter(i=>!DNE[i].a).slice(0,n-agir.length); dn={ src, T:9+(v?G.crew:1), h:0, c:0, e:[...agir,...hafif], gor:[], yap:[], r0:r(), end:null, k:v?clamp(Math.sqrt(scale(v.cls)),.7,2):1 }; (onEg()?start:panel).scrollTop=0; miniDraw(); }
 const dnKal=()=>dn.T-dn.h;
 function dnGez(k){ if (!dn||dn.end||dn.gor.includes(k)||dnKal()<DNG) return; dn.gor.push(k); dn.h+=DNG; dn.son=k; if (dn.e.some(i=>DNE[i].k===k)) Ses.ui(0); else Ses.ui(1); miniDraw(); }

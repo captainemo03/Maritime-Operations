@@ -15,7 +15,7 @@ const CASES = [
     d:'Gemi kısa süre karaya oturdu, yük geç ve hasarlı teslim edildi. Yük sahipleri sizi sorumlu tutuyor.',
     v:[['Zabit dönüş noktasını kaçırmış. Haritalar güncel, sefer planı eksiksiz, mürettebat ehliyetli.',0],['Sefer planında haritadaki uyarı işaretlenmemiş. Eksik, gemi limandan kalkarken de varmış.',1]],
     o:[['Seyir hatası (nautical fault) savunmasını kullan',.06,1.05],['Denize elverişsizliği kabul et, sınırdan uzlaş',.5,.5],['Suçu kılavuz kaptana at',.8,.95]],
-    edu:'Lahey-Visby, kaptanın ve mürettebatın seyir hatasından doğan yük hasarında taşıyanı sorumlu tutmaz. Ancak kusurlu sefer planı gemiyi baştan elverişsiz kılar. İngiliz Yüksek Mahkemesi 2021’de CMA CGM Libra davasında böyle karar verdi.' },
+    edu:'Lahey-Visby, kaptanın ve mürettebatın seyir hatasından doğan yük hasarında taşıyanı sorumlu tutmaz. Ancak kusurlu sefer planı gemiyi baştan elverişsiz kılar. Birleşik Krallık’ın en üst mahkemesi (Supreme Court) 2021’de CMA CGM Libra davasında böyle karar verdi.' },
   { id:'ga', n:'Müşterek avarya mı?', cov:'H&M', fam:null, no:[21], amt:1.05e6, w:1.6, inc:1,
     d:'Seferdeki olaydan sonra büyük bir masraf doğdu. Kimin ödeyeceği tartışılıyor.',
     v:[['Ambarda yangın çıktı. Kaptan gemiyi ve yükü kurtarmak için ambarı bilerek suya boğdu, römorkör çağırdı.',0],['Ağır deniz güverte donanımını kopardı. Kimse bilerek bir fedakârlık yapmadı, ortak tehlike yoktu.',1]],

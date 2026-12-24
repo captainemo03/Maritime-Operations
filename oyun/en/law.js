@@ -15,7 +15,7 @@ const CASES = [
     d:"The ship grounded briefly and the cargo was delivered late and damaged. The cargo owners hold you responsible.",
     v:[["The officer missed the turning point. The charts were up to date, the passage plan was complete and the crew was qualified.",0],["A warning on the chart was not marked in the passage plan. The defect already existed when the ship left port.",1]],
     o:[["Use the nautical fault defence",.06,1.05],["Accept unseaworthiness and settle within the limit",.5,.5],["Blame the pilot",.8,.95]],
-    edu:"Hague-Visby does not hold the carrier liable for cargo damage caused by navigation errors of the master and crew. But a defective passage plan makes the ship unseaworthy from the start. The UK Supreme Court decided this in the CMA CGM Libra case in 2021." },
+    edu:"The Hague-Visby Rules do not hold the carrier liable for cargo damage caused by the navigational error of the master and crew. But a defective passage plan makes the ship unseaworthy from the start. The UK Supreme Court decided so in the CMA CGM Libra case in 2021." },
   { id:'ga', n:"Is it general average?", cov:'H&M', fam:null, no:[21], amt:1.05e6, w:1.6, inc:1,
     d:"A large expense arose after an incident on the voyage. Everyone disagrees about who pays.",
     v:[["A fire broke out in a hold. The master flooded the hold on purpose to save the ship and cargo, and called a tug.",0],["Heavy seas tore off deck fittings. Nobody made a deliberate sacrifice and there was no common danger.",1]],

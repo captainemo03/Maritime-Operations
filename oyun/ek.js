@@ -113,7 +113,7 @@ function applyDeal(id,d,mine,who){ // her iki taraf bir kez uygular
   if (mine){ const s=d.s&&G.ships.find(x=>x.rsv===id); if (s) delete s.rsv;
     if (d.k==='ort'){ G.cash+=+d.p; settle(G); (G.giv??=[]).push({n:who,pc:+d.pc,p:+d.p,q0:d.q,paid:0}); }
     else if (s&&d.k==='kir'){ const len=Math.max(1,end-s.avail), h=+d.p, v={ id:'t'+G.log.length, tc:true, n:+d.n2, to:who, ship:s.id, cls:s.cls, q:G.q, rate:h, start:s.avail, end, from:s.port, act:{...zero(),gross:h*len,net:h*len,days:len,tce:h}, inc:0 }; s.avail=Math.max(end,s.avail); G.voyages.push(v); G.log.push(v.id); }
-    else if (s&&d.k==='sat'){ G.cash+=+d.p; settle(G); G.qx.gain=(G.qx.gain||0)+ +d.p-s.book; G.ships=G.ships.filter(x=>x!==s); if (U.ship===s.id) U.ship=G.ships[0]?.id; }
+    else if (s&&d.k==='sat'){ G.cash+=+d.p; { const z=krSat(G,s.id), y=Math.min(z,Math.max(0,-G.cash)); G.loan+=y; G.cash+=y; } settle(G); G.qx.gain=(G.qx.gain||0)+ +d.p-s.book; G.ships=G.ships.filter(x=>x!==s); if (U.ship===s.id) U.ship=G.ships[0]?.id; }
     toast(`${who} teklifinizi kabul etti`); }
   else if (d.k==='ort'){ G.cash-=+d.p; (G.stk??=[]).push({t:d.t,n:teamN(d.t),pc:+d.pc,p:+d.p,q0:d.q,seen:d.q,got:0}); }
   else { const s0=d.s, at=Math.max(+s0.avail,(d.q+1)*90); if (d.k==='kir'){ const s=tcIn(G,{cls:s0.cls,name:s0.name,age:+s0.age,cond:+s0.cond,port:s0.port,hire:+d.p,n:1,own:teamN(d.t),avail:at}); if (s){ s.bb.end=end; if (s0.up?.lng) s.up.lng=1; if (s0.up?.met) s.up.met=1; } }

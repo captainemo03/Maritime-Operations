@@ -111,3 +111,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `guide.js`, `izle.js`, `ui.js` | Kaptan Defne, izleme ekranları, oyun ekranları |
 
 Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk metinleri hukuki görüş değildir.
+- **Gemi finansmanı** (`kredi.js`): dört banka teklifi, sabit ya da değişken faiz, balon ödeme, teminat oranı, taksit kaçınca gemiye el konması, yeniden yapılandırma. Test: `kr_t.js`.
+- **Tehlikeli yük** (`tehlike.js`): IMDG sınıfları, ayırma tablosu (49 CFR 176.83 ile karşılaştırıldı), konteyner gemisi istif planı, şüpheli beyan ve sonuçları. Eğitim merkezinde ve gerçek seferde açılır. Test: `im_t.js`.
+- **Broker rolü** (`broker.js`): sekiz haftalık ayrı oyun. Yük ile gemi eşleştirilir, iki tarafla pazarlık edilir, komisyon ve güven kazanılır. Test: `br_t.js`.
+- **Telefon ve tablet** (`dokun.js`): alttaki menü, sürüklenen ayırıcı, en az 44 piksel dokunma hedefi. Test: `dok_t.js`.
