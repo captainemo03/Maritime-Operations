@@ -113,8 +113,10 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk metinleri hukuki görüş değildir.
 - **Gemi finansmanı** (`kredi.js`): dört banka teklifi, sabit ya da değişken faiz, balon ödeme, teminat oranı, taksit kaçınca gemiye el konması, yeniden yapılandırma. Test: `kr_t.js`.
 - **Tehlikeli yük** (`tehlike.js`): IMDG sınıfları, ayırma tablosu (49 CFR 176.83 ile karşılaştırıldı), konteyner gemisi istif planı, şüpheli beyan ve sonuçları. Eğitim merkezinde ve gerçek seferde açılır. Test: `im_t.js`.
-- **Broker rolü** (`broker.js`): sekiz haftalık ayrı oyun. Yük ile gemi eşleştirilir, iki tarafla pazarlık edilir, komisyon ve güven kazanılır. Test: `br_t.js`.
+
 - **Telefon ve tablet** (`dokun.js`): alttaki menü, sürüklenen ayırıcı, en az 44 piksel dokunma hedefi. Test: `dok_t.js`.
 - **Tefeci Bahattin** (`bahattin.js`): kasa daralınca borç önerir. Vadede ödenmezse çizgi film kavgası çıkar ve bir çeyrek ek süre verilir, ikinci vadede gemiye el konur. Test: `bah_t.js`.
 - **Banka mailleri** (`posta.js`): Rich Bank, Esnaf Bank ve Güven Bank oyunun içindeki gelen kutusuna indirimli gemi kredisi teklifi yollar. Test: `ps_t.js`.
 - **Süper Denizler Ligi** (`gazete.js`): gazetenin spor sayfasında uydurma adlı 17 takım, haftanın sonuçları ve puan durumu.
+- **Broker rolü, yeni sürüm** (`broker.js` kurallar, `brmasa.js` ekranlar): on haftalık oyun. İngilizce ve kısaltmalı mailler karta işlenir, navlunla birlikte sürastarya, yükleme hızı, laycan ve komisyon konuşulur, fikstür özeti yazılır, ön koşullar süresi içinde kaldırılır, sürastarya hesaplanır ve komisyon tahsil edilir. Müşteri defteri, üç rakip broker, ekip ve uzmanlık vardır. Test: `br_t.js`, denge: `brsim.js`.
+- **Canlı pazarlık** (`canli.js`): sınıfta üçer kişilik gruplar. Armatör, kiracı ve broker kendi ekranından pazarlık eder, eğitmen izler ve gizli bilgileri sonunda açar. claude.ai sayfasında ve sınıf sunucusunda çalışır. Test: `cn_t.js srv|db`.
