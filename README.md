@@ -115,3 +115,6 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Tehlikeli yük** (`tehlike.js`): IMDG sınıfları, ayırma tablosu (49 CFR 176.83 ile karşılaştırıldı), konteyner gemisi istif planı, şüpheli beyan ve sonuçları. Eğitim merkezinde ve gerçek seferde açılır. Test: `im_t.js`.
 - **Broker rolü** (`broker.js`): sekiz haftalık ayrı oyun. Yük ile gemi eşleştirilir, iki tarafla pazarlık edilir, komisyon ve güven kazanılır. Test: `br_t.js`.
 - **Telefon ve tablet** (`dokun.js`): alttaki menü, sürüklenen ayırıcı, en az 44 piksel dokunma hedefi. Test: `dok_t.js`.
+- **Tefeci Bahattin** (`bahattin.js`): kasa daralınca borç önerir. Vadede ödenmezse çizgi film kavgası çıkar ve bir çeyrek ek süre verilir, ikinci vadede gemiye el konur. Test: `bah_t.js`.
+- **Banka mailleri** (`posta.js`): Rich Bank, Esnaf Bank ve Güven Bank oyunun içindeki gelen kutusuna indirimli gemi kredisi teklifi yollar. Test: `ps_t.js`.
+- **Süper Denizler Ligi** (`gazete.js`): gazetenin spor sayfasında uydurma adlı 17 takım, haftanın sonuçları ve puan durumu.

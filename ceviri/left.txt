@@ -16,7 +16,17 @@ gazete.js REGEX /savaş|güvenlik|\bwar\b|security/i
 gazete.js REGEX /petrol|yakıt|OPEC|\boil\b|fuel/i
 gazete.js REGEX /kış|fırtına|winter|storm/i
 gazete.js REGEX /süveyş|panama|kanal|suez|canal/i
+gazete.js: Kanarbahçe
+gazete.js: Fırtınaspor
+gazete.js: Kenanpaşa
+gazete.js: Buğdayşehir
+gazete.js: Güztepe
+gazete.js: Dinçlerbirliği
+gazete.js: Çaydanlıkspor
+gazete.js: Pişmaniyespor
+gazete.js: Cağkebapspor
 izle.js REGEX /ı/g
+kredi.js: Güven Bank
 rapor.js REGEX /ı/g
 SÖZ cx.y)discard;vec2 w=vec2(vP.x+off,vP.z);float dist=length(cameraPosition-vP);vec3 v=normalize(cameraPosition-vP);
       float dt=1./(1.+dist*.0035);float e=.6;vec2 r1=w*.09+vec2(t*.35,t*.12),r2=w*.31-vec2(t*.5,-t*.3);

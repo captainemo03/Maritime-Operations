@@ -216,7 +216,7 @@ const defOpt = s => { const v=s?cls(s).def:12.5; return {kb:v,kl:v,rb:0,rl:0,...
 function eqRate(cg,o){ return o.rate*(1-(o.comm-3.75)/100)+(o.dem-cg.open.dem)*1.2/cg.qty; }
 function startNego(G,s,cg){
   if (cg.coa) return G.nego[cg.id] ??= { id:cg.id, coa:1, round:0, pat:9, last:{...cg.open}, resv:cg.open.rate, used:[], st:'deal', log:[{w:'c',t:`This quarter’s lifting under our long-term contract is ready. The freight is ${tr2(cg.open.rate)} $/${unit(cg.cg)}, as in the contract.`}] };
-  return G.nego[cg.id] ??= { id:cg.id, round:0, pat:PERSONAS[cg.pe].pat+(G.rep>=80?1:0), last:{...cg.open}, mine:null, resv:cg.resv*(1+(G.rep-70)/1500), used:[], st:'open',
+  return G.nego[cg.id] ??= { id:cg.id, round:0, pat:PERSONAS[cg.pe].pat+(G.rep>=80?1:0)-(G.dov===G.q?1:0), last:{...cg.open}, mine:null, resv:cg.resv*(1+(G.rep-70)/1500), used:[], st:'open',
     log:[{w:'c',t:`Hello, our idea for ${cg.qty.toLocaleString('en-US')} ${unit(cg.cg)==='t'?"tons":unit(cg.cg)} of ${CARGOS[cg.cg].n.toLocaleLowerCase('en-US')} is ${tr2(cg.open.rate)} $/${unit(cg.cg)}.`,o:{...cg.open}}] };
 }
 const ARGS = [
@@ -399,20 +399,22 @@ const LTV=.65, AMORT=.02;
 function borrow(G,x){ const lim=krSer(G)*ltvOf(G); x=x>0?Math.min(x,lim-G.loan):-Math.min(-x,G.loan,Math.max(0,G.cash)); if (x>0&&lim<=G.loan) return 0; G.loan+=x; G.cash+=x; settle(G); return x; }
 
 /* ---------- Nakit krizi, tefeci ve iflas ---------- */
-// Tefeci: çeyreklik %25 faiz, bir sonraki çeyreğin sonunda tamamı istenir; ödenmezse gemiye el koyar.
-const SHARK = { n:"Stormy Fikret", r:.25, cap:.15, rep:6 };
+// Tefeci: çeyreklik %25 faiz, bir sonraki çeyreğin sonunda tamamı istenir. Ödenmezse önce dayak ve bir çeyrek ek süre, sonra gemiye el koyma.
+const SHARK = { n:"Bahattin the Loan Shark", r:.25, cap:.15, rep:6 };
 const fleetVal = G => valOf(G,mk(G)), ltvOf = G => mk(G).ltv??LTV;
 const bankRoom = G => Math.max(0,krSer(G)*ltvOf(G)-G.loan), sharkRoom = G => Math.max(0,fleetVal(G)*SHARK.cap-(G.shark||0));
 function sharkBorrow(G,x){ x=Math.min(x,sharkRoom(G)); if (x<=0||G.over) return 0; if (!G.shark){ G.sharkDue=G.q+1; G.rep=clamp(G.rep-SHARK.rep,5,100); } G.shark=(G.shark||0)+x; G.cash+=x; G.sharkN=(G.sharkN||0)+1; settle(G); return x; }
-function sharkPay(G,x){ x=Math.min(x,G.shark||0,Math.max(0,G.cash)); G.shark=(G.shark||0)-x; G.cash-=x; if (G.shark<1){ G.shark=0; G.sharkDue=null; } return x; }
+function sharkPay(G,x){ x=Math.min(x,G.shark||0,Math.max(0,G.cash)); G.shark=(G.shark||0)-x; G.cash-=x; if (G.shark<1){ G.shark=0; G.sharkDue=null; G.sharkUz=0; } return x; }
 function settle(G){ if (G.crisis&&G.cash>=0) G.crisis=null; else if (G.crisis) G.crisis.need=-G.cash; }
 function goBust(G,why){ G.bust={q:G.q,why}; G.over=true; G.crisis=null; G.active=null; }
 // karar verilmeden tur kapanırsa: önce banka, sonra tefeci, yetmezse iflas
 function autoRescue(G){ if (G.cash>=0) return settle(G); borrow(G,-G.cash*1.05); if (G.cash<0) sharkBorrow(G,-G.cash*1.05); if (G.cash<0) goBust(G,"The cash shortage could not be covered"); }
 function sharkCollect(G){ // vade günü tahsilat
   if (!G.shark||G.q<G.sharkDue) return null; const out={ paid:sharkPay(G,G.shark), ship:null };
+  // ilk ödenmeyen vadede dayak ve bir çeyrek ek süre, ikincisinde gemiye el koyma
+  if (G.shark>0&&!G.sharkUz){ G.sharkUz=1; G.sharkDue=G.q+1; G.dov=G.q+1; G.dovG=1; G.rep=clamp(G.rep-3,5,100); out.dov=1; out.kal=G.shark; return out; }
   if (G.shark>0){ if (owned(G).length<2){ goBust(G,"The loan shark was not paid and seized the last ship"); return out; }
-    const s=owned(G).sort((a,b)=>!!krOf(G,a.id)-!!krOf(G,b.id)||shipValue(a,mk(G))-shipValue(b,mk(G)))[0], ip=krOf(G,s.id), v=shipValue(s,mk(G))*.7-(ip?krTum(ip):0); if (ip) G.mort=G.mort.filter(x=>x!==ip); out.ship=s.name; G.ships=G.ships.filter(x=>x!==s); const rest=v-G.shark; G.shark=0; G.sharkDue=null; if (rest>0) G.cash+=rest; else { G.shark=-rest; G.sharkDue=G.q+1; } G.rep=clamp(G.rep-6,5,100); }
+    const s=owned(G).sort((a,b)=>!!krOf(G,a.id)-!!krOf(G,b.id)||shipValue(a,mk(G))-shipValue(b,mk(G)))[0], ip=krOf(G,s.id), v=shipValue(s,mk(G))*.7-(ip?krTum(ip):0); if (ip) G.mort=G.mort.filter(x=>x!==ip); out.ship=s.name; G.ships=G.ships.filter(x=>x!==s); const rest=v-G.shark; G.shark=0; G.sharkDue=null; if (rest>0){ G.cash+=rest; G.sharkUz=0; } else { G.shark=-rest; G.sharkDue=G.q+1; } G.rep=clamp(G.rep-6,5,100); }
   return out; }
 
 /* ---------- Çeyrek kapanışı ---------- */
