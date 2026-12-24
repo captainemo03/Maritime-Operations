@@ -433,7 +433,7 @@ function closeQuarter(G,profits){
   let crewC=0, hire=0, ins=0, idleC=0, vd=0, sd=0, opex=0, idleCost=0, maint=G.qx.maint||0, dep=0, tcePairs=0, tceIdx=0, co2=0, cap=0, inc=0, refd=0;
   const units=[...G.ships.map(s=>({s,cls:s.cls,id:s.id,from:Math.max(s.bought,q0),to:q1})),...(G.qx.gone||[])];
   for (const u of units){
-    const c=SHIPS[u.cls], days=Math.max(0,u.to-u.from); sd+=days; const od=u.s?.bb?.tc?0:c.opex*(1+(u.s?u.s.age*.008:.06)); let sc=0, sr=0; opex+=days*od;
+    const c=SHIPS[u.cls], days=Math.max(0,u.to-u.from); sd+=days; const od=u.s?.bb?.tc?0:(u.s?cls(u.s):c).opex*(1+(u.s?u.s.age*.008:.06)); let sc=0, sr=0; opex+=days*od;
     let used=0, bare=0;
     for (const v of G.voyages) if (v.ship===u.id&&v.end>q0&&v.start<q1){
       const o=Math.min(v.end,q1)-Math.max(v.start,q0), f=o/(v.end-v.start), a=v.act; used+=o; if (v.bare){ bare+=o; opex-=o*od; }
@@ -465,7 +465,7 @@ function closeQuarter(G,profits){
   if (!G.bust&&debt>.97) goBust(G,"Debt exceeded all company assets and the bank seized the fleet");
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,"Cash was negative at the end of the quarter"); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
   rec.rivals=rv;
-  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof fkYeni==='function') fkYeni(G); return rec;
+  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof fkYeni==='function') fkYeni(G); if (typeof trTeslim==='function') trTeslim(G); return rec;
 }
 function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve çevre 20
   const f=(x,a,b)=>clamp((x-a)/(b-a),0,1);

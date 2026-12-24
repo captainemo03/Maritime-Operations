@@ -40,7 +40,7 @@ function szYaz(G,r,ad){ const c=szTop(r); if (c) addErr(G,'soz',c,`${ad}: ${r.fi
 const szOlc = s => Math.sqrt(scale(s.cls)), jokYaz = () => `<span class="jok" aria-label="Jokers left ${jokHak(G)}">${'★'.repeat(jokHak(G))}${'☆'.repeat(SZJ-jokHak(G))}</span>`;
 const szTur = c => { const t=CARGOS[c.cg].t||'bulk'; return ['cpp','dpp','chem','lpg','lng'].includes(t)?'tank':t; };
 const szSpot = (s,c) => szAc(G,'s',c.id,{ t:szTur(c), sc:szOlc(s), eu:PORT[c.load].eu||PORT[c.disch].eu });
-function szListe(S,key){ return S.m.map((x,i)=>{ const M=szBul(x.id), K=S.ok, dog=szDog(x), L=[["Accept the text as it stands",0],[M.o[0],1],[M.o[1],2]], tekrar=K&&x.j===1&&x.c==null, bas=`<div class="mad ${K&&!tekrar?dog?'iyi':'kot':''}"><b>${i+1}. ${M.n}</b><p>“${M.m}”</p>`;
+function szListe(S,key){ return S.m.map((x,i)=>{ const M=szBul(x.id), K=S.ok, dog=szDog(x), L=[["Accept the text as it stands",0],[M.o[0],1],[M.o[1],2]], tekrar=K&&x.j===1&&x.c==null, bas=`<div class="mad ${K&&!tekrar?dog?"good":'kot':''}"><b>${i+1}. ${M.n}</b><p>“${M.m}”</p>`;
   if (!K||tekrar) return `${bas}${tekrar?`<p class="mut">Joker used. ${M.i}</p>`:''}${L.filter(z=>z[1]!==x.e).sort((a,b)=>rng('sira',key,i,a[1])()-rng('sira',key,i,b[1])()).map(([t,k])=>`<button class="opt" data-a="sz" data-v="${key}|${i}|${k}" aria-pressed="${x.c===k}">${k?"Change: ":''}${t}</button>`).join('')}</div>`;
   const sec=`<p>Your answer: ${L[x.c??0][0]}.</p>`; if (dog) return `${bas}${sec}<p><b class="good">Correct.</b> ${M.w}</p></div>`;
   return `${bas}${sec}<p><b class="bad">This clause does not protect you.</b> ${x.j||!jokHak(G)||S.r?M.w:M.i}</p>${x.j||!jokHak(G)||S.r?'':`<button data-a="sz-j" data-v="${key}|${i}">Use a joker, choose again</button>`}</div>`; }).join(''); }

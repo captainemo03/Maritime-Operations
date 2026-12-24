@@ -26,6 +26,8 @@ gazete.js: Dinçlerbirliği
 gazete.js: Çaydanlıkspor
 gazete.js: Pişmaniyespor
 gazete.js: Cağkebapspor
+insa.js: Tuzla, Türkiye
+insa.js: Yalova, Türkiye
 izle.js REGEX /ı/g
 kredi.js: Güven Bank
 rapor.js REGEX /ı/g

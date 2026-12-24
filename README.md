@@ -99,6 +99,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 |---|---|
 | `data.js`, `geo.js` | Gemiler, yükler, limanlar, dünya haritası |
 | `events.js`, `scen.js`, `law.js` | Olaylar, senaryolar ve krizler, hukuk dosyaları |
+| `insa.js` | Tersaneler, gemi tasarımı ekranı, teklif, pazarlık ve inşa sözleşmesi |
 | `fesih.js` | Sözleşme bozma: kaçan laycan, gelmeyen yük, ödenmeyen kira, uzun sözleşmeden çıkma |
 | `dava.js` | 13 gerçek denizcilik davası, kararları ve kaynak bağlantıları |
 | `sirket.js`, `korsan.js` | Mürettebat, yakıtlar, tahmin, ortaklık, kaçırma ve kurtarma |
@@ -136,6 +137,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Albüm** (`album.js`): 61 limanın pulları, unvanlar ve yeni dönüm noktaları.
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
+- **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
 - **Sözleşme bozma** (`fesih.js`): gemi laycan'ı kaçırırsa, yük rıhtımda yoksa ya da kiracı kirayı ödemezse oyuncu olguları okuyup karar verir. Haksız fesih tazminat doğurur. Deneme: `testler/fs_t.js`, denge: `testler/fs_sim.js`.
 - **Gerçek davalar** (`dava.js`): olay okunur, karar önce tahmin edilir, sonra mahkemenin kararı ve kaynağı açılır. Yeni dava eklerken adı, yılı ve kararı kaynaktan doğrulayın.
 - **Sade ekran** (`ui.js`): üstte beş sekme, ana ekranda yalnız o turda yapılacak işler, yük listesinde "Piyasanın üstünde" ile "Zarar eder" arasında etiketler, sefer sonunda kâr ya da zararın düz cümleyle nedeni. Test: `sa_t.js`.

@@ -1,7 +1,7 @@
 // Tefeci Bahattin: kasa daralınca kendisi gelir, vade günü kapıda bekler.
 const bahGun=G=>!!G.shark&&G.sharkDue!=null&&G.q>=G.sharkDue;
 const bahSoz=G=>bahGun(G)&&G.sharkUz?"The extra time is over. No fists this time, bring me the keys.":bahGun(G)?"Today is the due date. Is my money ready, or shall I go and look at the ship?":G.sharkUz&&G.shark?"Your eye looks better. My money had better be fine too, your time is running.":G.shark?"I have a good memory. I forget neither the due date nor the interest.":G.crisis?"The bank closed its door, right? I have money. I do not want paper, I want your word.":"The bank wants paper, I want your word. How much do you need?";
-const sharkFace=(G,t)=>yuzSay('fikret',bahGun(G)?'kizgin':G.shark?'notr':'iyi',SHARK.n,t||bahSoz(G));
+const sharkFace=(G,t)=>yuzSay('fikret',bahGun(G)?'kizgin':G.shark?'notr':"good",SHARK.n,t||bahSoz(G));
 // Bir çeyreğin sabit gideri: işletme gideri, faiz ve anapara
 const bahGider=G=>G.ships.reduce((a,s)=>a+(s.bb?s.bb.hire||0:cls(s).opex)*DAYQ,0)+G.loan*((.0725+(mk(G).ir||0))/4+AMORT)+(G.mort||[]).reduce((a,k)=>a+krPr(k)+k.amt*krOran(G,k)/4,0);
 const bahZor=G=>!G.over&&!G.crisis&&!G.shark&&G.bah!==G.q&&sharkRoom(G)>=5e5&&(G.cash<bahGider(G)*.6||(G.mort||[]).some(k=>k.miss));

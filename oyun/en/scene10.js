@@ -44,5 +44,7 @@
     /* yolcu gemisi: balkon ayraçları, üst güverte küpeştesi, antenler, cam tavan */
     if (M3==='cruise'){ const n=9; for (let k=0;k<n;k++){ const a=-L*(.46-k*.008), b=L*(.4-k*.021), z=B*(k<6?.49:.43), y=y0+3.15+k*3; for (const s of [1,-1]){ box(g,white,(a+b)/2,y,s*(z+.35),b-a,.2,.9); R.push(a,y+1,s*(z+.75),b,y+1,s*(z+.75),a,y+.55,s*(z+.75),b,y+.55,s*(z+.75)); if (k%2===0) for (let i=0;i<40;i++) box(g,white,a+(b-a)*(i+.5)/40,y+1.5,s*(z+.3),.16,2.9,.8); } } const t=y0+n*3+.6; kare(-L*.04,t,L*.6,B*.8,1.2); const gl=new T.Mesh(new T.CylinderGeometry(B*.2,B*.2,L*.12,20,1,false,0,Math.PI),mat('#6fa3b5',{roughness:.1,metalness:.35})); gl.rotation.z=1.57; gl.position.set(L*.13,t,0); g.add(gl); }
     if (M3==='live') for (let k=0;k<4;k++) for (const s of [1,-1]) for (const h of [.6,1.2]) R.push(-L*.31,y0+1.2+k*3+h,s*B*.485,L*.37,y0+1.2+k*3+h,s*B*.485);
+    // rotor yelkenler: güvertede dönen uzun silindirler
+    if (d.rot) for (const x of L<150?[.1]:L<240?[-.16,.24]:[-.2,.06,.3]){ const h=clamp(L*.13,16,30), w=clamp(L*.013,1.5,2.6), z=B*(cranes?.36:.3); cyl(g,gr,L*x,y0+1.2,z,w*1.25,w*1.4,2.4,16); cyl(g,white,L*x,y0+2.4+h/2,z,w,w,h,20); for (const k of [.3,.62]) cyl(g,mat('#1d6f8f'),L*x,y0+2.4+h*k,z,w*1.02,w*1.02,h*.07,20); cyl(g,dark,L*x,y0+2.6+h,z,w*1.7,w*1.7,.35,20); }
     const G=new T.BufferGeometry(); G.setAttribute('position',new T.Float32BufferAttribute(R,3)); g.add(new T.LineSegments(G,new T.LineBasicMaterial({color:'#dfe5e2',transparent:true,opacity:.7}))); };
 })();

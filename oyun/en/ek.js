@@ -41,7 +41,7 @@ function crewBox(){ const L=G.ships.filter(s=>!s.bb?.tc);
     <div class="row"><button class="g" data-a="relief" data-v="${i}" ${busy||G.cash<reliefCost(s)?'disabled':''}>Change the crew<br><span class="mut">${usd(reliefCost(s))}, 2 days</span></button><button class="g" data-a="bonus" data-v="${i}" ${s.bnq===G.q||G.cash<bonusCost(s)?'disabled':''}>Bonus and internet<br><span class="mut">${usd(bonusCost(s))}, morale +14</span></button></div></div>`; }).join('')}`; }
 
 /* ---------- Yeşil dönüşüm ---------- */
-const CIIT = { A:"very good", B:'iyi', C:"fair", D:"poor", E:"weak" };
+const CIIT = { A:"very good", B:"good", C:"fair", D:"poor", E:"weak" };
 const ciiTag = l => l?`<span class="cii c${l}">${l}</span>`:"<span class=\"mut\">no voyage</span>";
 function greenBox(){ const g=greenRate(G);
   return `<h3>Carbon rating and green transition</h3><table><tr><th>Ship</th><th>Fuel</th><th>Rating</th></tr>${G.ships.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.up.lng?"LNG dual fuel":s.up.met?"Methanol dual fuel":"Conventional"}</td><td>${ciiTag(s.cii)}</td></tr>`).join('')}</table>
