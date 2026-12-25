@@ -135,6 +135,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Görüntü** (`scene9.js`, `scene10.js`): düşük, orta, yüksek ve kendiliğinden kalite ayarı, ışık taşması, yansıma, sis kümeleri, kameradaki damlalar ve gemi ayrıntıları. Test: `g9.js`, `gd.js`.
 - **Kısa filmler** (`film.js`): ilk kalkış, kaza, gemiye el konması ve denize indirme. Test: `fl_t.js`.
 - **Ortak görünüm** (`simge.js`): simgeler, gemi siluetleri, katlanır bölümler. Ekran görüntüsü: `ek_t.js`. Düğme adı çakışması denetimi: `cak.js`.
+- **Sinema kamerası, gece güverte ışıkları, fırtına serpintisi** (`scene12.js`): Sinema düğmesi köprüüstünden, havadan ve bordadan çekimleri sırayla gösterir. Gün doğumu ve batımı, güneş yolu ve ışık huzmeleri `scene.js` ile `scene9.js` içindedir. Ekran görüntüsü: `gfx_t.js`.
 - **Liman çevresi** (`scene11.js`): sokaklı şehir, evler, parklar, tarlalar, ormanlar, marina, demiryolu ve tren, sokak trafiği. Ekran görüntüsü: `g9.js`.
 - **Olaylı karakterler** (`karakter.js`): Kaptan Cemal, Acente Niko, Ebru Tan ve Hasan Usta. 16 olay vardır, kararın sonucu bir ya da iki çeyrek sonra gelir.
 - **Liman eklemek** (`liman_ekle.py`): yeni limanı listeye yazıp çalıştırın, bütün rotalarını hesaplayıp `geo.js` dosyasına ekler. `lim_s.js` rotaları, taşımaları ve liman bilgilerini denetler.

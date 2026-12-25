@@ -75,7 +75,7 @@
     const n0=G.children.length; for (const e of t.ex) EX[e]?.(G,r); lights(k,t,hs,n0); G.userData.need=1; };
   // gece: simge yapılar aydınlatılır, evlerin pencereleri yanar, rüzgâr türbinlerinde kırmızı uyarı lambası olur
   const LIT=new Set(['cami','cami2','kule','kale','kilise','kilise2','msb','inci','burc','tapinak','depo','ozgur','minare']); let lit=[];
-  function lights(k,t,hs,n0){ lit=[]; if (t.ex.some(e=>LIT.has(e))) G.children.slice(n0).forEach(q=>q.traverse(o=>{ const m=o.material; if (o.isMesh&&!o.isInstancedMesh&&m?.emissive&&!lit.includes(m)){ m.emissive.copy(m.color).multiply(new T.Color('#ffd9a0')); m.emissiveIntensity=0; lit.push(m); } }));
+  function lights(k,t,hs,n0){ lit=[]; if (t.ex.some(e=>LIT.has(e))) G.children.slice(n0).forEach(q=>q.traverse(o=>{ const m=o.material; if (o.isMesh&&!o.isInstancedMesh&&m?.emissive&&!m.vertexColors&&!lit.includes(m)){ m.emissive.copy(m.color).multiply(new T.Color('#ffd9a0')); m.emissiveIntensity=0; lit.push(m); } }));
     if (hs.length) X.isik(G,hs.filter((_,i)=>i%3).map(([x,y,z,,,d])=>[x+(x%3),y-.6,z+d*.62]),'#ffcf86',11);
     const p=[], red=[]; if (t.ex.includes('msb')) for (let i=0;i<36;i++) p.push([60+Math.cos(i*.1745)*44,54+Math.sin(i*.1745)*44,-238]); if (t.ex.includes('burc')) for (let i=0;i<30;i++) p.push([-120,14+i*8,-290+Math.max(3,19-i*.55)]);
     if (t.ex.includes('cami')) for (const [x,z,s] of [[-120,-250,1],[330,-300,.72]]) for (const [a,b] of [[-36,-36],[36,-36],[-36,36],[36,36]]) for (const h of [62,46]) p.push([x+a*s,10+h*s,z+(b+4)*s]);

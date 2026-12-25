@@ -4,7 +4,7 @@ const Kalite=(() => {
   const X=Scene3D.X, C=Scene3D._; if (!C) return { sec(){}, k:'oto', L:[] }; const {T,V3,U,cur,lerp}=C, KEY='navlun-kalite';
   const L=[['oto','Kendiliğinden'],['dusuk','Düşük'],['ort',NL==='en'?'Medium':'Orta'],['yuksek','Yüksek']];
   // pr: çözünürlük üst sınırı, g: gölge, p: ışık taşması ve renk, y: gerçek yansıma, e: gökyüzünden aydınlanma
-  const D={ dusuk:{pr:1,g:0,p:0,y:0,e:0}, ort:{pr:1.5,g:2048,p:1,y:0,e:1}, yuksek:{pr:2,g:4096,p:1,y:1,e:1} };
+  const D={ dusuk:{pr:.8,g:0,p:0,y:0,e:0}, ort:{pr:1.5,g:2048,p:1,y:0,e:1}, yuksek:{pr:2,g:4096,p:1,y:1,e:1} };
   let k='oto', lv='ort', up=0, fall=0, ready=false, wet=0;
   try { const q=localStorage.getItem(KEY); if (q&&L.some(x=>x[0]===q)) k=q; } catch(e){}
   const guess=()=>matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||4)<=4?'dusuk':'ort';
@@ -23,15 +23,16 @@ const Kalite=(() => {
     M={ br:pass(`uniform sampler2D a;uniform vec2 px;void main(){vec3 s=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);vec3 c=min(texture2D(a,u+o*px).rgb,vec3(12.));float l=max(c.r,max(c.g,c.b));s+=c*smoothstep(.82,1.5,l)/(1.+l*.12);}gl_FragColor=vec4(s*.25,1.);}`,{a:v(null),px:v(new T.Vector2())}),
       dn:pass(`uniform sampler2D a;uniform vec2 px;void main(){vec3 s=texture2D(a,u).rgb*.25;for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);s+=texture2D(a,u+o*px).rgb*.1875;}gl_FragColor=vec4(s,1.);}`,{a:v(null),px:v(new T.Vector2())}),
       up:pass(`uniform sampler2D a,b;uniform vec2 px;void main(){vec3 s=vec3(0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){float w=(x==0?2.:1.)*(y==0?2.:1.);s+=texture2D(a,u+vec2(float(x),float(y))*px).rgb*w;}gl_FragColor=vec4(texture2D(b,u).rgb+s/16.*.85,1.);}`,{a:v(null),b:v(null),px:v(new T.Vector2())}),
-      son:pass(`uniform sampler2D a,b;uniform float t,wet,asp,night,kop;
+      son:pass(`uniform sampler2D a,b;uniform float t,wet,asp,night,kop;uniform vec3 gs,gc;
         float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
         // mercekteki damlalar: küçük duranlar ve aşağı süzülenler
         vec3 dam(vec2 p,float s,float slide){p*=s;float cx=floor(p.x);p.y+=slide*(t*(.25+h1(vec2(cx,2.))*.5)+h1(vec2(cx,5.))*9.);vec2 i=floor(p),f=fract(p)-.5;float r=h1(i),life=slide>0.?1.:smoothstep(0.,.08,fract(t*.09+r))*smoothstep(1.,.6,fract(t*.09+r));if(h1(i+9.)>wet*.3)return vec3(0.);vec2 c=f-(vec2(h1(i+1.),h1(i+2.))-.5)*.55;c.y*=slide>0.?.62:.85;float R=.1+.17*r,d=length(c);float m=smoothstep(R,R*.72,d)*life;return vec3(c*m/R,m);}
         void main(){vec2 p=u;float ld=0.;if(wet>.02&&(kop<.5||(u.y>.29&&u.y<.83))){vec2 q=vec2(u.x*asp,u.y);vec3 d=dam(q,9.,0.)+dam(q+3.3,17.,0.)*.8+dam(q*vec2(1.6,.9)+7.7,13.,1.);p-=d.xy*.045;ld=clamp(d.z,0.,1.);p=clamp(p,.001,.999);}
         vec3 c=texture2D(a,p).rgb+texture2D(b,p).rgb*(.2+.16*night);if(ld>0.)c=c*(1.+.18*ld)+.012*ld;
+        if(gs.z>.01){vec2 g=(gs.xy-p)/25.;vec2 q=p+g*h1(u*711.)*.6;float a=0.;for(int i=0;i<24;i++){vec3 s=texture2D(b,clamp(q,.001,.999)).rgb;a+=min(max(max(s.r,max(s.g,s.b))-1.1,0.),2.);q+=g;}c+=gc*min(a*.02,.24)*gs.z*smoothstep(1.1,.1,length(gs.xy-p));}
         c*=1.16;vec3 x=max(c-.72,0.);c=min(c,.72)+x/(1.+x*2.6); // parlak yerler yumuşakça doyar
         float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,1.2),0.);vec3 s=mix(c*12.92,1.055*pow(max(c,.0001),vec3(1./2.4))-.055,step(.0031308,c));s=mix(s,s*s*(3.-2.*s),.2);
-        vec2 e=u-.5;s*=1.-dot(e,e)*.34;s+=(h1(u*917.+fract(t))-.5)/255.;gl_FragColor=vec4(s,1.);}`,{a:v(null),b:v(null),t:v(0),wet:v(0),asp:v(1.6),night:v(0),kop:v(0)}) }; }
+        vec2 e=u-.5;s*=1.-dot(e,e)*.34;s+=(h1(u*917.+fract(t))-.5)/255.;gl_FragColor=vec4(s,1.);}`,{a:v(null),b:v(null),t:v(0),wet:v(0),asp:v(1.6),night:v(0),kop:v(0),gs:v(new V3()),gc:v(new T.Color())}) }; }
   const S0=new T.Vector2();
   function boy(){ const R=C.R; R.getDrawingBufferSize(S0); const w=S0.x, h=S0.y; if (rt&&rt.width===w&&rt.height===h) return; at(); const o={type:T.HalfFloatType,minFilter:T.LinearFilter,magFilter:T.LinearFilter};
     rt=new T.WebGLRenderTarget(w,h,{...o,samples:4}); for (let i=1,a=w,b=h;i<=5;i++){ a=Math.max(2,a>>1); b=Math.max(2,b>>1); B.push(new T.WebGLRenderTarget(a,b,{...o,depthBuffer:false})); if (i<5) B[i-1].u=new T.WebGLRenderTarget(a,b,{...o,depthBuffer:false}); const u=B[i-1].u; if (u){ const d=B[i-1].dispose.bind(B[i-1]); B[i-1].dispose=()=>{ d(); u.dispose(); }; } } }
@@ -61,6 +62,6 @@ const Kalite=(() => {
     if (!M) kur(); boy(); if (d.y) yansi(); R.setRenderTarget(rt); R.render(sea,cam);
     const px=(m,s)=>m.uniforms.px.value.set(1/s.width,1/s.height); M.br.uniforms.a.value=rt.texture; px(M.br,rt); ciz(M.br,B[0]); for (let i=1;i<5;i++){ M.dn.uniforms.a.value=B[i-1].texture; px(M.dn,B[i-1]); ciz(M.dn,B[i]); }
     let last=B[4]; for (let i=3;i>=0;i--){ M.up.uniforms.a.value=last.texture; M.up.uniforms.b.value=B[i].texture; px(M.up,last); ciz(M.up,B[i].u); last=B[i].u; }
-    const u=M.son.uniforms; u.a.value=rt.texture; u.b.value=last.texture; u.t.value=C.time%600; u.wet.value=wet; u.asp.value=S0.x/S0.y; u.night.value=night; u.kop.value=C.orbit.mode==='kopru'?1:0; ciz(M.son,null); };
+    const u=M.son.uniforms; u.a.value=rt.texture; u.b.value=last.texture; u.t.value=C.time%600; u.wet.value=wet; u.asp.value=S0.x/S0.y; u.night.value=night; u.kop.value=C.orbit.mode==='kopru'?1:0; { A1.copy(U.sun.value).multiplyScalar(4000).add(cam.position); cam.getWorldDirection(A2); const k=A2.dot(U.sun.value), a=U.uw.value>.5?0:Math.max(0,k-.35)*1.6*(1-night)*(1-U.cloud.value*.6)*(.35+U.dusk.value*.9); A1.project(cam); const o=Math.max(0,1-Math.max(0,Math.abs(A1.x)-1,Math.abs(A1.y)-1)*1.6); u.gs.value.set(A1.x*.5+.5,A1.y*.5+.5,a*o); u.gc.value.copy(U.sunC.value); } ciz(M.son,null); };
   return { sec, L, get k(){ return k; }, get lv(){ return lv; }, uygula };
 })();
