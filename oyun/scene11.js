@@ -4,7 +4,7 @@
   const X=Scene3D.X, C=Scene3D._; if (!C) return; const {T,V3,mat,box,cyl,canvasTex,cur,calm}=C, M=new T.Matrix4(), Q=new T.Quaternion(), P=new V3(), E=new T.Euler(), SC=new V3();
   const AX=70, AZ=46, Z0=-212, NX=36; // ada genişliği, derinliği, ilk sokak ve yatay ada sayısı
   const inst=(g,geo,m,l,pal,sh)=>{ if (!l.length) return null; const q=new T.InstancedMesh(geo,m,l.length), c=new T.Color(); l.forEach((o,i)=>{ q.setMatrixAt(i,M.compose(P.set(o[0],o[1],o[2]),Q.setFromEuler(E.set(0,o[6]||0,0)),SC.set(o[3],o[4],o[5]))); if (pal) q.setColorAt(i,c.set(o[7]||pal[(i*7+(i>>3))%pal.length])); }); q.frustumCulled=false; if (sh) q.castShadow=q.receiveShadow=true; g.add(q); return q; };
-  const COL=['col','dub'], az=()=>Kalite.lv==='dusuk'?.45:1;
+  const COL=['col','dub','umm'], az=()=>Kalite.lv==='dusuk'?.45:1;
   // simge yapıların kapladığı alanlar: x0,x1,z0,z1
   const YER={ cami:[-175,-65,-310,-195], cami2:[285,375,-345,-255], kule:[112,148,-290,-250], kale:[120,360,-385,-315], kilise:[-245,-175,-260,-220], kilise2:[145,215,-280,-240], msb:[-225,115,-275,-225], inci:[-180,-120,-290,-230], minare:[-225,-155,-265,-195], burc:[-145,-95,-315,-265], tapinak:[140,200,-255,-210], cevher:[-330,280,-230,-150], baca:[350,500,-240,-180], silo:[285,410,-225,-195], depo:[150,190,-210,-170] };
 
