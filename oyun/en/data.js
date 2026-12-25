@@ -95,11 +95,11 @@ const STARTS = [ ["Dry bulk",0,1], ["Product and crude tankers",11,12], ["Large 
 const NEEDGEAR = ['cas','mom','chi','sam','hai','var'];
 const QUARTERS = 12;
 const PERSONAS = [
-  { n:'Hatice Demir', f:"Anatolia Trading", s:"Looks for a long relationship and is patient.", pat:6, open:.92, k:.62, hot:1.32 },
-  { n:'Marcus Vogel', f:'Nordhafen Commodities', s:"Talks in numbers and asks for reasons.", pat:5, open:.90, k:.55, hot:1.24 },
-  { n:'Lin Wei', f:'Jinhai Resources', s:"Opens low and moves up slowly.", pat:6, open:.83, k:.42, hot:1.22 },
-  { n:'Rafael Souza', f:'Costa Verde Trading', s:"In a hurry and wants to close fast.", pat:4, open:.93, k:.70, hot:1.30 },
-  { n:'Priya Nair', f:'Malabar Logistics', s:"A tough negotiator who often says “final offer”.", pat:4, open:.86, k:.48, hot:1.18 },
+  { n:'Hatice Demir', f:"Anatolia Trading", s:"Looks for a long relationship and is patient.", sz:"Hello, I am Hatice Demir. We are in no hurry. We want an owner we can work with for years.", pat:6, open:.92, k:.62, hot:1.32 },
+  { n:'Marcus Vogel', f:'Nordhafen Commodities', s:"Talks in numbers and asks for reasons.", sz:"Marcus Vogel. Let us talk numbers. I would also like to hear the reason behind your price.", pat:5, open:.90, k:.55, hot:1.24 },
+  { n:'Lin Wei', f:'Jinhai Resources', s:"Opens low and moves up slowly.", sz:"I am Lin Wei. My first offer may sound low. We can talk and move step by step.", pat:6, open:.83, k:.42, hot:1.22 },
+  { n:'Rafael Souza', f:'Costa Verde Trading', s:"In a hurry and wants to close fast.", sz:"Hi, Rafael here. The cargo is waiting on the quay, so let us close this today.", pat:4, open:.93, k:.70, hot:1.30 },
+  { n:'Priya Nair', f:'Malabar Logistics', s:"A tough negotiator who often says “final offer”.", sz:"Priya Nair. Let me say it up front, I do not back down easily.", pat:4, open:.86, k:.48, hot:1.18 },
 ];
 const RIVALS = [
   { n:"Poyraz Shipping", st:"Fast growth, high debt", skill:.98, risk:.12, grow:.55, lev:.72 },

@@ -10,7 +10,7 @@ const Film=(() => {
   };
   const X0=()=>C.S.g.position.x, A=()=>{ try{ return localStorage.getItem('navlun-film')!=='0'; }catch(e){ return true; } };
   const uygun=()=>Scene3D.ok&&!C.calm&&A()&&!document.hidden;
-  function oyna(k,bas,alt,son){ if (!uygun()||f||!C.S?.L){ return false; } f={k,t:0,p:PLAN[k],top:PLAN[k].reduce((a,q)=>a+q[0],0),son}; app.classList.add('film'); el=document.createElement('div'); el.id='film'; el.innerHTML=`<i></i><i></i><div><b>${esc(bas)}</b><span>${esc(alt||'')}</span></div><button type="button" data-a="film-x">Geç</button>`; st.append(el); return true; }
+  function oyna(k,bas,alt,son){ if (!uygun()||f||!C.S?.L){ return false; } f={k,t:0,p:PLAN[k],top:PLAN[k].reduce((a,q)=>a+q[0],0),son}; app.classList.add('film'); el=document.createElement('div'); el.id='film'; el.innerHTML=`<i></i><i></i><div data-film="${k}"><b>${esc(bas)}</b><span>${esc(alt||'')}</span></div><button type="button" data-a="film-x">Geç</button>`; st.append(el); return true; }
   function bitir(){ if (!f) return; const s=f.son; f=null; app.classList.remove('film'); el?.remove(); el=null; tek(); C.orbit.idle=-4; s?.(); }
   const V=new C.V3(), W=new C.V3();
   const cam0=X.cam; X.cam=dt=>{ if (!f||!C.S?.L) return cam0?.(dt); f.t+=dt; if (f.t>=f.top){ bitir(); return cam0?.(dt); } let t=f.t, i=0; while (t>f.p[i][0]) t-=f.p[i++][0]; const [d,g]=f.p[i], u=t/d, S=C.S, [p,l,fov]=g(u*u*(3-2*u)*.6+u*.4,S.L,S.B,S.D), c=C.cam, sar=f.k==='hasar'?Math.max(0,1-f.t/3.4)*1.6:0; V.set(...p); V.y=Math.max(V.y,C.height(V.x,V.z)+2.4); W.set(...l);

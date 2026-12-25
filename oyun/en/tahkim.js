@@ -35,7 +35,7 @@ const thKar = (g,i) => [0,1,2].sort((a,b)=>rng('thk',i,g,a)()-rng('thk',i,g,b)()
 let th=null; // {i dosya, y taraf, e, g, s, n oda dosyası, r sonuç}
 const thTaraf = (C,y) => y==='a'?C.a:C.b;
 function thOlgu(C){ return `<p class="mut">${C.k}, claim ${usd(C.amt)}. Claimant ${lc(C.a)}, respondent ${lc(C.b)}.</p><p>${C.o}</p>`; }
-function thForm(){ const C=THK[th.i]; return `${thOlgu(C)}<p><b>You are on the side of the ${lc(thTaraf(C,th.y))}.</b> Show that ${th.y==='a'?"the claim is justified":"the claim must be rejected or reduced"}.</p>
+function thForm(){ const C=THK[th.i]; return `${thOlgu(C)}<p><b>You are on the side of the ${lc(thTaraf(C,th.y))}.</b> Show that ${th.y==='a'?"the claim is justified":"the claim must be rejected or reduced"}.</p>${kdSoz('nermin','thk')}
   <h3>Evidence, <span id="th-n">${th.e.length}</span> / ${THM}</h3><p class="mut">You can submit up to four documents. A document that helps the other side harms you.</p>${C.d.map((d,i)=>`<label class="opt thd"><input type="checkbox" data-th="${i}" ${th.e.includes(i)?'checked':''} ${!th.e.includes(i)&&th.e.length>=THM?'disabled':''}><span><b>${d[0]}</b><small>${d[1]}</small></span></label>`).join('')}
   <h3>Legal basis</h3>${thKar(th.y,th.i).map(k=>`<label class="opt thd"><input type="radio" name="thg" value="${k}" ${th.g===k?'checked':''}><span>${C.h[th.y==='a'?0:1][k]}</span></label>`).join('')}
   <label for="th-s">Your argument</label><textarea id="th-s" rows="5" maxlength="${THS}" placeholder="Link the evidence to the facts. Be short and clear.">${esc(th.s)}</textarea>`; }

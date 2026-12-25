@@ -467,7 +467,7 @@ function closeQuarter(G,profits){
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,"Cash was negative at the end of the quarter"); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
   if (G.brs?.ipo&&!G.bust){ rec.tmt=borTemettu(G,profit); if (G.brs.uy>=2&&G.q+1<G.rounds){ goBust(G,"Shareholders were unhappy for two quarters in a row. Because your stake was below half, the general meeting replaced the management"); G.bust.yk=1; } }
   rec.rivals=rv;
-  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof fkYeni==='function') fkYeni(G); if (typeof trTeslim==='function') trTeslim(G); return rec;
+  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof kdTur==='function') kdTur(G); if (typeof fkYeni==='function') fkYeni(G); if (typeof trTeslim==='function') trTeslim(G); return rec;
 }
 function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve çevre 20
   const f=(x,a,b)=>clamp((x-a)/(b-a),0,1);

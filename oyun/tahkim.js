@@ -35,7 +35,7 @@ const thKar = (g,i) => [0,1,2].sort((a,b)=>rng('thk',i,g,a)()-rng('thk',i,g,b)()
 let th=null; // {i dosya, y taraf, e, g, s, n oda dosyası, r sonuç}
 const thTaraf = (C,y) => y==='a'?C.a:C.b;
 function thOlgu(C){ return `<p class="mut">${C.k}, talep ${usd(C.amt)}. Davacı ${lc(C.a)}, davalı ${lc(C.b)}.</p><p>${C.o}</p>`; }
-function thForm(){ const C=THK[th.i]; return `${thOlgu(C)}<p><b>Siz ${lc(thTaraf(C,th.y))} tarafındasınız.</b> ${th.y==='a'?'Talebin haklı olduğunu':'Talebin reddedilmesi ya da azaltılması gerektiğini'} gösterin.</p>
+function thForm(){ const C=THK[th.i]; return `${thOlgu(C)}<p><b>Siz ${lc(thTaraf(C,th.y))} tarafındasınız.</b> ${th.y==='a'?'Talebin haklı olduğunu':'Talebin reddedilmesi ya da azaltılması gerektiğini'} gösterin.</p>${kdSoz('nermin','thk')}
   <h3>Deliller, <span id="th-n">${th.e.length}</span> / ${THM}</h3><p class="mut">En çok dört belge sunabilirsiniz. Karşı tarafa yarayan belgeyi sunmak size zarar verir.</p>${C.d.map((d,i)=>`<label class="opt thd"><input type="checkbox" data-th="${i}" ${th.e.includes(i)?'checked':''} ${!th.e.includes(i)&&th.e.length>=THM?'disabled':''}><span><b>${d[0]}</b><small>${d[1]}</small></span></label>`).join('')}
   <h3>Hukuki dayanak</h3>${thKar(th.y,th.i).map(k=>`<label class="opt thd"><input type="radio" name="thg" value="${k}" ${th.g===k?'checked':''}><span>${C.h[th.y==='a'?0:1][k]}</span></label>`).join('')}
   <label for="th-s">Savunmanız</label><textarea id="th-s" rows="5" maxlength="${THS}" placeholder="Delilleri olayla bağlayın. Kısa ve açık yazın.">${esc(th.s)}</textarea>`; }

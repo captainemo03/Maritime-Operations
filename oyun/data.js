@@ -94,11 +94,11 @@ const STARTS = [ ['Kuru dökme yük',0,1], ['Ürün ve ham petrol tankeri',11,12
 const NEEDGEAR = ['cas','mom','chi','sam','hai','var'];
 const QUARTERS = 12;
 const PERSONAS = [
-  { n:'Hatice Demir', f:'Anadolu Ticaret', s:'Uzun ilişki arar, sabırlıdır.', pat:6, open:.92, k:.62, hot:1.32 },
-  { n:'Marcus Vogel', f:'Nordhafen Commodities', s:'Rakamla konuşur, gerekçe ister.', pat:5, open:.90, k:.55, hot:1.24 },
-  { n:'Lin Wei', f:'Jinhai Resources', s:'Düşük açar, yavaş yükselir.', pat:6, open:.83, k:.42, hot:1.22 },
-  { n:'Rafael Souza', f:'Costa Verde Trading', s:'Acelesi var, hızlı kapatmak ister.', pat:4, open:.93, k:.70, hot:1.30 },
-  { n:'Priya Nair', f:'Malabar Logistics', s:'Sert pazarlıkçıdır, sık sık son teklif der.', pat:4, open:.86, k:.48, hot:1.18 },
+  { n:'Hatice Demir', f:'Anadolu Ticaret', s:'Uzun ilişki arar, sabırlıdır.', sz:'Merhaba, ben Hatice Demir. Bizde acele yok, uzun yıllar çalışacak armatör arıyoruz.', pat:6, open:.92, k:.62, hot:1.32 },
+  { n:'Marcus Vogel', f:'Nordhafen Commodities', s:'Rakamla konuşur, gerekçe ister.', sz:'Marcus Vogel. Rakamlarla konuşalım. Fiyatınızın gerekçesini de duymak isterim.', pat:5, open:.90, k:.55, hot:1.24 },
+  { n:'Lin Wei', f:'Jinhai Resources', s:'Düşük açar, yavaş yükselir.', sz:'Ben Lin Wei. İlk teklifim düşük gelebilir. Konuşuruz, adım adım ilerleriz.', pat:6, open:.83, k:.42, hot:1.22 },
+  { n:'Rafael Souza', f:'Costa Verde Trading', s:'Acelesi var, hızlı kapatmak ister.', sz:'Selam, Rafael ben. Yük rıhtımda bekliyor, bu işi bugün kapatalım.', pat:4, open:.93, k:.70, hot:1.30 },
+  { n:'Priya Nair', f:'Malabar Logistics', s:'Sert pazarlıkçıdır, sık sık son teklif der.', sz:'Priya Nair. Baştan söyleyeyim, pazarlıkta kolay geri adım atmam.', pat:4, open:.86, k:.48, hot:1.18 },
 ];
 const RIVALS = [
   { n:'Poyraz Denizcilik', st:'Hızlı büyüme, yüksek borç', skill:.98, risk:.12, grow:.55, lev:.72 },

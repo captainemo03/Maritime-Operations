@@ -50,7 +50,8 @@ const Ses = (() => {
   setInterval(()=>{ try{ set(); }catch(e){} },150);
   // telsizde konuşan ses: cihazda İngilizce ses varsa
   const enV=()=>window.speechSynthesis?.getVoices().filter(v=>/^en/i.test(v.lang)); let rv=0;
-  function talk(t){ if (!on||!A) return; squelch(.18); const V=enV(); if (!V?.length) return; const u=new SpeechSynthesisUtterance(t); u.voice=V[rv++%V.length]; u.lang=u.voice.lang; u.rate=.98; u.volume=Math.min(1,vol+.15); duck=.45; u.onend=u.onerror=()=>{ duck=1; squelch(.1); }; speechSynthesis.cancel(); setTimeout(()=>speechSynthesis.speak(u),220); }
-  const hush=()=>{ duck=1; try{ speechSynthesis.cancel(); }catch(e){} };
-  return { get on(){ return on; }, get vol(){ return vol; }, set(v){ on=!!v; keep(); if (on) wakeUp(); else { hush(); if (A) to(M.gain,0,.05); } }, setVol(v){ vol=clamp(v,0,1); keep(); }, horn, blasts, alarm, ui, talk, hush, squelch, bell, get ctx(){ return A; }, _tick:set, get layers(){ return A?Object.fromEntries(['eng','sea','wash','wind','rain','port','heli'].map(k=>[k,+L[k].gain.value.toFixed(3)])):null; } };
+  function talk(t,sp){ if (!on||!A) return; squelch(.18); if (sp&&Anlat.klip('telsiz',sp)){ duck=.45; const bit=()=>{ duck=1; squelch(.1); }; Anlat.cal('telsiz',sp).then(bit,()=>{ duck=1; cihaz(t); }); return; } cihaz(t); }
+  function cihaz(t){ const V=enV(); if (!V?.length) return; const u=new SpeechSynthesisUtterance(t); u.voice=V[rv++%V.length]; u.lang=u.voice.lang; u.rate=.98; u.volume=Math.min(1,vol+.15); duck=.45; u.onend=u.onerror=()=>{ duck=1; squelch(.1); }; speechSynthesis.cancel(); setTimeout(()=>speechSynthesis.speak(u),220); }
+  const hush=()=>{ duck=1; Anlat.sus(); try{ speechSynthesis.cancel(); }catch(e){} };
+  return { get on(){ return on; }, get vol(){ return vol; }, set(v){ on=!!v; keep(); if (on) wakeUp(); else { hush(); if (A) to(M.gain,0,.05); } }, setVol(v){ vol=clamp(v,0,1); keep(); }, kis(v){ duck=v; }, horn, blasts, alarm, ui, talk, hush, squelch, bell, get ctx(){ return A; }, _tick:set, get layers(){ return A?Object.fromEntries(['eng','sea','wash','wind','rain','port','heli'].map(k=>[k,+L[k].gain.value.toFixed(3)])):null; } };
 })();

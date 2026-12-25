@@ -30,7 +30,7 @@ const borInd = G => Object.fromEntries(Object.entries(G.brs?.pf||{}).filter(([k,
 const biz = G => G.brs?.ipo?100-G.brs.hlk:100; // sizin payınız, yüzde
 const arzNet = (G,n) => brsX(G).px.b*n/100*.93*(1-BOM); // arz fiyatı değerin %7 altındadır
 function halkaArz(G,n){ if (!borHazir(G)||G.crisis||G.q+1>=G.rounds||!(n>=10&&n<=60)) return 0; const B=brsX(G), p=arzNet(G,n); G.cash+=p; Object.assign(B,{ ipo:{q:G.q,n,p,f:B.px.b*.93/BON}, hlk:n, gv:70, tmt:.2, tm:[] }); settle(G); return p; }
-function geriAl(G,n){ const B=brsX(G), c=B.px.b*n/100*(1+.03); n=Math.min(n,B.hlk); if (!B.ipo||!(n>0)||G.cash<c||G.crisis) return 0; G.cash-=c; B.hlk-=n; B.gv=clamp(B.gv+n*.6,0,100); if (biz(G)>=50) B.uy=0; return c; }
+function geriAl(G,n){ const B=brsX(G), c=B.px.b*n/100*(1+.03); n=Math.min(n,B.hlk); if (!B.ipo||!(n>0)||G.cash<c||G.crisis) return 0; G.cash-=c; B.hlk-=n; B.kor=Math.min(B.kor||0,B.hlk); B.gv=clamp(B.gv+n*.6,0,100); if (biz(G)>=50) B.uy=0; return c; }
 const ekPay = G => Math.round(brsX(G).px.b*.02*brsX(G).hlk/100/1e4)*1e4; // olağanüstü temettü: şirket değerinin %2'si, halkın payı kasadan çıkar
 function ekTemettu(G){ const B=brsX(G), c=ekPay(G); if (!B.ipo||B.ek===G.q||G.cash<c||G.crisis) return 0; G.cash-=c; B.ek=G.q; B.gv=clamp(B.gv+15,0,100); return c; }
 const borTeh = G => !!G.brs?.ipo&&biz(G)<50&&G.brs.gv<35;
@@ -55,7 +55,7 @@ function borBizim(){ const B=G.brs, k=kumKar(G), v=B.px.b;
   const o=B.tm.at(-1), y=biz(G), c5=Math.min(5,B.hlk), cg=v*c5/100*1.03, f=v/BON/B.ipo.f-1;
   return `<h3>${esc(G.company)} shares</h3>${borTeh(G)?`<p class="note"><b class="bad">You could lose control.</b> Your stake is below half and shareholders are unhappy. If this quarter ends the same way, the general meeting will replace the management. Buy back shares or pay a dividend.</p>`:''}<div class="brl"><div class="g"><b>${hisse(v)}</b>${borFark(B.h.b)}<br><span class="mut">Offer price ${hisse(B.ipo.f*BON)}, change since then <span class="${sg(f)}">${f>=0?'+':'−'}${pct(Math.abs(f))}</span>. Company value ${mln(v)}.</span></div>${borCiz(B.h.b)}</div>
   <table><tr><td>Your own stake</td><td><b class="${y<50?'bad':''}">${pct(y/100)}</b></td></tr><tr><td>Shareholder confidence</td><td><b class="${B.gv<35?'bad':B.gv>=60?'good':''}">${n0(B.gv)} / 100</b></td></tr>${o?`<tr><td>Last dividend paid</td><td>${mln(o.d,2)}</td></tr>`:''}</table>
-  <h4>Dividend rate</h4><div class="seg">${[0,.2,.4,.6].map(z=>`<button data-a="br-t" data-v="${z}" aria-pressed="${z===B.tmt}">${pct(z)}</button>`).join('')}</div><p class="mut">This part of a profitable quarter is paid out on all shares, and the public's part leaves your cash. If you pay nothing, confidence falls and the share gets cheaper.</p>
+  ${korKutu()}<h4>Dividend rate</h4><div class="seg">${[0,.2,.4,.6].map(z=>`<button data-a="br-t" data-v="${z}" aria-pressed="${z===B.tmt}">${pct(z)}</button>`).join('')}</div><p class="mut">This part of a profitable quarter is paid out on all shares, and the public's part leaves your cash. If you pay nothing, confidence falls and the share gets cheaper.</p>
   <div class="row"><button class="g" data-a="br-geri" ${B.hlk<=0||G.cash<cg||G.crisis?'disabled':''}>Buy back ${pct(c5/100)}, ${mln(cg,2)}</button><button class="g" data-a="br-ek" ${B.hlk<=0||B.ek===G.q||G.cash<ekPay(G)||G.crisis?'disabled':''}>${B.ek===G.q?"Extra dividend paid":`Pay an extra dividend, ${mln(ekPay(G),2)}`}</button></div>`; }
 function borView(){ const B=brsX(G), v=borPiy(G), b=borTop(G), m=mk(G), n=U.brn??=1;
   return `${borBizim()}

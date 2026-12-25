@@ -109,6 +109,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `engine.js` | Piyasa, sefer hesabı, pazarlık, puanlama |
 | `scene.js`, `scene2.js`, `scene3.js`, `scene4.js`, `scene5.js`, `scene6.js`, `scene7.js` | 3D sahne, geçişler, kameralar ve çevre |
 | `man.js` | Yanaşma, denizde salınım ve yükleme dengesi hesapları |
+| `kadro.js` | Altı yeni karakterin sözleri ve davranışları |
 | `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
 | `evrak.js`, `acil.js`, `senaryo.js` | Evrak masası, tatbikat ve makine dairesi, senaryo yazma |
 | `tersane.js`, `lig.js` | Gemi tasarımı ve rıhtım, turnuva ve lig |
@@ -136,10 +137,12 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Ortak görünüm** (`simge.js`): simgeler, gemi siluetleri, katlanır bölümler. Ekran görüntüsü: `ek_t.js`. Düğme adı çakışması denetimi: `cak.js`.
 - **Liman çevresi** (`scene11.js`): sokaklı şehir, evler, parklar, tarlalar, ormanlar, marina, demiryolu ve tren, sokak trafiği. Ekran görüntüsü: `g9.js`.
 - **Olaylı karakterler** (`karakter.js`): Kaptan Cemal, Acente Niko, Ebru Tan ve Hasan Usta. 16 olay vardır, kararın sonucu bir ya da iki çeyrek sonra gelir.
+- **Gemi ayırma** (`scene3.js`): denizdeki her gemi 40 saniye ilerisine bakar, yolu başka bir tekneyle ya da kıyıyla kesişecekse yavaşlar, durur ya da hızlanır. `carp_t.js` bütün sahnelerde tekne çiftlerini ölçer.
+- **Altı yeni karakter** (`kadro.js`): Avukat Nermin, Çarkçıbaşı Temel, rakip armatör Korkut Bey, stajyer Ece, denetçi Mr. Collins ve bankacı Sevda Hanım. Ziyaret olayları `KRKO`, ekranlardaki sabit sözleri `KRZ` tablosundadır. Temel dinlenmezse ilk seferde makine arızası çıkar, Korkut Bey yük kapar ve halka açık şirketin hisselerini toplar.
 - **Patronun hayatı** (`patron.js`): maaş, kâr payı, ofis, ev ve tekne. Zor günde patron kendi malını satıp şirkete para koyabilir.
 - **Yolcu hatları** (`yolcu.js`): beş feribot ve üç kruvaziyer hattı. Bilet fiyatı, sefer sayısı, hizmet ve mevsim sonucu belirler. Kâr tablosu: `yhsim.js`.
 - **Albüm** (`album.js`): 65 limanın pulları, unvanlar ve yeni dönüm noktaları.
-- **Sesli anlatım** (`anlat.js`): rehber, karakterler ve olaylar cihazın kendi sesiyle okunur. Sahne ayarlarından kapatılır.
+- **Sesli anlatım** (`anlat.js`): rehber, karakterler, olaylar ve telsiz çağrıları `ses/` klasöründeki ElevenLabs kayıtlarından çalınır, kaydı olmayan sözü cihazın kendi sesi okur. Sahne ayarlarından kapatılır. Kayıt üretimi: `ses-uretim/OKU.md`.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
 - **Yatay ekran** (`dokun.js`, `style.css` sonu): yatay telefon düzeni 600 piksel ve altı yükseklikte açılır. Deneme: `testler/yat.js`, `yat2.js`, `yat3.js`.
