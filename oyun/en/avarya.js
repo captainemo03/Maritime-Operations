@@ -84,7 +84,7 @@ function avView(a){ const T=AVT[a.t], h=avHes(a), c=CARGOS[a.cg], E=EVENTS.find(
 const avBul = () => (G.avr||[]).find(a=>a.id===U.av);
 const avSon = a => { if (a.ku) a.st=3; else avBitir(G,a); save(); render(); };
 const AVA = {
-  av(v){ U.av=v||null; U.tab='law'; render(); },
+  av(v){ U.av=v||null; U.wh=null; U.tab='law'; render(); },
   'av-t'(v){ const a=avBul(); if (a?.st!==0) return; a.tem=+v; a.st=1; if (v==='0') toast("The cargo’s share is secured"); save(); render(); },
   'av-s'(v){ const a=avBul(), [i,x]=v.split(',').map(Number); if (a?.st!==1) return; a.s[i]=x; save(); render(true); },
   'av-u'(){ const a=avBul(); if (a?.st!==1) return; a.st=2; save(); render(); },

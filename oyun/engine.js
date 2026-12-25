@@ -328,7 +328,7 @@ function finishVoyage(G){
   v.act=strip(c); v.st='done'; v.start=s.avail; v.end=s.avail+c.days;
   const cond0=s.cond; s.port=v.cg.disch; s.avail=v.end; s.cond=clamp(s.cond-v.cond-c.days*.035,30,100); crewVoyage(G,s,v,c);
   G.rep=clamp(G.rep+v.rep+(v.inc||v.late?0:1.6),5,100);
-  if (typeof avAc==='function') avAc(G,v,s,cond0); newCase(G,v,s); for (const c of G.coa||[]) if (v.cg.coa===c.k) c.done++;
+  if (typeof avAc==='function') avAc(G,v,s,cond0); if (typeof whAc==='function') whAc(G,v,s,cond0); newCase(G,v,s); for (const c of G.coa||[]) if (v.cg.coa===c.k) c.done++;
   delete v.snap; delete v.pts; delete v.m; G.voyages.push(v); G.active=null; G.log.push(v.id); return v;
 }
 /* ---------- Sözleşmeler ---------- */
@@ -426,7 +426,7 @@ function ciiRef(c,yr){ const d=SHIPS[c]; return (c<4 ? 4745*Math.pow(d.dwt,-.622
 const ciiLetter = x => x<.86?'A':x<.94?'B':x<1.06?'C':x<1.18?'D':'E';
 function closeQuarter(G,profits){
   for (const c of G.cases||[]) if (c.st==='open'){ const C=CASES.find(x=>x.id===c.k), w=[0,1,2].sort((a,b)=>caseCost(G,c,b).own-caseCost(G,c,a).own)[0]; resolveCase(G,c.id,w); c.auto=1; }
-  if (typeof avKapat==='function') avKapat(G);
+  if (typeof avKapat==='function') avKapat(G); if (typeof whKapat==='function') whKapat(G);
   if (G.crisis){ autoRescue(G); if (G.bust) return null; }
   if (typeof fkKapat==='function') fkKapat(G);
   if (G.solo) rkShut(G);
@@ -471,7 +471,7 @@ function closeQuarter(G,profits){
   if (!G.bust&&G.cash<0){ G.rep=clamp(G.rep-4,5,100); addErr(G,'nakit',0,'Kasa çeyrek sonunda eksiye düştü'); G.crisis={need:-G.cash,q:G.q}; rec.short=-G.cash; if (G.q+1>=G.rounds) autoRescue(G); }
   if (G.brs?.ipo&&!G.bust){ rec.tmt=borTemettu(G,profit); if (G.brs.uy>=2&&G.q+1<G.rounds){ goBust(G,'Ortaklar iki çeyrek üst üste memnun kalmadı. Payınız yarının altında olduğu için genel kurul yönetimi değiştirdi'); G.bust.yk=1; } }
   rec.rivals=rv;
-  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.sonsuz&&!G.bust){ uzat(G); yasBak(G); budama(G); srYaz(G); } if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof kdTur==='function') kdTur(G); if (typeof fkYeni==='function') fkYeni(G); if (typeof trTeslim==='function') trTeslim(G); return rec;
+  G.eq0=equity(G); G.q++; G.nego={}; G.qx={}; G._c=null; if (G.sonsuz&&!G.bust){ uzat(G); yasBak(G); budama(G); srYaz(G); } if (G.q>=G.rounds) G.over=true; else rec.shock=scenShock(G)||sonDakika(G); ownSync(G); rec.fc=scoreFc(G,rec.q,fc0); if (G.solo) rkPlan(G); if (typeof kdTur==='function') kdTur(G); if (typeof hurTur==='function') hurTur(G); if (typeof fkYeni==='function') fkYeni(G); if (typeof trTeslim==='function') trTeslim(G); return rec;
 }
 function points(k){ // 100 puan: finans 40, ticari 25, müşteri 15, emniyet ve çevre 20
   const f=(x,a,b)=>clamp((x-a)/(b-a),0,1);
