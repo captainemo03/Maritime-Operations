@@ -159,3 +159,4 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Zor mod**: rakipler az hata yapar, her çeyrek ustalaşır ve iyi yüklerin yaklaşık üçte birini önce kapar. Denge: `node denge.js 12 1 zor`.
 - **Yük ve gecikme dengesi**: `node zarar.js 8` her filo için yüklerin piyasaya oranını, tahminî ve gerçekleşen TCE farkını yazar.
 - **İnternet sayfası**: `index.html`, `sw.js` ve `manifest.webmanifest` dosyalarını `site.py` üretir. GitHub Pages `main` dalının kök klasörünü yayınlar. Test: `site_t.js`.
+- **Batana kadar** (`sonsuz.js`): tek oyuncunun süresiz oyunu. Piyasa her çeyrek uzar, üçüncü yıldan sonra gittikçe derinleşen krizler gelir, batan rakibin yerini yeni şirket alır, 30 yaşını geçen gemi söküme gider. Rekor tarayıcıda saklanır. Testler: `uz_t.js`, ekransız uzun deneme `node uzun.js 4 100`.

@@ -6,7 +6,7 @@ function gazGrafik(L){
 }
 function gazete(){
   const h=G.hist[G.hist.length-1]; if (!h||waiting()) return '';
-  const m=mk(G), p=G.market[h.q], q=Math.min(G.q,QUARTERS-1), d=m.tc.map((t,c)=>({c,d:t/p.tc[c]-1})).sort((a,b)=>b.d-a.d), up=d[0], dn=d[d.length-1], son=G.over||m===p;
+  const m=mk(G), p=G.market[h.q], q=Math.min(G.q,G.market.length-1), d=m.tc.map((t,c)=>({c,d:t/p.tc[c]-1})).sort((a,b)=>b.d-a.d), up=d[0], dn=d[d.length-1], son=G.over||m===p;
   const fark=x=>`${x.d<0?'−':'+'}${pct(Math.abs(x.d))}`, V=G.voyages.filter(v=>v.q===h.q&&v.act&&!v.tc&&v.cg).map(v=>({v,o:v.act.tce/Math.max(1,p.tc[v.cls])})).sort((a,b)=>b.o-a.o), iyi=V[0], rt=v=>`${PORT[v.cg.load].name} – ${PORT[v.cg.disch].name}`;
   const st=R?teamTable([...R.teams],Math.min(R.room.q,G.rounds)).map(x=>({n:x.n,me:x.id===R.net.me,avg:x.avg})):standings(G), kisa=[], bas=(t,s)=>kisa.push(`<div><h4>${t}</h4><p>${s}</p></div>`);
   if (iyi) bas(iyi.o>=1?`${esc(iyi.v.ship)} beats the market`:"Voyages fall behind the market",`The best fixture of the quarter for ${esc(G.company)} was the ${rt(iyi.v)} voyage. The ship earned ${usd(iyi.v.act.tce)} a day while the market hire for the class stood at ${usd(p.tc[iyi.v.cls])}.`);
@@ -78,7 +78,7 @@ const gzHava = q => ["Winter storms continue in the North Atlantic. Westbound sh
 function gzSayfa(){ const q=gzAc, m=G.market[q], p=q?G.market[q-1]:null, H=gzHaber(q), B=H[0], r=rng(G.seed,'spor2',q), sp=GZS[(Math.floor(rng(G.seed,'spor3')()*GZS.length)+q)%GZS.length], M=gzMac(q), me=M.find(x=>x[0]===G.company||x[1]===G.company), rk=q===G.q&&G.solo?rkOn(G):[], lg=gzLig(q), bm=lg.M.reduce((a,b)=>b[2]+b[3]>a[2]+a[3]?b:a);
   const ok=(a,b,f,z)=>`<td>${f(a)}</td><td class="${b?z?'':sg(a-b):'mut'}">${b?Math.abs(a/b-1)<.005?"same":`${a>b?'▲':'▼'} ${pct(Math.abs(a/b-1))}`:'—'}</td>`, S=[...new Set(G.ships.map(s=>s.cls))].slice(0,4), $t=x=>`$${n0(x)}`, bk=Object.entries(m.bk||{}).sort((a,b)=>a[1]-b[1])[0], ku=Object.entries(m.ku||{}).sort((a,b)=>b[1]-a[1])[0], son=q===G.rounds-1;
   return `<div class="gz-z" data-a="gz-x"></div><article class="gzt" role="dialog" aria-modal="true" aria-label="The Freight Post" tabindex="-1">
-  <header><small>${qName(q)}</small><strong>The Freight Post</strong><small>Issue ${q+1} / ${G.rounds}</small></header>
+  <header><small>${qName(q)}</small><strong>The Freight Post</strong><small>Issue ${G.sonsuz?q+1:`${q+1} / ${G.rounds}`}</small></header>
   <p class="gz-son"><b>Breaking news</b> ${B.id||B.k==='savas'||!ku?esc(B.t):`Ships are waiting ${n0(ku[1])} days in line off ${PORT[ku[0]].name}`}</p>
   <section class="gz-m">${gzResim(B.k,esc(B.t))}<h2>${esc(B.t)}</h2><p>${esc(B.d)}</p>${B.o?`<p class="gz-o"><b>What it means for owners.</b> ${B.o}</p>`:''}</section>
   <div class="gz-s3"><section><h3>News</h3>${[...H.slice(1).map(x=>[x.t,x.d]),...(q?[]:[["A new company in port",`${G.company} has entered the market with its first ${n0(G.ships.length)} ships. Rivals wonder which cargo the newcomer will choose.`]]),...rk.map(x=>[G.rivals[x.i].n,rkText(G,x)[0]+". Details on the Rivals page."]),...(son?[["Last quarter of the season","Companies are getting ready to close their books. Every idle day will show on the balance sheet."]]:[]),...(bk&&IKMAL[bk[0]]&&bk[1]<1&&H.length+rk.length<4?[[`Cheapest bunkers at ${IKMAL[bk[0]][0]}`,`VLSFO is ${n0(m.vlsfo*bk[1])} $/t there against a market average of ${n0(m.vlsfo)} $/t. Passing ships are calling to fill their tanks.`]]:[]),["Weather at sea",gzHava(q)]].map(([t,d])=>`<h4>${esc(t)}</h4><p>${esc(d)}</p>`).join('')}</section>

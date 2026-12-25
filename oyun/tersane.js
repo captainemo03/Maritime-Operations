@@ -24,7 +24,7 @@ const dzPrice = (G,c,z) => Math.round((newPrice(G,c,z.fu||'vlsfo')*dzSpec(c,z).p
 const dzNew = c => ({ c, boy:0, en:0, dr:0, mak:0, yuk:0, vin:0, rot:0, esd:0, scr:0, ice:0, fu:'vlsfo', col:DZC.includes(SHIPS[c].col)?SHIPS[c].col:DZC[0], ad:'' });
 // o: tersane teklifi { id, p bedel, a peşin oranı, s kaç çeyrekte, kf yakıt sapması, gz gecikme günü, ld günlük ceza }
 function orderShip(G,z,o={}){ const p=o.p??dzPrice(G,z.c,z), a=o.a??.4, n=o.s??1; if (G.q+n>=G.rounds||G.cash<p*a||G.ships.length>=8) return null; const used=new Set(G.ships.map(s=>s.id)), own=(z.ad||'').replace(/[<>&"]/g,'').trim().slice(0,18); let nm=own?(/^MV /i.test(own)?own:'MV '+own):'';
-  if (!nm||used.has(nm)||G.log.some(id=>id===nm)) nm=SHIPNAMES[G.next++%SHIPNAMES.length]+(G.next>SHIPNAMES.length?' II':''); const s=newShip(z.c,nm,0,homePort(z.c,G.next%2),(G.q+n)*DAYQ+4,{ up:dzUp(z), dz:{boy:+z.boy,en:+z.en||0,dr:+z.dr||0,mak:+z.mak,yuk:+z.yuk,vin:dzHas(z.c,'vin')?+z.vin||0:0,rot:dzHas(z.c,'rot')?+z.rot||0:0,kf:o.kf||1,col:z.col}, den:G.q+n, yard:o.id||'tuz' }); if (o.gz){ s.gz=o.gz; s.ld=o.ld||0; } s.sip=G.q; s.book=p; s.cond=98; G.cash-=p*a; G.loan+=p*(1-a); G.ships.push(s); return s; }
+  if (!nm||used.has(nm)||G.log.some(id=>id===nm)) nm=gemAd(G); const s=newShip(z.c,nm,0,homePort(z.c,G.next%2),(G.q+n)*DAYQ+4,{ up:dzUp(z), dz:{boy:+z.boy,en:+z.en||0,dr:+z.dr||0,mak:+z.mak,yuk:+z.yuk,vin:dzHas(z.c,'vin')?+z.vin||0:0,rot:dzHas(z.c,'rot')?+z.rot||0:0,kf:o.kf||1,col:z.col}, den:G.q+n, yard:o.id||'tuz' }); if (o.gz){ s.gz=o.gz; s.ld=o.ld||0; } s.sip=G.q; s.book=p; s.cond=98; G.cash-=p*a; G.loan+=p*(1-a); G.ships.push(s); return s; }
 /* ---------- Ekran ---------- */
 const terOn = () => app.dataset.screen==='game'&&G&&!sail&&!rp&&!R?.hot?.pass&&!waiting()&&!G.over&&!G.bust&&(U.tor||U.tab==='co'&&U.co==='ter');
 let dzKey='';
@@ -40,7 +40,7 @@ const TAR = [['Ucuz',.8,1.15],['Normal',1,.95],['Pahalı',1.3,.7]];
 const tmIdx = m => { let a=0; SHIPS.forEach(c=>a+=m.tc[c.id]/c.tc); return a/SHIPS.length; };
 const tmPrice = (G,p) => Math.round((7e6+PORT[p].rate*3e6)*(.9+rng(G.seed,'tm',p)()*.25)*Math.pow(tmIdx(mk(G)),.3)/1e5)*1e5;
 const tmVal = (G,t) => Math.round(t.c*(.88+.1*clamp(tmIdx(mk(G)),.5,1.6))/1e5)*1e5, tmSum = G => (G.term||[]).reduce((a,t)=>a+t.b,0);
-const tmOcc = (G,t,q,k=t.f) => { const m=G.market[Math.min(q,QUARTERS-1)], r=rng(G.seed,'tmo',t.p,q); return clamp(tmIdx(m)*(.88+r()*.24)*TAR[k][2],0,.97)*(m.delay?.[PORT[t.p].basin]?.35:1); };
+const tmOcc = (G,t,q,k=t.f) => { const m=G.market[Math.min(q,G.market.length-1)], r=rng(G.seed,'tmo',t.p,q); return clamp(tmIdx(m)*(.88+r()*.24)*TAR[k][2],0,.97)*(m.delay?.[PORT[t.p].basin]?.35:1); };
 const tmNet = (t,occ) => t.c*(.07*TAR[t.f][1]*occ-.024);
 function ownSync(G){ const m=mk(G); if (G.term?.length) m.own=Object.fromEntries(G.term.map(t=>[t.p,t.l])); else delete m.own; const z=G.brs?borInd(G):{}; if (Object.keys(z).length) m.his=z; else delete m.his; G._c=null; }
 function tmBuy(G,p){ const c=tmPrice(G,p); G.term??=[]; if (G.term.length>=2||G.term.some(t=>t.p===p)||G.cash<c*.5||G.over) return null; G.cash-=c*.5; G.loan+=c*.5; const t={p,c,b:c,l:1,f:1,n:[]}; G.term.push(t); ownSync(G); return t; }
