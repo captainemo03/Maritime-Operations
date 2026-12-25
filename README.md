@@ -50,7 +50,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Yük karşılaştırma tablosu: ilk dört yükün navlununu, giderini, süresini ve TCE’sini yan yana gösterir
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
 - Ortaklık, gemi kiralama ve filo devralma
-- Eğitim merkezi: görevler, 20 soru türüyle navlun alıştırması, sınav ve başarı belgesi
+- Eğitim merkezi: görevler, 26 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
@@ -136,6 +136,8 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Kısa filmler** (`film.js`): ilk kalkış, kaza, gemiye el konması ve denize indirme. Test: `fl_t.js`.
 - **Ortak görünüm** (`simge.js`): simgeler, gemi siluetleri, katlanır bölümler. Ekran görüntüsü: `ek_t.js`. Düğme adı çakışması denetimi: `cak.js`.
 - **Sinema kamerası, gece güverte ışıkları, fırtına serpintisi** (`scene12.js`): Sinema düğmesi köprüüstünden, havadan ve bordadan çekimleri sırayla gösterir. Gün doğumu ve batımı, güneş yolu ve ışık huzmeleri `scene.js` ile `scene9.js` içindedir. Ekran görüntüsü: `gfx_t.js`.
+- **Müşterek avarya** (`avarya.js`, `scene14.js`): denize yük atma, kurtarma, sığınma limanı ve yangın sonrasında zararın gemi, yük ve navlun arasında paylaştırılması, avarya senedi ve garanti mektubu, denize elverişsizlik itirazı.
+- **Gemi yatırımı** (`yatirim.js`): ikinci el ilanlar ve tersane teklifleri için yıllık nakit akışı, NPV, IRR, başabaş kazanç ve ödenebilecek en yüksek fiyat.
 - **Yoğun geçişler** (`trafik.js`, `scene13.js`): İstanbul Boğazı, Singapur Boğazı, Manş ve Süveyş girişinde gidiş geliş şeritleri, farklı türden gemiler ve COLREG kararı (yol ver, rotanı koru, yavaşla). Denemeler: `trf_t.js`, `carp_t.js trafik`.
 - **Liman çevresi** (`scene11.js`): sokaklı şehir, evler, parklar, tarlalar, ormanlar, marina, demiryolu ve tren, sokak trafiği. Ekran görüntüsü: `g9.js`.
 - **Olaylı karakterler** (`karakter.js`): Kaptan Cemal, Acente Niko, Ebru Tan ve Hasan Usta. 16 olay vardır, kararın sonucu bir ya da iki çeyrek sonra gelir.

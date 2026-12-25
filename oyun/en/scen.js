@@ -42,6 +42,7 @@ const SHOCKS = {
 };
 // karnede sayılan hata türleri
 const ERRS = {
+  avarya:["General average share missed","Take an average bond and a guarantee before you deliver the cargo. Separate deliberate sacrifice from accidental damage."],
   teklif:["Freight left on the table","The charterer could have paid more. Open your first counter high, give reasons and be patient until the final offer."],
   secim:["A better cargo was missed","When choosing a cargo, compare the TCEs in the whole list, not just the freight."],
   hiz:["Wrong speed","Try different speeds to find the highest TCE. Slow down when fuel is expensive and speed up in a strong market."],

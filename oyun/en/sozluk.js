@@ -1,5 +1,9 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['NPV','NPV',"Net present value. The future income of an investment is discounted to today at the required return, then the price of the investment is deducted. A positive result means the investment beats the required return."],
+ ['IRR','IRR',"Internal rate of return. It shows what per cent an investment earns a year. If it is above the return you require, the investment is profitable."],
+ ["General average",'General average',"A sacrifice made on purpose to save ship and cargo from a common danger. Ship, cargo and freight share it in proportion to their contributory values."],
+ ["Particular average",'Particular average',"Loss caused by accident. It is shared with nobody and stays with the owner of the property or their insurer."],
  ['ikmal','Bunkering',"Taking on fuel. Prices differ from port to port. Deviating to a cheap port saves on fuel but adds steaming and waiting days."],
  ['FFA','FFA',"Forward Freight Agreement. It fixes the hire level of a future period today. At expiry the difference to the actual index is paid in cash."],
  ['Survey','Condition survey',"An independent expert inspects the whole ship. For a small fee you learn about hidden defects and the real condition."],

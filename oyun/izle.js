@@ -69,7 +69,7 @@ function rpOpen(r,br){ if(sail||!r) return; const S=Scene3D, ch=[], P=p=>PORT[p]
   if(r.a!==r.l){ dep(r.a,0); leg('bal',0); arr('bal',r.l,0); } port('load',r.l); leg('load',0); dep(r.l,1); leg('lad',1); arr('lad',r.d,1); port('dis',r.d); leg('dis',1);
   rp={r,ch,i:0,t:0,on:1,x:1}; S.view('sea'); { const s=r.co===G?.company&&G.ships.find(x=>x.name===r.n); S.ship(r.c,r.co,r.n,s?s.dz:undefined,s?shipSkin(s):br?{h:renk(br.h),f:renk(br.f),l:Object.hasOwn(LGN,br.l)?br.l:'harf',r:.3}:undefined); } S.cargo(r.g); rpGo(0); }
 const routePos=(r,l)=>{ try{ const [a,b]=l==='bal'?[r.a,r.l]:[r.l,r.d]; const k=r.z.filter(z=>z[0]===l).map(z=>z[1]); for(const q of routes(a,b)){ const p=passages(q.pts,20); if(k.every(x=>x==='dem'||p.some(z=>z.k===x))) return p; } }catch(e){} return []; };
-function rpReset(){ X3.set?.(null); X3.man=null; simOff(); X3.fx?.(''); Object.assign(Scene3D.tgt,{unload:0,dep:0,wdir:0,tod:.38}); Scene3D.cur.dep=0; Scene3D.tgt.dep=0; }
+function rpReset(){ X3.set?.(null); X3.man=null; simOff(); X3.fx?.(''); X3.avarya?.(null); Object.assign(Scene3D.tgt,{unload:0,dep:0,wdir:0,tod:.38}); Scene3D.cur.dep=0; Scene3D.tgt.dep=0; }
 function rpGo(i,t=0){ rp.i=clamp(i,0,rp.ch.length-1); rp.t=t; rpReset(); const c=rp.ch[rp.i]; c.in(); c.f(t,1); render(); rpHud(); }
 function rpTick(dt){ const c=rp.ch[rp.i]; if(rp.on){ rp.t+=dt*rp.x/c.d; if(rp.t>=1){ if(rp.i<rp.ch.length-1) return rpGo(rp.i+1); rp.t=1; rp.on=0; render(true); } } { X3.near=/liman/.test(c.n)?.5:0; } c.f(clamp(rp.t,0,1)); if((hudT+=dt)>.12){ hudT=0; const e=$('#rpt'); if(e&&document.activeElement!==e) e.value=rp.t*1000; } }
 function rpHud(){ hud.innerHTML=`<div class="info"><b>${esc(rp.r.n)}, tekrar</b>${esc(rp.ch[rp.i].n)}</div><div class="cams">${camBtns(0)}${fotBtn()}</div>`; }

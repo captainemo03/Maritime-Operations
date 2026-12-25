@@ -294,3 +294,5 @@ button.ship{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14p
 #panel:has(#mv) label{margin:2px 0;font-size:14px}#panel:has(#mv) .seg{margin:0 0 2px;flex-wrap:nowrap}#panel:has(#mv) .seg button{padding:4px 3px;font-size:14px;line-height:1.1}#panel:has(#mv) .g2{margin:0;gap:10px;grid-template-columns:1fr 1fr}
 }
 @media(max-height:600px) and (min-width:540px) and (orientation:landscape){#hud:has(.prog) .cams{bottom:46px}#panel #rud{height:34px}}
+.avk{border-top:1px solid var(--line);padding:10px 0}.avk .seg{margin:8px 0 0}.avk small{display:block;margin-top:4px}.avc{display:flex;gap:2px;height:16px;margin:12px 0 6px}.avc i{border-radius:3px}.avl{display:flex;flex-wrap:wrap;gap:4px 16px}.avl i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}i.a0{background:var(--bar)}i.a1{background:#c2701c}i.a2{background:#5f8a3a}
+.ytr{padding:9px 0;border-top:1px solid var(--line)}.ytr strong{min-width:76px;text-align:center}

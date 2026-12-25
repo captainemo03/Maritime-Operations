@@ -324,9 +324,9 @@ function finishVoyage(G){
   let c=calc(s,v.cg,v.terms,v.opt,m,v.A);
   v.late=c.arrive>v.cg.lay[1]&&c.arrive>v.est.arrive; if (c.arrive>v.cg.lay[1]) { const pc=v.lpc=v.fs?.pc??.03; v.late=true; v.A.claim+=c.gross*pc; v.rep-=pc?3:1; addErr(G,'laycan',c.gross*pc,`${v.ship} arrived late at ${PORT[v.cg.load].name}`); c=calc(s,v.cg,v.terms,v.opt,m,v.A); }
   v.act=strip(c); v.st='done'; v.start=s.avail; v.end=s.avail+c.days;
-  s.port=v.cg.disch; s.avail=v.end; s.cond=clamp(s.cond-v.cond-c.days*.035,30,100); crewVoyage(G,s,v,c);
+  const cond0=s.cond; s.port=v.cg.disch; s.avail=v.end; s.cond=clamp(s.cond-v.cond-c.days*.035,30,100); crewVoyage(G,s,v,c);
   G.rep=clamp(G.rep+v.rep+(v.inc||v.late?0:1.6),5,100);
-  newCase(G,v,s); for (const c of G.coa||[]) if (v.cg.coa===c.k) c.done++;
+  if (typeof avAc==='function') avAc(G,v,s,cond0); newCase(G,v,s); for (const c of G.coa||[]) if (v.cg.coa===c.k) c.done++;
   delete v.snap; delete v.pts; delete v.m; G.voyages.push(v); G.active=null; G.log.push(v.id); return v;
 }
 /* ---------- Sözleşmeler ---------- */
@@ -359,7 +359,7 @@ const coaDue = G => (G.coa||[]).filter(c=>G.q>=c.from&&G.q<c.from+c.n).map(c=>{ 
 /* ---------- Hukuk ve sigorta ---------- */
 const DED = [70e3,190e3], INSC = (G,s) => ((G.ins?.ded??1)?0:16e3*scale(s.cls))+(G.ins?.fdd?7e3*scale(s.cls):0);
 function newCase(G,v,s){ G.cases??=[]; if (G.ez&&G.q<2) return; const r=rng(G.seed,v.cg.id,'law'); if (G.cases.filter(c=>c.st==='open').length>=3||r()>.17+(v.inc?.4:0)) return;
-  const pool=CASES.filter(c=>(!c.fam||c.fam.includes(cat(v.cls)))&&!c.no?.includes(v.cls)&&(!c.inc||v.inc)&&!(c.id==='wet'&&v.cls===21)); let u=r()*pool.reduce((a,c)=>a+c.w*(c.inc?2.5:1),0); const C=pool.find(c=>(u-=c.w*(c.inc?2.5:1))<=0)||pool[0], sc=scale(v.cls);
+  const pool=CASES.filter(c=>(!c.fam||c.fam.includes(cat(v.cls)))&&!c.no?.includes(v.cls)&&(!c.inc||v.inc)&&!(c.id==='ga'&&v.ga)&&!(c.id==='wet'&&v.cls===21)); let u=r()*pool.reduce((a,c)=>a+c.w*(c.inc?2.5:1),0); const C=pool.find(c=>(u-=c.w*(c.inc?2.5:1))<=0)||pool[0], sc=scale(v.cls);
   G.cases.push({ id:v.id, k:C.id, vr:Math.floor(r()*C.v.length), ship:v.ship, cls:v.cls, q:G.q, rt:[v.cg.load,v.cg.disch], amt:Math.round(C.amt*sc*(.7+r()*.6)/1e4)*1e4, st:'open' }); }
 function caseCost(G,c,oi){ const C=CASES.find(x=>x.id===c.k), ok=C.v[c.vr][1]===oi, o=C.o[oi], pay=c.amt*(ok?o[1]:o[2]), sc=scale(c.cls), ded=DED[G.ins?.ded??1]*sc, cov=C.cov&&!o[3]; return { ok, cov, pay, own:cov?Math.min(pay,ded):pay, fee:G.ins?.fdd?0:22e3*sc }; }
 function resolveCase(G,id,oi){ const c=G.cases.find(x=>x.id===id&&x.st==='open'); if (!c) return null; const z=caseCost(G,c,oi), C=CASES.find(x=>x.id===c.k), best=caseCost(G,c,C.v[c.vr][1]); c.st='done'; c.oi=oi; c.res=z; const tot=z.own+z.fee; G.cash-=tot; G.qx.law=(G.qx.law||0)+tot; G.rep=clamp(G.rep+(z.ok?1:-2),5,100);
@@ -424,6 +424,7 @@ function ciiRef(c,yr){ const d=SHIPS[c]; return (c<4 ? 4745*Math.pow(d.dwt,-.622
 const ciiLetter = x => x<.86?'A':x<.94?'B':x<1.06?'C':x<1.18?'D':'E';
 function closeQuarter(G,profits){
   for (const c of G.cases||[]) if (c.st==='open'){ const C=CASES.find(x=>x.id===c.k), w=[0,1,2].sort((a,b)=>caseCost(G,c,b).own-caseCost(G,c,a).own)[0]; resolveCase(G,c.id,w); c.auto=1; }
+  if (typeof avKapat==='function') avKapat(G);
   if (G.crisis){ autoRescue(G); if (G.bust) return null; }
   if (typeof fkKapat==='function') fkKapat(G);
   if (G.solo) rkShut(G);
