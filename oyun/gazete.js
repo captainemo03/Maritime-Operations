@@ -6,7 +6,7 @@ function gazGrafik(L){
 }
 function gazete(){
   const h=G.hist[G.hist.length-1]; if (!h||waiting()) return '';
-  const m=mk(G), p=G.market[h.q], q=Math.min(G.q,QUARTERS-1), d=m.tc.map((t,c)=>({c,d:t/p.tc[c]-1})).sort((a,b)=>b.d-a.d), up=d[0], dn=d[d.length-1], son=G.over||m===p;
+  const m=mk(G), p=G.market[h.q], q=Math.min(G.q,G.market.length-1), d=m.tc.map((t,c)=>({c,d:t/p.tc[c]-1})).sort((a,b)=>b.d-a.d), up=d[0], dn=d[d.length-1], son=G.over||m===p;
   const fark=x=>`${x.d<0?'−':'+'}${pct(Math.abs(x.d))}`, V=G.voyages.filter(v=>v.q===h.q&&v.act&&!v.tc&&v.cg).map(v=>({v,o:v.act.tce/Math.max(1,p.tc[v.cls])})).sort((a,b)=>b.o-a.o), iyi=V[0], rt=v=>`${PORT[v.cg.load].name} – ${PORT[v.cg.disch].name}`;
   const st=R?teamTable([...R.teams],Math.min(R.room.q,G.rounds)).map(x=>({n:x.n,me:x.id===R.net.me,avg:x.avg})):standings(G), kisa=[], bas=(t,s)=>kisa.push(`<div><h4>${t}</h4><p>${s}</p></div>`);
   if (iyi) bas(iyi.o>=1?`${esc(iyi.v.ship)} piyasayı geçti`:'Seferler piyasanın gerisinde kaldı',`${esc(G.company)} şirketinin çeyrekteki en iyi işi ${rt(iyi.v)} seferi oldu. Gemi günde ${usd(iyi.v.act.tce)} kazandı, aynı sınıfın piyasa kirası ${usd(p.tc[iyi.v.cls])} düzeyindeydi.`);
@@ -78,7 +78,7 @@ const gzHava = q => ['Kuzey Atlantik’te kış fırtınaları sürüyor. Batıy
 function gzSayfa(){ const q=gzAc, m=G.market[q], p=q?G.market[q-1]:null, H=gzHaber(q), B=H[0], r=rng(G.seed,'spor2',q), sp=GZS[(Math.floor(rng(G.seed,'spor3')()*GZS.length)+q)%GZS.length], M=gzMac(q), me=M.find(x=>x[0]===G.company||x[1]===G.company), rk=q===G.q&&G.solo?rkOn(G):[], lg=gzLig(q), bm=lg.M.reduce((a,b)=>b[2]+b[3]>a[2]+a[3]?b:a);
   const ok=(a,b,f,z)=>`<td>${f(a)}</td><td class="${b?z?'':sg(a-b):'mut'}">${b?Math.abs(a/b-1)<.005?'aynı':`${a>b?'▲':'▼'} ${pct(Math.abs(a/b-1))}`:'—'}</td>`, S=[...new Set(G.ships.map(s=>s.cls))].slice(0,4), $t=x=>`$${n0(x)}`, bk=Object.entries(m.bk||{}).sort((a,b)=>a[1]-b[1])[0], ku=Object.entries(m.ku||{}).sort((a,b)=>b[1]-a[1])[0], son=q===G.rounds-1;
   return `<div class="gz-z" data-a="gz-x"></div><article class="gzt" role="dialog" aria-modal="true" aria-label="Navlun Postası" tabindex="-1">
-  <header><small>${qName(q)}</small><strong>Navlun Postası</strong><small>Sayı ${q+1} / ${G.rounds}</small></header>
+  <header><small>${qName(q)}</small><strong>Navlun Postası</strong><small>Sayı ${G.sonsuz?q+1:`${q+1} / ${G.rounds}`}</small></header>
   <p class="gz-son"><b>Son dakika</b> ${B.id||B.k==='savas'||!ku?esc(B.t):`${PORT[ku[0]].name} önünde gemiler ${n0(ku[1])} gün sıra bekliyor`}</p>
   <section class="gz-m">${gzResim(B.k,esc(B.t))}<h2>${esc(B.t)}</h2><p>${esc(B.d)}</p>${B.o?`<p class="gz-o"><b>Armatöre etkisi.</b> ${B.o}</p>`:''}</section>
   <div class="gz-s3"><section><h3>Haberler</h3>${[...H.slice(1).map(x=>[x.t,x.d]),...(q?[]:[['Limanda yeni bir şirket',`${G.company} ilk ${n0(G.ships.length)} gemisiyle piyasaya girdi. Rakipler yeni gelenin hangi yükü seçeceğini merak ediyor.`]]),...rk.map(x=>[G.rivals[x.i].n,rkText(G,x)[0]+'. Ayrıntılar Rakipler sayfasında.']),...(son?[['Dönemin son çeyreği','Şirketler hesaplarını kapatmaya hazırlanıyor. Boş kalan her gün bilançoya yazılacak.']]:[]),...(bk&&IKMAL[bk[0]]&&bk[1]<1&&H.length+rk.length<4?[[`En ucuz yakıt ${IKMAL[bk[0]][0]} limanında`,`VLSFO orada ${n0(m.vlsfo*bk[1])} $/t, piyasa ortalaması ${n0(m.vlsfo)} $/t. Yolu düşen gemiler tanklarını doldurmaya uğruyor.`]]:[]),['Denizde hava',gzHava(q)]].map(([t,d])=>`<h4>${esc(t)}</h4><p>${esc(d)}</p>`).join('')}</section>

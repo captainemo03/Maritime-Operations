@@ -71,7 +71,7 @@ const NEWK = { vlsfo:1, lng:1.18, met:1.12 };
 const newPrice = (G,c,f) => Math.round(SHIPS[c].price*Math.pow(mk(G).tc[c]/SHIPS[c].tc,.35)*NEWK[f]/1e5)*1e5;
 // tersaneden teslime hazır yeni gemi: gelecek çeyreğin başında katılır
 function buyNew(G,c,f,ltv=.6){ const p=newPrice(G,c,f); if (!NEWK[f]||G.q+1>=G.rounds||G.cash<p*(1-ltv)||G.ships.length>=8) return null;
-  const nm=SHIPNAMES[G.next++%SHIPNAMES.length]+(G.next>SHIPNAMES.length?' II':''), s=newShip(c,nm,0,homePort(c,G.next%2),qEnd(G)+4,f==='vlsfo'?{}:{up:{[f]:1}}); s.book=p; s.cond=98; G.cash-=p*(1-ltv); G.loan+=p*ltv; G.ships.push(s); return s; }
+  const nm=gemAd(G), s=newShip(c,nm,0,homePort(c,G.next%2),qEnd(G)+4,f==='vlsfo'?{}:{up:{[f]:1}}); s.book=p; s.cond=98; G.cash-=p*(1-ltv); G.loan+=p*ltv; G.ships.push(s); return s; }
 
 /* ---------- Piyasa haberleri ve tahmin ---------- */
 const FCK = { bulk:'Kuru yük kiraları', tank:'Tanker kiraları', cont:'Konteyner kiraları', vlsfo:'Yakıt fiyatı (VLSFO)' };
@@ -120,7 +120,7 @@ function takeoverOf(G,i){ const R=G.rivals[i]; if (!R||R.sold) return null; cons
   const loan=bust?v*.5:Math.min(R.loan,v*.8), pay=bust?v*.36:Math.max(v*.06,(v+R.cash-R.loan)*1.12), cash=bust?0:R.cash; return { i, n:R.n, bust, ships, v, loan, pay, cash, keep:Math.min(ships.length,8-G.ships.length), ok:inTrouble(R)&&G.cash+cash>=pay&&(G.loan+krTop(G)+loan)/(fleetVal(G)+v)<.78&&G.ships.length<8 }; }
 function takeover(G,i){ const o=takeoverOf(G,i), R=G.rivals[i]; if (!o?.ok) return null; G.cash+=o.cash-o.pay; G.loan+=o.loan; const m=mk(G); let sold=0;
   o.ships.forEach((c,j)=>{ const v=shipValue({cls:c,age:9+G.q*.25,cond:80},m); if (j>=o.keep){ const x=v*.88; G.cash+=x; sold++; G.qx.gain=(G.qx.gain||0)-(v-x); return; }
-    const nm=SHIPNAMES[G.next++%SHIPNAMES.length]+(G.next>SHIPNAMES.length?' II':''), s=newShip(c,nm,9+G.q*.25,homePort(c,j%2),G.q*DAYQ+6+j*2); s.cond=80; s.book=v; G.ships.push(s); });
+    const nm=gemAd(G), s=newShip(c,nm,9+G.q*.25,homePort(c,j%2),G.q*DAYQ+6+j*2); s.cond=80; s.book=v; G.ships.push(s); });
   G.qx.gain=(G.qx.gain||0)+o.v+o.cash-o.loan-o.pay; borDevir(G,i); R.sold=G.company; R.bust??=G.q; for (const x of G.stk||[]) if (x.r===i&&!x.dead) G.cash+=x.p; G.stk=(G.stk||[]).filter(x=>x.r!==i); (G.took??=[]).push({n:R.n,q:G.q,k:o.keep,sold}); return {...o,sold}; }
 // kâr payları: çeyrek kapanışında hesaplanır. Takım odasında rakip kârı, takımların teslim ettiği özetten gelir.
 function stakeIncome(G,profits){ let x=0; for (const k of G.stk||[]) if (k.r!=null){ const h=G.rivals[k.r].hist, z=h[h.length-1]; if (z&&h.length>k.seen) x+=add(k,z.k.profit); k.seen=h.length; } else { const l=profits?.[k.t]||[]; for (let i=k.seen??k.q0;i<Math.min(l.length,G.rounds);i++){ x+=add(k,clamp(+l[i]||0,-3e8,3e8)); k.seen=i+1; } }

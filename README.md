@@ -39,7 +39,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Limanlar: depolar, ışıklı liman tabelası, trafik kulesi, yük treni, yüke göre silo, açık saha, kapalı depo ya da konteyner istif vinçleri, balıkçı barınağı, tarama gemisi ve römorkörle gelen gemi
 - Vinç kamerası: yüklemeyi vinç operatörünün gözünden izleme
 - Liman hizmetleri: fazla mesai, tecrübeli acente, tekne temizliği ve personel izni
-- Liman rehberinde 65 limanın kendine özgü bilgisi
+- Liman rehberinde 82 limanın kendine özgü bilgisi
 - Öğle raporu: mevki, günlük yol, ortalama hız, yakıt, ETA ve laycan payı
 - Kuzey Denizi, Meksika Körfezi, Basra Körfezi ve Batı Afrika açıklarında petrol platformları, ılık denizde uçan balıklar
 - Kuzey ışıkları: yüksek enlemde, açık gecede
@@ -50,7 +50,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - Yük karşılaştırma tablosu: ilk dört yükün navlununu, giderini, süresini ve TCE’sini yan yana gösterir
 - “Bu hesap nasıl yapıldı?” bölümü: TCE ve başabaş navlunu gerçek sayılarla adım adım gösterir
 - Ortaklık, gemi kiralama ve filo devralma
-- Eğitim merkezi: görevler, 20 soru türüyle navlun alıştırması, sınav ve başarı belgesi
+- Eğitim merkezi: görevler, 26 soru türüyle navlun alıştırması, sınav ve başarı belgesi
 - Evrak masası: konşimento, NOR, SOF ve starya cetvelinde hata bulma ve doldurma
 - Acil durum tatbikatları ve makine arızası teşhisi
 - Senaryo yazma aracı, kodla paylaşma
@@ -68,7 +68,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - On iki dönüm noktası rozeti
 - Oyun sonunda ödül kürsüsü
 - Rehberde arama ve terim sözlüğü
-- Liman rehberi: 65 limanın derinliği, yükleri, masrafı ve kuyruğu
+- Liman rehberi: 82 limanın derinliği, yükleri, masrafı ve kuyruğu
 - Çeyrek takvimi: her geminin seyir, liman, kira ve boş günleri
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
 - Seferleri tablo (CSV) olarak indirme: öğrenci hesabını elektronik tabloda yapar
@@ -135,13 +135,18 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Görüntü** (`scene9.js`, `scene10.js`): düşük, orta, yüksek ve kendiliğinden kalite ayarı, ışık taşması, yansıma, sis kümeleri, kameradaki damlalar ve gemi ayrıntıları. Test: `g9.js`, `gd.js`.
 - **Kısa filmler** (`film.js`): ilk kalkış, kaza, gemiye el konması ve denize indirme. Test: `fl_t.js`.
 - **Ortak görünüm** (`simge.js`): simgeler, gemi siluetleri, katlanır bölümler. Ekran görüntüsü: `ek_t.js`. Düğme adı çakışması denetimi: `cak.js`.
+- **Sinema kamerası, gece güverte ışıkları, fırtına serpintisi** (`scene12.js`): Sinema düğmesi köprüüstünden, havadan ve bordadan çekimleri sırayla gösterir. Gün doğumu ve batımı, güneş yolu ve ışık huzmeleri `scene.js` ile `scene9.js` içindedir. Ekran görüntüsü: `gfx_t.js`.
+- **Müşterek avarya** (`avarya.js`, `scene14.js`): denize yük atma, kurtarma, sığınma limanı ve yangın sonrasında zararın gemi, yük ve navlun arasında paylaştırılması, avarya senedi ve garanti mektubu, denize elverişsizlik itirazı.
+- **Gemi yatırımı** (`yatirim.js`): ikinci el ilanlar ve tersane teklifleri için yıllık nakit akışı, NPV, IRR, başabaş kazanç ve ödenebilecek en yüksek fiyat.
+- **Yoğun geçişler** (`trafik.js`, `scene13.js`): İstanbul Boğazı, Singapur Boğazı, Manş ve Süveyş girişinde gidiş geliş şeritleri, farklı türden gemiler ve COLREG kararı (yol ver, rotanı koru, yavaşla). Denemeler: `trf_t.js`, `carp_t.js trafik`.
 - **Liman çevresi** (`scene11.js`): sokaklı şehir, evler, parklar, tarlalar, ormanlar, marina, demiryolu ve tren, sokak trafiği. Ekran görüntüsü: `g9.js`.
 - **Olaylı karakterler** (`karakter.js`): Kaptan Cemal, Acente Niko, Ebru Tan ve Hasan Usta. 16 olay vardır, kararın sonucu bir ya da iki çeyrek sonra gelir.
+- **Liman eklemek** (`liman_ekle.py`): yeni limanı listeye yazıp çalıştırın, bütün rotalarını hesaplayıp `geo.js` dosyasına ekler. `lim_s.js` rotaları, taşımaları ve liman bilgilerini denetler.
 - **Gemi ayırma** (`scene3.js`): denizdeki her gemi 40 saniye ilerisine bakar, yolu başka bir tekneyle ya da kıyıyla kesişecekse yavaşlar, durur ya da hızlanır. `carp_t.js` bütün sahnelerde tekne çiftlerini ölçer.
 - **Altı yeni karakter** (`kadro.js`): Avukat Nermin, Çarkçıbaşı Temel, rakip armatör Korkut Bey, stajyer Ece, denetçi Mr. Collins ve bankacı Sevda Hanım. Ziyaret olayları `KRKO`, ekranlardaki sabit sözleri `KRZ` tablosundadır. Temel dinlenmezse ilk seferde makine arızası çıkar, Korkut Bey yük kapar ve halka açık şirketin hisselerini toplar.
 - **Patronun hayatı** (`patron.js`): maaş, kâr payı, ofis, ev ve tekne. Zor günde patron kendi malını satıp şirkete para koyabilir.
 - **Yolcu hatları** (`yolcu.js`): beş feribot ve üç kruvaziyer hattı. Bilet fiyatı, sefer sayısı, hizmet ve mevsim sonucu belirler. Kâr tablosu: `yhsim.js`.
-- **Albüm** (`album.js`): 65 limanın pulları, unvanlar ve yeni dönüm noktaları.
+- **Albüm** (`album.js`): 82 limanın pulları, unvanlar ve yeni dönüm noktaları.
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler, olaylar ve telsiz çağrıları `ses/` klasöründeki ElevenLabs kayıtlarından çalınır, kaydı olmayan sözü cihazın kendi sesi okur. Sahne ayarlarından kapatılır. Kayıt üretimi: `ses-uretim/OKU.md`.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.
@@ -154,3 +159,6 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Zor mod**: rakipler az hata yapar, her çeyrek ustalaşır ve iyi yüklerin yaklaşık üçte birini önce kapar. Denge: `node denge.js 12 1 zor`.
 - **Yük ve gecikme dengesi**: `node zarar.js 8` her filo için yüklerin piyasaya oranını, tahminî ve gerçekleşen TCE farkını yazar.
 - **İnternet sayfası**: `index.html`, `sw.js` ve `manifest.webmanifest` dosyalarını `site.py` üretir. GitHub Pages `main` dalının kök klasörünü yayınlar. Test: `site_t.js`.
+- **Batana kadar** (`sonsuz.js`): tek oyuncunun süresiz oyunu. Piyasa her çeyrek uzar, üçüncü yıldan sonra gittikçe derinleşen krizler gelir, batan rakibin yerini yeni şirket alır, 30 yaşını geçen gemi söküme gider. Rekor tarayıcıda saklanır. Testler: `uz_t.js`, ekransız uzun deneme `node uzun.js 4 100`.
+- **Gerçek yerler** (`yerler.js`, `scene15.js`): 82 limanın kendi tepeleri, köprüleri, tanınan yapıları ve yakın adaları; sefer yolunda 183 gerçek ada, burun ve fener. Liste `ceviri/yerler.py` dosyasındadır, çalıştırınca `yerler.js` yeniden oluşur. Denemeler: `testler/yol_t.js` (baştan sona seferler), `testler/yer_t.js` (resimler).
+- **Broker ekleri** (`brek.js`, `brekran.js`, `brtel.js`): süresiz broker kariyeri (ekip, Londra ve Singapur ofisleri, sezon sıralaması, durgunluk dönemleri), zaman kiralaması ve kiradan düşme hesabı, çarter parti maddeleri, müşteriye FFA, karakterli rakip brokerler ve ortak iş, süreli telefon görüşmesi. Deneme: `testler/brk_t.js`, kariyer dengesi: `testler/brkar.js`.

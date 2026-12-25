@@ -1,5 +1,9 @@
 // Terim açıklamaları: ekrandaki ilk geçişi noktalı çizgiyle işaretlenir, dokununca kısa tanım açılır
 const SOZ=[
+ ['NPV','NPV','Net bugünkü değer. Yatırımın gelecekteki gelirleri istenen getiriyle bugüne indirilir, sonra yatırım bedeli düşülür. Artı çıkarsa yatırım istenen getiriyi aşar.'],
+ ['IRR','IRR','İç verim oranı. Yatırımın yılda yüzde kaç kazandırdığını gösterir. İstediğiniz getiriden yüksekse yatırım kârlıdır.'],
+ ['Müşterek avarya','General average','Ortak tehlikede gemiyi ve yükü kurtarmak için bilerek yapılan fedakârlık. Gemi, yük ve navlun bunu kurtulan değerleri oranında paylaşır.'],
+ ['Özel avarya','Particular average','Kazayla oluşan zarar. Kimseyle paylaşılmaz, malın sahibinde ya da sigortasında kalır.'],
  ['ikmal','Bunkering','Geminin yakıt alması. Fiyat limandan limana değişir. Ucuz limana sapmak yakıttan kazandırır, ama yol ve bekleme günü ekler.'],
  ['FFA','FFA','Navlun vadeli işlemi. Gelecek bir dönemin kira düzeyi bugünden sabitlenir, vade gelince gerçekleşen endeksle fark nakit ödenir.'],
  ['Survey','Condition survey','Bağımsız bir uzmanın gemiyi baştan sona incelemesi. Küçük bir ücret karşılığında gizli kusurları ve gerçek kondisyonu gösterir.'],

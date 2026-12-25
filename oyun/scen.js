@@ -42,6 +42,7 @@ const SHOCKS = {
 };
 // karnede sayılan hata türleri
 const ERRS = {
+  avarya:['Müşterek avarya payı kaçtı','Yükü teslim etmeden önce avarya senedi ve garanti mektubu alın. Bilerek yapılan fedakârlığı kaza hasarından ayırın.'],
   teklif:['Masada bırakılan navlun','Kiracının tavanı daha yüksekti. İlk karşı teklifi yüksek açın, gerekçe sunun, son teklife kadar sabredin.'],
   secim:['Daha iyi yük kaçtı','Yük seçerken bütün listedeki TCE’leri karşılaştırın, yalnız navluna bakmayın.'],
   hiz:['Yanlış hız','Hızı deneyerek TCE’nin en yüksek olduğu noktayı bulun. Pahalı yakıtta yavaşlayın, güçlü piyasada hızlanın.'],

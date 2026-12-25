@@ -27,5 +27,5 @@ const Film=(() => {
 })();
 const FLM={ 'film-x'(){ Film.bitir(); }, kal(){ const S=['oto','dusuk','ort','yuksek']; Kalite.sec(S[(S.indexOf(Kalite.k)+1)%4]); document.querySelectorAll('[data-a=kal]').forEach(b=>b.innerHTML=kalIc()); toast(kalYaz()); } };
 const kalIc=()=>`${ikon('kal')}<span>${Kalite.L.find(x=>x[0]===Kalite.k)?.[1]||''}</span>`, kalYaz=()=>`Görüntü: ${Kalite.L.find(x=>x[0]===Kalite.k)?.[1]||''}`, kalBtn=()=>Scene3D.ok?`<button data-a="kal" title="Görüntü kalitesini değiştir">${kalIc()}</button>`:'';
-const kalSec=()=>Scene3D.ok?`<label>Görüntü kalitesi<select data-kal>${Kalite.L.map(([k,t])=>`<option value="${k}" ${Kalite.k===k?'selected':''}>${t}</option>`).join('')}</select></label><p class="mut">Kendiliğinden seçeneği bilgisayarın hızına göre ayarlar. Oyun takılırsa Düşük seçin.</p>`:'';
+const kalSec=()=>Scene3D.ok?`<label>Görüntü kalitesi<select data-kal>${Kalite.L.map(([k,t])=>`<option value="${k}" ${Kalite.k===k?'selected':''}>${t}</option>`).join('')}</select></label><p class="mut">Kendiliğinden seçeneği bilgisayarın hızına göre ayarlar. Eski telefonlarda ya da oyun takılırsa Düşük seçin.</p>`:'';
 addEventListener('change',e=>{ if (e.target.dataset?.kal!=null) Kalite.sec(e.target.value); if (e.target.id==='pf-fl') Film.set(e.target.checked); });

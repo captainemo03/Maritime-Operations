@@ -7,7 +7,7 @@ const callSign = v => { const h=[...v.ship].reduce((a,c)=>a*31+c.charCodeAt(0)>>
 const spell = s => [...s].map(c=>/\d/.test(c)?SAYI[c]:PH[c]).join(' ');
 const vs = v => v.ship.replace(/^MV /,'').toLocaleUpperCase('tr').replace(/İ/g,'I').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'I');
 const enP = p => ENP[p]||PORT[p].name; // liman adının İngilizcesi
-const ENP = { gen:' ', ist:'Ambarli', isk:'Iskenderun', ali:'Aliaga', cnd:'Constanta', dam:'Damietta', cas:'Casablanca', aqa:'Aqaba', kus:'Kusadasi', pir:'Piraeus', bar:'Barcelona', lax:'Los Angeles', nyc:'New York', fuj:'Fujairah', sha:'Shanghai' };
+const ENP = { gen:' ', ist:'Ambarli', isk:'Iskenderun', ali:'Aliaga', cnd:'Constanta', dam:'Damietta', cas:'Casablanca', aqa:'Aqaba', kus:'Kusadasi', pir:'Piraeus', bar:'Barcelona', lax:'Los Angeles', nyc:'New York', fuj:'Fujairah', sha:'Shanghai', jed:'Jeddah', kwt:'Mina Al Ahmadi', bsr:'Basrah', isy:'Alexandria', tmd:'Tanger Med', lks:'Lekki', cib:'Djibouti' };
 const VHF = [
   { id:'dep', yer:'dep', from:(v,p)=>`${enP(p)} Port Control`, ch:12, en:(v,p)=>`${vs(v)}, this is ${enP(p)} Port Control. You have permission to leave the berth. Report when clear of the breakwater. Over.`, tr:'Rıhtımdan ayrılmanıza izin verildi. Dalgakırandan çıkınca bildirin.',
     o:[[(v,p)=>`${enP(p)} Port Control, this is ${vs(v)}. I have permission to leave the berth. I will report when clear of the breakwater. Over.`,'İznimi aldım, dalgakırandan çıkınca bildireceğim.','Talimatı geri okudunuz. Karşı taraf doğru anladığınızı böyle bilir.'],['OK, thank you, bye bye.','Tamam, teşekkürler.','Ne anladığınız belli değil. Talimat her zaman tekrar edilir.'],['Roger, I will wait at the berth.','Anlaşıldı, rıhtımda bekliyorum.','İzin çıktı, beklemeniz istenmedi.']],

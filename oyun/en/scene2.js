@@ -118,8 +118,8 @@
         if(on&&C.time-lt>.12){ lt=C.time; const dk=S.g.position.y+S.D; cv=new T.CatmullRomCurve3([new V3(x+6,b.position.y+20,z-16),new V3(x+6,b.position.y+22,z-17.5),new V3(x+6,Math.max(dk+4,b.position.y+13),S.B/2+1),new V3(x+6,dk+1.4,S.B/2-4)]); hm.geometry.dispose(); hm.geometry=new T.TubeGeometry(cv,20,.45,6); }
         if(dr.visible&&cv){ const a=dr.geometry.attributes.position; for(let i=0;i<20;i++){ const q=cv.getPoint((i/20+C.time*.25)%1); a.setXYZ(i,q.x,q.y,q.z); } a.needsUpdate=true; } } };
   }
-  const MK={suez,panama,bosfor,dem,bunk};
-  X.set=(k,o={})=>{ if(!Scene3D.ok) return; if(K){ K.end?.(); free(K.g); K.ex?.forEach(free); K=null; X.minH=0; X.list=0; tgt.port=tgt.port; } if(!k||!MK[k]) return; K=MK[k](o); K.k=k; K.p=0; C.sea.add(K.g); X.minH=k==='panama'?26:16; Scene3D.weather(k==='dem'||k==='bunk'?{wave:.7,wind:3,cloud:.3}:{wave:.28,wind:2,cloud:.22}); tgt.spd=K.spd; cur.wave=Math.min(cur.wave,.35); Scene3D.cam('dis'); orbit.ta=K.cam.a; orbit.te=K.cam.e; orbit.tr=K.cam.r; orbit.lx=K.cam.x||0; K.step(0,0); };
+  const MK=X.ek=Object.assign(X.ek||{},{suez,panama,bosfor,dem,bunk}); // başka dosyalar buraya sahne ekleyebilir
+  X.set=(k,o={})=>{ if(!Scene3D.ok) return; if(K){ K.end?.(); free(K.g); K.ex?.forEach(free); K=null; X.minH=0; X.list=0; tgt.port=tgt.port; } if(!k||!MK[k]) return; K=MK[k](o); K.k=k; K.p=0; C.sea.add(K.g); X.minH=k==='panama'?26:16; Scene3D.weather(k==='dem'||k==='bunk'?{wave:.7,wind:3,cloud:.3}:{wave:.28,wind:2,cloud:.22}); tgt.spd=K.spd; cur.wave=Math.min(cur.wave,.35); if(orbit.mode!=='sine') Scene3D.cam('dis'); orbit.ta=K.cam.a; orbit.te=K.cam.e; orbit.tr=K.cam.r; orbit.lx=K.cam.x||0; K.step(0,0); };
   X.p=p=>{ if(K) K.p=clamp(p,0,1); };
   Object.defineProperty(X,'k',{get:()=>K?.k});
 

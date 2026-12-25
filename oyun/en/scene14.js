@@ -1,0 +1,21 @@
+// Müşterek avarya sahneleri: denize atılan konteynerler, gemiyi çeken römorkör, ambarı suya boğan yangın monitörleri.
+(() => {
+  const X=Scene3D.X, C=Scene3D._; if (!C) return; const {T,V3,U,cur,mat,box}=C, lerp=(a,b,k)=>a+(b-a)*k, RK=['#b5482a','#2c6f8e','#c9a227','#5d7a4a','#8a8f92'];
+  let A=null;
+  const sil=()=>{ if (!A) return; C.sea.remove(A.g); A.g.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); }); A=null; };
+  // geminin sancak bordasından sırayla yedi parça düşer, yarı batık hâlde geride kalır
+  function yuk(){ const g=new T.Group(), S=C.S, L=[]; for (let i=0;i<7;i++){ const q=new T.Group(); box(q,mat(RK[i%5]),0,0,0,12.2,2.6,2.5); for (const x of [-5,-2.5,0,2.5,5]) box(q,mat('#3a4347'),x,0,0,.25,2.7,2.6); q.visible=false; g.add(q); L.push({q,t0:.6+i*.75,x:S.L*(.22-.07*(i%4)),z:S.B/2+1,vz:5+i%3*1.4,d:i}); }
+    const p=C.pts(140,'#f4fbfb',7,.75); g.add(p); return { g, st(t){ const y0=S.g.position.y+S.D+4, a=p.geometry.attributes.position; L.forEach((b,i)=>{ const u=t-b.t0; b.q.visible=u>0; if (u<=0){ for (let k=0;k<20;k++) a.setXYZ(i*20+k,0,-500,0); return; } const h=u*u*4.9, tw=Math.sqrt((y0+1)/4.9), su=u>tw, z=b.z+b.vz*Math.min(u,tw)+(su?Math.min(26,(u-tw)*2.6):0), x=b.x-(su?(u-tw)*4.6:0), wy=C.height(x,z)+Math.sin(C.time*1.1+i)*.25-.35;
+        b.q.position.set(x,su?wy-Math.exp(-(u-tw)*1.6)*4:y0-h,z); b.q.rotation.set(su?Math.sin(C.time*.9+i)*.14:u*1.5,b.d*.7+u*.12,su?Math.sin(C.time*.7+i*2)*.12+.12:u*.5);
+        const s=u-tw; for (let k=0;k<20;k++){ if (s<0||s>1.8) a.setXYZ(i*20+k,0,-500,0); else { const r=k/20*6.283, v=2+k%5*1.3; a.setXYZ(i*20+k,b.x-s*4+Math.cos(r)*v*s*2.6,Math.max(.3,(8+k%7*2.2)*s-9*s*s),b.z+b.vz*tw+Math.sin(r)*v*s*2.6); } } }); a.needsUpdate=true; p.material.color.setScalar(lerp(1,.35,U.night.value)); } }; }
+  // baş omuzluktan halat almış kurtarma römorkörü
+  function cek(){ const g=new T.Group(), S=C.S, q=C.FX.tugs[0].clone(true); q.visible=true; q.scale.setScalar(1.25); g.add(q); const n=14, ip=new T.Line(new T.BufferGeometry().setFromPoints(Array.from({length:n},()=>new V3())),new T.LineBasicMaterial({color:'#e8e3d2'})); ip.frustumCulled=false; g.add(ip); const w=C.pts(60,'#f3fbfa',7,.55); g.add(w);
+    return { g, st(t){ const x=S.L/2+64+Math.sin(C.time*.35)*4+Math.max(0,50-t*16), z=Math.sin(C.time*.22)*7, y=C.height(x,z)*.7+1.2, a=ip.geometry.attributes.position, b=w.geometry.attributes.position, by=S.g.position.y+S.D+1; q.position.set(x,y,z); q.rotation.set(Math.sin(C.time)*.05,Math.sin(C.time*.22)*-.07,(C.height(x+10,z)-C.height(x-10,z))/40);
+      for (let i=0;i<n;i++){ const u=i/(n-1); a.setXYZ(i,lerp(S.L*.485,x-13,u),lerp(by,y+5,u)-Math.sin(u*Math.PI)*5,z*u); } a.needsUpdate=true; for (let i=0;i<60;i++){ const u=(i/60+C.time*.5)%1, r=16+u*44; b.setXYZ(i,x-r,C.height(x-r,z)*.7+1-u*.5,z+Math.sin(i*7.3)*(2+u*8)); } b.needsUpdate=true; w.material.color.setScalar(lerp(1,.35,U.night.value)); } }; }
+  // iki yangın monitörü yük bölümüne su basar, üstünden duman ve buhar yükselir
+  function yan(){ const g=new T.Group(), S=C.S, N=150, w=C.pts(N*2,'#e9f6fa',5,.7), d=C.pts(90,'#4a4d4f',34,.34), b=C.pts(40,'#f1f4f4',26,.3); g.add(w,d,b); const x0=S.L*.08;
+    return { g, st(t){ const y0=S.g.position.y+S.D, a=w.geometry.attributes.position, p=d.geometry.attributes.position, q=b.geometry.attributes.position, s=Math.exp(-t*.05); for (let k=0;k<2;k++) for (let i=0;i<N;i++){ const u=(i/N+C.time*.7)%1, j=Math.sin(i*12.9)*u*3; a.setXYZ(k*N+i,lerp(x0+(k?46:-46),x0,u)+j,y0+3+(k?10:16)*Math.sin(u*Math.PI*.86)*1.5+u*4,(k?1:-1)*S.B*.36*(1-u)+Math.cos(i*7.7)*u*3); } a.needsUpdate=true;
+      for (let i=0;i<90;i++){ const u=(i/90+C.time*.05)%1; p.setXYZ(i,x0-u*70+Math.sin(i*5+C.time*.4)*u*16,y0+6+u*85,Math.cos(i*3)*(4+u*22)); } p.needsUpdate=true; d.material.opacity=.12+.26*s; for (let i=0;i<40;i++){ const u=(i/40+C.time*.09)%1; q.setXYZ(i,x0+Math.sin(i*4)*(6+u*14)-u*16,y0+4+u*34,Math.cos(i*9)*(5+u*12)); } q.needsUpdate=true; } }; }
+  X.avarya=k=>{ sil(); const f={yuk,yan,sig:cek,otur:cek}[k]; if (!f||!Scene3D.ok||!C.S?.g) return; A=f(); A.t=0; A.s=C.S.g; C.sea.add(A.g); };
+  const base=X.step; X.step=(dt,n=0,dk=0)=>{ base(dt,n,dk); if (!A) return; if (A.s!==C.S?.g) return sil(); A.t+=dt; A.st(A.t); };
+})();
