@@ -8,7 +8,7 @@ X3.gun=()=>rp?rp.r.q*90+45:sail?shipT():(G?.q||0)*90; X3.mevsim?.('cnd',new Date
 
 /* ---------- Kanal, boğaz, demir ve ikmal ---------- */
 function legPass(){ const v=sail.v, l=ORD[sail.li]; sail.ps=[]; if(!prefs.sc||isPt(l)) return; const b=l==='bal', o=passages(b?v.pts.b:v.pts.l,b?v.est.dBal:v.est.dLad); if(b&&v.est.wait>.4||(mk(G).ku?.[b?v.cg.load:v.cg.disch]||0)>=2&&portDelay(mk(G),b?v.cg.load:v.cg.disch)) o.push({k:'dem',t:.985}); const k=v.est.bk; if(k){ for(let i=o.length;i--;) if(o[i].k==='bunk') o.splice(i,1); if(k.leg===l&&k.stop) o.push({k:'bunk',t:Math.max(.07,k.t),n:k.n}); o.sort((x,y)=>x.t-y.t); } trfEkle(v,l,o); sail.ps=o.filter(x=>x.t>sail.t&&!(v.gz||[]).some(z=>z[0]===l&&z[1]===x.k)); }
-function startPass(o){ sail.ps.shift(); sail.ph='gec'; sail.gk=o; sail.pt=0; sail.t=o.t; if(o.k!=='trf') (sail.v.gz??=[]).push([ORD[sail.li],o.k,o.s||1,o.n||'']); if(sail.map) toggleMap(); sail.wx=null; X3.set?.(o.k,{s:o.s,y:o.y,e:o.e}); Scene3D.tgt.tod=.36; moved(); panel.scrollTop=0; }
+function startPass(o){ yerBit(); sail.ps.shift(); sail.ph='gec'; sail.gk=o; sail.pt=0; sail.t=o.t; if(o.k!=='trf') (sail.v.gz??=[]).push([ORD[sail.li],o.k,o.s||1,o.n||'']); if(sail.map) toggleMap(); sail.wx=null; X3.set?.(o.k,{s:o.s,y:o.y,e:o.e}); Scene3D.tgt.tod=.36; moved(); panel.scrollTop=0; }
 function endPass(){ X3.set?.(null); sail.ph=null; sail.gk=null; Scene3D.weather(calmSea(ORD[sail.li]+'g')); Object.assign(Scene3D.tgt,{spd:1,dep:0,port:0}); moved(); }
 function passTick(dt){ if(sail.gk.k==='trf'&&trfBekle(dt)) return; sail.pt+=dt*sail.x/GPT[sail.gk.k in GPT?sail.gk.k:'gec']; X3.p?.(sail.pt); if(sail.pt>=1) return endPass(); }
 // ikmal sahnesinde alınan miktar ve fiyat: ikmalden sonra yakılacak kısım
@@ -96,3 +96,11 @@ const IZ={ foto, ses(){ Ses.set(!Ses.on); toast(Ses.on?"Sound on":"Sound off"); 
   rp(v){ rpOpen(recOf(G.voyages.find(x=>x.id===v))); }, 'rp-t'(v){ const k=v.lastIndexOf(','), t=R.teams.find(x=>x.id===v.slice(0,k)); if(t) rpOpen(teamVoy(t)[+v.slice(k+1)],t.br); }, 'rp-x':rpClose, 'rp-i':v=>{ rp.on=1; rpGo(+v); }, 'rp-on'(){ if(!rp.on&&rp.t>=1) return IZ['rp-i'](0); rp.on=rp.on?0:1; render(true); }, 'rp-sp'(v){ rp.x=+v; render(true); } };
 // Alt ile rakam sekmeleri açar. Harf düzeni değişse de çalışsın diye tuşun yeri (e.code) okunur
 addEventListener('keydown',e=>{ if(!e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches?.('input:not([type=range]),textarea')) return; const n=/^Digit([1-8])$/.exec(e.code)?.[1], b=n&&document.querySelectorAll('nav [data-a=tab]')[n-1]; if(!b) return; e.preventDefault(); if(b.disabled||document.querySelector('dialog[open]')) return; b.click(); document.querySelectorAll('nav [data-a=tab]')[n-1]?.focus(); });
+// yolda yanından geçilen gerçek adalar, burunlar ve fenerler
+function yerLeg(){ const v=sail.v, l=ORD[sail.li]; sail.yr=null; X3.yolPlan?.(null); if(!X3.yolYer||!Scene3D.ok||isPt(l)||!prefs.sc) return; const b=l==='bal', e=v.events[v.i], D=(sail.ps||[]).map(x=>x.t); if(e&&e.leg===l) D.push(e.t);
+  const w=b?.22:.17, L=X3.yolYer(b?v.pts.b:v.pts.l,b?v.from:v.cg.load,b?v.cg.load:v.cg.disch); // olay ya da boğaz sahnesi araya girecekse yer biraz önce, sığmıyorsa hemen sonra gösterilir
+  for(const p of L) for(const t of D) if(p.t>t-w&&p.t<=t+.01) p.t=t-w>0?t-w:t+.02;
+  X3.yolPlan(X3.yolSec(L.filter(p=>p.t>=sail.t-.02&&!D.some(t=>p.t>t-w+.001&&p.t<=t+.01)),b?2:3,b?.4:.27)); }
+function yerAdim(dt){ if(!X3.yolYerinde) return 1; const p=sail.map?null:X3.yolYerinde(sail.t); if(p) sail.yr={id:p.id,s:p.s,ev:p.ev,k:ORD[sail.li]==='bal'?6.5:8}; const y=sail.yr; if(!y) return 1; y.k-=dt*sail.x; if(y.k<=0) yerBit(); return .65; }
+function yerBit(){ if(sail?.yr){ sail.yr=null; X3.yolBitir?.(); } }
+function yerIc(){ const y=sail.yr, r=y&&YERLER[y.id]; return r?`<div class="yr"><b>${r[0]}</b><i>${y.ev===0?"Leaving port":y.ev===1?"Approaching port":y.s>0?"To starboard":"To port"}</i> <span>${r[9]}</span></div>`:''; }

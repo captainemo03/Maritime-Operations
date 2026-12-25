@@ -195,7 +195,7 @@ function startSail(resume){ drStop(); arzS=dn=th=null;
   if(Scene3D.ok){ Scene3D.view('sea'); X3.flot=flotalar(); Scene3D.ship(s.cls,G.company,s.name,s.dz,shipSkin(s)); Scene3D.cargo(v.cg.cg); Scene3D.cam('dis'); } enterLeg(true); if(sail.li===0&&!sail.t) phase('dep'); if(e&&v.hij&&!v.hijS){ sail.ps=[]; sail.t=e.t; sail.ev=e; sail.res=v.log[v.log.length-1]; hijScene(); } render(true); hudSail();
 }
 function calmSea(k){ const r=rng(G.seed,sail.v.cg.id,'sea',k); return {wave:.8+r()*1.7,wind:2+r()*3,cloud:.15+r()*.45}; }
-function enterLeg(snap){ const l=ORD[sail.li], pt=isPt(l); sail.ph=null; sail.vhf=null; if(pt) X3.place?.(l==='load'?sail.v.cg.load:sail.v.cg.disch); else X3.mevsim?.(l==='bal'?sail.v.cg.load:sail.v.cg.disch,shipT()); X3.man=null; simOff(); X3.set?.(null); legPass(); Scene3D.weather(pt?{wave:.5,wind:2,cloud:.3}:calmSea(l),snap); const f=l==='load'?0:l==='bal'?0:1; Object.assign(Scene3D.tgt,{port:pt?1:0,dep:0,spd:pt?0:1,laden:l==='lad'||l==='dis'?1:.02,fill:f,unload:l==='dis'?1:0});
+function enterLeg(snap){ const l=ORD[sail.li], pt=isPt(l); sail.ph=null; sail.vhf=null; if(pt) X3.place?.(l==='load'?sail.v.cg.load:sail.v.cg.disch); else X3.mevsim?.(l==='bal'?sail.v.cg.load:sail.v.cg.disch,shipT()); X3.man=null; simOff(); X3.set?.(null); legPass(); yerLeg(); Scene3D.weather(pt?{wave:.5,wind:2,cloud:.3}:calmSea(l),snap); const f=l==='load'?0:l==='bal'?0:1; Object.assign(Scene3D.tgt,{port:pt?1:0,dep:0,spd:pt?0:1,laden:l==='lad'||l==='dis'?1:.02,fill:f,unload:l==='dis'?1:0});
   Object.assign(Scene3D.cur,{port:pt?1:0,dep:0,fill:f}); if(pt||snap) Scene3D.cur.spd=pt?0:1; const sn=Scene3D.orbit.mode==='sine'; if(pt){ if(!sn) Scene3D.cam('yuk'); } else if(['yuk','vinc'].includes(Scene3D.orbit.mode)) Scene3D.cam('dis'); sail.wx=null; }
 // dep: rıhtımdan kalkış, arr: limana yanaşma, doc: evrak masası
 function phase(p){ sail.ph=p; sail.pt=0; const l=ORD[sail.li]; if(p!=='doc') X3.place?.(p==='dep'?(l==='bal'?sail.v.from:sail.v.cg.load):l==='bal'?sail.v.cg.load:sail.v.cg.disch); if(p==='doc') return; if(Scene3D.orbit.mode!=='sine') Scene3D.cam('dis'); Scene3D.orbit.ta=p==='dep'?.95:.6; Scene3D.orbit.tr=330; Object.assign(Scene3D.tgt,{dir:p==='dep'?1:-1,dep:p==='dep'?.001:1,port:0,laden:l==='lad'?1:.02,fill:l==='lad'?1:0}); if(p==='dep') Object.assign(Scene3D.cur,{port:1,spd:0}); Scene3D.cur.dep=Scene3D.tgt.dep; Scene3D.weather({wave:.6,wind:2,cloud:.3}); if(p==='dep'&&!G.flm){ G.flm=1; Film.oyna('kalkis',sail.v.ship,`${G.company}, ilk seferi için ${PORT[l==='bal'?sail.v.from:sail.v.cg.load].name} limanından kalkıyor.`); } }
@@ -216,14 +216,14 @@ function vhfSlot(v,l,y,t){ if(!prefs.vhf||!acik('eks')||sail.vhf||sail.ph==='gec
 let hudT=0;
 const fesBak=v=>v.fs?v.fs.r!=='dev'?v.fs:null:fesTur(G,v); // yükleme limanında sözleşmenin sürüp sürmeyeceği
 function next(){ sail.t=0; sail.li++; if(sail.li>3) return endSail(); enterLeg(); if(sail.li===1&&(sail.fs=fesBak(sail.v))&&sail.map) toggleMap(); moved(); if(sail.fs) panel.scrollTop=0; }
-function tick(dt){ Film.tick();
+function tick(dt){ Film.tick(); if(!sail&&X3.adaVar?.()) X3.yolPlan(null);
   if(rp) return rpTick(dt); if(!sail) return torTick(dt); dashTick(dt); if(sail.ph==='gec') return passTick(dt); if(sail.ph==='man') return manTick(dt);
   const v=sail.v, l=ORD[sail.li]; X3.moonDay=v.est.start+dayOf(); if(sail.ev) { const t=Scene3D.tgt.tod; Scene3D.tgt.tod=sail.tod??(sail.ev.id==='aurora'?.98:t<.27?.27:t>.76?.74:t); return; }
   if(sail.vhf||sail.fs||miniOn()) return;
   if(sail.ph==='doc') return;
   if(sail.ph){ const D=sail.ph==='dep'; sail.pt+=dt*sail.x/(D?DEP:ARR)*(Film.on?.55:1); const p=Math.min(1,sail.pt); Scene3D.tgt.dep=Math.max(.001,D?p:1-p); Scene3D.tgt.spd=D?clamp((p-.36)*1.7,0,1):clamp(1-p*1.5,0,1); Scene3D.tgt.tod=todOf(v,l,D?0:1); if(vhfSlot(v,l,D?'dep':'arr',p)) return;
     if(sail.pt>=1){ if(D){ sail.ph=null; Object.assign(Scene3D.tgt,{dep:0,port:0,spd:1}); Object.assign(Scene3D.cur,{dep:0,port:0}); Scene3D.weather(calmSea(l)); moved(); } else next(); } if((hudT+=dt)>.15){ hudT=0; hudUpd(); } return; }
-  X3.near=isPt(l)?0:Math.max(0,1-sail.t/.3,(sail.t-.72)/.28); sail.t+=dt*sail.x/DUR[l]; const e=v.events[v.i], gp=sail.ps?.[0]; if(gp&&sail.t>=gp.t&&!(e&&e.leg===l&&e.t<gp.t)) return startPass(gp);
+  X3.near=isPt(l)?0:Math.max(0,1-sail.t/.3,(sail.t-.72)/.28); sail.t+=dt*sail.x/DUR[l]*yerAdim(dt); const e=v.events[v.i], gp=sail.ps?.[0]; if(gp&&sail.t>=gp.t&&!(e&&e.leg===l&&e.t<gp.t)) return startPass(gp);
   if(e&&e.leg===l){ if(sail.wx!==e.id&&sail.t>e.t-.22){ sail.wx=e.id; Scene3D.weather(EVENTS.find(z=>z.id===e.id).w); } if(sail.t>=e.t){ sail.t=e.t; return openEvent(e); } }
   else if(sail.wx&&sail.t>(sail.wxEnd||0)) { sail.wx=null; Scene3D.weather(isPt(l)?{wave:.5,wind:2,cloud:.35}:calmSea(l+'2')); }
   if(sail.t>=1){ sail.t=1; if(l==='load'){ Scene3D.tgt.fill=1; planEnd(v); phase('doc'); return moved(); } if(l==='dis') return next(); phase('arr'); if(prefs.man) return manStart(); return moved(); }
@@ -238,7 +238,7 @@ function hudSail(){
 function hudUpd(){
   const i=$('#hi'); if(!i||!sail) return; const v=sail.v,[lo,la]=posOf(),l=ORD[sail.li],o=wrap(lo),dm=(x,a,b)=>{const q=Math.abs(x),d=Math.floor(q);return `${d}°${String(Math.floor((q-d)*60)).padStart(2,'0')}′${x>=0?a:b}`;};
   live2(); ogleUp(); const ev=sail.wx&&EVENTS.find(z=>z.id===sail.wx);
-  i.innerHTML=`<b>${esc(v.ship)}</b>${phT()}, ${date(shipT())}, seferin ${n0(Math.max(1,Math.floor(shipT())-Math.floor(v.est.start)+1))}. günü<span class="kz"><br>Gemi saati ${clock()}<br>${dm(la,'K','G')} ${dm(o,'D','B')}</span>${ev?`, ${ev.n}, Bf ${ev.bf}`:''}`;
+  i.innerHTML=`<b>${esc(v.ship)}</b>${phT()}, ${date(shipT())}, seferin ${n0(Math.max(1,Math.floor(shipT())-Math.floor(v.est.start)+1))}. günü<span class="kz"><br>Gemi saati ${clock()}<br>${dm(la,'K','G')} ${dm(o,'D','B')}</span>${ev?`, ${ev.n}, Bf ${ev.bf}`:''}${yerIc()}`;
   ORD.forEach((k,j)=>{const e=$('#p-'+k); if(e) e.style.width=(j<sail.li?100:j>sail.li?0:sail.t*100)+'%';}); if(sail.map) Scene3D.moveShip(la,o,true);
 }
 const phT=()=>{ const v=sail.v,l=ORD[sail.li]; return sail.ph==='dep'?`${PORT[l==='bal'?v.from:v.cg.load].name} limanından kalkış`:sail.ph==='arr'?`${PORT[l==='bal'?v.cg.load:v.cg.disch].name} limanına yanaşma`:sail.ph==='doc'?'Yükleme evrakı':sail.ph==='gec'?passN(sail.gk):sail.ph==='man'?'Yanaşma manevrası':LEG[l]; };
@@ -260,7 +260,7 @@ function docView(){ const v=sail.v, t=CARGOS[v.cg.cg].t||'bulk', C=vCal(v), d0=C
   return `<h2>Evrak masası</h2><p>Yükleme bitti. Gemi kalkmadan önce belgeler tamamlanır.</p>${v.pn?`<p class="note">${v.pn}</p>`:''}${D.map((x,i)=>`<div class="doc" style="animation-delay:${i*.35}s"><b>${x[0]}</b><span>${x[1]}</span><i style="animation-delay:${.4+i*.35}s">${i===4&&v.remark?'!':'✓'}</i></div>`).join('')}
   ${pax?`<div class="bl"><b>${bl}</b><table><tr><td>Taşıyan</td><td>${esc(G.company)}</td></tr><tr><td>Gemi</td><td>${esc(v.ship)}</td></tr><tr><td>Yolcu</td><td>${CARGOS[v.cg.cg].n}, ${qt(v.cg.cg,e.qty)}</td></tr><tr><td>Kalkış, varış</td><td>${PORT[v.cg.load].name} – ${PORT[v.cg.disch].name}</td></tr></table><em id="stamp">İMZALANDI</em></div>`:vBL(v)+vEvrNote(v)}
   ${v.remark?`<h3>Şerh için ne yapacaksınız?</h3><button class="opt" data-a="bl" data-v="claused">Şerhi belgeye yaz ve imzala<small>Taşıyan korunur. Yükleten memnun olmaz, itibar biraz düşer.</small></button><button class="opt" data-a="bl" data-v="loi">Garanti mektubu (LOI) al, temiz imzala<small>Yükleten memnun kalır. Alıcı hasar talebi açarsa zararı siz ödersiniz.</small></button>`:`<button class="pri" data-a="bl" data-v="clean" style="width:100%">${bl==='Konşimento'?'Konşimentoyu':'Belgeyi'} imzala ve kalk</button>`}`; }
-function openEvent(e){ sail.ev=e; sail.res=null; sail.hv=null; delete sail.v.hv; delete sail.v.hd; if(sail.map) toggleMap(); render(true); hudSail(); panel.scrollTop=0; }
+function openEvent(e){ yerBit(); sail.ev=e; sail.res=null; sail.hv=null; delete sail.v.hv; delete sail.v.hd; if(sail.map) toggleMap(); render(true); hudSail(); panel.scrollTop=0; }
 function toggleMap(){ if (!sail) return; sail.map=!sail.map; const v=sail.v; if(sail.map){ const [lo,la]=posOf(); Scene3D.showGlobe({routes:[{pts:v.pts.b,c:'#ffffff',w:.3},{pts:v.pts.l,c:'#e2442c',w:.5}],marks:[v.cg.load,v.cg.disch].map(p=>({lat:PORT[p].lat,lon:PORT[p].lon,n:PORT[p].name})),ships:[{lat:la,lon:wrap(lo),n:v.ship}],month:monthOf(v.est.start+dayOf()),focus:{lat:la,lon:wrap(lo),r:260}}); Scene3D.view('globe'); } else Scene3D.view('sea'); hudSail(); }
 function sailView(){
   if(!sail) return ''; if(miniOn()) return miniView(); if(sail.fs) return fesView(); if(sail.vhf&&!sail.ev) return vhfView(); const v=sail.v, s=G.ships.find(x=>x.id===v.ship);

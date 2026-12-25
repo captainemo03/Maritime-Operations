@@ -29,10 +29,10 @@ float cR=floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*43758.5)*4
 
   /* ---------- Kuruluş ---------- */
   let H=null;
-  X.cevre=(G,t,k,ek)=>{ const r=rng('cevre',k), A=az(), duz=t.hill<=.2, gok=duz&&t.city[3]>.2, NZ=gok?15:duz?7:5, coll=COL.includes(k), out={}; H={G,k,t,oto:[],dalga:[]};
+  X.cevre=(G,t,k,ek)=>{ const r=rng('cevre',t.id), A=az(), duz=t.hill<=.2, gok=duz&&t.city[3]>.2, NZ=gok?15:duz?7:5, coll=COL.includes(k), out={}; H={G,k,t,oto:[],dalga:[]};
     if (!zm){ zm=zemin(); X.zem=C.port.children.find(o=>o.isMesh&&o.material===X.land&&!X.hills.some(h=>h[0]===o)); if (X.zem) X.zem.material=zm; }
     zm.color.set(t.land); UZ.uN.value=NZ; UZ.uT.value=coll||['aus','nar'].includes(k)||gok?0:k==='rot'?2:1;
-    const dolu=ek.map(e=>YER[e]).filter(Boolean), engel=(x0,x1,z0,z1)=>dolu.some(d=>x0<d[1]&&x1>d[0]&&z0<d[3]&&z1>d[2]);
+    const dolu=[...ek.map(e=>YER[e]).filter(Boolean),...X.yerAlan(t.y)], engel=(x0,x1,z0,z1)=>dolu.some(d=>x0<d[1]&&x1>d[0]&&z0<d[3]&&z1>d[2]);
     // adaları dağıt: merkeze yakın olan yüksek bina, sonra evler, arada park ve saha
     const L=[]; for (let j=0;j<NZ;j++) for (let i=0;i<NX;i++){ const x=(i-NX/2+.5)*AX, z=Z0-(j+.5)*AZ; L.push({i,j,x,z,s:Math.abs(x+40)/900+j*(gok?.1:.22)+r()*.75,tur:engel(x-AX/2+4,x+AX/2-4,z-AZ/2+4,z+AZ/2-4)?'park':null}); }
     L.sort((a,b)=>a.s-b.s); let nb=Math.ceil(t.city[0]*(gok?2.6:1.25)/2.2), ne=Math.ceil(t.ev/4.2); const say=L.length*.94; let c=0; for (const a of L){ if (a.tur){ continue; } c++; const u=r(); if (u<.05){ a.tur='park'; continue; } if (u<.065){ a.tur='saha'; continue; } if (u<.085){ a.tur='oto'; continue; } if (nb>0&&(ne<=0||r()<.18+.75*nb/(nb+ne))){ a.tur='bina'; nb--; } else if (ne>0){ a.tur='ev'; ne--; } else a.tur=c<say?'bos':'bos'; }
@@ -64,7 +64,7 @@ float cR=floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*43758.5)*4
 
     /* uzak sırtlar ve arkadaki ova: ufukta boş deniz kalmaz */
     if (t.hill>.02){ const l=[]; for (let i=0;i<11;i++) l.push([-2300+i*460+r()*160,-14,-1500-r()*420,520+r()*160,Math.min(210,(95+r()*70)*t.hill+25),300,r()*.6]); inst(G,X.tepe,X.uzm??=X.karli(mat('#fff',{roughness:1})),l); X.uzm.color.set(t.land).multiplyScalar(.9); }
-    { const o=box(G,X.ovm??=X.karli(mat('#fff',{roughness:1})),0,-4.4,-2500,9000,14,3000); X.ovm.color.set(t.land); o.castShadow=false; for (const s of [-1,1]) box(G,X.ovm,s*2700,-4.4,-640,2800,14,760).castShadow=false; }
+    { const o=box(G,X.ovm??=X.karli(mat('#fff',{roughness:1})),0,-4.4,-2500,9000,14,3000); X.ovm.color.set(t.land); o.castShadow=false; for (const s of [-1,1]) if (s>0?!(t.k||t.a?.length>1):!t.a) box(G,X.ovm,s*2700,-4.4,-640,2800,14,760).castShadow=false; }
 
     /* plaj ve marina: rıhtımın iki yanı */
     const vin=ek.includes('vinc'), bx=vin?-1010:-760, mx=vin?800:640, sg=new T.PlaneGeometry(420,70,40,8), sp=sg.attributes.position; sg.rotateX(-Math.PI/2); for (let i=0;i<sp.count;i++){ const x=sp.getX(i), z=sp.getZ(i), u=(z+35)/70; sp.setY(i,3.4-u*u*5.4-Math.pow(Math.abs(x)/210,6)*3.4+Math.sin(x*.07)*.25*u); } sg.computeVertexNormals(); const kum=new T.Mesh(sg,X.karli(mat(k==='aus'?'#d9a578':'#e3cf9f',{roughness:1}))); kum.position.set(bx,0,-78); kum.receiveShadow=true; G.add(kum);
