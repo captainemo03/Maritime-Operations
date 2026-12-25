@@ -137,6 +137,12 @@
    "sevda": {
     "id": "pFZP5JQG7iQjIQuC4Bku",
     "etiket": "[polite, sweet, slightly sly]"
+   },
+   "tele": {
+    "id": "cjVigY5qzO86Huf0OWal"
+   },
+   "telk": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
    }
   },
   "en": {
@@ -218,6 +224,12 @@
    "sevda": {
     "id": "pFZP5JQG7iQjIQuC4Bku",
     "etiket": "[polite, sweet, slightly sly]"
+   },
+   "tele": {
+    "id": "cjVigY5qzO86Huf0OWal"
+   },
+   "telk": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
    }
   }
  }
