@@ -26,8 +26,8 @@ function yogun(pts){ const o=[], bul=(x,y)=>{ let m=99,t=0; for (let i=0;i<=500;
   for (const [y,x,la,k] of [['bogaz',29.07,41.1,.9],['sing',103.8,1.2,1.3],['mans',1.5,51,.9],['suez',32.5,30.4,.9]]){ const z=bul(x,la); if (z.m<k&&z.t>.007&&z.t<.993) o.push({k:'trf',y,t:z.t}); } return o; }
 function trfEkle(v,l,o){ if (G.ilk||!acik('eks')) return; const pts=l==='bal'?v.pts.b:v.pts.l; if (!pts||v.trf?.[l]) return; const L=yogun(pts); if (!L.length) return; const r=rng(G.seed,v.cg.id,'trf',l), z=pick(r,L); z.e=pick(r,TRFY[z.y].e); z.t=Math.max(.005,z.t-.004); /* kanaldan ve ikmalden hemen önce */ o.push(z); o.sort((a,b)=>a.t-b.t); }
 const trfC = () => sail?.v.trf?.[ORD[sail.li]], trfAcik = () => sail?.gk?.k==='trf'&&sail.pt>=TRFP&&!trfC();
-function trfBekle(dt){ if (trfC()||sail.pt+dt*sail.x/GPT.trf<TRFP) return false; if (sail.pt<TRFP){ sail.pt=TRFP; X3.p?.(TRFP); if (X3.trf) X3.trf.bekle=1; Ses.blasts?.('.....'); render(true); hudSail(); panel.scrollTop=0; } return true; }
-function trfAtla(){ if (sail.gk.k!=='trf'||trfC()) return false; if (sail.pt<TRFP) trfBekle(1e3); else toast("Make your decision first"); return true; }
+function trfBekle(dt){ if (trfC()||sail.pt+dt*sail.x/GPT.trf<TRFP) return false; if (!sail.gk.sor){ sail.gk.sor=1; sail.pt=TRFP; X3.p?.(TRFP); if (X3.trf) X3.trf.bekle=1; Ses.blasts?.('.....'); render(true); hudSail(); panel.scrollTop=0; } return true; }
+function trfAtla(){ if (sail.gk.k!=='trf'||trfC()) return false; if (!sail.gk.sor) trfBekle(1e3); else toast("Make your decision first"); return true; }
 // sonuç: iyi doğru karar, yavas güvenli ama yavaş, yakin tehlikeli yaklaşma, temas hafif çarpma
 function trfSonuc(G,v,l,e,a){ const E=TRFE[e], r=rng(G.seed,v.cg.id,'trs',l), z=G.clr??={ok:0,n:0}, s=a===E.c?'iyi':a===2?'yavas':r()<(G.ez?.12:.3)?'temas':'yakin', d={iyi:0,yavas:.08,yakin:.12,temas:.6}[s], c=s==='temas'?Math.round((4e4+r()*8e4)/1e3)*1e3:0, rep={iyi:.4,yavas:E.y?0:-.3,yakin:-1,temas:-3}[s];
   z.n++; if (s==='iyi') z.ok++; v.A.cost+=c; v.A[l==='bal'?'xBal':'xLad']+=d; v.rep+=rep; return (v.trf??={})[l]={e,a,s,d,c}; }
