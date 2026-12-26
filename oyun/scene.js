@@ -309,9 +309,9 @@ const Scene3D = (() => {
     FX.arms=[-6,0,6].map(x=>{ const a=new T.Group(); a.position.set(x,4,-21); cyl(a,mat('#e6e9e4'),0,8,0,1,.9,16); const u=new T.Group(); u.position.y=16; const p=cyl(u,mat('#e2a522'),0,0,9,.7,.7,18,8); p.rotation.x=Math.PI/2; a.add(u); a.userData.u=u; g.add(a); return a; });
     FX.drops=pts(48,'#ffd36b',3.4,.95); g.add(FX.drops);
     FX.cars=Array.from({length:16},(_,i)=>{ const q=new T.Group(), m=mat(BOXC[i%8],{roughness:.35}); box(q,m,0,.8,0,1.9,.9,4.4); box(q,mat('#1c2b33'),0,1.55,-.2,1.7,.75,2.3); bake(q); g.add(q); return q; });
-    FX.men=Array.from({length:44},(_,i)=>{ const q=new T.Group(); const b=new T.Mesh(new T.CapsuleGeometry(.42,1,4,8),mat(BOXC[i%8])); b.position.y=1.1; q.add(b); const h=new T.Mesh(new T.SphereGeometry(.34,8,8),mat('#d9a37c')); h.position.y=2.25; q.add(h); bake(q); q.scale.setScalar(1.5); g.add(q); return q; });
+    FX.men=X.yolcular(g,44);
     FX.cows=Array.from({length:30},(_,i)=>{ const q=new T.Group(), m=mat(['#5b3a22','#8a5a34','#e8e2d6','#2b2320'][i%4]); box(q,m,0,1.3,0,.9,1.1,2.2); box(q,m,0,1.7,1.4,.6,.7,.8); for(const x of[-.3,.3]) for(const z of[-.8,.8]) box(q,m,x,.4,z,.2,.9,.2); bake(q); g.add(q); return q; });
-    FX.gang=box(g,mat('#dfe3df'),0,0,0,4,.6,1); FX.tugs=[-1,1].map(s=>{ const q=new T.Group(); const h=box(q,mat('#c2311d'),0,1.2,0,24,4,9); box(q,mat('#23282b'),0,3.4,0,25,.7,9.6); box(q,mat('#eef0ea'),2,6.4,0,8,5,6); box(q,mat('#1c2b33'),2,8,0,8.2,1.4,6.2); cyl(q,mat('#f2b632'),-4,7,1.6,.9,.9,5); bake(q); q.visible=false; return q; });
+    FX.gang=box(g,mat('#dfe3df'),0,0,0,4,.6,1); FX.tugs=[['#c2311d','POYRAZ'],['#1f5f9c','LODOS']].map(([c,a])=>{ const q=X.romor(c,a); q.visible=false; return q; });
     g.visible=false; return g;
   }
   X.vincler=()=>vk??=Vincler({T,mat,box,cyl,bake,kutuM,canvasTex,BOXC,col});
