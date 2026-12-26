@@ -107,6 +107,7 @@ function intake(sh, cg, load, disch){
 function handling(clsId, cg, port, disch){ return SHIPS[clsId].hand*CARGOS[cg].h*PORT[port].rate*(disch?.75:1); }
 
 /* ---------- Sefer hesabı ---------- */
+const ACF={u:-.05,n:0,i:.06}; // acente seçiminin liman masrafına etkisi
 function calc(s, cg, terms, opt, m, act){
   // act verilirse gerçekleşen değerlerle (süre, fiyat) hesaplar
   const sh=cls(s), A=act||{}, P=PORT;
@@ -135,7 +136,7 @@ function calc(s, cg, terms, opt, m, act){
   const covT=(tB*cov(s.port,cg.load)+tL*cov(cg.load,cg.disch)+tPL*P[cg.load].eu+tPD*P[cg.disch].eu);
   const co2e=F.ets*covT, ets=co2e*m.eua, feu=covT*F.feu;
   // liman, kanal ve sigorta
-  const pk=p=>m.own?.[p]?.25:m.his?.[p]??1, da=(P[cg.load].da*pk(cg.load)+P[cg.disch].da*pk(cg.disch))*1e3*sh.dk*(m.pc||1);
+  const pk=p=>m.own?.[p]?.25:m.his?.[p]??1, aco=opt.ac||{}, da=(P[cg.load].da*pk(cg.load)*(1+(ACF[aco.load]||0))+P[cg.disch].da*pk(cg.disch)*(1+(ACF[aco.dis]||0)))*1e3*sh.dk*(m.pc||1)+(A.dax||0);
   const can=(r,k)=>(r.fl&1?sh.suez*k:0)+(r.fl&2?sh.panama*k:0)+(r.fl&4?sh.nt*6.7:0)+(r.fl&16?sh.gt*5:0);
   const canal=can(b,.85)+can(l,1);
   const wr=x=>(x.fl&1?1:0)+(x.fl&8?1:0), war=(wr(b)+wr(l))*shipValue(s,m)*m.war/100;
@@ -301,6 +302,7 @@ function startVoyage(G,s,cg,terms,opt){
   if (est.l.fl&16) v.kut=1;
   if (est.bk) v.bkn=Math.round(est.tce-calc(s,cg,terms,{...opt,bk:undefined},m).tce);
   if (v.strike){ v.A.load+=3; (G.notes??=[]).push(`${s.name} mürettebatı düşük moral nedeniyle iş yavaşlattı. Yükleme üç gün uzadı.`); }
+  if (typeof acBas==='function') acBas(G,v);
   G.active=v; return v;
 }
 // Konşimento: güverte zabitinin makbuzunda şerh varsa üç yol vardır
@@ -321,7 +323,7 @@ function resolveEvent(G,oi){
 }
 function finishVoyage(G){
   if (G.active.fs&&G.active.fs.r!=='dev') return fesBitir(G);
-  signBL(G,'claused');
+  signBL(G,'claused'); if (typeof acKes==='function') acKes(G,G.active);
   const v=G.active, s=G.ships.find(x=>x.id===v.ship), m=v.m||G.market[v.q];
   let c=calc(s,v.cg,v.terms,v.opt,m,v.A);
   v.late=c.arrive>v.cg.lay[1]&&c.arrive>v.est.arrive; if (c.arrive>v.cg.lay[1]) { const pc=v.lpc=v.fs?.pc??.03; v.late=true; v.A.claim+=c.gross*pc; v.rep-=pc?3:1; addErr(G,'laycan',c.gross*pc,`${v.ship} ${PORT[v.cg.load].name} limanına geç vardı`); c=calc(s,v.cg,v.terms,v.opt,m,v.A); }
@@ -426,7 +428,7 @@ function ciiRef(c,yr){ const d=SHIPS[c]; return (c<4 ? 4745*Math.pow(d.dwt,-.622
 const ciiLetter = x => x<.86?'A':x<.94?'B':x<1.06?'C':x<1.18?'D':'E';
 function closeQuarter(G,profits){
   for (const c of G.cases||[]) if (c.st==='open'){ const C=CASES.find(x=>x.id===c.k), w=[0,1,2].sort((a,b)=>caseCost(G,c,b).own-caseCost(G,c,a).own)[0]; resolveCase(G,c.id,w); c.auto=1; }
-  if (typeof avKapat==='function') avKapat(G); if (typeof whKapat==='function') whKapat(G);
+  if (typeof avKapat==='function') avKapat(G); if (typeof whKapat==='function') whKapat(G); if (typeof acKapat==='function') acKapat(G);
   if (G.crisis){ autoRescue(G); if (G.bust) return null; }
   if (typeof fkKapat==='function') fkKapat(G);
   if (G.solo) rkShut(G);

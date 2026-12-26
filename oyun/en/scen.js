@@ -52,6 +52,7 @@ const ERRS = {
   evrak:["Signing a wrong bill of lading","Before signing, compare the document with the draft survey, the contract and the statement of facts. Have wrong fields corrected."],
   loi:["Clean bill of lading against a letter of indemnity","Write the remark on the document. An LOI is invalid in most courts and also costs you your P&I cover."],
   soz:["Contract not performed","Load the cargoes you signed for on time and keep a ship for the long-term contract."],
+  acente:["Unchecked port account","Compare the final account with the statement of facts and the vouchers, and dispute any item that does not match."],
   hukuk:["Wrong defence","Read the facts first. With the same damage, the seaworthiness of the ship changes the result."],
   nakit:["Cash shortage and expensive debt","Keep at least one quarter of costs in cash and consider selling a ship before you go to the loan shark."],
   denetim:["Ship detained in port","Raise the maintenance level and fix deficiencies without arguing with the inspector."],
