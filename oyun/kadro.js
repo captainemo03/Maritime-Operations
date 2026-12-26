@@ -54,7 +54,7 @@ KRKO.push(
 // Kararın yan etkisi: Temel dinlenmezse sıradaki seferde makine arızası çıkar
 function krkYan(G,E,o){ if (E.id==='ses'&&o===1) G.tml=1; if (E.ac) G.kar.ac={ q:G.q, id:E.id, ok:o===E.ac[0] }; }
 // Çeyrek başı: Korkut Bey bazen en iyi yükü kapar, şirket halka açıksa hisse toplar
-function kdTur(G){ G.kork=null; if (!G.solo||G.over||G.bust||G.ilk||G.q<(G.ez?2:1)) return; const r=rng(G.seed,'korkut',G.q), a=r(), b=r(), iy=krkIy(G,'korkut');
+function kdTur(G){ G.kork=null; if (!G.solo||G.over||G.bust||G.ilk||G.q<1||kapali(G,'rel',2)) return; const r=rng(G.seed,'korkut',G.q), a=r(), b=r(), iy=krkIy(G,'korkut');
   if (a<.3-iy*.06){ const s=G.ships.filter(x=>qEnd(G)-x.avail>20).sort((x,y)=>x.avail-y.avail)[0], m=mk(G), L=s?cargoesFor(G,s).filter(c=>!c.coa&&!G.nego[c.id]&&!fits(s,c)).map(c=>({c,x:calc(s,c,c.open,defOpt(s),m)})).filter(z=>!z.x.late&&!z.x.blocked).sort((p,q)=>q.x.tce-p.x.tce):[]; if (L.length>=5){ const c=L[0].c; G.taken[c.id]='rakip'; G.kork={ q:G.q, g:c.cg, a:c.load, b:c.disch }; } }
   const B=G.brs; if (B?.ipo&&B.hlk>0){ B.kor=Math.min(B.hlk,(B.kor||0)+3+Math.round(b*3)); if (B.kor>=KORP) B.gv=clamp(B.gv-4,0,100); } }
 const KORP=20; // Korkut Bey'in genel kurulda size karşı oy kullanmaya başladığı pay, yüzde

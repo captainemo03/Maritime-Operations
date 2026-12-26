@@ -12,7 +12,7 @@ const hurFiy = G => Math.round(HLDT*(.85+.27*rng(G.seed,'hurdaf',G.q)())), hurOk
 const hurYok = (G,s) => owned(G).length<2?'Son geminizi satamazsınız.':s.rsv?'Takımlara açık bir teklifiniz var, önce onu geri çekin.':s.mq===G.q?'Bu çeyrek aldınız. Gelecek çeyrek satabilirsiniz.':'Gemi bu çeyrek boyunca dolu, satılamaz.';
 const hurKay = G => G.hrd?.q===G.q?G.hrd:(G.hrd={ q:G.q, v:null, d:{} });
 // çeyrek başı: en yaşlı gemiye bakar. Yaş ve bakımsızlık arttıkça daha sık gelir
-function hurTur(G){ const H=hurKay(G); if (G.over||G.bust||G.ilk||G.ez&&G.q<2) return; const s=G.ships.filter(x=>hurOk(G,x)&&x.age>=8).sort((a,b)=>b.age-a.age||a.cond-b.cond)[0]; if (s&&rng(G.seed,'hurdag',G.q)()<clamp((s.age-6)*.06+(s.cond<65?.2:0),0,.9)) H.v=s.id; }
+function hurTur(G){ const H=hurKay(G); if (G.over||G.bust||G.ilk||kapali(G,'law',2)) return; const s=G.ships.filter(x=>hurOk(G,x)&&x.age>=8).sort((a,b)=>b.age-a.age||a.cond-b.cond)[0]; if (s&&rng(G.seed,'hurdag',G.q)()<clamp((s.age-6)*.06+(s.cond<65?.2:0),0,.9)) H.v=s.id; }
 function hurAc(G,s){ const H=hurKay(G); return H.d[s.id]??=(()=>{ const r=rng(G.seed,'hurda',G.q,s.cls,Math.round(s.age*4)), ldt=Math.round(cls(s).scrap/HLDT*(.97+r()*.06)/10)*10, f=hurFiy(G); return { ldt, say:Math.round(ldt*(.86+r()*.07)/10)*10, f, p:Math.round(f*(.78+r()*.05)), top:Math.round(f*(1+r()*.05)), pat:3, y:0, b:0, st:0, soz:s.age>=15?'gel':'genc' }; })(); }
 const hurTop = d => Math.round((d.b?d.ldt:d.say)*d.p*(d.y?1.025:1)/1e4)*1e4;
 // b belge, y yakıt ve pervane, p daha fazla iste, k başka hurdacı blöfü

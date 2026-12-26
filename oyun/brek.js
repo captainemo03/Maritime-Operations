@@ -67,7 +67,7 @@ function bxTSor(p){ const d=br.d; if (!d?.tc||d.st!=='acik'||!(p.r>0)||!brHarca(
   if (oy&&ko) bxTAn(p); else if (d.bid>=d.ask) bxTAn({...p,r:bxYv((d.ask+d.bid)/2)}); else if (d.pat<=0){ d.st='bitti'; brGuv('o',s.oi,-1); brGuv('c',z.ki,-1); d.log.push({w:'k',t:'Taraflar yoruldu ve görüşme kapandı.'}); } brKay(); }
 function bxTAn(p){ const d=br.d, [z,s]=bxCS(), t=brT(), r=rng(br.seed,'tcf',d.z,d.s), ha=Math.round(z.ay*30.4/7), A=[0,2,3].sort(()=>r()-.5).slice(0,2);
   const f={ id:'f'+br.no++, tc:1, w:br.w, ki:z.ki, oi:s.oi, ad:[`Zaman kiralaması, ${z.ay} ay`,`Teslim ${PORT[z.tp].name}, iade ${BXIB[z.ib]}`,s.name,''], c:s.cls, p, ay:z.ay, ha, gc2:0, kom:Math.round(p.r*28*BXKT[p.kom]/100)*100, al:0, ref:0, st:'sub', son:t+24+Math.floor(r()*8), sb:A.map(i=>({ i, ok:0, ol:t+5+Math.floor(r()*24), kt:!s.gv&&i===2&&r()<.5?1:0 })) };
-  br.F.unshift(f); br.Z=br.Z.filter(x=>x!==z); br.S=br.S.filter(x=>x!==s); d.st='kiralandi'; d.f=f.id; if (br.of.op) f.sb.forEach(b=>b.ol-=6);
+  br.F.unshift(f); hkBrok(); br.Z=br.Z.filter(x=>x!==z); br.S=br.S.filter(x=>x!==s); d.st='kiralandi'; d.f=f.id; if (br.of.op) f.sb.forEach(b=>b.ol-=6);
   const al=q=>bxTC(d,q)-bxTO(d,q); let b=null; for (let i=0;i<81;i++){ const q={...p,tes:i%3-1,iad:Math.floor(i/3)%3-1,bnk:Math.floor(i/9)%3-1,ofh:Math.floor(i/27)-1}, v=al(q); if (!b||v>b.v) b={ v, q }; } d.iy={ z:b.v-al(p), p:b.q }; }
 // Kira haftası: komisyon dört haftada bir gelir, arada makine arızası çıkabilir
 function bxKira(f,r){ f.gc2++; if (f.gc2%4===0||f.gc2>=f.ha){ const t=Math.round(f.kom*(f.gc2%4===0?1:(f.gc2%4)/4)/100)*100; f.al+=t; br.cash+=t; br.gel+=t; f.od=br.w+1; } if (f.gc2>=f.ha){ f.st='odendi'; brGuv('o',f.oi,2); brGuv('c',f.ki,2); return; }

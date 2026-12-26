@@ -1,8 +1,11 @@
 // Kolay mod: bölümler çeyrek çeyrek açılır. Gerçek piyasa verisi: eğitmenin girdiği rakamlar oyunun başlangıcı olur.
 const EZQ = { con:1, gem:1, al:1, rel:2, hiz:1, law:2, eks:2, bor:2, ter:1, trm:3, yol:2 }; // hangi bölüm kaçıncı çeyrekte açılır
 const EZT = ['', "Contracts in the More menu and Ships, Buy and sell and Shipyard under Company are now open. You can now grow the fleet and fix your income for the long term.","Law and Rivals are now open in the More menu. From now on you will also meet radio calls, document errors and legal cases. You can also try passenger lines and the stock exchange under Company.","Berths under Company are now open. Every part of the game is now available."];
-const acik = k => !G?.ez||G.over||G.q>=(EZQ[k]??0);
-const ezNote = () => !G.ez||G.q>3||G.over?'':`<div class="note"><b>${G.q?"New sections are open":"Easy mode"}</b><br>${G.q?EZT[G.q]:"This quarter you learn only to find cargo, calculate and negotiate. The other sections open one by one in later quarters."}${G.q<3&&!R?" <button class=\"lnk\" data-a=\"ez-x\">Open everything now</button>":''}</div>`;
+const acik = k => G?.hk?!hkKapali(G,k):!G?.ez||G.over||G.q>=(EZQ[k]??0);
+// k kısmı hikâyede bölüme, kolay modda n. çeyreğe kadar kapalıdır
+const kapali = (G,k,n) => G.hk?hkKapali(G,k):!!G.ez&&G.q<n;
+const ezMsg = t => G.hk?`${t} opens in a later chapter of the story`:`${t} opens in later quarters in easy mode`;
+const ezNote = () => !G.ez||G.hk||G.q>3||G.over?'':`<div class="note"><b>${G.q?"New sections are open":"Easy mode"}</b><br>${G.q?EZT[G.q]:"This quarter you learn only to find cargo, calculate and negotiate. The other sections open one by one in later quarters."}${G.q<3&&!R?" <button class=\"lnk\" data-a=\"ez-x\">Open everything now</button>":''}</div>`;
 
 /* ---------- Gerçek piyasa verisi ---------- */
 const PXK = 'navlun-piyasa', PXY = { v:["VLSFO, $/tonne",600,150,3000], h:["HSFO, $/tonne",500,100,2500], m:["MGO, $/tonne",880,200,4000], e:["EU carbon allowance, €/tonne",98,5,400], p:["Port costs, % of the game’s level",100,30,400] };

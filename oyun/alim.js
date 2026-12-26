@@ -83,7 +83,7 @@ function alScene(){ if (!alOn()){ alK=''; return false; } hud.innerHTML=''; if (
   X3.set?.(null); X3.near=0; Scene3D.view('sea'); Scene3D.ship(s.cls,l?l.old.slice(3):G.company,l?l.old:s.name,s.dz,sk); const T={port:0,dep:0,spd:.3,laden:.05,fill:0,tod:.4}; Object.assign(Scene3D.tgt,T); Object.assign(Scene3D.cur,T); if (first){ Scene3D.weather({wave:.5,wind:2,cloud:.25},1); Scene3D.cam('dis'); Object.assign(Scene3D.orbit,{ta:1.15,te:.1,tr:Math.max(225,SHIPS[s.cls].loa*1.3),a:1.15,e:.1,r:SHIPS[s.cls].loa*1.5}); } return true; }
 
 const AL = {
-  'al-c'(v){ U.mcat=v; render(true); }, 'al-ys'(v){ if (!acik('ter')) return toast('Tersane kolay modda sonraki çeyreklerde açılır'); U.dz=dzNew(+v); U.tab='co'; U.co='ter'; render(); panel.scrollTop=0; },
+  'al-c'(v){ U.mcat=v; render(true); }, 'al-ys'(v){ if (!acik('ter')) return toast(ezMsg('Tersane')); U.dz=dzNew(+v); U.tab='co'; U.co='ter'; render(); panel.scrollTop=0; },
   'gem-g'(v){ U.ship=v; render(true); },
   'al-git'(){ U.hur=null; U.jlt=null; U.tab='co'; U.co='al'; U.tes=null; U.lot=null; U.sat=null; render(); },
   al(v){ U.co='al'; U.lot=v; U.sat=null; render(); }, 'tes-op'(v){ U.tes=null; U.ship=v; U.tab='ops'; U.step='fleet'; render(); }, 'al-x'(){ U.hur=null; U.jlt=null; U.tes=null; U.lot=null; U.sat=null; render(); }, 'sa-g'(v){ U.hur=null; U.co='al'; U.sat=v; U.lot=null; render(); }, sa(v){ U.hur=null; U.sat=v; U.lot=null; render(); },

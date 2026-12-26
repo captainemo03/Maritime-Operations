@@ -8,7 +8,7 @@ const HUY = [ // rakibin huyu ve neye tepki verdiği
 const rkIy = R => clamp(R.iy||0,-3,3);
 function rkTop(G){ const g={}; for (const v of G.voyages) if (v.q===G.q-1&&!v.tc) g[v.cls]=(g[v.cls]||0)+(v.act?.gross||0); const l=Object.entries(g).sort((a,b)=>b[1]-a[1])[0]; return l?+l[0]:G.ships[0]?.cls??0; }
 // Çeyrek başında çağrılır: en çok iki rakip hamle yapar
-function rkPlan(G){ G.mv=null; if (!G.solo||G.over||G.bust||G.q<1||G.ez&&G.q<2||!G.ships.length) return; const h=G.hist[G.hist.length-1], h0=G.hist[G.hist.length-2], grew=h.fleet>(h0?.fleet??G.start.length), m=mk(G), top=rkTop(G), out=[];
+function rkPlan(G){ G.mv=null; if (!G.solo||G.over||G.bust||G.q<1||kapali(G,'rel',2)||!G.ships.length) return; const h=G.hist[G.hist.length-1], h0=G.hist[G.hist.length-2], grew=h.fleet>(h0?.fleet??G.start.length), m=mk(G), top=rkTop(G), out=[];
   const W=[grew?.85:h.k.debt>.6?.8:.35, h.k.tceIx>.95?.8:.35, h.k.tceIx<.85?.65:.3, h.k.rep<62||h.k.aer>1?.75:.2, G.crew>=2?.75:.25];
   G.rivals.forEach((R,i)=>{ if (R.bust!=null||R.sold||R.calm>G.q) return; const r=rng(G.seed,'hamle',G.q,i), u=r(), p=W[i]*(1-.1*rkIy(R)); if (u>p) return; const x={i,w:p-u,k:'',st:null}, sc=scale(top);
     if (i===0){ const S=G.ships.filter(s=>!s.bb&&!s.rsv&&s.avail<=qEnd(G)); if (grew||S.length<2||owned(G).length<2) Object.assign(x,{k:'arz',c:top,f:.95,m:Math.round(9e4*sc/1e4)*1e4}); else { const s=S.sort((a,b)=>shipValue(b,m)-shipValue(a,m))[0], z=h.k.debt>.6?.9+r()*.05:1.03+r()*.06; Object.assign(x,{k:'al',s:s.id,lo:h.k.debt>.6?1:0,p:Math.round(shipValue(s,m)*z/1e5)*1e5}); } }
@@ -46,7 +46,7 @@ function rkShut(G){ rkOn(G).forEach((x,j)=>{ if (x.st==null) rkAns(G,j,rkText(G,
 /* ---------- Görünüm ---------- */
 const rkWait = () => G?.solo&&!G.over&&!G.bust?rkOn(G).filter(x=>x.st==null).length:0;
 const iyT = R => { const v=rkIy(R); return v>=1?'<span class="good">Size karşı dostça</span>':v<=-1?'<span class="bad">Size karşı kızgın</span>':'Size karşı tarafsız'; };
-function rkBox(){ const L=rkOn(G); if (!G.solo) return ''; if (!L.length) return `<h3>Bu çeyreğin hamleleri</h3><p class="mut">${G.q<(G.ez?2:1)?'Rakipler henüz sizi izliyor. İlk hamleleri çok geçmeden gelir.':'Bu çeyrek kimse size karşı bir hamle yapmadı.'}</p>`;
+function rkBox(){ const L=rkOn(G); if (!G.solo) return ''; if (!L.length) return `<h3>Bu çeyreğin hamleleri</h3><p class="mut">${G.q<1||kapali(G,'rel',2)?'Rakipler henüz sizi izliyor. İlk hamleleri çok geçmeden gelir.':'Bu çeyrek kimse size karşı bir hamle yapmadı.'}</p>`;
   return `<h3>Bu çeyreğin hamleleri</h3>${L.map((x,j)=>{ const [t,d,o]=rkText(G,x); return `<div class="note rkm"><b>${esc(G.rivals[x.i].n)}: ${t}</b><p>${esc(d)}</p>${x.st!=null?`<p class="mut">Yanıtınız: ${o[x.st][0]}</p>`:o.map((q,k)=>`<button class="opt" data-a="rk-y" data-v="${j},${k}" ${G.cash<rkCost(x,k)?'disabled':''}><b>${q[0]}</b><small>${q[1]}</small></button>`).join('')}</div>`; }).join('')}`; }
 const rkNote = () => rkWait()?`<p class="note"><b>${G.rivals[rkOn(G).find(x=>x.st==null).i].n} bir hamle yaptı.</b> Çeyrek kapanmadan yanıt verin. <button class="lnk" data-a="tab" data-v="rel">Hamleyi gör</button></p>`:'';
 const RKA = { 'rk-y'(v){ const [j,o]=v.split(',').map(Number), x=rkOn(G)[j]; if (x?.k==='al'&&o===0&&!sure('Gemi satılacak. Onay için tekrar basın')) return; if (rkAns(G,j,o)){ toast('Yanıtınız iletildi'); if (!G.ships.some(s=>s.id===U.ship)) U.ship=G.ships[0].id; } save(); render(true); } };

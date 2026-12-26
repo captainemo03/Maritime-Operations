@@ -3,7 +3,7 @@
 // u ucuz, n liman acentesi, i özenli. Acentelik ücretinin sefer hesabına etkisi ACF içindedir (engine.js)
 const ACT3 = { u:{ n:'Hesaplı Acente', t:'En düşük teklif. Referans göndermedi, liman işlerini bazen geciktirir.', p:.02 }, n:{ n:'Liman Acentesi', t:'Limanda uzun süredir kayıtlı. Ücreti ortalama, işi genelde vaktinde bitirir.', p:.07 }, i:{ n:'Özen Acentesi', t:'Üç armatörden referansı var. Evrakı önceden hazırlar, hesabı fiş fiş gönderir.', p:.13 } };
 const ACKAL = { kil:['Kılavuzluk',.17], rom:['Römorkör',.23], rih:['Rıhtım ücreti',.29], pal:['Palamar',.06], atk:['Atık alımı',.05], ces:['Ulaşım, haberleşme ve çeşitli',.03], aco:['Acentelik ücreti',.07], fen:['Fener ve sağlık resmi',.10] };
-const acOn = G => !G.ilk&&(!G.ez||G.q>=1), acTur = (o,l) => o?.ac?.[l]||'n', acAd = (p,k) => `${PORT[p].name} ${ACT3[k].n}`, acLim = (cg,l) => l==='load'?cg.load:cg.disch, acYuv = x => Math.max(50,Math.round(x/50)*50);
+const acOn = G => !G.ilk&&!kapali(G,'ac',1), acTur = (o,l) => o?.ac?.[l]||'n', acAd = (p,k) => `${PORT[p].name} ${ACT3[k].n}`, acLim = (cg,l) => l==='load'?cg.load:cg.disch, acYuv = x => Math.max(50,Math.round(x/50)*50);
 // bir limanın normal masrafı: rıhtım ortaklığı, kriz ve piyasa çarpanları sefer hesabıyla aynıdır
 const acTaban = (m,p,c) => PORT[p].da*1e3*SHIPS[c].dk*(m.own?.[p]?.25:m.his?.[p]??1)*(m.pc||1);
 const acPro = (m,p,c,k) => acTaban(m,p,c)*(1+ACF[k]);

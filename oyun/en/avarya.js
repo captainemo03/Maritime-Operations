@@ -43,7 +43,7 @@ const AVI = [ // yük sahibinin kusur itirazına yanıt
   ["Give up the share",0,"You collected nothing. A settlement could have brought in half of the share."] ];
 const avBin = x => Math.max(1e3,Math.round(x/1e3)*1e3);
 function avTur(v,r){ const t=r?.hit&&AVE[r.id], c=CARGOS[v.cg.cg]; if (!t||!AVD[v.cg.cg]||c.t==='pax'||v.cls===21||r.cost<3e4||v.hij) return null; return t==='yuk'&&!(['cont','gen'].includes(cat(v.cls))&&c.t!=='heavy')?'sig':t; }
-const avIlk = (G,v) => G.ilk||G.ez&&G.q<2?null:(v.log||[]).find(r=>avTur(v,r));
+const avIlk = (G,v) => G.ilk||kapali(G,'eks',2)?null:(v.log||[]).find(r=>avTur(v,r));
 // dosya sefer biterken açılır. Bütün tutarlar dosyaya yazılır, sonradan değişmez
 function avAc(G,v,s,cond0){ const e=avIlk(G,v); if (!e||(G.avr??=[]).some(a=>a.id===v.id)) return null; const t=avTur(v,e), r=rng(G.seed,v.cg.id,'avarya'), T=AVT[t], u=AVD[v.cg.cg], q=v.act.qty, own=T.k.reduce((a,k)=>a+(k[1]&&k[2]==='s'?k[3]:0),0)*e.cost;
   let atik=0; const K=T.k.map(k=>{ const z=.8+r()*.4; if (k[2]==='s') return avBin(e.cost*k[3]); if (k[2]==='f') return -1; if (k[2]===''||t!=='yuk'||!k[1]) return avBin(own*k[3]*z); atik=Math.min(q*.2,Math.max(1,Math.round(own*k[3]*z/u))); return avBin(atik*u); }); // denize atılan yük tam adet ya da ton

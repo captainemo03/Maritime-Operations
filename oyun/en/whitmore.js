@@ -23,7 +23,7 @@ const WHE = { cyclone:'yar',winter:'yar',rogue:'yar',icing:'yar',spout:'yar',slo
 const whMuaf = (G,w) => avBin(((G.ins?.ded??1)?12e3:5e3)*scale(w.cls)), whBul = id => (G.whl||[]).find(w=>w.id===id), whAcik = G => (G.whl||[]).filter(w=>w.st<9);
 const whIy = (G,d) => { const K=G.kar??={iy:{},q:-1,on:null,gec:[],son:[],hist:[]}; K.iy.whit=clamp((K.iy.whit||0)+d,-5,5); };
 // dosya sefer biterken açılır. Kaza giderinin üçüncü kişilere ait kısmı kulüpten istenir
-function whAc(G,v,s,cond0){ if (G.ilk||G.ez&&G.q<2||v.hij) return null; const e=(v.log||[]).find(r=>r.hit&&!r.rob&&WHE[r.id]&&r.cost>=3e4); if (!e||(G.whl??=[]).some(w=>w.id===v.id)) return null;
+function whAc(G,v,s,cond0){ if (G.ilk||kapali(G,'eks',2)||v.hij) return null; const e=(v.log||[]).find(r=>r.hit&&!r.rob&&WHE[r.id]&&r.cost>=3e4); if (!e||(G.whl??=[]).some(w=>w.id===v.id)) return null;
   const r=rng(G.seed,v.cg.id,'kulup'), E=EVENTS.find(x=>x.id===e.id), i=v.log.indexOf(e), bos=v.events?.[i]?.leg==='bal'; let k=WHE[e.id]; if (k==='yuk'&&(bos||v.ga||v.cls===21||CARGOS[v.cg.cg].t==='pax')) k='yar';
   const T=WHT[k], yok=T.d.filter(d=>r()<(d==='amb'&&cond0<72||d==='din'&&(s.yor??25)>55?.85:.2)).slice(0,2), L=[...T.d,...T.x,'kab'].map(d=>[d,r()]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
   const w={ id:v.id, k, ev:e.id, ship:v.ship, cls:v.cls, q:G.q, rt:[v.cg.load,v.cg.disch], amt:avBin(e.cost*(.4+r()*.15)), L, yok:Object.fromEntries(yok.map(d=>[d,1])), s:{}, d:0, st:0 }; G.whl.push(w); if (G.whl.length>12) G.whl=G.whl.filter(x=>x.st<9||x.q>=G.q-6); return w; }

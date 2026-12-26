@@ -282,7 +282,7 @@ function planEvents(G,s,cg,c){
   // liman devleti denetimi: bakımsız gemide daha sık ve daha sert
   { const z=rng(G.seed,cg.id,'psc'), leg=z()<.5?'load':'dis', P=PORT[leg==='load'?cg.load:cg.disch], strict=P.eu||['med','nwe','bal','use','usg','nop'].includes(P.basin)?1:.55; if (z()<(.06+clamp((84-s.cond)/60,0,.4))*strict*(M.psc||1)&&!ev.some(e=>e.leg===leg)) ev.push({id:'psc',leg,t:.35,pos:[P.lon,P.lat]}); }
   // konteyner gemisine tehlikeli yük: istif planı
-  if (cat(s.cls)==='cont'&&(!G.ez||G.q>1)&&!ev.some(e=>e.leg==='load')&&rng(G.seed,cg.id,'imdg-v')()<.5){ const P=PORT[cg.load]; ev.push({id:'imdg',leg:'load',t:.3,pos:[P.lon,P.lat]}); }
+  if (cat(s.cls)==='cont'&&!kapali(G,'eks',2)&&!ev.some(e=>e.leg==='load')&&rng(G.seed,cg.id,'imdg-v')()<.5){ const P=PORT[cg.load]; ev.push({id:'imdg',leg:'load',t:.3,pos:[P.lon,P.lat]}); }
   // Kuzey Deniz Rotası’nda buz sıkışması
   if (c.l.fl&16){ const z=rng(G.seed,cg.id,'buz'); if (z()<.8){ const t=.42+z()*.14; ev.push({id:'buz',leg:'lad',t,pos:along(c.l.pts,t)}); } }
   const o={bal:0,load:1,lad:2,dis:3}; return ev.sort((a,b)=>o[a.leg]-o[b.leg]||a.t-b.t);
@@ -362,7 +362,7 @@ const coaDue = G => (G.coa||[]).filter(c=>G.q>=c.from&&G.q<c.from+c.n).map(c=>{ 
 
 /* ---------- Hukuk ve sigorta ---------- */
 const DED = [70e3,190e3], INSC = (G,s) => ((G.ins?.ded??1)?0:16e3*scale(s.cls))+(G.ins?.fdd?7e3*scale(s.cls):0);
-function newCase(G,v,s){ G.cases??=[]; if (G.ez&&G.q<2) return; const r=rng(G.seed,v.cg.id,'law'); if (G.cases.filter(c=>c.st==='open').length>=3||r()>.17+(v.inc?.4:0)) return;
+function newCase(G,v,s){ G.cases??=[]; if (kapali(G,'law',2)) return; const r=rng(G.seed,v.cg.id,'law'); if (G.cases.filter(c=>c.st==='open').length>=3||r()>.17+(v.inc?.4:0)) return;
   const pool=CASES.filter(c=>(!c.fam||c.fam.includes(cat(v.cls)))&&!c.no?.includes(v.cls)&&(!c.inc||v.inc)&&!(c.id==='ga'&&v.ga)&&!(c.id==='wet'&&v.cls===21)); let u=r()*pool.reduce((a,c)=>a+c.w*(c.inc?2.5:1),0); const C=pool.find(c=>(u-=c.w*(c.inc?2.5:1))<=0)||pool[0], sc=scale(v.cls);
   G.cases.push({ id:v.id, k:C.id, vr:Math.floor(r()*C.v.length), ship:v.ship, cls:v.cls, q:G.q, rt:[v.cg.load,v.cg.disch], amt:Math.round(C.amt*sc*(.7+r()*.6)/1e4)*1e4, st:'open' }); }
 function caseCost(G,c,oi){ const C=CASES.find(x=>x.id===c.k), ok=C.v[c.vr][1]===oi, o=C.o[oi], pay=c.amt*(ok?o[1]:o[2]), sc=scale(c.cls), ded=DED[G.ins?.ded??1]*sc, cov=C.cov&&!o[3]; return { ok, cov, pay, own:cov?Math.min(pay,ded):pay, fee:G.ins?.fdd?0:22e3*sc }; }

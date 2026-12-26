@@ -70,7 +70,7 @@ const KRKO = [
 ];
 const krkF = G => { const L=owned(G); return clamp(L.reduce((a,s)=>a+scale(s.cls),0)/Math.max(1,L.length)*Math.sqrt(Math.max(1,L.length)/2),.6,4.5); };
 const krkPara = (G,c) => Math.round(c*1e3*krkF(G)/1e3)*1e3;
-const krkAcik = G => !G.ilk&&(!G.ez||G.q>=1)&&!G.over&&!G.bust;
+const krkAcik = G => !G.ilk&&!kapali(G,'kim',1)&&!G.over&&!G.bust;
 const krkIy = (G,w) => G.kar?.iy[w]||0;
 // Para şirketin gelir gider hesabına girer: masraf bakım satırına, gelir diğer gelire yazılır
 function krkEt(G,e,w){ const c=krkPara(G,e.c||0); if (c<0){ G.cash+=c; G.qx.maint=(G.qx.maint||0)-c; } else if (c>0){ G.cash+=c; G.qx.gain=(G.qx.gain||0)+c; } if (e.r) G.rep=clamp(G.rep+e.r,5,100); for (const s of owned(G)){ if (e.m) s.mor=clamp((s.mor??70)+e.m,0,100); if (e.y) s.yor=clamp((s.yor??25)+e.y,0,100); if (e.k) s.cond=clamp(s.cond+e.k,30,98); } if (e.i) G.kar.iy[w]=clamp(krkIy(G,w)+e.i,-5,5); return c; }

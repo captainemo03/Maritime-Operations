@@ -3,7 +3,7 @@
 // u ucuz, n liman acentesi, i özenli. Acentelik ücretinin sefer hesabına etkisi ACF içindedir (engine.js)
 const ACT3 = { u:{ n:"Budget Agency", t:"Lowest quote. Sent no references and sometimes delays port formalities.", p:.02 }, n:{ n:"Port Agency", t:"Registered in the port for years. Average fee, usually finishes on time.", p:.07 }, i:{ n:"Careful Agency", t:"References from three owners. Prepares the papers early and sends a voucher for every item.", p:.13 } };
 const ACKAL = { kil:["Pilotage",.17], rom:["Tugs",.23], rih:["Berth fee",.29], pal:["Mooring",.06], atk:["Waste collection",.05], ces:["Transport, communications and sundries",.03], aco:["Agency fee",.07], fen:["Light and health dues",.10] };
-const acOn = G => !G.ilk&&(!G.ez||G.q>=1), acTur = (o,l) => o?.ac?.[l]||'n', acAd = (p,k) => `${PORT[p].name} ${ACT3[k].n}`, acLim = (cg,l) => l==='load'?cg.load:cg.disch, acYuv = x => Math.max(50,Math.round(x/50)*50);
+const acOn = G => !G.ilk&&!kapali(G,'ac',1), acTur = (o,l) => o?.ac?.[l]||'n', acAd = (p,k) => `${PORT[p].name} ${ACT3[k].n}`, acLim = (cg,l) => l==='load'?cg.load:cg.disch, acYuv = x => Math.max(50,Math.round(x/50)*50);
 // bir limanın normal masrafı: rıhtım ortaklığı, kriz ve piyasa çarpanları sefer hesabıyla aynıdır
 const acTaban = (m,p,c) => PORT[p].da*1e3*SHIPS[c].dk*(m.own?.[p]?.25:m.his?.[p]??1)*(m.pc||1);
 const acPro = (m,p,c,k) => acTaban(m,p,c)*(1+ACF[k]);
