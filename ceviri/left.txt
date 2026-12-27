@@ -26,6 +26,8 @@ gazete.js: Dinçlerbirliği
 gazete.js: Çaydanlıkspor
 gazete.js: Pişmaniyespor
 gazete.js: Cağkebapspor
+SÖZ MV Hatır
+hikson.js: MV Hatır
 insa.js: Tuzla, Türkiye
 insa.js: Yalova, Türkiye
 izle.js REGEX /ı/g

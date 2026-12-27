@@ -20,7 +20,7 @@ function rkPlan(G){ G.mv=null; if (!G.solo||G.over||G.bust||G.q<1||kapali(G,'rel
   out.sort((a,b)=>b.w-a.w); if (out.length) G.mv={q:G.q,l:out.slice(0,2)}; for (const x of G.mv?.l||[]) if (x.k==='mus') x.r0=G.rep; }
 const rkOn = G => G.mv?.q===G.q?G.mv.l:[];
 // Bu çeyrekte navlunu etkileyen çarpan
-const rkF = (G,c) => rkOn(G).reduce((a,x)=>x.c===c?a*x.f:a,1)*(G.bon&&G.bon.c===c&&G.q>=G.bon.a&&G.q<=G.bon.b?G.bon.f:1);
+const rkF = (G,c) => rkOn(G).reduce((a,x)=>x.c===c?a*x.f:a,1)*(G.hk?.nv||[]).reduce((a,n)=>G.q>=n.a&&G.q<=n.b?a*n.f:a,1)*(G.bon&&G.bon.c===c&&G.q>=G.bon.a&&G.q<=G.bon.b?G.bon.f:1);
 const rkApply = (G,c,L) => { const f=rkF(G,c); return f===1?L:L.map(x=>({...x,mkt:x.mkt*f,resv:x.resv*f,open:{...x.open,rate:rnd(x.open.rate*f)}})); };
 function rkText(G,x){ const c=x.c!=null?SHIPS[x.c].name:'', s=x.s&&G.ships.find(y=>y.id===x.s), P=v=>'%'+Math.abs(Math.round((v-1)*100));
   return { arz:['Filosunu büyütüyor',`Sizin çalıştığınız ${c} sınıfına iki gemi daha soktu. Gemi çoğalınca bu sınıfta navlun ${P(x.f)} düştü.`,[['Kiracılara erken git',`Müşteri ziyaretleri ${usdK(x.m)} tutar, düşüşün yarısını geri alırsınız`],['Bekle','Para harcamazsınız, düşük navlun bu çeyrek sürer']]],
