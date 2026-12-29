@@ -5110,5 +5110,22 @@
 "Kasada en az {0} olunca alabilirsiniz.": "You can buy it once you have at least {0} in cash.",
 "MV Hatır filoya katıldı": "MV Hatır joined the fleet",
 "Bu karar hikâyeyi bitirir. Onay için tekrar basın": "This decision ends the story. Press again to confirm",
-"Şirketiniz üç gemili günlerine döner. Onay için tekrar basın": "Your company goes back to its three-ship days. Press again to confirm"
+"Şirketiniz üç gemili günlerine döner. Onay için tekrar basın": "Your company goes back to its three-ship days. Press again to confirm",
+"İngiltere": "United Kingdom",
+"Curaçao, Bonaire": "Curaçao, Bonaire",
+"Bu adla liman bulunamadı. Yerel adını ya da ülkesini deneyin.": "No port found with that name. Try its local name or its country.",
+"Liman ya da ülke ara": "Search for a port or country",
+"Liman adı yazın": "Type a port name",
+"Bu limanın konumu açık deniz verisinden gelir. Derinliği, hızı ve masrafı oyun için yapılmış yaklaşık değerlerdir, gerçek seferde kullanmayın.": "The position of this port comes from open maritime data. Its depth, handling speed and costs are approximate values made for the game, so do not use them on a real voyage.",
+"Broker bu liman için yük arasın": "Ask the broker for cargo at this port",
+"Dünyanın bütün limanları": "Ports around the world",
+"Listede {0} liman var. Bir liman seçin, broker o limandan çıkan ve o limana giden yükleri bulsun. {1}": "There are {0} ports in the list. Pick one and the broker will look for cargo to and from it. {1}",
+"Bu çeyrek {0} liman daha sorabilirsiniz.": "Ports you can still ask about this quarter: {0}.",
+"Bu çeyreğin üç sorusunu kullandınız.": "You have used all three requests for this quarter.",
+"{0} yük bulundu, listeye eklendi.": "cargoes found and added to the list: {0}.",
+"Bu gemiye uygun yük çıkmadı.": "No cargo suits this ship.",
+"Liman bu gemi için çok sığ.": "The port is too shallow for this ship.",
+"Dünyanın öteki limanları": "Other ports of the world",
+"Broker {0} için {1} yük buldu.": "Broker's result for {0}. Cargoes found: {1}.",
+"{0} için bu gemiye uygun yük çıkmadı.": "No cargo for {0} suits this ship."
 }

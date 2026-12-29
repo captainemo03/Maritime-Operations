@@ -68,7 +68,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 - On iki dönüm noktası rozeti
 - Oyun sonunda ödül kürsüsü
 - Rehberde arama ve terim sözlüğü
-- Liman rehberi: 82 limanın derinliği, yükleri, masrafı ve kuyruğu
+- Liman rehberi: 82 ana limanın derinliği, yükleri, masrafı ve kuyruğu; aramayla dünyadaki 3.022 liman daha
 - Çeyrek takvimi: her geminin seyir, liman, kira ve boş günleri
 - Oyunu dosyaya kaydetme ve başka bilgisayarda sürdürme
 - Seferleri tablo (CSV) olarak indirme: öğrenci hesabını elektronik tabloda yapar
@@ -160,6 +160,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Yük ve gecikme dengesi**: `node zarar.js 8` her filo için yüklerin piyasaya oranını, tahminî ve gerçekleşen TCE farkını yazar.
 - **İnternet sayfası**: `index.html`, `sw.js` ve `manifest.webmanifest` dosyalarını `site.py` üretir. GitHub Pages `main` dalının kök klasörünü yayınlar. Test: `site_t.js`.
 - **Batana kadar** (`sonsuz.js`): tek oyuncunun süresiz oyunu. Piyasa her çeyrek uzar, üçüncü yıldan sonra gittikçe derinleşen krizler gelir, batan rakibin yerini yeni şirket alır, 30 yaşını geçen gemi söküme gider. Rekor tarayıcıda saklanır. Testler: `uz_t.js`, ekransız uzun deneme `node uzun.js 4 100`.
+- **Dünya limanları** (`dunyaveri.js`, `dunya.js`, `dunya3d.js`): ana 82 limana ek 3.022 liman. Deniz yolu tarayıcıda, sıkıştırılmış ağ üzerinde A* ile hesaplanır, ana limanlar arasındaki hazır rotalarla farkı ortanca %0,1’in altındadır. Oyuncu her çeyrek üç liman için broker'dan yük ister. Konumlar searoute 1.7.1 (Apache-2.0) ve Natural Earth (kamu malı) verisinden gelir; derinlik, hız ve masraf oyun için yaklaşık değerlerdir. Veriyi üreten betikler: `dunya_kur/`. Denemeler: `dn_t.js`, `dny_t.js`, `dns_t.js`.
 - **Gerçek yerler** (`yerler.js`, `scene15.js`): 82 limanın kendi tepeleri, köprüleri, tanınan yapıları ve yakın adaları; sefer yolunda 183 gerçek ada, burun ve fener. Liste `ceviri/yerler.py` dosyasındadır, çalıştırınca `yerler.js` yeniden oluşur. Denemeler: `testler/yol_t.js` (baştan sona seferler), `testler/yer_t.js` (resimler).
 - **Broker ekleri** (`brek.js`, `brekran.js`, `brtel.js`): süresiz broker kariyeri (ekip, Londra ve Singapur ofisleri, sezon sıralaması, durgunluk dönemleri), zaman kiralaması ve kiradan düşme hesabı, çarter parti maddeleri, müşteriye FFA, karakterli rakip brokerler ve ortak iş, süreli telefon görüşmesi. Deneme: `testler/brk_t.js`, kariyer dengesi: `testler/brkar.js`.
 - **Mrs. Whitmore ve Hurdacı Sefer** (`whitmore.js`, `hurdaci.js`): her kazadan sonra arayan P&I kulübü uzmanı, soruya göre belge seçimi, eksik ya da sonradan düzenlenmiş belgede ödeme reddi; yaşlı gemiye LDT üzerinden teklif veren hurdacı, fiyat pazarlığı, sertifikalı tersane ya da belgesiz sahil kararı. Deneme: `testler/whsf_t.js`.

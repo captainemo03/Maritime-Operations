@@ -314,3 +314,7 @@ button.ship{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14p
 .hkl span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;font-size:.85em}
 .hkl .on{font-weight:700}
 .hkl .ok{opacity:.75}
+
+/* dünya limanları: arama ve broker kutusu */
+.dna{margin:8px 0 12px}.dna label{display:block}.dna input{width:100%}.dnl{display:grid;gap:4px;margin-top:6px}.dnl button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;min-height:44px;padding:8px 12px}.dnl button b{font-weight:600;overflow-wrap:anywhere}.dnl button .mut{flex:none;max-width:55%;text-align:right}.dnl p{margin:4px 0}
+.dnb{margin-top:20px;padding-top:4px;border-top:1px solid var(--line)}.dnb ul{margin:6px 0 10px;padding-left:18px}

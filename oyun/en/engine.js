@@ -64,7 +64,7 @@ const monthOf = day => Math.floor(day/30)%12;
 /* ---------- Rota ---------- */
 function routes(a,b){
   if (a===b) return [{ nm:60, eca:0, fl:0, pts:[[PORT[a].lon,PORT[a].lat],[PORT[a].lon,PORT[a].lat]] }];
-  const f = ROUTES[a+b], raw = f || ROUTES[b+a];
+  const f = ROUTES[a+b], raw = f || ROUTES[b+a]; if (!raw) return dnRota(a,b);
   const K = kutupYol(a,b), R = raw.map(([nm,eca,fl,g]) => { let p=[]; for (let i=0;i<g.length;i+=2) p.push([g[i]/10,g[i+1]/10]); if (!f) p.reverse(); return { nm, eca, fl, pts:p }; });
   return K ? [...R,K] : R;
 }
@@ -168,17 +168,17 @@ const rstep = v => v>=400?5:v>=100?1:.05, rnd = v => { const s=rstep(v); return 
 /* ---------- Yük havuzu ---------- */
 function makeCargoes(seed,q,m,n=18,classes=[0,1,2,3]){
   const out=[];
-  for (const c of classes) for (let i=0;i<n;i++){
-    const r=rng(seed,'cg',q,c,i), [cg,load,disch]=pick(r,TRADES[c]).split(' ');
+  for (const c of classes) for (let i=0;i<n;i++){ const r=rng(seed,'cg',q,c,i), [cg,load,disch]=pick(r,TRADES[c]).split(' '); out.push(yukYap(r,`${q}-${c}-${i}`,q,i/n,c,cg,load,disch,m)); }
+  return out;
+}
+function yukYap(r,id,q,u,c,cg,load,disch,m){
     const sh=SHIPS[c], it=intake(sh,cg,load,disch), g=it.q>9000?500:it.q>2500?100:it.q>600?10:5, qty=Math.max(g,Math.floor(it.q*(.93+r()*.05)/g)*g);
-    const a=Math.round(q*DAYQ-4+i/n*92+r()*8), t={cg,load,disch,qty};
+    const a=Math.round(q*DAYQ-4+u*92+r()*8), t={cg,load,disch,qty};
     const mr=solveRate(c,t,m,m.tc[c]*((SHIPS[c].prem??1.13)*1.08+.25)*(1+norm(r)*.09));
     const pe=Math.floor(r()*PERSONAS.length), P=PERSONAS[pe], resv=mr*(1.02+r()*.09);
     const r2=v=>Math.round(v/500)*500, r3=v=>Math.max(g,Math.round(v/g)*g), liq=isTank(c);
-    out.push({ id:`${q}-${c}-${i}`, c, ...t, lay:[a,a+10+Math.floor(r()*6)], lr:liq?r3(qty/1.3):r3(handling(c,cg,load)*.88), dr:liq?r3(qty/1.7):r3(handling(c,cg,disch,1)*.88),
-      pe, mkt:mr, resv, open:{ rate:rnd(resv*(P.open+r()*.04)), dem:r2(m.tc[c]*(.85+r()*.15)), comm:3.75 } });
-  }
-  return out;
+    return { id, c, ...t, lay:[a,a+10+Math.floor(r()*6)], lr:liq?r3(qty/1.3):r3(handling(c,cg,load)*.88), dr:liq?r3(qty/1.7):r3(handling(c,cg,disch,1)*.88),
+      pe, mkt:mr, resv, open:{ rate:rnd(resv*(P.open+r()*.04)), dem:r2(m.tc[c]*(.85+r()*.15)), comm:3.75 } };
 }
 function fits(s,cg){
   const sh=cls(s);
@@ -210,7 +210,7 @@ const owned = G => G.ships.filter(s=>!s.bb), valOf = (G,m) => owned(G).reduce((a
 function cargoesFor(G,s){
   G._c = G._c&&G._c.q===G.q ? G._c : {q:G.q,c:{}};
   const t=cls(s).types, near=SHIPS.filter(c=>c.types.some(x=>t.includes(x))).map(c=>c.id), l=near.flatMap(c=>G._c.c[c]??=(x=>G.solo?rkApply(G,c,x):x)(makeCargoes(G.seed,G.q,mk(G),G.pool,[c])));
-  return [...coaDue(G),...l].filter(c=>!G.taken[c.id]&&c.lay[1]>=s.avail&&(c.coa||!G.zor||rng(G.seed,c.id,'kapan')()>.3));
+  return [...coaDue(G),...l,...dnYukler(G,s,near)].filter(c=>!G.taken[c.id]&&c.lay[1]>=s.avail&&(c.coa||!G.zor||rng(G.seed,c.id,'kapan')()>.3));
 }
 const defOpt = s => { const v=s?cls(s).def:12.5; return {kb:v,kl:v,rb:0,rl:0,...(s?.up?.lng?{fu:'lng'}:{})}; };
 

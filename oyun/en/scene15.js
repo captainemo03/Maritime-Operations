@@ -253,7 +253,7 @@
   };
   YP.gok=g=>{ gokd(g,0,0,26,178,'#c9b48c',.96); box(g,M1('#e6ddc8'),0,182,0,16,12,16); }; YP.gokb=g=>{ gokd(g,0,0,24,214,'#a9bcc6',.55,6); koni(g,M1('#dfe6e8'),0,236,0,7,46,8); gokd(g,56,-14,18,128,'#8fa9b5',.9); };
   YP.burjk=g=>{ const s=new T.Shape(); s.moveTo(-18,0); s.lineTo(20,0); s.quadraticCurveTo(34,60,-6,112); s.lineTo(-18,112); const q=new T.Mesh(new T.ExtrudeGeometry(s,{depth:20,bevelEnabled:false,curveSegments:14}),cam('#a9c2cc')); q.position.z=-10; g.add(q); };
-  X.kart=id=>LK[id]||{}; X.yerAlan=y=>(y||[]).map(([n,x,z,s=1])=>{ const r=(YR[n]??46)*s; return r?[x-r,x+r,z-Math.min(r,64),z+Math.min(r,56)]:null; }).filter(Boolean);
+  X.kart=id=>LK[id]||(LK[id]=X.dnKart?.(id))||{}; X.yerAlan=y=>(y||[]).map(([n,x,z,s=1])=>{ const r=(YR[n]??46)*s; return r?[x-r,x+r,z-Math.min(r,64),z+Math.min(r,56)]:null; }).filter(Boolean);
 
   /* ---------- Dağ sırası: limanın arkasında ufku kaplar ---------- */
   function dag(g,[c,h,kar],id){ mevsim(PORT[id].lat); const s=tohum(id), W=5200, D=1250, f=(u,v)=>{ const on=ym(1,.25,v), ar=ym(-1,-.7,v), kn=ym(1,.86,Math.abs(u)); return -12+(h*1.05)*on*ar*(.2+.62*Math.pow(sirt(u*7,v*2.4+2,s),1.25)+.34*Math.pow(sirt(u*19,v*6+2,s+9),1.4))*(.8+.35*fbm(u*3,1,s))*lerp(.35,1,kn)+(sirt(u*30,v*9,s)-.5)*h*.1*on; }; const m=arazi(W,D,f,c,h*.86,yb()<1?120:210,yb()<1?26:44,{kar,dik:.62}); m.position.set(0,0,-1500); m.receiveShadow=false; g.add(m); }
