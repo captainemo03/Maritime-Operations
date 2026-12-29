@@ -54,7 +54,7 @@
       else { const d=Math.random()<.5?1:-1; u={x:rnd(420,900),z:-d*rnd(260,620),a:d>0?-Math.PI/2:Math.PI/2}; }
       u.k=k; u.v=v; engel=engeller(.5,own); if (yolVar(u,1,own,1,first?60:90,3)<(small?14:30)) continue;
       const F=!small&&k!=='ferry'&&k!=='cruise'&&X.flot?.length&&Math.random()<.6?X.flot[Math.random()*X.flot.length|0]:null, g=MAKE[k](F?.h), L=SZ[k]; if (F){ yazi(g,F,k); u.ad=F.n; } g.rotation.order='YXZ'; g.userData.w=wake(g,L,EN[k]||L*.24); g.userData.l=lit(g,L,small?6:30,small?9:L*.13+4); Object.assign(u,{k,v,ph:rnd(0,9)}); sea().add(g); traf.push({g,u}); return; } }
-  const drop=q=>{ sea().remove(q.g); q.g.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); }); };
+  const drop=q=>{ sea().remove(q.g); q.g.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); if (o.isMesh) o.material.map?.dispose?.(); }); };
   function stepTraffic(dt,night){ const ok=!X.k&&tgt.port<.3&&!X.man&&!cur.dep&&!X.quiet&&!X.hush&&!(X.buzVar?.()>.1)&&cur.wave<4.4;
     if (ok&&!on){ on=true; add(1); add(1); if (X.near>.2) add(1); tT=rnd(5,9); } if (!ok&&(X.k||X.man||X.hush||X.buzVar?.()>.6||tgt.port>.3||cur.dep)){ on=false; while (traf.length) drop(traf.pop()); return; }
     if (ok&&(tT-=dt)<0){ tT=rnd(5,12); if (traf.length<(X.near>.2?5:3)) add(0); }

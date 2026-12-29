@@ -339,7 +339,8 @@ const Scene3D = (() => {
   /* ---------- Hava ve canlılar ---------- */
   let rain,snow,spray,bolt,spout,ice=[],whales=[],lam,sunL,smoke,volc;
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  function pts(n,c,s,o=.8){ const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(n*3),3)); const tx=canvasTex(32,32,x=>{const q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,32,32);}); const p=new T.Points(g,new T.PointsMaterial({color:c,size:s,map:tx,transparent:true,opacity:o,depthWrite:false})); p.frustumCulled=false; return p; }
+  let ptx=null; // bütün ışık noktaları tek dokuyu paylaşır, sefer değiştikçe bellek büyümez
+  function pts(n,c,s,o=.8){ const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(n*3),3)); const tx=ptx??=canvasTex(32,32,x=>{const q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,32,32);}); const p=new T.Points(g,new T.PointsMaterial({color:c,size:s,map:tx,transparent:true,opacity:o,depthWrite:false})); p.frustumCulled=false; return p; }
   function makeFx(sc){
     const n=3000, g=new T.BufferGeometry(), a=new Float32Array(n*6); for(let i=0;i<n;i++){const x=rnd(-220,220),y=rnd(-20,170),z=rnd(-220,220);a.set([x,y,z,x-.5,y+3.4,z],i*6);} g.setAttribute('position',new T.Float32BufferAttribute(a,3));
     rain=new T.LineSegments(g,new T.LineBasicMaterial({color:'#cfe0e6',transparent:true,opacity:.38})); rain.frustumCulled=false; sc.add(rain);
@@ -397,7 +398,7 @@ const Scene3D = (() => {
     R.setPixelRatio(Math.min(devicePixelRatio||1,1.5)); R.toneMapping=T.NoToneMapping;
     cam=new T.PerspectiveCamera(42,1,1,9000); sea=new T.Scene(); sea.fog=new T.FogExp2('#cfe6ee',.0004);
     sea.add(makeSky(),makeOcean()); lam=new T.HemisphereLight('#dcecf2','#29444a',1.3); sunL=new T.DirectionalLight('#fff',2.4); sea.add(lam,sunL,sunL.target);
-    port=makePort(); sea.add(port); makeFx(sea); makeGlobe(); ok=true; if (X.kur) X.kur(); else shadows(true);
+    port=makePort(); sea.add(port); makeFx(sea); makeGlobe(); ok=true; if (X.kur) X.kur(); else shadows(true); kopma(canvas);
     const ro=new ResizeObserver(size); ro.observe(canvas.parentElement); size();
     let dn=null,pd=0; const P=new Map();
     canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);dn=[e.clientX,e.clientY];orbit.idle=0;});
@@ -409,11 +410,17 @@ const Scene3D = (() => {
     canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0011));},{passive:false});
     if(!manual)requestAnimationFrame(loop); return true;
   }
+  // Cihaz 3D görüntüyü bellekten atarsa oyun sürer: önce kendiliğinden geri gelmesi beklenir, gelmezse yenileme düğmesi çıkar
+  function kopma(cv){ let z=0; const not=t=>{ let e=document.getElementById('gl-not'); if (!t) return e?.remove(); if (!e){ e=document.createElement('div'); e.id='gl-not'; e.setAttribute('role','status'); cv.parentElement.append(e); } e.replaceChildren(Object.assign(document.createElement('span'),{textContent:t}),Object.assign(document.createElement('button'),{type:'button',className:'pri',textContent:"Refresh",onclick:()=>location.reload()})); };
+    cv.addEventListener('webglcontextlost',()=>{ clearTimeout(z); z=setTimeout(()=>not("The 3D view has stopped. Your save is safe. Refresh the page to continue where you left off."),2500); });
+    cv.addEventListener('webglcontextrestored',()=>{ clearTimeout(z); not(''); X.geri?.(); size(); }); }
   function size(){ const p=R.domElement.parentElement; W=Math.max(1,p.clientWidth);H=Math.max(1,p.clientHeight);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix(); }
-  function loop(ts){ const dt=Math.min(.05,(ts-last)/1000||.016); last=ts; if(!document.hidden){ step(dt); if(!manual) tune(ts); } if(!manual)requestAnimationFrame(loop); }
+  // Telefon ve tablette saniyede en çok 30 kare çizilir: cihaz ısınmaz, düğmelere sıra kalır. Bir karedeki hata döngüyü durdurmaz.
+  const DOK=X.dok=matchMedia('(pointer:coarse)').matches; let hata=0;
+  function loop(ts){ if(!manual)requestAnimationFrame(loop); if(DOK&&ts-last<29) return; const dt=Math.min(.05,(ts-last)/1000||.016); last=ts; if(document.hidden) return; try { step(dt); } catch(e){ if(!hata++) console.error(e); } if(!manual) tune(ts); }
   // Yavaş bilgisayarda çözünürlük kendiliğinden iner, hızlanınca bir basamak geri çıkar
   let tn=0, t0=0, pr=0, good=0; const PRS=[.5,.7,.85,1,1.25,1.5,1.75];
-  function tune(ts){ if(!t0||ts-t0>4000){ t0=ts; tn=0; return; } tn++; const d=ts-t0; if(d<1500) return; const f=tn*1000/d; t0=ts; tn=0; const max=X.prMax?.()??Math.min(devicePixelRatio||1,1.75); if (X.oto?.(f)) { good=0; return; } pr=pr||max; const lo=PRS.filter(x=>x<pr-.01).pop(), hi=PRS.find(x=>x>pr+.01); if(f<26&&lo&&(lo>.5||f<13)){ pr=lo; good=-6; R.setPixelRatio(pr); size(); } else if(f>52&&pr<max&&++good>4){ pr=Math.min(max,hi||max); good=0; R.setPixelRatio(pr); size(); } }
+  function tune(ts){ if(!t0||ts-t0>4000){ t0=ts; tn=0; return; } tn++; const d=ts-t0; if(d<1500) return; const f=tn*1000/d; t0=ts; tn=0; const max=X.prMax?.()??Math.min(devicePixelRatio||1,1.75); if (X.oto?.(f)) { good=0; return; } pr=pr||max; const lo=PRS.filter(x=>x<pr-.01).pop(), hi=PRS.find(x=>x>pr+.01); if(f<(DOK?22:26)&&lo&&(lo>.5||f<13)){ pr=lo; good=-6; R.setPixelRatio(pr); size(); } else if(f>52&&pr<max&&++good>4){ pr=Math.min(max,hi||max); good=0; R.setPixelRatio(pr); size(); } }
   // Gölgeler: yalnız gücü yeten cihazda, iki karede bir yenilenir
   let shd=false, shT=0, shN=0;
   const shade=X.shade=(g,all)=>g.traverse(o=>{ if(o.isMesh&&!o.isSprite&&o.material.isMeshStandardMaterial){ o.receiveShadow=true; o.castShadow=!o.material.transparent&&(all||o.frustumCulled)&&!X.hills?.some(h=>h[0]===o)&&o.material!==X.land; } });

@@ -5127,5 +5127,8 @@
 "Liman bu gemi için çok sığ.": "The port is too shallow for this ship.",
 "Dünyanın öteki limanları": "Other ports of the world",
 "Broker {0} için {1} yük buldu.": "Broker's result for {0}. Cargoes found: {1}.",
-"{0} için bu gemiye uygun yük çıkmadı.": "No cargo for {0} suits this ship."
+"{0} için bu gemiye uygun yük çıkmadı.": "No cargo for {0} suits this ship.",
+"Kendiliğinden seçeneği bilgisayarın hızına göre ayarlar, telefon ve tablette en akıcı düzeyi seçer. Oyun takılırsa Düşük seçin.": "Automatic adjusts to the speed of the computer and picks the smoothest level on phones and tablets. If the game stutters, choose Low.",
+"3D görüntü durdu. Kaydınız duruyor, sayfayı yenileyip kaldığınız yerden sürdürebilirsiniz.": "The 3D view has stopped. Your save is safe. Refresh the page to continue where you left off.",
+"Yenile": "Refresh"
 }

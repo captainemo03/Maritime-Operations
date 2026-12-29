@@ -7,12 +7,14 @@ const Kalite=(() => {
   const D={ dusuk:{pr:.8,g:0,p:0,y:0,e:0}, ort:{pr:1.5,g:2048,p:1,y:0,e:1}, yuksek:{pr:2,g:4096,p:1,y:1,e:1} };
   let k='oto', lv='ort', up=0, fall=0, ready=false, wet=0;
   try { const q=localStorage.getItem(KEY); if (q&&L.some(x=>x[0]===q)) k=q; } catch(e){}
-  const guess=()=>matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||4)<=4?'dusuk':'ort';
-  X.prMax=()=>Math.min(devicePixelRatio||1,D[lv].pr);
-  function uygula(){ const R=C.R, d=D[lv]; if (!R) return; X.shS=d.g||2048; Scene3D.shadows(false); if (d.g) Scene3D.shadows(true); R.setPixelRatio(X.prMax()); C.size(); if (!d.e&&C.sea.environment){ C.sea.environment=null; envS=''; } if (!d.y) U.rfl.value=0; if (!d.p&&rt) at(); }
+  const guess=()=>X.dok||(navigator.hardwareConcurrency||4)<=4?'dusuk':'ort';
+  X.prMax=()=>Math.min(devicePixelRatio||1,X.dok&&k==='oto'?1.25:D[lv].pr);
+  X.geri=()=>{ at(); C.sea.environment=null; envS=''; if (k==='oto') lv='dusuk'; uygula(); };
+  function uygula(){ const R=C.R, d=D[lv]; if (!R) return; X.shS=Math.min(d.g||2048,X.dok?2048:4096); Scene3D.shadows(false); if (d.g) Scene3D.shadows(true); R.setPixelRatio(X.prMax()); C.size(); if (!d.e&&C.sea.environment){ C.sea.environment=null; envS=''; } if (!d.y) U.rfl.value=0; if (!d.p&&rt) at(); }
   X.kur=()=>{ ready=true; lv=k==='oto'?guess():k; uygula(); };
+  // Telefon ve tablette kendiliğinden ayar hep düşük düzeyde kalır, yalnız çözünürlük oynar: gölge ve ışık katmanları bu cihazların belleğini doldurup görüntüyü donduruyordu
   // Kendiliğinden ayar: bilgisayar zorlanırsa bir düzey iner, rahatsa bir düzey çıkar, ama düştüğü düzeye geri dönmez
-  X.oto=f=>{ if (k!=='oto') return false; const S=['dusuk','ort','yuksek'], i=S.indexOf(lv); if (f<27&&i>0){ if (++fall<2) return false; fall=0; up=-1e9; lv=S[i-1]; uygula(); return true; } if (f>=27) fall=0; if (f>54&&i<2&&++up>5){ up=0; lv=S[i+1]; uygula(); return true; } if (f<50) up=Math.min(up,0); return false; };
+  X.oto=f=>{ if (k!=='oto'||X.dok) return false; const S=['dusuk','ort','yuksek'], i=S.indexOf(lv); if (f<27&&i>0){ if (++fall<2) return false; fall=0; up=-1e9; lv=S[i-1]; uygula(); return true; } if (f>=27) fall=0; if (f>54&&i<2&&++up>5){ up=0; lv=S[i+1]; uygula(); return true; } if (f<50) up=Math.min(up,0); return false; };
   function sec(q){ if (!D[q]&&q!=='oto') return; k=q; up=fall=0; try { localStorage.setItem(KEY,q); } catch(e){} if (ready){ lv=k==='oto'?guess():k; uygula(); } }
 
   /* ---------- Çizim zinciri ---------- */
