@@ -394,8 +394,9 @@ const Scene3D = (() => {
   /* ---------- Kurulum ---------- */
   function init(canvas, lbox){
     labelBox=lbox;
+    try { if (localStorage.getItem('navlun-3d')==='0') return false; } catch(e){}
     try { R=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'}); } catch(e){ return false; }
-    R.setPixelRatio(Math.min(devicePixelRatio||1,1.5)); R.toneMapping=T.NoToneMapping;
+    R.setPixelRatio(Math.min(devicePixelRatio||1,1.5)); R.toneMapping=T.NoToneMapping; R.debug.checkShaderErrors=false;
     cam=new T.PerspectiveCamera(42,1,1,9000); sea=new T.Scene(); sea.fog=new T.FogExp2('#cfe6ee',.0004);
     sea.add(makeSky(),makeOcean()); lam=new T.HemisphereLight('#dcecf2','#29444a',1.3); sunL=new T.DirectionalLight('#fff',2.4); sea.add(lam,sunL,sunL.target);
     port=makePort(); sea.add(port); makeFx(sea); makeGlobe(); ok=true; if (X.kur) X.kur(); else shadows(true); kopma(canvas);
@@ -411,13 +412,16 @@ const Scene3D = (() => {
     if(!manual)requestAnimationFrame(loop); return true;
   }
   // Cihaz 3D görüntüyü bellekten atarsa oyun sürer: önce kendiliğinden geri gelmesi beklenir, gelmezse yenileme düğmesi çıkar
-  function kopma(cv){ let z=0; const not=t=>{ let e=document.getElementById('gl-not'); if (!t) return e?.remove(); if (!e){ e=document.createElement('div'); e.id='gl-not'; e.setAttribute('role','status'); cv.parentElement.append(e); } e.replaceChildren(Object.assign(document.createElement('span'),{textContent:t}),Object.assign(document.createElement('button'),{type:'button',className:'pri',textContent:"Refresh",onclick:()=>location.reload()})); };
-    cv.addEventListener('webglcontextlost',()=>{ clearTimeout(z); z=setTimeout(()=>not("The 3D view has stopped. Your save is safe. Refresh the page to continue where you left off."),2500); });
+  function kopma(cv){ let z=0; const not=t=>{ let e=document.getElementById('gl-not'); if (!t) return e?.remove(); if (!e){ e=document.createElement('div'); e.id='gl-not'; e.setAttribute('role','status'); cv.parentElement.append(e); } e.replaceChildren(Object.assign(document.createElement('span'),{textContent:t}),Object.assign(document.createElement('button'),{type:'button',className:'pri',textContent:"Refresh",onclick:()=>location.reload()}),Object.assign(document.createElement('button'),{type:'button',textContent:"Play without 3D",onclick:()=>{ try{ localStorage.setItem('navlun-3d','0'); }catch(e){} location.reload(); }})); };
+    cv.addEventListener('webglcontextlost',()=>{ takil(0,"view lost"); clearTimeout(z); z=setTimeout(()=>not("The 3D view has stopped. Your save is safe. Refresh the page to continue where you left off."),2500); });
     cv.addEventListener('webglcontextrestored',()=>{ clearTimeout(z); not(''); X.geri?.(); size(); }); }
   function size(){ const p=R.domElement.parentElement; W=Math.max(1,p.clientWidth);H=Math.max(1,p.clientHeight);R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix(); }
   // Telefon ve tablette saniyede en çok 30 kare çizilir: cihaz ısınmaz, düğmelere sıra kalır. Bir karedeki hata döngüyü durdurmaz.
   const DOK=X.dok=matchMedia('(pointer:coarse)').matches; let hata=0;
-  function loop(ts){ if(!manual)requestAnimationFrame(loop); if(DOK&&ts-last<29) return; const dt=Math.min(.05,(ts-last)/1000||.016); last=ts; if(document.hidden) return; try { step(dt); } catch(e){ if(!hata++) console.error(e); } if(!manual) tune(ts); }
+  // Takılma kaydı: bir saniyeden uzun süren kareler, ayarlar bölümünde görünür
+  const TAK=X.tak=(()=>{ try{ return JSON.parse(localStorage.getItem('navlun-tak'))||[]; }catch(e){ return []; } })(); let gizli=0; document.addEventListener('visibilitychange',()=>{ gizli=1; });
+  const takil=X.takil=(ms,t)=>{ TAK.unshift([Math.round(ms/100)/10,t,X.yer?.()||'']); TAK.length=Math.min(TAK.length,5); try{ localStorage.setItem('navlun-tak',JSON.stringify(TAK)); }catch(e){} };
+  function loop(ts){ if(!manual)requestAnimationFrame(loop); if(DOK&&ts-last<29) return; const ara=ts-last, dt=Math.min(DOK?.1:.05,ara/1000||.016); if(ara>1000&&last&&!gizli&&!document.hidden) takil(ara,'kare'); gizli=0; last=ts; if(document.hidden) return; try { step(X.hazir===false?.002:dt); } catch(e){ if(!hata++){ console.error(e); takil(0,String(e.message).slice(0,60)); } } if(!manual) tune(ts); }
   // Yavaş bilgisayarda çözünürlük kendiliğinden iner, hızlanınca bir basamak geri çıkar
   let tn=0, t0=0, pr=0, good=0; const PRS=[.5,.7,.85,1,1.25,1.5,1.75];
   function tune(ts){ if(!t0||ts-t0>4000){ t0=ts; tn=0; return; } tn++; const d=ts-t0; if(d<1500) return; const f=tn*1000/d; t0=ts; tn=0; const max=X.prMax?.()??Math.min(devicePixelRatio||1,1.75); if (X.oto?.(f)) { good=0; return; } pr=pr||max; const lo=PRS.filter(x=>x<pr-.01).pop(), hi=PRS.find(x=>x>pr+.01); if(f<(DOK?22:26)&&lo&&(lo>.5||f<13)){ pr=lo; good=-6; R.setPixelRatio(pr); size(); } else if(f>52&&pr<max&&++good>4){ pr=Math.min(max,hi||max); good=0; R.setPixelRatio(pr); size(); } }

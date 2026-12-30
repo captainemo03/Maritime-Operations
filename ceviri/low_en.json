@@ -5130,5 +5130,14 @@
 "{0} için bu gemiye uygun yük çıkmadı.": "No cargo for {0} suits this ship.",
 "Kendiliğinden seçeneği bilgisayarın hızına göre ayarlar, telefon ve tablette en akıcı düzeyi seçer. Oyun takılırsa Düşük seçin.": "Automatic adjusts to the speed of the computer and picks the smoothest level on phones and tablets. If the game stutters, choose Low.",
 "3D görüntü durdu. Kaydınız duruyor, sayfayı yenileyip kaldığınız yerden sürdürebilirsiniz.": "The 3D view has stopped. Your save is safe. Refresh the page to continue where you left off.",
-"Yenile": "Refresh"
+"Yenile": "Refresh",
+"Sahne hazırlanıyor": "Preparing the scene",
+"görüntü koptu": "view lost",
+"3D görüntüsüz oyna": "Play without 3D",
+" 3D görüntü (değişince sayfa yenilenir)": " 3D view (the page reloads when changed)",
+"Son takılmalar: ": "Recent stalls: ",
+"3D görüntü kapalı. Diğer sekmesindeki görüntü ayarlarından açabilirsiniz.": "The 3D view is off. You can turn it on in the display settings under More.",
+"3D görüntü (değişince sayfa yenilenir)": "3D view (the page reloads when changed)",
+"Son takılmalar: {0}.": "Recent stalls: {0}.",
+"ana ekran": "main screen"
 }

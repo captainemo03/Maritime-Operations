@@ -67,7 +67,7 @@ function render(keep){
 const curShip = () => G.ships.find(s=>s.id===U.ship)||G.ships[0];
 function globeView(){
   if(yhScene()) return; if(alScene()) return; if(terScene()) return;
-  Scene3D.view('globe'); hud.innerHTML=''; if(!Scene3D.ok){ hud.innerHTML='<div class="info">Tarayıcınız 3D görüntüyü açamadı. Oyun yine de oynanabilir.</div>'; return; }
+  Scene3D.view('globe'); hud.innerHTML=''; if(!Scene3D.ok){ hud.innerHTML=`<div class="info">${d3Kap()?'3D görüntü kapalı. Diğer sekmesindeki görüntü ayarlarından açabilirsiniz.':'Tarayıcınız 3D görüntüyü açamadı. Oyun yine de oynanabilir.'}</div>`; return; }
   if(U.tab==='con'&&U.hat) return htKure();
   const s=curShip(), P=PORT[s.port], o={routes:[],marks:[],ships:[],month:monthOf(s.avail)}; let f={lat:P.lat,lon:P.lon};
   if(U.tab==='ops'&&U.cg){ const c=calc(s,U.cg,U.offer||U.cg.open,U.opt,mk(G)); if(s.port!==U.cg.load) o.routes.push({pts:c.b.pts,c:'#ffffff',w:.3}); o.routes.push({pts:c.l.pts,c:'#e2442c',w:.5});
