@@ -206,7 +206,7 @@
     aqa:{hill:.4,land:'#c49a6c',ex:['palmiye'],d:['r',420,0],a:['firavun'],y:[['direk',-400,-200,1.05]]},
     mun:{hill:.03,land:'#b09c64',ex:['tapinak','baca']},
     par:{hill:0,ex:['tapinak','palmiye'],y:[['fener',-400,-200,1]]},
-    chi:{hill:.25,land:'#5f8a45',ex:['palmiye'],a:['kutub','sandvip'],y:[['sokum',-900,-86,1]]},
+    chi:{hill:.25,land:'#5f8a45',ex:['palmiye'],a:['kutub','sandvip'],y:[['sokum',-1175,-86,1]]},
     sin:{a:['sentosa','bukom','raffles']},
     tab:{hill:.08,city:[4,6,10,0],ev:40,ex:['palmiye'],y:[['mangrov',-200,-160,1.3],['komur',160,-230,.8]]},
     hai:{hill:.5,ex:['palmiye','vinc'],a:['catba','halong'],k:[1000,2300,-290,{r:'#e2b23a',h:104,ty:40,egik:1}]},

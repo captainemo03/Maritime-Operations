@@ -17,4 +17,7 @@
     if (t==='trop'||t==='abd'||t==='ham'||t==='med'||t==='afr'){ const L={trop:['#3f7a3f','#4f7f45','#5c8648'],abd:['#6f8152','#7a8752','#66784f'],ham:['#6a8450','#5f7f48','#76905a'],med:['#8a8a5c','#7d8257','#93905f'],afr:a>16&&a<30?['#b5986a','#c2a87a','#a8965c']:['#7f8f4a','#6f8a4a','#8a9150']}[t]; K.land=L[Math.floor(r()*3)]; }
     const Y=Object.entries(YERLER).map(([k,y])=>[mil(p,y),k]).filter(x=>x[0]<45).sort((x,y)=>x[0]-y[0]).slice(0,2).map(x=>x[1]); if (Y.length) K.a=Y; // yakındaki gerçek adalar ve burunlar
     return K; };
+  // limanda bulunan tesisler: açık veride varsa oradan, yoksa liman büyüklüğüne göre genel düzen
+  X.dnTesis=id=>{ const p=PORT[id]; if (!p?.dn) return null; const b=typeof DTES==='object'&&DTES[id], l=[]; if (b){ const v=h=>b.includes(h), ek=x=>l.length<3&&l.push(x); if (v('l')) ek('lng'); if (v('k')) ek('kont'); if (v('p')||p.term) ek('petrol'); if (v('d')) ek('gubre'); if (v('b')) ek('balik'); if (v('m')) ek('donanma'); if (v('f')) ek('feribot'); if (v('r')) ek(['feribot',"Ro-ro berth"]); if (v('t')) ek('ters'); if (v('g')) ek('genel'); if (v('s')&&!v('p')) ek('kimya'); while (l.length<3) l.push(l.includes('plaj')||p.term?0:'plaj'); return {l,s:[],ray:v('y'),veri:1}; }
+    if (p.term) return {l:['petrol',0,0],s:[],ray:false}; if (p.draft>=12) return {l:['kont','plaj','marina'],s:[],ray:false}; return {l:['plaj',p.draft>=9?'genel':0,'marina'],s:['balikci'],ray:false}; };
 })();
