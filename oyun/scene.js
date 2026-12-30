@@ -400,7 +400,7 @@ const Scene3D = (() => {
     cam=new T.PerspectiveCamera(42,1,1,9000); sea=new T.Scene(); sea.fog=new T.FogExp2('#cfe6ee',.0004);
     sea.add(makeSky(),makeOcean()); lam=new T.HemisphereLight('#dcecf2','#29444a',1.3); sunL=new T.DirectionalLight('#fff',2.4); sea.add(lam,sunL,sunL.target);
     port=makePort(); sea.add(port); makeFx(sea); makeGlobe(); ok=true; if (X.kur) X.kur(); else shadows(true); kopma(canvas);
-    const ro=new ResizeObserver(size); ro.observe(canvas.parentElement); size();
+    const ro=new ResizeObserver(()=>{ size(); if(DOK) try{ R.render(view==='sea'?sea:globe,cam); }catch(e){} }); ro.observe(canvas.parentElement); size();
     let dn=null,pd=0; const P=new Map();
     canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);dn=[e.clientX,e.clientY];orbit.idle=0;});
     canvas.addEventListener('pointermove',e=>{ if(!P.has(e.pointerId))return; const o=P.get(e.pointerId); P.set(e.pointerId,[e.clientX,e.clientY]);
@@ -421,7 +421,7 @@ const Scene3D = (() => {
   // Takılma kaydı: bir saniyeden uzun süren kareler, ayarlar bölümünde görünür
   const TAK=X.tak=(()=>{ try{ return JSON.parse(localStorage.getItem('navlun-tak'))||[]; }catch(e){ return []; } })(); let gizli=0; document.addEventListener('visibilitychange',()=>{ gizli=1; });
   const takil=X.takil=(ms,t)=>{ TAK.unshift([Math.round(ms/100)/10,t,X.yer?.()||'']); TAK.length=Math.min(TAK.length,5); try{ localStorage.setItem('navlun-tak',JSON.stringify(TAK)); }catch(e){} };
-  function loop(ts){ if(!manual)requestAnimationFrame(loop); if(DOK&&ts-last<29) return; const ara=ts-last, dt=Math.min(DOK?.1:.05,ara/1000||.016); if(ara>1000&&last&&!gizli&&!document.hidden) takil(ara,'kare'); gizli=0; last=ts; if(document.hidden) return; try { step(X.hazir===false?.002:dt); } catch(e){ if(!hata++){ console.error(e); takil(0,String(e.message).slice(0,60)); } } if(!manual) tune(ts); }
+  function loop(ts){ if(!manual)requestAnimationFrame(loop); if(DOK&&ts-last<29) return; const ara=ts-last, dt=Math.min(DOK?.1:.05,ara/1000||.016); if(ara>1000&&last&&!gizli&&!document.hidden) takil(ara,'kare'); gizli=0; last=ts; if(document.hidden) return; try { step(X.hazir===false&&view==='sea'?.002:dt); } catch(e){ if(!hata++){ console.error(e); takil(0,String(e.message).slice(0,60)); } } if(!manual) tune(ts); }
   // Yavaş bilgisayarda çözünürlük kendiliğinden iner, hızlanınca bir basamak geri çıkar
   let tn=0, t0=0, pr=0, good=0; const PRS=[.5,.7,.85,1,1.25,1.5,1.75];
   function tune(ts){ if(!t0||ts-t0>4000){ t0=ts; tn=0; return; } tn++; const d=ts-t0; if(d<1500) return; const f=tn*1000/d; t0=ts; tn=0; const max=X.prMax?.()??Math.min(devicePixelRatio||1,1.75); if (X.oto?.(f)) { good=0; return; } pr=pr||max; const lo=PRS.filter(x=>x<pr-.01).pop(), hi=PRS.find(x=>x>pr+.01); if(f<(DOK?22:26)&&lo&&(lo>.5||f<13)){ pr=lo; good=-6; R.setPixelRatio(pr); size(); } else if(f>52&&pr<max&&++good>4){ pr=Math.min(max,hi||max); good=0; R.setPixelRatio(pr); size(); } }
@@ -430,14 +430,14 @@ const Scene3D = (() => {
   const shade=X.shade=(g,all)=>g.traverse(o=>{ if(o.isMesh&&!o.isSprite&&o.material.isMeshStandardMaterial){ o.receiveShadow=true; o.castShadow=!o.material.transparent&&(all||o.frustumCulled)&&!X.hills?.some(h=>h[0]===o)&&o.material!==X.land; } });
   function shadows(v){ shd=v; R.shadowMap.enabled=v; R.shadowMap.type=T.PCFSoftShadowMap; sunL.castShadow=v; sunL.shadow.autoUpdate=false; sunL.shadow.mapSize.set(X.shS||2048,X.shS||2048); sunL.shadow.bias=-.0004; sunL.shadow.normalBias=.5; if(!v){ sunL.shadow.map?.dispose(); sunL.shadow.map=null; } }
   function step(dt){ time+=dt; onFrame?.(dt); view==='sea'?stepSea(dt):stepGlobe(dt); }
-  function stepGlobe(dt){
+  function stepGlobe(dt){ if (X.hazir===false) X.ortu?.(0);
     const k=1-Math.exp(-dt*3.2); gc.lon=lerp(gc.lon,gc.tlon,k);gc.lat=lerp(gc.lat,gc.tlat,k);gc.r=lerp(gc.r,gc.tr,k);
     const r=gc.r*(W/H<1?1.35:1), p=ll(gc.lat,gc.lon,r); cam.fov=42; cam.near=5; cam.far=2500; cam.updateProjectionMatrix(); cam.position.copy(p); cam.up.set(0,1,0); cam.lookAt(0,0,0); G.sun.position.copy(ll(gc.lat+25,gc.lon-40,300));
     G.wx.children.forEach(q=>q.rotateZ(dt*.35*q.userData.d*(calm?0:1))); R.render(globe,cam);
     const v=new V3(), used=[]; for(const l of labels){ v.copy(l.p); const vis=v.dot(cam.position)>100*100*1.02; v.project(cam); let x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H;
       if(vis){ // etiketler birbirinin üstüne binmesin: sağ, sol, alt, üst sırayla denenir
         const w=l.w||=l.e.offsetWidth, at=i=>[x-(i&1?w+20:0),y+[0,25,-25,50][i>>1]], bad=([a,b])=>a+w+14>W||a<0||used.some(u=>a<u[0]+u[2]+16&&u[0]<a+w+16&&Math.abs(b-u[1])<24);
-        let i=l.s||0; if(bad(at(i))){ i=0; while(i<8&&bad(at(i))) i++; if(i>7) i=0; l.s=i; } [x,y]=at(i); used.push([x,y,w]); } l.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.style.opacity=vis?1:0; }
+        let i=l.s||0; if(bad(at(i))){ i=0; while(i<8&&bad(at(i))) i++; if(i>7) i=0; l.s=i; } [x,y]=at(i); x=clamp(x,-6,Math.max(-6,W-w-16)); used.push([x,y,w]); } l.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; l.e.style.opacity=vis?1:0; }
   }
   const c1=new T.Color(), c2=new T.Color(); let nextBolt=0, flash=0;
   const DAY={top:col('#1c72c2'),hor:col('#c6e3f0'),sun:col('#fff3da')}, DUSK={top:col('#2f4f8f'),hor:col('#f58a4a'),sun:col('#ff7a32')}, DAWN={top:col('#4a7db8'),hor:col('#f7bfb0'),sun:col('#ffc48a')}, NIGHT={top:col('#040d18'),hor:col('#0e2836'),sun:col('#a9c4dc')}, STORM=col('#56646b'), SAND=col('#c79a5e'), ASH=col('#5a5350');

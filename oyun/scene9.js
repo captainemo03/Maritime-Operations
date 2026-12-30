@@ -67,6 +67,7 @@ const Kalite=(() => {
     if (bek.length){ let n=2; const gec=now-bekT>8000; bek=bek.filter(q=>{ if (!cizildi.has(q.p)){ if (!n||!gec&&!q.p.isReady()) return true; n--; cizildi.add(q.p); } for (const x of q.o) if (x.userData.lm){ x.layers.mask=x.userData.lm; delete x.userData.lm; } return false; }); }
     ortu(bek.length>3); }
   let ort_=null; function ortu(a){ X.hazir=!a; if (!a){ ort_?.remove(); ort_=null; return; } if (!ort_){ ort_=document.createElement('div'); ort_.id='gl-ortu'; ort_.setAttribute('role','status'); ort_.textContent='Sahne hazırlanıyor'; C.R.domElement.after(ort_); } }
+  X.ortu=ortu;
   X.draw=(dt,night)=>{ const R=C.R, sea=C.sea, cam=C.cam, d=D[lv]; if (!oc){ [sk,oc]=sea.children; } sisAdim(dt);
     if (d.e) cevre(); wet=lerp(wet,C.orbit.mode==='sualti'||C.calm?0:Math.min(1,cur.rain*1.1),1-Math.exp(-dt*.8));
     okHF??=!!(R.capabilities.isWebGL2&&(R.extensions.has('EXT_color_buffer_float')||R.extensions.has('EXT_color_buffer_half_float')));
