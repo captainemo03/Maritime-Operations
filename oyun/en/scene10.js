@@ -4,12 +4,12 @@
   X.det=o=>{ const {g,L,B,D,y0,ax,sw,fl,yb,by,M3,d,hatch,hatchStep:st,xs,xe,half,rake,white,dark,yel,cov,coam,covers,cranes,mast,fun,boat}=o, u=clamp(L/190,.55,1.5), R=[], gr=mat('#8f9a96'), cam=mat('#16232a',{roughness:.12,metalness:.55}), tur=mat('#f0641e',{roughness:.45}), kir=mat('#b5402c'), W=M3==='cont'?.86:.62;
     // çizgi toplayıcı: bütün küpeşteler ve halatlar tek çizimde
     const ray=(a,b,h=1.1,n=2)=>{ for (let i=1;i<=n;i++) R.push(a[0],a[1]+h*i/n,a[2],b[0],b[1]+h*i/n,b[2]); const l=Math.hypot(b[0]-a[0],b[2]-a[2]), k=Math.max(1,Math.round(l/2.2)); for (let i=0;i<=k;i++){ const t=i/k, x=a[0]+(b[0]-a[0])*t, y=a[1]+(b[1]-a[1])*t, z=a[2]+(b[2]-a[2])*t; R.push(x,y,z,x,y+h,z); } };
-    const kare=(x,y,sx,sz,h)=>{ const a=x-sx/2,b=x+sx/2,z=sz/2; ray([a,y,-z],[b,y,-z],h); ray([b,y,-z],[b,y,z],h); ray([b,y,z],[a,y,z],h); ray([a,y,z],[a,y,-z],h); };
+    const kare=(x,y,sx,sz,h,r=1.1)=>{ const a=sx/2, z=sz/2, k=r*.3, L=[[a,-z+r],[a,z-r],[a-k,z-k],[a-r,z],[-a+r,z],[-a+k,z-k],[-a,z-r],[-a,-z+r],[-a+k,-z+k],[-a+r,-z],[a-r,-z],[a-k,-z+k]]; L.forEach((p,i)=>{ const q=L[(i+1)%12]; ray([x+p[0],y,p[1]],[x+q[0],y,q[1]],h); }); };
     const merd=(x0,y0_,z0,x1,y1)=>{ for (const e of [-.45,.45]){ R.push(x0,y0_+1,z0+e,x1,y1+1,z0+e); } const m=box(g,gr,(x0+x1)/2,(y0_+y1)/2,z0,Math.hypot(x1-x0,y1-y0_),.16,.95); m.rotation.z=Math.atan2(y1-y0_,x1-x0); };
     const tel=(a,b)=>R.push(...a,...b);
     /* yaşam mahalli: her katta çıkma güverte, küpeşte ve dış merdiven */
     if (fl>2&&M3!=='cruise'){ const w=i=>B*(i<2||M3==='cont'?.86:.62)-(i>3?2:0);
-      for (let i=1;i<fl;i++){ const y=yb+.1+i*3.1, sz=w(i)+2.6, sx=sw+(i>3?.6:1.8); box(g,white,ax-(i>3?.9:.6),y,0,sx,.18,sz); kare(ax-(i>3?.9:.6),y+.1,sx-.2,sz-.2,1.05);
+      for (let i=1;i<fl;i++){ const y=yb+.1+i*3.1, sz=w(i)+2.6, sx=sw+(i>3?.6:1.8); kare(ax-(i>3?.9:.6),y+.1,sx-.2,sz-.2,1.05);
         merd(ax-sw*.5-1.4+(i%2?0:3.4),y-3.1,-(sz/2-1.6),ax-sw*.5-1.4+(i%2?3.4:0),y); }
       // kaportalar, havalandırma kutuları, klima ünitesi
       for (const s of [1,-1]){ box(g,mat('#6b7a78'),ax+sw/2+.06,yb+1.2,s*w(0)*.28,.12,2.1,1); box(g,gr,ax-sw*.3,by+2.6,s*B*.14,2,1.2,1.6); }
@@ -17,7 +17,7 @@
       if (!boat||fl>4) for (const s of [1,-1]){ const z=s*(w(1)/2+1.9), y=yb+7.4, q=new T.Mesh(new T.CapsuleGeometry(1.15,4.6,5,12),tur); q.rotation.z=1.57; q.position.set(ax-1,y,z); g.add(q); box(g,mat('#e9ece8'),ax-1,y+.75,z,4.2,.7,1.5); box(g,cam,ax+1.2,y+.95,z,.8,.5,1.55); for (const e of [-2.4,2.4]){ box(g,white,ax-1+e,y+.5,z-s*1.7,.4,4,.4); const a=box(g,white,ax-1+e,y+2.4,z-s*.7,.35,.35,2.4); a.rotation.x=s*.25; tel([ax-1+e,y+2.3,z],[ax-1+e,y+.7,z]); } }
     }
     // köprüüstü: güneşlikli cam bandı, kanatların destekleri, çatıda küpeşte, projektör, VHF antenleri
-    { const bw=B*.55; for (let i=0;i<9;i++) box(g,white,ax+sw/2+.28,by+.3,(i/8-.5)*bw*.96,.14,1.6,.16); const gs=box(g,white,ax+sw/2+.5,by+1.35,0,1.3,.14,bw*1.02); gs.rotation.z=.16; for (const s of [1,-1]){ box(g,cam,ax+sw*.1,by+.3,s*(bw/2+.06),sw*.6,1.3,.12); const k=box(g,white,ax+sw*.22,by-2.2,s*B*.4,.4,3.6,.4); k.rotation.x=s*.5; ray([ax+sw*.22-2.3,by+.3,s*B*.3],[ax+sw*.22-2.3,by+.3,s*B*.51],1); ray([ax+sw*.22+2.3,by+.3,s*B*.3],[ax+sw*.22+2.3,by+.3,s*B*.51],1); cyl(g,dark,ax+sw*.4,by+2.7,s*bw*.42,.35,.45,.7,10); tel([ax-sw*.3,by+2,s*bw*.4],[ax-sw*.3,by+7.5,s*bw*.4]); } kare(ax+1,by+2.1,sw-1.4,bw*1.02,1); }
+    { const bw=B*.55; for (const s of [1,-1]){ const k=box(g,white,ax+sw*.22,by-2.4,s*B*.4,.4,3.2,.4); k.rotation.x=s*.5; ray([ax+sw*.22-2.3,by+.3,s*B*.3],[ax+sw*.22-2.3,by+.3,s*B*.51],1); ray([ax+sw*.22+2.3,by+.3,s*B*.3],[ax+sw*.22+2.3,by+.3,s*B*.51],1); cyl(g,dark,ax+sw*.4,by+2.7,s*bw*.42,.35,.45,.7,10); tel([ax-sw*.3,by+2,s*bw*.4],[ax-sw*.3,by+7.5,s*bw*.4]); } kare(ax+1.15,by+2.1,sw-.8,bw+1,1,1.7); }
     // direk: çapraz serenler, ikinci radar, seyir fenerleri ve işaret halatları
     { box(mast,white,0,3.2,0,.22,.22,7.5); box(mast,white,.9,4.4,0,1.8,.2,1); box(mast,dark,1.5,4.8,0,.3,.35,3.4); for (const s of [1,-1]){ tel([ax+1,by+5.2,s*3.6],[ax+1-2,by+2.1,s*4.4]); cyl(mast,dark,0,5.2-.8*(s>0),.4*s,.2,.2,.45,8); } }
     // baca: kelebek kapaklar, platform, merdiven

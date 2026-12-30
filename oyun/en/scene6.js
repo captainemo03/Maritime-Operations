@@ -24,12 +24,7 @@
       vertexShader:`uniform float t; varying vec2 u; void main(){ u=uv; float a=(uv.x-.5)*2.5+sin(uv.x*9.+t*.11)*.09, r=2700.+sin(uv.x*14.-t*.17)*260.+sin(uv.x*31.+t*.23)*90.; float h=330.+uv.y*(980.+sin(uv.x*11.+t*.2)*260.); gl_Position=projectionMatrix*modelViewMatrix*vec4(sin(a)*r,h,-cos(a)*r,1.); }`,
       fragmentShader:`uniform float t,o; varying vec2 u; void main(){ float ray=.62+.38*sin(u.x*210.+sin(u.x*23.+t*.4)*5.+t*.6), k=.55+.45*sin(u.x*7.-t*.21); float v=smoothstep(0.,.13,u.y)*pow(1.-u.y,1.7), e=smoothstep(0.,.14,u.x)*smoothstep(1.,.86,u.x); vec3 c=mix(vec3(.16,.95,.5),vec3(.55,.24,.85),smoothstep(.28,.85,u.y)); gl_FragColor=vec4(c*ray*k*v*e*o,1.); }`})); au.frustumCulled=false; C.sea.add(au); }
     au.visible=true; au.position.copy(C.cam.position); au.position.y=0; au.material.uniforms.t.value=C.time; au.material.uniforms.o.value=on*.75; }
-  // uçan balıklar: ılık denizde, gündüz ve sakin havada baş omuzluktan kaçışan sürü
-  const FN=26; let fb=null; const M=new T.Matrix4(), Q=new T.Quaternion(), E=new T.Euler(), one=new V3(1,1,1), nul=new V3(0,0,0);
-  function stepBalik(dt,night){ const S=C.S, on=S?.L&&sail&&lat>0&&lat<27&&night<.3&&cur.port<.05&&!cur.dep&&!X.k&&!X.man&&cur.wave<2.6&&cur.spd>.6&&cur.rain<.2; if (!on){ if (fb) fb.visible=false; return; }
-    if (!fb){ const a=new Float32Array([1,0,0,-.9,.16,0,-.9,-.16,0, .35,.05,0,-.25,.12,1.25,-.35,.05,0, .35,.05,0,-.35,.05,0,-.25,.12,-1.25, -.8,0,0,-1.35,.42,0,-1.35,-.42,0]), g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(a,3)); g.computeVertexNormals(); fb=new T.InstancedMesh(g,C.mat('#a9c8dc',{side:T.DoubleSide,roughness:.25,metalness:.45}),FN); fb.frustumCulled=false; C.sea.add(fb); }
-    fb.visible=true; const L=S.L, B=S.B; for (let i=0;i<FN;i++){ const k=i%2?1:-1, w=(C.time/3.4+Math.floor(i/9)*.37+(i%9)*.025), u=w%1, tur=Math.floor(w), h=(Math.sin((tur*7.1+i)*12.9)+1)/2; if (u>.62){ fb.setMatrixAt(i,M.compose(d.set(0,-50,0),Q.identity(),nul)); continue; }
-      const f=u/.62, x=L*.44-f*26+h*16, z=k*(B*.5+5+f*(22+h*16)), y=height(x,z)+Math.sin(f*Math.PI)*(2.2+h*1.6); fb.setMatrixAt(i,M.compose(d.set(x,y,z),Q.setFromEuler(E.set(Math.sin(C.time*30+i)*.12,-k*.95,Math.cos(f*Math.PI)*.3)),one)); } fb.instanceMatrix.needsUpdate=true; }
+  X.enl=()=>lat;
   // petrol sahaları: [batı, doğu, güney, kuzey]; platform ufukta geçer, gece bacasındaki alev yanar
   const SAHA=[[-3,9,51,62],[-97,-86,25,30],[48,57,24,30],[3,13,-7,6],[110,119,-1,8],[-49,-39,-27,-20]], saha=(lo,la)=>SAHA.some(q=>lo>q[0]&&lo<q[1]&&la>q[2]&&la<q[3]);
   // sefer hızlandırılmış izlenir: sahanın limanına yaklaşırken ya da oradan ayrılırken de platform görünür
@@ -43,6 +38,6 @@
   function stepPlat(dt,night){ const ok=petrol&&!X.k&&!X.man&&!cur.dep&&!X.hush&&cur.port<.05&&(X.near||0)<=.55&&!X.kiyi?.()&&!X.adaVar?.(); if (!ok){ if (pl) pl.visible=false; pt=Math.max(pt,1.5); return; }
     pl??=(()=>{ const g=mkPlat(); g.visible=false; C.sea.add(g); return g; })(); if (!pl.visible){ if ((pt-=dt)>0) return; pl.visible=true; pl.position.set(pl.userData.i?1300:40+Math.random()*90,0,-(520+Math.random()*160)); pl.rotation.y=Math.random()*.8-.4; pl.userData.i=1; }
     pl.position.x-=cur.spd*11*(C.calm?.4:1)*dt; if (pl.position.x<-1200){ pl.visible=false; pt=12+Math.random()*20; } const {f,h,l}=pl.userData, k=1+Math.sin(C.time*11)*.09+Math.sin(C.time*17.3)*.07; f.scale.set(1,k,1); h.scale.setScalar((26+night*52)*k); h.material.opacity=.35+night*.5; l.forEach(q=>q.visible=night>.3); }
-  const base=X.step; X.step=(dt,n,dk)=>{ base(dt,n,dk); enlem(dt); stepBow(dt,n); stepYak(n); stepMeteor(dt,n); stepAurora(dt,n); stepBalik(dt,n); stepPlat(dt,n); };
+  const base=X.step; X.step=(dt,n,dk)=>{ base(dt,n,dk); enlem(dt); stepBow(dt,n); stepYak(n); stepMeteor(dt,n); stepAurora(dt,n); stepPlat(dt,n); };
   X.petrol=()=>petrol; X.sky6={ islak(v){ wet=v; }, kay(){ next=-1; }, enlem(v){ sab=v; }, petrol(v,x){ petrol=v; ls=1e9; pt=0; if (pl&&x!=null) pl.position.x=x; } };
 })();

@@ -25,7 +25,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.5,1.18,.75),uK.y);
 float cR=floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*43758.5)*4.);vec2 cU=abs(normal.y)>.5?vec2(.004,.5):vec2((uv.x+cR)*.25,uv.y);vMapUv=cU;vEmissiveMapUv=cU;
 #endif`); }; return evM; }
   // beşik çatı: taban 1x1, yükseklik 1, saçaklı
-  const catiGeo=()=>{ const g=new T.BufferGeometry(), a=.58, y=0; g.setAttribute('position',new T.Float32BufferAttribute([-a,y,a, a,y,a, a,1,0, -a,y,a, a,1,0, -a,1,0, a,y,-a, -a,y,-a, -a,1,0, a,y,-a, -a,1,0, a,1,0, a,y,a, a,y,-a, a,1,0, -a,y,-a, -a,y,a, -a,1,0],3)); g.computeVertexNormals(); return g; };
+  const catiGeo=()=>{ const g=new T.BufferGeometry(), a=.58, y=0, q=new T.BoxGeometry(.09,.75,.11).toNonIndexed(), baca=q.translate(.27,.85,-.16).attributes.position.array; g.setAttribute('position',new T.Float32BufferAttribute([-a,y,a, a,y,a, a,1,0, -a,y,a, a,1,0, -a,1,0, a,y,-a, -a,y,-a, -a,1,0, a,y,-a, -a,1,0, a,1,0, a,y,a, a,y,-a, a,1,0, -a,y,-a, -a,y,a, -a,1,0, ...baca],3)); g.computeVertexNormals(); return g; };
 
   /* ---------- Kuruluş ---------- */
   let H=null;
@@ -59,8 +59,7 @@ float cR=floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*43758.5)*4
     const pal=t.land==='#3f7a3f'?['#2f7a3c','#3f8a45','#2a6a35','#4f9448']:['#48703c','#5d8542','#3b6236','#6a8a45'];
     if (!coll&&k!=='aus'){ const n=Math.round((duz?0:k==='nar'?1200:5200)*A); for (let i=0;i<n;i++){ const [h]=X.hills[(r()*16)|0], u=r()*6.283, v=.1+r()*1.1, w=4.5+r()*4, y=h.position.y+Math.cos(v)*h.scale.y*.97, xx=h.position.x+Math.sin(v)*Math.cos(u)*h.scale.x*.97, zz=h.position.z+Math.sin(v)*Math.sin(u)*h.scale.z*.97; if (y<10||zz<h.position.z-10||(zz>-470&&y<18)) continue; const kume=Math.sin(xx*.021+1)+Math.sin(zz*.034+xx*.008); if (kume<-.35&&r()<.8) continue; ((kume>.7?r()<.65:r()<.25)||k==='nar'||k==='van'?cam:agac).push([xx,y+w*.35,zz,w,w*(.8+r()*.4),w,u]); }
       if (duz) for (let i=0;i<700*A;i++){ const w=4+r()*3, z=Z0-NZ*AZ-20-r()*(440); if (z<-1000) continue; const sr=Math.round(z/74)*74; agac.push([-1250+r()*2500,3+w*.7,sr+(r()-.5)*5,w,w,w,r()*6]); } }
-    const tg=new T.IcosahedronGeometry(1,1), tp=tg.attributes.position; for (let i=0;i<tp.count;i++){ const x=tp.getX(i),y=tp.getY(i),z=tp.getZ(i),q=1+.16*Math.sin(x*9+y*4)+.12*Math.sin(z*11-y*6); tp.setXYZ(i,x*q,y*q,z*q); } tg.computeVertexNormals();
-    inst(G,tg,kar({flatShading:true}),agac,pal,true); inst(G,new T.ConeGeometry(.55,2,7),kar({flatShading:true}),cam.map(o=>[o[0],o[1]+o[4]*.25,...o.slice(2)]),['#2f5a34','#3a6a3c','#274d2f'],true);
+    X.agac(G,agac,pal,'yap',true); X.agac(G,cam.map(o=>[o[0],o[1]+o[4]*.3,o[2],o[3]*.68,o[4]*2.1,o[5]*.68,o[6]]),['#2f5a34','#3a6a3c','#274d2f'],'cam',true);
 
     /* uzak sırtlar ve arkadaki ova: ufukta boş deniz kalmaz */
     if (t.hill>.02){ const l=[]; for (let i=0;i<11;i++) l.push([-2300+i*460+r()*160,-14,-1500-r()*420,520+r()*160,Math.min(210,(95+r()*70)*t.hill+25),300,r()*.6]); inst(G,X.tepe,X.uzm??=X.karli(mat('#fff',{roughness:1})),l); X.uzm.color.set(t.land).multiplyScalar(.9); }
