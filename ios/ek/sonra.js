@@ -1,0 +1,2 @@
+// Ana ekranın altına gizlilik bağlantısı koyar (App Store kuralı 5.1.1)
+(()=>{ const s=document.getElementById('start'), en=NL==='en', koy=()=>{ const p=s.querySelector('.egl'); if (p&&!s.querySelector('.giz')) p.insertAdjacentHTML('afterend',`<p class="giz"><a href="https://captainemo03.github.io/Maritime-Operations/gizlilik.html" target="_blank" rel="noopener">${en?'Privacy policy':'Gizlilik politikası'}</a></p>`); }; new MutationObserver(koy).observe(s,{childList:true}); koy(); })();

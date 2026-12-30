@@ -1,0 +1,53 @@
+name: Navlun
+options:
+  bundleIdPrefix: com.captainemogames
+  deploymentTarget: { iOS: "16.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Navlun:
+    type: application
+    platform: iOS
+    sources:
+      - Navlun
+      - { path: www, type: folder, buildPhase: resources }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.captainemogames.navlun
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: YES
+    info:
+      path: yapi/Info.plist
+      properties:
+        CFBundleDisplayName: Navlun
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr, en]
+        LSApplicationCategoryType: public.app-category.simulation-games
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: { UIColorName: Zemin, UIImageName: Logo }
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: true
+        UIRequiredDeviceCapabilities: [arm64, metal]
+        NSPhotoLibraryAddUsageDescription: "Sefer fotoğrafını ve başarı belgesini fotoğraflarınıza kaydetmek için. / To save voyage photos and certificates to your photo library."
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+  NavlunTestler:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Testler]
+    dependencies: [{ target: Navlun }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.captainemogames.navlun.testler
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Navlun:
+    build: { targets: { Navlun: all, NavlunTestler: [test] } }
+    test: { targets: [NavlunTestler] }
+    archive: { config: Release }

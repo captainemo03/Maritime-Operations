@@ -1,0 +1,65 @@
+name: iOS
+# Her değişiklikte uygulama derlenir ve simülatörde denenir.
+# Actions sekmesinde "Run workflow" ile "yukle" seçilirse imzalanıp App Store Connect'e gönderilir (bkz. ios/OKU.md).
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["ios/**", "oyun/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+    inputs:
+      yukle:
+        description: "App Store Connect'e yükle"
+        type: boolean
+        default: false
+permissions: { contents: read }
+concurrency: { group: "ios-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  dene:
+    if: ${{ !inputs.yukle }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: node ios/hazirla.js
+      - run: brew install xcodegen && cd ios && xcodegen
+      - name: Derle ve simülatörde dene
+        run: |
+          cd ios; xcodebuild -version
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; D=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(D) if 'iOS' in k for x in D[k] if x['name'].startswith('iPhone')][-1])")
+          xcodebuild test -project Navlun.xcodeproj -scheme Navlun -destination "id=$ID" -resultBundlePath yapi/sonuc.xcresult CODE_SIGNING_ALLOWED=NO 2>&1 | grep -vE "^(    cd|    builtin|    /App)" | tail -150; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: cd ios && xcrun xcresulttool export attachments --path yapi/sonuc.xcresult --output-path yapi/resim || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: ios-deneme, path: ios/yapi/resim, if-no-files-found: ignore }
+  yukle:
+    if: ${{ inputs.yukle && github.ref == 'refs/heads/main' }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: node ios/hazirla.js
+      - run: brew install xcodegen && cd ios && xcodegen
+      - name: Anahtarı yaz
+        env: { ASC_KEY_P8: "${{ secrets.ASC_KEY_P8 }}" }
+        run: |
+          for v in ASC_KEY_ID ASC_ISSUER_ID APPLE_TEAM_ID ASC_KEY_P8; do [ -n "${!v}" ] || { echo "::error::$v gizli değeri eksik"; exit 1; }; done
+          umask 077; printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/anahtar.p8"
+      - name: Arşivle
+        run: |
+          cd ios; xcodebuild archive -project Navlun.xcodeproj -scheme Navlun -destination generic/platform=iOS -archivePath yapi/Navlun.xcarchive \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO | tail -40; exit ${PIPESTATUS[0]}
+      - name: İmzala ve gönder
+        run: |
+          cd ios; cat > yapi/cikis.plist <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>signingStyle</key><string>automatic</string><key>teamID</key><string>$APPLE_TEAM_ID</string></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath yapi/Navlun.xcarchive -exportOptionsPlist yapi/cikis.plist -exportPath yapi/cikis -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/anahtar.p8" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/anahtar.p8"
