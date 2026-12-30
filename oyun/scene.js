@@ -358,12 +358,15 @@ const Scene3D = (() => {
   let rain,snow,spray,bolt,spout,ice=[],lam,sunL,smoke,volc;
   const rnd=(a,b)=>a+Math.random()*(b-a);
   let ptx=null; // bütün ışık noktaları tek dokuyu paylaşır, sefer değiştikçe bellek büyümez
+  // taneli: her noktanın boyu ve saydamlığı ayrı (aS). Bütün su serpintileri aynı gölgelendiriciyi kullanır
+  function taneli(p){ const n=p.geometry.attributes.position.count; p.geometry.setAttribute('aS',new T.BufferAttribute(new Float32Array(n*2),2)); p.material.depthWrite=false; p.material.onBeforeCompile=taneSh; return p; }
+  const taneSh=h=>{ h.vertexShader='attribute vec2 aS; varying float vS;\n'+h.vertexShader.replace('gl_PointSize = size;','gl_PointSize = size*aS.x; vS=aS.y;'); h.fragmentShader='varying float vS;\n'+h.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=vS;\n#include <opaque_fragment>'); };
   function pts(n,c,s,o=.8){ const g=new T.BufferGeometry(); g.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(n*3),3)); const tx=ptx??=canvasTex(32,32,x=>{const q=x.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,32,32);}); const p=new T.Points(g,new T.PointsMaterial({color:c,size:s,map:tx,transparent:true,opacity:o,depthWrite:false})); p.frustumCulled=false; return p; }
   function makeFx(sc){
     const n=3000, g=new T.BufferGeometry(), a=new Float32Array(n*6); for(let i=0;i<n;i++){const x=rnd(-220,220),y=rnd(-20,170),z=rnd(-220,220);a.set([x,y,z,x-.5,y+3.4,z],i*6);} g.setAttribute('position',new T.Float32BufferAttribute(a,3));
     rain=new T.LineSegments(g,new T.LineBasicMaterial({color:'#cfe0e6',transparent:true,opacity:.38})); rain.frustumCulled=false; sc.add(rain);
     snow=pts(2600,'#ffffff',2.4,.9); const sp=snow.geometry.attributes.position; for(let i=0;i<sp.count;i++) sp.setXYZ(i,rnd(-220,220),rnd(-10,160),rnd(-220,220)); sc.add(snow);
-    spray=pts(420,'#f3fbfb',3.6,.62); spray.userData.v=Array.from({length:420},()=>({l:0,x:0,y:-99,z:0,vx:0,vy:0,vz:0})); sc.add(spray);
+    const SP=2000; spray=pts(SP,'#f3fbfb',2,1); spray.userData.v=Array.from({length:SP},()=>({l:0,t:1,s:1,o:0,x:0,y:-99,z:0,vx:0,vy:0,vz:0})); spray.frustumCulled=false; taneli(spray); sc.add(spray);
     smoke=pts(60,'#5b6164',16,.16); smoke.userData.v=Array.from({length:60},(_,i)=>i/60); sc.add(smoke);
     bolt=new T.Mesh(new T.BufferGeometry(),new T.MeshBasicMaterial({color:new T.Color(5,5.4,7),side:T.DoubleSide,fog:false,transparent:true,depthWrite:false})); bolt.visible=false; bolt.frustumCulled=false; sc.add(bolt);
     // hortum
@@ -488,8 +491,8 @@ const Scene3D = (() => {
       FX.tugs.forEach((q,i)=>{ q.visible=dq>.01&&dq<.62; if(!q.parent) sea.add(q); const x=(i?1:-1)*L*.33-Math.max(0,dq-.42)*900, z=B/2+14+Math.sin(time*2+i)*.6+Math.max(0,dq-.42)*260; q.position.set(x,height(x,z)*.6+1,z); q.rotation.y=dq<.42?1.57:.6; });
       S.load?.f(cur.port>.35&&!dq?cur.fill:tgt.laden>.5?1:0,cur.port*(dq?0:1)); if(S.lit2)S.lit2.emissiveIntensity=night*1.2+dk*.4; handle(dt);
       // baş serpintisi
-      const sp=spray.userData.v,pa=spray.geometry.attributes.position, slam=Math.max(0,hb-(g.position.y+Tm*1.1))+Math.max(0,cur.wave-2)*.5; let emit=Math.min(26,slam*3.4*cur.spd)*(1-cur.port);
-      for(let i=0;i<sp.length;i++){const q=sp[i]; if(q.l<=0&&emit>0){emit--;q.l=rnd(.8,1.9);const s=Math.random()<.5?1:-1;q.x=L*.47+rnd(-9,5);q.y=hb+2;q.z=s*rnd(1,B*.3);q.vx=rnd(-14,2);q.vy=rnd(7,13+cur.wave*2.2);q.vz=s*rnd(3,13);} if(q.l>0){q.l-=dt;q.vy-=dt*13;q.x+=(q.vx-9*cur.spd)*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;pa.setXYZ(i,q.x,q.y,q.z);}else pa.setXYZ(i,0,-500,0);} pa.needsUpdate=true; spray.material.color.setScalar(lerp(1,.35,night));
+      const sp=spray.userData.v, ks=Kalite.lv==='dusuk'?600:sp.length /* telefonda az tane */, pa=spray.geometry.attributes.position, slam=Math.max(0,hb-(g.position.y+Tm*1.1))+Math.max(0,cur.wave-2)*.5; let emit=Math.min(26,slam*3.4*cur.spd)*(1-cur.port)*(ks<1000?1.3:3), can=0; const aS=spray.geometry.attributes.aS, kc=ks<1000?1.3:1; spray.geometry.setDrawRange(0,ks);
+      for(let i=0;i<ks;i++){const q=sp[i]; if(q.l<=0&&emit>0){emit--;const w=Math.random()<.45,s=Math.random()<.5?1:-1;q.t=q.l=w?rnd(.9,1.9):rnd(.8,1.7);q.s=(w?rnd(1.6,3.8):rnd(.16,.5))*kc;q.o=w?.13:.7;q.x=L*.47+rnd(-9,5);q.y=hb+rnd(0,2);q.z=s*rnd(1,B*.34);q.vx=rnd(-14,2);q.vy=rnd(3,(w?8:12)+cur.wave*(w?1.2:2));q.vz=s*rnd(2,14);} if(q.l>0){can++;q.l-=dt;const k=Math.min(1,1-q.l/q.t);q.vy-=dt*(q.s>1?9:13);q.x+=(q.vx-9*cur.spd)*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;aS.setXY(i,q.s*(q.s>1?1+1.2*k:1),q.o*Math.min(1,k*8+.2)*(1-k*k));pa.setXYZ(i,q.x,q.y,q.z);}else pa.setXYZ(i,0,-500,0);} if (can||spray.userData.can) pa.needsUpdate=aS.needsUpdate=true; spray.userData.can=can; spray.material.color.setScalar(lerp(1,.35,night));
       const sm=smoke.userData.v,sa=smoke.geometry.attributes.position; for(let i=0;i<sm.length;i++){sm[i]=(sm[i]+dt*.14)%1;const u=sm[i];sa.setXYZ(i,S.ax-14-u*110*(cur.spd*.8+.3),g.position.y+D+22+u*26,Math.sin(i*9+u*6)*u*12);} sa.needsUpdate=true;
     }
     // yağış
@@ -508,7 +511,7 @@ const Scene3D = (() => {
     cam.near=1.5; cam.far=9000; cam.updateProjectionMatrix(); X.draw?X.draw(dt,night):R.render(sea,cam);
   }
   return {
-    X, shadows, _:{kapG,yasM,kutuM,get R(){return R;},get shd(){return shd;},get pr(){return pr;},T,V3,mat,box,cyl,pts,pipe,bake,stack,canvasTex,winTex,BOX,BOXC,rnd,lerp,col,height,U,orbit,cur,tgt,calm,rainP:()=>[rain,snow,spray,smoke],get globe(){return globe;},get W(){return W;},get H(){return H;},get sunL(){return sunL;},size:()=>size(),get sea(){return sea;},get cam(){return cam;},get S(){return S;},get port(){return port;},get sets(){return sets;},get loaders(){return loaders;},get FX(){return FX;},get time(){return time;}},
+    X, shadows, _:{kapG,yasM,kutuM,get R(){return R;},get shd(){return shd;},get pr(){return pr;},T,V3,mat,box,cyl,pts,taneli,pipe,bake,stack,canvasTex,winTex,BOX,BOXC,rnd,lerp,col,height,U,orbit,cur,tgt,calm,rainP:()=>[rain,snow,spray,smoke],get globe(){return globe;},get W(){return W;},get H(){return H;},get sunL(){return sunL;},size:()=>size(),get sea(){return sea;},get cam(){return cam;},get S(){return S;},get port(){return port;},get sets(){return sets;},get loaders(){return loaders;},get FX(){return FX;},get time(){return time;}},
     init, step, moveShip(lat,lon,follow){ const l=labels.find(x=>x.c==='ship'); if(l){l.p.copy(ll(lat,lon,101));l.d.position.copy(l.p);} if(follow){gc.tlat=clamp(lat,-50,55);gc.tlon=gc.lon+((lon-gc.lon)%360+540)%360-180;} },
     get ok(){return ok;}, set manual(v){manual=v;}, set onFrame(f){onFrame=f;}, cur, tgt, gc, orbit, showGlobe,
     view(v){ view=v; if(labelBox)labelBox.hidden=v!=='globe'; },
