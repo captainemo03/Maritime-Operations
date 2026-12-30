@@ -5136,7 +5136,7 @@
 "3D görüntüsüz oyna": "Play without 3D",
 " 3D görüntü (değişince sayfa yenilenir)": " 3D view (the page reloads when changed)",
 "Son takılmalar: ": "Recent stalls: ",
-"3D görüntü kapalı. Diğer sekmesindeki görüntü ayarlarından açabilirsiniz.": "The 3D view is off. You can turn it on in the display settings under More.",
+"3D görüntü kapalı. Sefer ekranının altındaki “Görüntü, ses ve sahne ayarları” bölümünden açabilirsiniz.": "The 3D view is off. You can turn it on under “Graphics, sound and scene settings” at the bottom of the voyage screen.",
 "3D görüntü (değişince sayfa yenilenir)": "3D view (the page reloads when changed)",
 "Son takılmalar: {0}.": "Recent stalls: {0}.",
 "ana ekran": "main screen"
