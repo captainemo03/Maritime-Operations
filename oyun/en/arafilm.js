@@ -1,6 +1,6 @@
 // Hikâyenin ara videoları: ../oyun/video/*.mp4 (video-uretim/ ile çekilir). Yazılar videoda değil buradadır, böylece iki dilde aynı dosya kullanılır.
 // Sıradaki video önceden iner ve saklanır, internetsiz de oynar. İnmezse ya da açılmazsa hikâye beklemeden sürer.
-const ARS='1', ARK='navlun-ara'; // bir video değişince ARS artırılır
+const ARS='2', ARK='navlun-ara'; // bir video değişince ARS artırılır
 // n başlık, b kaçıncı bölüme girerken, f hangi sonda. y: [başlangıç, bitiş, konuşan ya da '', yüz, söz]
 const ARF = {
   acilis:{ n:"Father's legacy", b:0, y:[[.6,3.7,'','',"Your father left behind a logbook, a key and one old coaster."],[3.9,6.9,'','',"And your step-uncle Captain Turan, his closest friend."],[7.1,11.2,'','',"MV Yadigâr is waiting for you at the quay."],[11.8,15.8,'cemal','iyi',"Welcome aboard, boss. Ignore the rust. There is only more rust under it."],[16.6,21.4,'cemal','notr',"The engine is running and the tea is ready. You give the course."]] },
