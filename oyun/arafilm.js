@@ -41,7 +41,7 @@ const AraFilm = (() => {
   function bitir(){ const q=f; if (!q) return; f=null; clearInterval(q.sa); if (q.bas) gordu(q.k); q.v.onerror=q.v.onended=null; q.v.pause(); const u=q.v.src; q.v.removeAttribute('src'); q.v.load(); if (u.startsWith('blob:')&&HZ[q.k]?.url!==u) URL.revokeObjectURL(u); app.inert=false; q.e.classList.add('git'); setTimeout(()=>q.e.remove(),sakin()?0:420); q.od?.isConnected&&q.od.focus({preventScroll:true}); q.son?.(); }
   addEventListener('keydown',e=>{ if (!f) return; if (e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); bitir(); } else if (e.key==='Tab'){ const B=[...f.e.querySelectorAll('button')], i=B.indexOf(document.activeElement); e.preventDefault(); B[(i+(e.shiftKey?B.length-1:1))%B.length].focus(); } },true);
   // Video oynarken 3D sahne çizilmez, telefon iki işi birden yapmaz
-  const c0=X3.draw; if (c0) X3.draw=(...a)=>f?undefined:c0(...a);
+  for (const k of ['draw','yerGolge']){ const c0=X3[k]; if (c0) X3[k]=(...a)=>f?undefined:c0(...a); }
   const bolum=b=>Object.keys(ARF).find(k=>ARF[k].b===b), son=s=>Object.keys(ARF).find(k=>ARF[k].f===s);
   // Hikâyede sıradaki videoyu indirir: şimdiki bölümden sonraki ilk video, son kararda seçilen son
   function sirada(){ const h=typeof G!=='undefined'&&G?.hk; if (!h||h.son) return; const k=h.b>=12?h.f&&son(h.f):Object.keys(ARF).find(k=>ARF[k].b>h.b); if (k) setTimeout(()=>hazirla(k),4000); }

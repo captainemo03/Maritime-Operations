@@ -1,7 +1,7 @@
 // oyun/ klasöründen tek dosyalık sayfaları üretir: index.html, navlun-oyunu.html, sinif-sunucusu/navlun-oyunu.html. Kullanım: node muzik-uretim/derle.js [sürüm]
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),KOK=path.join(__dirname,'..'),oku=f=>fs.readFileSync(path.join(KOK,f),'utf8'),yaz=(f,s)=>fs.writeFileSync(path.join(KOK,f),s);
 const tek=(s,a,b)=>{ if (s.split(a).length!==2) throw new Error('tek eşleşme bekleniyordu: '+String(a).slice(0,60)); return s.replace(a,()=>b); };
-const kaynak=oku('oyun/index.html'), liste=/'([a-z0-9 ]+)'\.split\(' '\)/.exec(kaynak)[1].split(' '), ORTAK=new Set(['geo','dunyaveri','sesdizin']), kac=s=>s.replace(/<\/script/g,'<\\/script');
+const kaynak=oku('oyun/index.html'), liste=/'([a-z0-9 ]+)'\.split\(' '\)/.exec(kaynak)[1].split(' '), ORTAK=new Set(['geo','dunyaveri','sesdizin','dokuveri']), kac=s=>s.replace(/<\/script/g,'<\\/script');
 const blok=liste.map(f=>ORTAK.has(f)?`<script type="text/plain" data-l="*">${kac(oku(`oyun/${f}.js`))}</script>`:`<script type="text/plain" data-l="tr">${kac(oku(`oyun/${f}.js`))}</script><script type="text/plain" data-l="en">${kac(oku(`oyun/en/${f}.js`))}</script>`).join('');
 function kur(f){ let h=oku(f); const a=h.indexOf('<script type="text/plain" data-l='), z=h.indexOf("<script>document.querySelectorAll('script[data-l]')"); if (a<0||z<a) throw new Error(f+': kalıp bulunamadı'); h=h.slice(0,a)+blok+h.slice(z); return tek(h,/<style>:root\{color-scheme[\s\S]*?<\/style>/,`<style>${oku('oyun/style.css')}</style>`); }
 const S=process.argv[2]; let i=kur('index.html'), n=kur('navlun-oyunu.html'); if (S) i=tek(i,/<meta name="surum" content="[^"]*">/,`<meta name="surum" content="${S}">`);
