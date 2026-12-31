@@ -66,7 +66,7 @@ function speedPlans(s,cg,terms,opt,m,yr){
 // karbon notu para demektir: not kirayı ve banka faizini etkiler
 const CIIK = { A:.04, B:.02, C:0, D:-.05, E:-.12 };
 const greenK = s => 1+(CIIK[s.cii]||0);
-const greenRate = G => { const l=G.hist[G.hist.length-1]?.k.cii; return l==='A'?-.006:l==='B'?-.003:l==='E'?.006:l==='D'?.003:0; };
+const greenRate = G => { const l=G.hist[G.hist.length-1]?.k.cii; return (l==='A'?-.006:l==='B'?-.003:l==='E'?.006:l==='D'?.003:0)-(mk(G).yt?.fz||0); };
 const NEWK = { vlsfo:1, lng:1.18, met:1.12 };
 const newPrice = (G,c,f) => Math.round(SHIPS[c].price*Math.pow(mk(G).tc[c]/SHIPS[c].tc,.35)*NEWK[f]/1e5)*1e5;
 // tersaneden teslime hazır yeni gemi: gelecek çeyreğin başında katılır

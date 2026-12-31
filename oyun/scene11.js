@@ -23,7 +23,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.5,1.18,.75),uK.y);
   let evM=null; function evMat(){ if (evM) return evM; const e=evTex(1); e.colorSpace=T.SRGBColorSpace; evM=new T.MeshStandardMaterial({map:evTex(0),emissive:'#ffe2b0',emissiveMap:e,emissiveIntensity:0,roughness:.95}); evM.onBeforeCompile=s=>{ s.vertexShader=s.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
 #ifdef USE_INSTANCING
 float cR=floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*43758.5)*4.);vec2 cU=abs(normal.y)>.5?vec2(.004,.5):vec2((uv.x+cR)*.25,uv.y);vMapUv=cU;vEmissiveMapUv=cU;
-#endif`); }; return evM; }
+#endif`); }; X.doku(evM); return evM; }
   // beşik çatı: taban 1x1, yükseklik 1, saçaklı
   const catiGeo=()=>{ const g=new T.BufferGeometry(), a=.58, y=0, q=new T.BoxGeometry(.09,.75,.11).toNonIndexed(), baca=q.translate(.27,.85,-.16).attributes.position.array; g.setAttribute('position',new T.Float32BufferAttribute([-a,y,a, a,y,a, a,1,0, -a,y,a, a,1,0, -a,1,0, a,y,-a, -a,y,-a, -a,1,0, a,y,-a, -a,1,0, a,1,0, a,y,a, a,y,-a, a,1,0, -a,y,-a, -a,y,a, -a,1,0, ...baca],3)); g.computeVertexNormals(); return g; };
 
@@ -62,7 +62,7 @@ float cR=floor(fract(sin(dot(instanceMatrix[3].xz,vec2(12.99,78.23)))*43758.5)*4
     X.agac(G,agac,pal,'yap',true); X.agac(G,cam.map(o=>[o[0],o[1]+o[4]*.3,o[2],o[3]*.68,o[4]*2.1,o[5]*.68,o[6]]),['#2f5a34','#3a6a3c','#274d2f'],'cam',true);
 
     /* uzak sırtlar ve arkadaki ova: ufukta boş deniz kalmaz */
-    if (t.hill>.02){ const l=[]; for (let i=0;i<11;i++) l.push([-2300+i*460+r()*160,-14,-1500-r()*420,520+r()*160,Math.min(210,(95+r()*70)*t.hill+25),300,r()*.6]); inst(G,X.tepe,X.uzm??=X.karli(mat('#fff',{roughness:1})),l); X.uzm.color.set(t.land).multiplyScalar(.9); }
+    if (t.hill>.02){ const l=[]; for (let i=0;i<11;i++) l.push([-2300+i*460+r()*160,-14,-1500-r()*420,520+r()*160,Math.min(210,(95+r()*70)*t.hill+25),300,r()*.6]); inst(G,X.tepe,X.uzm??=X.karli(mat('#fff',{userData:{orman:1},roughness:1})),l); X.uzm.color.set(t.land).multiplyScalar(.9); }
     const ts=X.tesis?.(t.id), pj=ts?X.tesisYer(t.id,'plaj'):null, mr=ts?X.tesisYer(t.id,'marina'):null;
     { const o=box(G,X.ovm??=X.karli(mat('#fff',{roughness:1})),0,-4.4,-2500,9000,14,3000); X.ovm.color.set(t.land); o.castShadow=false; for (const s of [-1,1]) if (s>0?!(t.k||t.a?.length>1):!t.a) box(G,X.ovm,s*2700,-4.4,-640,2800,14,760).castShadow=false; }
 

@@ -30,7 +30,7 @@ function budama(G){ if (!G.sonsuz) return; G.voyages=G.voyages.filter(v=>v.q>G.q
   const eski=k=>{ const m=/^(?:coa-.*-)?(\d+)/.exec(k); return m&&+m[1]<G.q-3; }; for (const o of [G.sold,G.snp]) for (const k in o||{}) if (eski(k)) delete o[k]; if (G.log.length>400) G.log=G.log.slice(-400); if (G.notes?.length>20) G.notes=G.notes.slice(-20); G.avr=(G.avr||[]).filter(a=>a.q>G.q-9); G.cases=(G.cases||[]).filter(c=>c.st==='open'||c.q>G.q-9); }
 const srRekor = () => { try{ return JSON.parse(localStorage.getItem(SREK))||null; }catch(e){ return null; } };
 // her çeyrek kapanışında ve batınca çağrılır: ayakta kalınan çeyrek sayısı, eşitse toplam kâr. p: bu oyundan önceki rekor
-function srYaz(G){ if (!G?.sonsuz||G.hk||!G.hist.length) return; const o=srRekor(), id=G.srid??=Date.now().toString(36), p=o?.id===id?o.p:o, q=G.hist.length, k=Math.round(G.hist.reduce((a,h)=>a+h.k.profit,0)), yeni=!p||q>p.q||q===p.q&&k>p.k;
+function srYaz(G){ if (!G?.sonsuz||G.hk||G.don||!G.hist.length) return; const o=srRekor(), id=G.srid??=Date.now().toString(36), p=o?.id===id?o.p:o, q=G.hist.length, k=Math.round(G.hist.reduce((a,h)=>a+h.k.profit,0)), yeni=!p||q>p.q||q===p.q&&k>p.k;
   G.srk={ yeni, o:p?{q:p.q,k:p.k,n:p.n}:null }; if (yeni) try{ localStorage.setItem(SREK,JSON.stringify({q,k,n:G.company,id,p:G.srk.o})); }catch(e){} }
 const srSure = q => q<4?`${q} çeyrek`:q%4?`${Math.floor(q/4)} yıl ${q%4} çeyrek`:`${q/4} yıl`;
 const srSon = () => { if (!G.sonsuz||G.hk) return ''; srYaz(G); const r=G.srk, q=G.hist.length; return `<div class="note"><b>${srSure(q)} ayakta kaldınız</b><br>${r?.yeni?r.o?`Yeni rekor! Eski rekorunuz ${srSure(r.o.q)} idi.`:'Bu ilk rekorunuz.':r?.o?`Rekorunuz ${srSure(r.o.q)}, ${esc(r.o.n)} ile.`:''}</div>`; };

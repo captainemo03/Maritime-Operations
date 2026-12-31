@@ -38,13 +38,13 @@
     sis.m.opacity=g*.8; sis.l.forEach(h=>h.visible=g>.02); }
 
   /* ---------- Fırtına: dalga tepelerinden savrulan serpinti ve frengilerden boşalan su ---------- */
-  let sv=null, fr=null, su=0; const N=260, NF=220;
+  let sv=null, fr=null, su=0; let N=2400, NF=900; // telefonda ilk kurulurken azaltılır
   function serpinti(dt){ const S=C.S, a=kl((cur.wave-3.6)/2.6,0,1)*(1-cur.port)*(U.uw.value>.5?0:1); if (a<=0&&!sv) return;
-    if (!sv){ sv=C.pts(N,'#f2fafa',9,.4); sv.v=Array.from({length:N},()=>({l:0,x:0,y:0,z:0,s:0})); C.sea.add(sv); fr=C.pts(NF,'#eef8f8',2.6,.8); fr.v=Array.from({length:NF},()=>({l:0,x:0,y:0,z:0,vy:0,vz:0})); C.sea.add(fr); }
-    const n=Kalite.lv==='dusuk'?90:N, p=sv.geometry.attributes.position, w=26+cur.wind*2.2, c=C.cam.position; sv.visible=a>0; sv.material.color.setScalar(lerp(1,.3,U.night.value)); sv.material.opacity=a*.42;
-    if (a>0){ for (let i=0;i<N;i++){ const q=sv.v[i]; q.l-=dt; if (q.l<=0&&i<n){ const x=kl(c.x,-300,300)+(Math.random()-.42)*340, z=kl(c.z,-300,300)*.5+(Math.random()-.5)*360, h=C.height(x,z); if (h>cur.wave*.45&&!(Math.abs(x)<S.L*.52&&Math.abs(z)<S.B*.7)) Object.assign(q,{l:.7+Math.random()*.9,x,y:h+.6,z,s:1+Math.random()*3.4}); } if (q.l>0){ q.x-=w*dt; q.y+=q.s*dt; q.s-=dt*4.6; p.setXYZ(i,q.x,q.y,q.z); } else p.setXYZ(i,0,-500,0); } p.needsUpdate=true; }
+    if (!sv){ if (Kalite.lv==='dusuk'){ N=400; NF=300; } sv=C.pts(N,'#f2fafa',6,.4); sv.v=Array.from({length:N},()=>({l:0,x:0,y:0,z:0,s:0})); C.sea.add(sv); fr=C.pts(NF,'#eef8f8',1.1,.6); fr.v=Array.from({length:NF},()=>({l:0,x:0,y:0,z:0,vy:0,vz:0})); C.sea.add(fr); }
+    const az=Kalite.lv==='dusuk', n=az?Math.min(400,N):N, p=sv.geometry.attributes.position, w=26+cur.wind*2.2, c=C.cam.position; sv.visible=a>0; sv.material.color.setScalar(lerp(1,.3,U.night.value)); sv.material.opacity=a*(n<500?.19:.13);
+    let hak=az?16:70; /* karede en çok bu kadar yeni tane aranır */ if (a>0){ for (let i=0;i<N;i++){ const q=sv.v[i]; q.l-=dt; if (q.l<=0&&i<n&&hak>0){ hak--; const x=kl(c.x,-300,300)+(Math.random()-.42)*340, z=kl(c.z,-300,300)*.5+(Math.random()-.5)*360, h=C.height(x,z); if (h>cur.wave*.45&&Math.hypot(x-c.x-14,z-c.z)>62&&!(Math.abs(x)<S.L*.52&&Math.abs(z)<S.B*.7)) Object.assign(q,{l:.7+Math.random()*.9,x,y:h+.6,z,s:1+Math.random()*3.4}); } if (q.l>0){ q.x-=w*dt; q.y+=q.s*dt; q.s-=dt*4.6; p.setXYZ(i,q.x,q.y,q.z); } else p.setXYZ(i,0,-500,0); } p.needsUpdate=true; }
     // baş dalgaya gömüldükten sonra güverteden iki bordaya su boşalır
-    if (a>0&&C.height(S.L*.44,0)>cur.wave*.55) su=3.4; su-=dt; let e=su>0?Math.round(150*dt*Math.min(1,su)):0; const f=fr.geometry.attributes.position, y0=S.g.position.y+S.D; fr.material.color.setScalar(lerp(1,.3,U.night.value));
+    if (a>0&&C.height(S.L*.44,0)>cur.wave*.55) su=3.4; su-=dt; let e=su>0?Math.round((NF<500?240:620)*dt*Math.min(1,su)):0; const f=fr.geometry.attributes.position, y0=S.g.position.y+S.D; fr.material.color.setScalar(lerp(1,.3,U.night.value));
     for (let i=0;i<NF;i++){ const q=fr.v[i]; if (q.l<=0&&e>0){ e--; const s=i%2?1:-1; Object.assign(q,{l:1.3,x:S.L*(Math.floor(Math.random()*9)*.075-.22)+Math.random()*1.6,y:y0+.4,z:s*(S.B/2+.3),vy:0,vz:s*(1.5+Math.random()*2)}); } if (q.l>0){ q.l-=dt; q.vy-=dt*9.8; q.y+=q.vy*dt; q.z+=q.vz*dt; q.x-=cur.spd*4*dt; f.setXYZ(i,q.x,q.y,q.z); } else f.setXYZ(i,0,-500,0); } f.needsUpdate=true; }
 
   /* ---------- Römorkörlerin pervane suyu ---------- */
