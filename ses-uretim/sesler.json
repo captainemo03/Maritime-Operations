@@ -1,0 +1,252 @@
+{
+ "model": "eleven_v4",
+ "bicim": "mp3_44100_64",
+ "ayni_anda": 5,
+ "ayar": {},
+ "okunus": {
+  "tr": [
+   [
+    "TCE",
+    "te ce e"
+   ],
+   [
+    "FFA",
+    "fe fe a"
+   ],
+   [
+    "COA",
+    "ce o a"
+   ],
+   [
+    "ECA",
+    "e ce a"
+   ],
+   [
+    "LOI",
+    "le o i"
+   ],
+   [
+    "LNG",
+    "le ne ge"
+   ],
+   [
+    "K&R",
+    "ka er"
+   ],
+   [
+    "P&I",
+    "pi end ay"
+   ],
+   [
+    "NOR",
+    "nor"
+   ],
+   [
+    "LPG",
+    "le pe ge"
+   ],
+   [
+    "GNSS",
+    "ge ne se se"
+   ],
+   [
+    "IMDG",
+    "ay em di ci"
+   ],
+   [
+    "TML",
+    "te me le"
+   ]
+  ],
+  "en": []
+ },
+ "ses": {
+  "tr": {
+   "def": {
+    "id": "XrExE9yKIg1WjnnlVkGX"
+   },
+   "cemal": {
+    "id": "pqHfZKP75CvOlQylNhV4"
+   },
+   "niko": {
+    "id": "iP95p4xoKVk53GoZ742B"
+   },
+   "ebru": {
+    "id": "EXAVITQu4vr4xnSDxMaL"
+   },
+   "hasan": {
+    "id": "nPczCjzI2devNBz1zQrb"
+   },
+   "fikret": {
+    "id": "N2lVS1w4EtoT3dr4eOWO",
+    "etiket": "[menacing] [gravelly voice]"
+   },
+   "patron": {
+    "id": "cjVigY5qzO86Huf0OWal"
+   },
+   "hatice": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "marcus": {
+    "id": "JBFqnCBsd6RMkjVDRZzb"
+   },
+   "lin": {
+    "id": "FGY2WhTYpPnrIDTdsKH5"
+   },
+   "rafael": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ"
+   },
+   "priya": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "poyraz": {
+    "id": "bIHbv24MWmeRgasZH58o"
+   },
+   "lodos": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "karayel": {
+    "id": "JBFqnCBsd6RMkjVDRZzb"
+   },
+   "meltem": {
+    "id": "FGY2WhTYpPnrIDTdsKH5"
+   },
+   "kesis": {
+    "id": "CwhRBWXzGAHq8TQ4Fs17"
+   },
+   "nermin": {
+    "id": "Xb7hH8MSUJpSbSDYk0k2",
+    "etiket": "[dry, deadpan humor]"
+   },
+   "temel": {
+    "id": "SOYHLrjzK2X1ezoPC6cr",
+    "etiket": "[strong Black Sea Turkish accent, Trabzon] [fast, lively, folksy]"
+   },
+   "korkut": {
+    "id": "pNInz6obpgDQGcFmaJgB",
+    "etiket": "[arrogant, condescending]"
+   },
+   "ece": {
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "etiket": "[curious, excited]"
+   },
+   "collins": {
+    "id": "onwK4e9ZLuTAKqWW03F9",
+    "etiket": "[meticulous, stern] [British accent]"
+   },
+   "sevda": {
+    "id": "pFZP5JQG7iQjIQuC4Bku",
+    "etiket": "[polite, sweet, slightly sly]"
+   },
+   "tele": {
+    "id": "cjVigY5qzO86Huf0OWal"
+   },
+   "telk": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "whit": {
+    "id": "pFZP5JQG7iQjIQuC4Bku",
+    "etiket": "[elderly, posh British accent]"
+   },
+   "hurd": {
+    "id": "CwhRBWXzGAHq8TQ4Fs17",
+    "etiket": "[streetwise rogue, cocky swagger] [rough, drawling]"
+   }
+  },
+  "en": {
+   "def": {
+    "id": "XrExE9yKIg1WjnnlVkGX"
+   },
+   "cemal": {
+    "id": "pqHfZKP75CvOlQylNhV4"
+   },
+   "niko": {
+    "id": "iP95p4xoKVk53GoZ742B"
+   },
+   "ebru": {
+    "id": "EXAVITQu4vr4xnSDxMaL"
+   },
+   "hasan": {
+    "id": "nPczCjzI2devNBz1zQrb"
+   },
+   "fikret": {
+    "id": "N2lVS1w4EtoT3dr4eOWO",
+    "etiket": "[menacing] [gravelly voice]"
+   },
+   "patron": {
+    "id": "cjVigY5qzO86Huf0OWal"
+   },
+   "hatice": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "marcus": {
+    "id": "JBFqnCBsd6RMkjVDRZzb"
+   },
+   "lin": {
+    "id": "FGY2WhTYpPnrIDTdsKH5"
+   },
+   "rafael": {
+    "id": "TX3LPaxmHKxFdv7VOQHJ"
+   },
+   "priya": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "poyraz": {
+    "id": "bIHbv24MWmeRgasZH58o"
+   },
+   "lodos": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "karayel": {
+    "id": "JBFqnCBsd6RMkjVDRZzb"
+   },
+   "meltem": {
+    "id": "FGY2WhTYpPnrIDTdsKH5"
+   },
+   "kesis": {
+    "id": "CwhRBWXzGAHq8TQ4Fs17"
+   },
+   "telsiz": {
+    "id": "onwK4e9ZLuTAKqWW03F9"
+   },
+   "nermin": {
+    "id": "Xb7hH8MSUJpSbSDYk0k2",
+    "etiket": "[dry, deadpan humor]"
+   },
+   "temel": {
+    "id": "SOYHLrjzK2X1ezoPC6cr",
+    "etiket": "[warm, folksy]"
+   },
+   "korkut": {
+    "id": "pNInz6obpgDQGcFmaJgB",
+    "etiket": "[arrogant, condescending]"
+   },
+   "ece": {
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "etiket": "[curious, excited]"
+   },
+   "collins": {
+    "id": "onwK4e9ZLuTAKqWW03F9",
+    "etiket": "[meticulous, stern] [British accent]"
+   },
+   "sevda": {
+    "id": "pFZP5JQG7iQjIQuC4Bku",
+    "etiket": "[polite, sweet, slightly sly]"
+   },
+   "tele": {
+    "id": "cjVigY5qzO86Huf0OWal"
+   },
+   "telk": {
+    "id": "hpp4J3VqNfWAUOO0d1Us"
+   },
+   "whit": {
+    "id": "pFZP5JQG7iQjIQuC4Bku",
+    "etiket": "[elderly, posh British accent]"
+   },
+   "hurd": {
+    "id": "CwhRBWXzGAHq8TQ4Fs17",
+    "etiket": "[streetwise rogue, cocky swagger] [rough, drawling]"
+   }
+  }
+ }
+}
