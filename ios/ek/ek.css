@@ -1,0 +1,7 @@
+/* Uygulamada sunucu gerektiren bölümler görünmez: sınıf odası, uzak oda, lig ve canlı pazarlık */
+[data-a="s-m"][data-v="team"],[data-a="s-fr"],[data-a="lig"],[data-a="cn"]{display:none!important}
+html{-webkit-text-size-adjust:100%;overscroll-behavior:none}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+.giz{text-align:center;font-size:14px}.giz a{color:inherit;display:inline-block;padding:12px}
+/* Tam ekran katmanlar kamera adasının ve yuvarlak köşelerin altında kalmaz */
+#gz{padding:max(clamp(8px,3vw,34px),calc(env(safe-area-inset-top) + 4px)) max(clamp(8px,3vw,34px),env(safe-area-inset-right)) clamp(8px,3vw,34px) max(clamp(8px,3vw,34px),env(safe-area-inset-left))}
+#dv,#bt{padding:max(12px,3vh,calc(env(safe-area-inset-top) + 4px)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
