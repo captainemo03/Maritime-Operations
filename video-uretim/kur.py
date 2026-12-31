@@ -10,7 +10,7 @@ V={
  'senet':dict(p='s_uc s_uc2 s_senet',m=('ana',86,1),m2=('gece',17,1.1,9.6),o=[('deniz',0,1,.6)],d=[]),
  'savas':dict(p='f_dalga f_gec f_kop',m=('firtina',25.7,.85),o=[('dalga',0,2,.8),('ruzgar',0,2,.5),('yagmur',0,2,.35),('gok1',0,0,.8),('gok2',2,2,.7)],d=[(5,.75)]),
  'hesap':dict(p='h_mektup h_eski h_filo',m=('deniz',16.5,1.1),o=[('deniz',1,2,.4),('marti',1,1,.2)],d=[]),
- 'dev':dict(p='d_liman d_zeytin d_filo',m=('gece',52,1),m2=('ana',111,1,10),o=[('liman',0,0,.4),('deniz',2,2,.6)],d=[(12,1),(13.6,.75),(15,1.3)]),
+ 'dev':dict(p='d_liman d_tespih d_filo',m=('gece',52,1),m2=('ana',111,1,10),o=[('liman',0,0,.4),('deniz',2,2,.6)],d=[(12,1),(13.6,.75),(15,1.3)]),
  'ort':dict(p='o_liman o_imza o_yan',m=('liman',7.6,.95),o=[('liman',0,0,.4),('marti',0,0,.3),('deniz',2,2,.6)],d=[(12.4,1),(14.6,.75)]),
  'bag':dict(p='b_masa b_yol b_ufuk',m=('ana',86.5,1),o=[('deniz',1,2,.6),('makine',1,1,.2),('marti',1,1,.25)],d=[(12.6,1)]),
 }

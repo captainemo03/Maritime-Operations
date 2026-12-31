@@ -1,6 +1,6 @@
 // Hikâyenin ara videoları: ../oyun/video/*.mp4 (video-uretim/ ile çekilir). Yazılar videoda değil buradadır, böylece iki dilde aynı dosya kullanılır.
 // Sıradaki video önceden iner ve saklanır, internetsiz de oynar. İnmezse ya da açılmazsa hikâye beklemeden sürer.
-const ARS='2', ARK='navlun-ara'; // bir video değişince ARS artırılır
+const ARS='3', ARK='navlun-ara'; // bir video değişince ARS artırılır
 // n başlık, b kaçıncı bölüme girerken, f hangi sonda. y: [başlangıç, bitiş, konuşan ya da '', yüz, söz]
 const ARF = {
   acilis:{ n:'Babanın mirası', b:0, y:[[.6,3.7,'','','Babanızdan geriye bir seyir defteri, bir anahtar ve eski bir koster kaldı.'],[3.9,6.9,'','','Bir de babanızın en yakın dostu, üvey amcanız Kaptan Turan.'],[7.1,11.2,'','','MV Yadigâr rıhtımda sizi bekliyor.'],[11.8,15.8,'cemal','iyi','Hoş geldiniz patron. Pasa bakmayın, onun altında da pas var.'],[16.6,21.4,'cemal','notr','Makine çalışıyor, çay demlendi. Rotayı siz söyleyin.']] },
