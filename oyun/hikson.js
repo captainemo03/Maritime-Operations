@@ -40,7 +40,7 @@ function hkKarar(){ const h=G.hk, K=HKK[h.b]; if (!K) return ''; const s=h.k?.[h
   return `<p><b>${K.t}</b></p>${K.o.map(o=>{ const no=o.no?.(G)||'', c=o.c?.(G)||0; return `<button class="opt" data-a="hk-k" data-v="${o.k}" ${no||G.cash<c||G.active?'disabled':''}><b>${o.b}</b><small>${no||o.a(G)}${!no&&G.cash<c?' Kasanızda yeterli para yok.':''}</small></button>`; }).join('')}`; }
 function hkKSec(k){ const h=G.hk, K=HKK[h.b], o=K?.o.find(x=>x.k===k); if (!o||h.k?.[h.b]||K.on!=null&&!hkSay()[K.on].ok||o.no?.(G)||G.active) return 0; const c=o.c?.(G)||0; if (G.cash<c) return 0;
   G.cash-=c; if (c&&k!=='dev') G.qx.maint=(G.qx.maint||0)+c; o.f?.(G); (h.k??={})[h.b]=k; G._c=null;
-  if (h.b===HKI+2){ h.f=k; try{ localStorage.setItem(HKYS,JSON.stringify([...new Set([...hkGor(),k])])); }catch(e){} } return 1; }
+  if (h.b===HKI+2){ h.f=k; AraFilm.sirada(); try{ localStorage.setItem(HKYS,JSON.stringify([...new Set([...hkGor(),k])])); }catch(e){} } return 1; }
 // Bölüme girerken: son perdenin başı ayrıca saklanır, fiyat savaşı başlar
 function hkGir(){ const h=G.hk; if (h.b===HKI+1) h.nv=[{f:.94,a:G.q,b:G.q+7}]; G._c=null; if (h.b===HKI) try{ localStorage.setItem(HKYK,JSON.stringify(pack())); }catch(e){} }
 // On bölümlük eski kayıt: hikâye kaldığı yerden yeni bölümlerle sürer

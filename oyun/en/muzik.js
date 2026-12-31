@@ -15,11 +15,11 @@ const Muzik = (() => {
   function sahne(){ const d=document.querySelector('#app').dataset.screen, sl=typeof sail!=='undefined'&&sail; if (d==='start') return document.querySelector('#sf')||!G?'ana':'masa'; if (!sl||sl.map) return 'masa';
     if (sl.ev&&!sl.res&&['pirate','drone','tsunami'].includes(sl.ev.id)||typeof dr!=='undefined'&&dr&&!dr.end) return 'firtina'; const S=Scene3D, c=S.ok?S.cur:S.tgt; if (!c) return 'deniz'; if (c.wave>3.6||c.wind>19) return 'firtina'; if (Math.max(c.port,c.dep>0?.5*(1-c.dep):0)>.35) return 'liman'; return Math.sin(c.tod*Math.PI*2-Math.PI/2)<-.12?'gece':'deniz'; }
   async function cal(y){ const n=++no, D=L[y], i=(sira[y]??-1)+1, ad=D[i%D.length]; sira[y]=i; hal='yuk'; yer=y;
-    try{ const r=await fetch(`${Anlat.yer}muzik-${ad}.mp3${SV}`); if (!r.ok) throw r.status; const b=await r.arrayBuffer(); if (n!==no) return; const eski=url; url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})); el.src=url; if (eski) URL.revokeObjectURL(eski); ses(0,.01); if (document.hidden||!acik()){ hal='bek'; return; } await el.play(); if (n!==no) return; simdi=ad; hal='cal'; bas=now(); }
+    try{ const r=await fetch(`${Anlat.yer}muzik-${ad}.mp3${SV}`); if (!r.ok) throw r.status; const b=await r.arrayBuffer(); if (n!==no) return; const eski=url; url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})); el.src=url; if (eski) URL.revokeObjectURL(eski); ses(0,.01); if (document.hidden||!acik()||AraFilm.on){ hal='bek'; return; } await el.play(); if (n!==no) return; simdi=ad; hal='cal'; bas=now(); }
     catch(e){ if (n===no){ hal='dur'; bosta=now()+60; } } }
   function kes(){ const n=++no; hal='son'; ses(0,.7); setTimeout(()=>{ if (n!==no) return; el.pause(); hal='dur'; simdi=''; bosta=0; },2600); }
   // Sahne birkaç saniye sürerse parça değişir. Fırtına hemen, öbürleri parça en az 25 saniye çaldıktan sonra
-  function adim(){ if (!el||!izin) return; if (!acik()||document.hidden){ if (!el.paused){ ses(0,.05); el.pause(); } if (hal==='cal') hal='bek'; return; }
+  function adim(){ if (!el||!izin) return; if (!acik()||document.hidden||AraFilm.on){ if (!el.paused){ ses(0,.05); el.pause(); } if (hal==='cal') hal='bek'; return; }
     if (hal==='bek'){ hal='cal'; bas=now(); el.play().catch(()=>{ hal='dur'; bosta=0; izin=false; }); }
     const y=sahne(), t=now(); if (y!==aday){ aday=y; adT=t; } const oturdu=t-adT>(y==='firtina'?1.5:4);
     if (hal==='cal'){ ses(vol*Ses.vol*(Ses.duck<1?.35:1)*(yer==='masa'?.75:1),.9); if (y!==yer&&oturdu&&(y==='firtina'||t-bas>25)) kes(); }

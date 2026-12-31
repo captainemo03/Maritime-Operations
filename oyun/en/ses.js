@@ -41,7 +41,7 @@ const Ses = (() => {
   const squelch=(d=.16)=>{ if (!live()) return; const g=A.createGain(); g.gain.value=.07; g.connect(M); const s=hiss(filt('bandpass',2100,1,g)); s.stop(A.currentTime+d); };
   const ui=ok=>ok?[660,880].forEach((f,i)=>note('sine',f,.16,.07,{at:i*.1,dry:1})):note('triangle',196,.35,.09,{dry:1});
   function set(){ if (!A) return; const c=S.ok?S.cur:S.tgt, sl=typeof sail!=='undefined'&&sail, rep=typeof rp!=='undefined'&&rp, st=document.querySelector('#app').dataset.screen==='start', act=S.ok&&(sl&&!sl.map||rep||st), w=act?(st?.35:1):0, m=S.orbit.mode, uw=m==='sualti', br=m==='kopru', X=S.X;
-    to(M.gain,on&&!document.hidden?vol*duck:0,.15); to(LP.frequency,uw?320:br?1900:18000,.2); if (!act&&!M._q){ for (const k of ['eng','sea','wash','wind','rain','port','heli']) to(L[k].gain,0,.4); for (const k in OD) ort(k,0); return; }
+    to(M.gain,on&&!document.hidden&&!AraFilm.on?vol*duck:0,.15); to(LP.frequency,uw?320:br?1900:18000,.2); if (!act&&!M._q){ for (const k of ['eng','sea','wash','wind','rain','port','heli']) to(L[k].gain,0,.4); for (const k in OD) ort(k,0); return; }
     const sp=c.spd*(c.dep>.02?.7:1), wv=c.wave*(1-c.port*.7), pt=Math.max(c.port,c.dep>0?.5*(1-c.dep):0);
     const kuv=clamp((wv-1.6)/2.2,0,1), vE=w*(.05+.2*sp)*(uw?1.6:br?1.3:1), vS=w*clamp(.05+wv*.075,0,.55), vR=w*clamp((c.wind-3)*.022,0,.5), vY=w*c.rain*.13, vP=w*pt*.16;
     const kE=ort('makine',vE*1.5,.8+.22*sp), kD=ort('deniz',vS*(1-kuv)*1.5), kF=ort('dalga',vS*kuv*1.6), kR=ort('ruzgar',vR*1.1,clamp(.85+c.wind*.008,.85,1.25)), kY=ort('yagmur',vY*2.4), kP=ort('liman',vP*2.6), kS=(kuv>.02?kF:1)&&(kuv<.98?kD:1);
