@@ -25,6 +25,22 @@ final class OyunTesti: XCTestCase {
         resim(u, "kayit")
     }
 
+    /// Hikâyenin açılış videosu uygulamanın içinden oynar. Video açılamazsa oyun onu kendiliğinden kapatır
+    func testHikayeVideosu() {
+        continueAfterFailure = false
+        let u = XCUIApplication()
+        u.launch()
+        let h = u.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hikâye modu'")).firstMatch
+        XCTAssertTrue(h.waitForExistence(timeout: 90), "Oyun açılmadı")
+        sleep(4); h.tap()
+        let b = u.webViews.buttons["Hikâyeye başla"]
+        XCTAssertTrue(b.waitForExistence(timeout: 20)); b.tap()
+        let gec = u.webViews.buttons["Geç"]
+        XCTAssertTrue(gec.waitForExistence(timeout: 20), "Video açılmadı")
+        sleep(6); resim(u, "video")
+        XCTAssertTrue(gec.exists, "Video oynamadı")
+    }
+
     private func resim(_ u: XCUIApplication, _ ad: String) {
         let a = XCTAttachment(screenshot: u.screenshot()); a.name = ad; a.lifetime = .keepAlways; add(a)
     }

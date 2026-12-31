@@ -5,7 +5,7 @@ final class Dosyalar: NSObject, WKURLSchemeHandler {
     static let kok = URL(string: "navlun://oyun/index.html")!
     private let dizin = Bundle.main.resourceURL!.appendingPathComponent("www").standardizedFileURL
     private let turler = ["html": "text/html", "js": "text/javascript", "css": "text/css", "svg": "image/svg+xml",
-                          "woff2": "font/woff2", "mp3": "audio/mpeg", "png": "image/png", "jpg": "image/jpeg", "txt": "text/plain"]
+                          "woff2": "font/woff2", "mp3": "audio/mpeg", "mp4": "video/mp4", "png": "image/png", "jpg": "image/jpeg", "txt": "text/plain"]
 
     func webView(_ v: WKWebView, start t: WKURLSchemeTask) {
         guard let u = t.request.url else { return t.didFailWithError(URLError(.badURL)) }

@@ -9,7 +9,7 @@ let css=''; for (const [ad,on,L] of [['Barlow','barlow',[400,500,600,700]],['Bar
 fs.writeFileSync(p.join(W,'ek.css'),css+fs.readFileSync(p.join(E,'ek.css'),'utf8')); for (const f of ['once.js','sonra.js']) fs.copyFileSync(p.join(E,f),p.join(W,f));
 let h=fs.readFileSync(p.join(W,'index.html'),'utf8'); const al=(r,b)=>{ if (!r.test(h)) hata.push(`index.html: ${r} bulunamadı`); h=h.replace(r,()=>b); };
 al(/<meta name="claude:search"[^>]*>\n?/,''); al(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/,'<link rel="stylesheet" href="ek.css">');
-al(/initial-scale=1,viewport-fit=cover/,'initial-scale=1,maximum-scale=1,viewport-fit=cover'); al(/<script src="three\.min\.js">/,'<script src="once.js"></script>\n<script src="three.min.js">'); al(/ dokun ui'\.split/," dokun ui sonra'.split"); al(/f!=='sesdizin'\?/,"f!=='sesdizin'&&f!=='sonra'?");
+al(/initial-scale=1,viewport-fit=cover/,'initial-scale=1,maximum-scale=1,viewport-fit=cover'); al(/<script src="three\.min\.js">/,'<script src="once.js"></script>\n<script src="three.min.js">'); al(/ dokun ui'\.split/," dokun ui sonra'.split"); al(/\(NL==='en'&&f!=='geo'/,"(NL==='en'&&f!=='sonra'&&f!=='geo'");
 fs.writeFileSync(p.join(W,'index.html'),h);
 // Ses kayıtları varsa pakete girer, internetten inmez
 if (fs.existsSync(p.join(K,'ses'))) fs.cpSync(p.join(K,'ses'),p.join(W,'ses'),{recursive:true});
