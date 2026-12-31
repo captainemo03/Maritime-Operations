@@ -5,7 +5,7 @@ const SAKIN={wave:.45,wind:2,cloud:.28}, LIM={port:1,spd:0,laden:.5,fill:.5};
 // Fırtına planları (f_) ayrı çalıştırılır: camdaki damlalar sonraki plana kalır.
 // Oyuncunun şirket adını kendisi seçtiği için gemilerinin bordası boştur.
 // sn süre, s gemi türü, ad gemi adı, h gövde rengi, r pas, p liman, w hava, o sahne durumu, ek: yanda giden gemiler, k: (u,L,B,D,S) => [kamera, bakış, açı, gemiye bağlı mı]
-const YAD={s:4,ad:'MV Yadigâr',h:'#2f5d62',r:.62}, KOR={s:5,ad:'MV Zeytin',h:'#6d1a2a',r:.05};
+const YAD={s:4,ad:'MV Yadigâr',h:'#2f5d62',r:.62}, KOR={s:5,ad:'MV Racon',h:'#6d1a2a',r:.05};
 const P={
  a_liman:{sn:5.5,...YAD,p:'isk',w:SAKIN,o:{...LIM,tod:.268},k:`(u,L,B,D)=>[[L*(.98-u*.26),13+u*3,B/2+L*(.66-u*.1)],[-L*.02,12,-12],44]`},
  a_pas:{sn:4.5,...YAD,p:'isk',w:SAKIN,o:{...LIM,tod:.3},k:`(u,L,B,D)=>[[L*(.72-u*.1),4.2+u*.8,B/2+17-u*2],[L*(.36-u*.08),4.4,B*.2],38]`},
@@ -16,13 +16,13 @@ const P={
  s_uc:{sn:6,tek:1,...YAD,r:.25,w:{...SAKIN,wave:.8,cloud:.36},o:{tod:.728},ek:[{s:4,ad:'MV Hatır',h:'#8c5a1e',r:.2,x:-64,z:-62},{s:5,ad:'MV Umut',h:'#1c5a78',r:.05,x:-120,z:62}],k:`(u,L,B,D)=>[[L*1.25-u*30,20+u*12,B/2+88-u*20],[-L*.35,9,-6],46]`},
  s_uc2:{sn:4.5,tek:1,...YAD,r:.25,w:{...SAKIN,wave:.8,cloud:.36},o:{tod:.735},ek:[{s:4,ad:'MV Hatır',h:'#8c5a1e',r:.2,x:-64,z:-62},{s:5,ad:'MV Umut',h:'#1c5a78',r:.05,x:-120,z:62}],k:`(u,L,B,D)=>[[-L*2.2-u*24,40+u*14,-14],[L*.6,8,4],44]`},
  f_dalga:{sn:4.5,tek:1,...YAD,r:.25,w:{wave:5.4,wind:10,cloud:.96,rain:.55,fog:.05},o:{spd:.7,tod:.44},k:`(u,L,B,D)=>[[L*.5+54-u*20,9,B/2+34-u*6],[L*.1,D,0],50]`},
- f_gec:{sn:6,tek:1,...YAD,r:.25,w:{wave:4.4,wind:9,cloud:.94,rain:.4,fog:.05},o:{spd:.7,tod:.44},ek:[{s:5,ad:'MV Zeytin',h:'#6d1a2a',r:.05,x:-150,z:-52,v:34}],k:`(u,L,B,D)=>[[L*.9+20,15+u*3,B/2+54],[-L*.25+u*34,9,-26],48]`},
- f_kop:{sn:4,tek:1,...YAD,r:.25,w:{wave:4.4,wind:9,cloud:.94,rain:.5,fog:.05},o:{spd:.7,tod:.44},ek:[{s:5,ad:'MV Zeytin',h:'#6d1a2a',r:.05,x:175,z:-34,v:9}],k:`(u,L,B,D,S)=>[[S.ax+3,S.by+3.6,B*.5+2.5],[L*.5+90,D+4,-22],54,1]`},
+ f_gec:{sn:6,tek:1,...YAD,r:.25,w:{wave:4.4,wind:9,cloud:.94,rain:.4,fog:.05},o:{spd:.7,tod:.44},ek:[{s:5,ad:'MV Racon',h:'#6d1a2a',r:.05,x:-150,z:-52,v:34}],k:`(u,L,B,D)=>[[L*.9+20,15+u*3,B/2+54],[-L*.25+u*34,9,-26],48]`},
+ f_kop:{sn:4,tek:1,...YAD,r:.25,w:{wave:4.4,wind:9,cloud:.94,rain:.5,fog:.05},o:{spd:.7,tod:.44},ek:[{s:5,ad:'MV Racon',h:'#6d1a2a',r:.05,x:175,z:-34,v:9}],k:`(u,L,B,D,S)=>[[S.ax+3,S.by+3.6,B*.5+2.5],[L*.5+90,D+4,-22],54,1]`},
  h_eski:{sn:5.5,tek:1,...YAD,r:0,w:{...SAKIN,wave:.7,cloud:.34},o:{tod:.728},k:`(u,L,B,D)=>[[L*(.72-u*.22),12+u*4,B/2+66-u*6],[-L*.04,8,0],44]`},
  h_filo:{sn:5.5,tek:1,...KOR,r:.75,w:{...SAKIN,wave:.4,cloud:.8,fog:.32},o:{spd:0,laden:.05,tod:.7},ek:[{s:5,ad:'MV Defne',h:'#6d1a2a',r:.8,x:-70,z:-110},{s:0,ad:'MV Çınar',h:'#6d1a2a',r:.8,x:60,z:-230}],k:`(u,L,B,D)=>[[L*(.98-u*.16),17+u*5,B/2+84],[-L*.05,9,-60],48]`},
- d_filo:{sn:6,tek:1,...YAD,r:.15,w:{...SAKIN,wave:.8},o:{tod:.31},ek:[{s:5,ad:'MV Zeytin',si:'',h:'#6d1a2a',r:.2,x:-46,z:-66},{s:4,ad:'MV Hatır',h:'#8c5a1e',r:.2,x:-120,z:58},{s:5,ad:'MV Umut',h:'#1c5a78',r:.05,x:-185,z:-46}],k:`(u,L,B,D)=>[[L*1.3-u*34,22+u*16,B/2+78-u*10],[-L*.42,8,-12],48]`},
+ d_filo:{sn:6,tek:1,...YAD,r:.15,w:{...SAKIN,wave:.8},o:{tod:.31},ek:[{s:5,ad:'MV Racon',si:'',h:'#6d1a2a',r:.2,x:-46,z:-66},{s:4,ad:'MV Hatır',h:'#8c5a1e',r:.2,x:-120,z:58},{s:5,ad:'MV Umut',h:'#1c5a78',r:.05,x:-185,z:-46}],k:`(u,L,B,D)=>[[L*1.3-u*34,22+u*16,B/2+78-u*10],[-L*.42,8,-12],48]`},
  d_liman:{sn:5,...KOR,r:.2,p:'ist',w:SAKIN,o:{...LIM,tod:.735},k:`(u,L,B,D)=>[[L*(1.05-u*.2),24+u*6,B/2+L*1.05],[-30,24,-160],46]`},
- o_yan:{sn:6,tek:1,...YAD,r:.15,w:{...SAKIN,wave:.6,cloud:.34},o:{tod:.3},ek:[{s:5,ad:'MV Zeytin',h:'#6d1a2a',r:.05,x:6,z:-48}],k:`(u,L,B,D)=>[[L*(1.35-u*.2),9+u*8,-14+u*22],[0,9,-24],46]`},
+ o_yan:{sn:6,tek:1,...YAD,r:.15,w:{...SAKIN,wave:.6,cloud:.34},o:{tod:.3},ek:[{s:5,ad:'MV Racon',h:'#6d1a2a',r:.05,x:6,z:-48}],k:`(u,L,B,D)=>[[L*(1.35-u*.2),9+u*8,-14+u*22],[0,9,-24],46]`},
  o_liman:{sn:5,...YAD,r:.15,p:'ist',w:SAKIN,o:{...LIM,tod:.3},ek:[],k:`(u,L,B,D)=>[[L*(1.2-u*.3),30+u*8,B/2+L*1.3],[-30,26,-160],46]`},
  b_yol:{sn:6.5,tek:1,...YAD,r:.3,w:{...SAKIN,wave:.7,cloud:.36,fx:'dolphin'},is:96,o:{tod:.258},k:`(u,L,B,D)=>[[L*(.92-u*.3),7+u*6,B/2+54-u*8],[L*.1,8,0],44]`},
  b_ufuk:{sn:6,tek:1,...YAD,r:.3,w:{...SAKIN,wave:.7,cloud:.38},o:{tod:.262},k:`(u,L,B,D)=>[[-L*.55-60-u*70,16+u*26,B*.8+10],[L*.9,20,-26],44]`},
