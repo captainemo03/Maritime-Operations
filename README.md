@@ -110,7 +110,7 @@ Sınıfta aynı ağdaki bilgisayarlardan oynamak için `sinif-sunucusu` klasör�
 | `scene.js`, `scene2.js`, `scene3.js`, `scene4.js`, `scene5.js`, `scene6.js`, `scene7.js` | 3D sahne, geçişler, kameralar ve çevre |
 | `man.js` | Yanaşma, denizde salınım ve yükleme dengesi hesapları |
 | `kadro.js` | Altı yeni karakterin sözleri ve davranışları |
-| `ses.js`, `telsiz.js`, `yuz.js` | Sesler, telsiz çağrıları, karakter yüzleri |
+| `ses.js`, `muzik.js`, `telsiz.js`, `yuz.js` | Sesler, müzik, telsiz çağrıları, karakter yüzleri |
 | `evrak.js`, `acil.js`, `senaryo.js` | Evrak masası, tatbikat ve makine dairesi, senaryo yazma |
 | `tersane.js`, `lig.js` | Gemi tasarımı ve rıhtım, turnuva ve lig |
 | `borsa.js` | Halka arz, temettü, rakip şirket ve liman hisseleri |
@@ -147,6 +147,7 @@ Piyasa, ücret ve prim değerleri öğretim amaçlı temsili değerlerdir. Hukuk
 - **Patronun hayatı** (`patron.js`): maaş, kâr payı, ofis, ev ve tekne. Zor günde patron kendi malını satıp şirkete para koyabilir.
 - **Yolcu hatları** (`yolcu.js`): beş feribot ve üç kruvaziyer hattı. Bilet fiyatı, sefer sayısı, hizmet ve mevsim sonucu belirler. Kâr tablosu: `yhsim.js`.
 - **Albüm** (`album.js`): 82 limanın pulları, unvanlar ve yeni dönüm noktaları.
+- **Müzik ve ortam sesleri** (`muzik.js`, `ses.js`): `ses/muzik-*.mp3` altı özgün parça, `ses/ortam-*.mp3` deniz, fırtına, makine, liman, rüzgâr, yağmur, gök gürültüsü ve martı. Müzik ekrana ve havaya göre değişir, müzik düzeyi ayrı ayarlanır. Dosyalar gerekince iner, inmezse `ses.js` sesleri kendisi üretir. Yeniden üretmek için `muzik-uretim/muzik.py` ve `ortam.py`. Bir dosya değişince `?v=1` sayısını artırın. Çalgı sesleri GeneralUser GS bankasındandır (S. Christian Collins, ticari müzikte serbest), ortam sesleri hesapla üretilir. Tek dosyalık sayfaları `node muzik-uretim/derle.js <sürüm>` derler.
 - **Sesli anlatım** (`anlat.js`): rehber, karakterler, olaylar ve telsiz çağrıları `ses/` klasöründeki ElevenLabs kayıtlarından çalınır, kaydı olmayan sözü cihazın kendi sesi okur. Sahne ayarlarından kapatılır. Kayıt üretimi: `ses-uretim/OKU.md`.
 - Bu beş bölümün testi `ka_t.js`, denge denemesi `denge.js` (`node denge.js 12`): 13 filo ve üç oyuncu düzeyiyle ekransız tam oyunlar oynar.
 - **Gemi siparişi** (`tersane.js` ölçü ve bedel hesabı, `insa.js` tersaneler): oyuncu boy, genişlik, su çekimi, makine, yakıt ve donanımı seçer, tersaneler teklif gönderir. Tersaneler hayalîdir, `TRY` listesinden değiştirilir. Deneme: `testler/tr_t.js`, denge: `testler/tr_sim.js`.

@@ -33,6 +33,6 @@ const Anlat = (() => {
   addEventListener('pointerdown',()=>{ dok=true; },{capture:true}); addEventListener('keydown',()=>{ dok=true; },{capture:true}); addEventListener('pagehide',()=>TTS?.cancel()); document.addEventListener('visibilitychange',()=>{ if (document.hidden){ dur(); sus(); } });
   addEventListener('change',e=>{ if (e.target.id==='pf-an') set(e.target.checked); });
   function set(v){ on=!!v; try{ on?localStorage.removeItem(K):localStorage.setItem(K,'0'); }catch(e){} if (!on) dur(); else sor(); }
-  return { oku, dur, sus, cal, klip, set, var:var_, acik, get on(){ return on; }, get _son(){ return son; }, get _kay(){ return kay?.kd; } };
+  return { yer:YER, oku, dur, sus, cal, klip, set, var:var_, acik, get on(){ return on; }, get _son(){ return son; }, get _kay(){ return kay?.kd; } };
 })();
 const anlRow = () => `<label><input type="checkbox" id="pf-an" ${Anlat.on?'checked':''} ${Anlat.var()?'':'disabled'}> Rehberi ve karakterleri sesli dinle</label>${Anlat.var()?'':'<p class="mut">Cihazınızda bu dilde bir okuma sesi yok. Ses eklenince seçenek açılır.</p>'}`;

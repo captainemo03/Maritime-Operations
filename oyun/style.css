@@ -279,7 +279,7 @@ button.ship{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14p
 .brl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.brl>.g{flex:1 1 200px;min-width:0}.brc{width:72px;height:26px;flex:none}.brb{display:flex;gap:8px;flex-wrap:wrap;flex:none}.brb button{min-height:44px}.brg{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.brg i{display:block;height:100%;background:var(--bar)}
 
 /* Telefon yatay: ince üst çubuk, yan yana sahne ve panel, çentik payı, sürüklenen dikey tutamak */
-#top .tam{display:none}#start .dil .tamb{margin-right:18px}
+#top .tam{display:none}#start .dil .tamb,#start .dil .mzb{margin-right:18px}@media(max-width:539px){#start .dil{margin-bottom:8px}}
 @media(max-height:600px) and (min-width:540px) and (orientation:landscape){
 #app{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}[data-screen=game]#app{padding-bottom:0}#start{padding:14px max(20px,env(safe-area-inset-right)) 24px max(20px,env(safe-area-inset-left))}
 [data-screen=game] main{grid-template-columns:var(--sy,50%) 14px minmax(0,1fr)!important}[data-screen=game] #tut{display:block;position:relative;z-index:3;width:14px;min-width:0;height:auto;min-height:0;padding:0;border-radius:0;background:var(--bg);touch-action:none;cursor:ew-resize}#tut::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:46px;margin-top:-23px;border-radius:3px;background:light-dark(#8fa3a7,#6d868c)}#tut::after{content:"";position:absolute;inset:25% -10px}
