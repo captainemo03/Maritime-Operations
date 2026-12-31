@@ -15105,7 +15105,7 @@ function hkYeni(ad){ // ilk çeyrekte kosterin kazanacağı en az dört yük ols
   const s=G.ships[0]; s.id=s.name='MV Yadigâr'; G.loan=Math.round(s.book*.35/1e5)*1e5; G.cash=1e6; G.eq0=equity(G); G.hb=1; G.tut={}; G.br=brLoad(); G.hk={ b:0, s:{}, z:hkBaz(G), hed:Math.round(equity(G)*1.5/1e5)*1e5, q:[0] }; hkSakla(); }
 // hedefler her ekran çiziminde yoklanır, sefer sürerken beklenir
 function hkTik(){ const h=G?.hk; if (!h||h.son||h.bit||sail||G.bust) return; if (U.tab==='co'&&(U.co==='fin'||U.co==='pos')&&h.b===3) h.s.fin=1; if (hkSay().every(x=>x.ok)){ h.bit=1; save(); Ses.ui(1); } }
-const hkYuz = (w,m,t) => yuzSay(KRK[w].f,m,KRK[w].n,t).replace(/ data-ses="[^"]*"/,'');
+const hkYuz = (w,m,t) => yuzSay(KRK[w].f,m,KRK[w].n,t);
 const hkList = b => `<ol class="hkl">${HKB.map((x,i)=>`<li class="${i<b?'ok':i===b?'on':''}"><span>${i<b?'✓':i+1}</span>${x.n}</li>`).join('')}</ol>`;
 function hkBar(){ const h=G?.hk; if (!h||sail||rp||G.bust||G.crisis) return ''; hkTik(); if (h.son) return h.gor?'':hkSon();
   const B=HKB[h.b], L=hkSay(), tam=U.tab==='ops'&&U.step==='fleet', bas=`<div class="row sp"><b>Bölüm ${h.b+1} / ${HKB.length}: ${B.n}</b>${tam||h.bit?'':`<small>${L.map(x=>x.ok?'✓':x.y||'○').join(' ')}</small>`}</div><div class="bar"><i style="width:${(h.b+L.reduce((a,x)=>a+x.x/x.n,0)/L.length)/HKB.length*100}%"></i></div>`;
@@ -15160,7 +15160,7 @@ function hkYeni(ad){ // ilk çeyrekte kosterin kazanacağı en az dört yük ols
   const s=G.ships[0]; s.id=s.name='MV Yadigâr'; G.loan=Math.round(s.book*.35/1e5)*1e5; G.cash=1e6; G.eq0=equity(G); G.hb=1; G.tut={}; G.br=brLoad(); G.hk={ b:0, s:{}, z:hkBaz(G), hed:Math.round(equity(G)*1.5/1e5)*1e5, q:[0] }; hkSakla(); }
 // hedefler her ekran çiziminde yoklanır, sefer sürerken beklenir
 function hkTik(){ const h=G?.hk; if (!h||h.son||h.bit||sail||G.bust) return; if (U.tab==='co'&&(U.co==='fin'||U.co==='pos')&&h.b===3) h.s.fin=1; if (hkSay().every(x=>x.ok)){ h.bit=1; save(); Ses.ui(1); } }
-const hkYuz = (w,m,t) => yuzSay(KRK[w].f,m,KRK[w].n,t).replace(/ data-ses="[^"]*"/,'');
+const hkYuz = (w,m,t) => yuzSay(KRK[w].f,m,KRK[w].n,t);
 const hkList = b => `<ol class="hkl">${HKB.map((x,i)=>`<li class="${i<b?'ok':i===b?'on':''}"><span>${i<b?'✓':i+1}</span>${x.n}</li>`).join('')}</ol>`;
 function hkBar(){ const h=G?.hk; if (!h||sail||rp||G.bust||G.crisis) return ''; hkTik(); if (h.son) return h.gor?'':hkSon();
   const B=HKB[h.b], L=hkSay(), tam=U.tab==='ops'&&U.step==='fleet', bas=`<div class="row sp"><b>Chapter ${h.b+1} / ${HKB.length}: ${B.n}</b>${tam||h.bit?'':`<small>${L.map(x=>x.ok?'✓':x.y||'○').join(' ')}</small>`}</div><div class="bar"><i style="width:${(h.b+L.reduce((a,x)=>a+x.x/x.n,0)/L.length)/HKB.length*100}%"></i></div>`;
