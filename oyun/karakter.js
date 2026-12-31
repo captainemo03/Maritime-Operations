@@ -2,7 +2,7 @@
 // o: seçenekler [düğme, açıklama, hemen olan etki, sonra: [kaç çeyrek sonra, [[olasılık, söz, etki, ruh hâli], ...]]]
 // etki: c para (bin $, filonun büyüklüğüyle çarpılır), r itibar, m moral, y yorgunluk, k kondisyon, i karakterle ilişki. İlişki iyiyse ilk sonucun ihtimali artar
 const KRK = {
-  cemal:{ n:'Kaptan Cemal', u:'Huysuz kaptan', f:'cemal' }, niko:{ n:'Acente Niko', u:'Kurnaz acente', f:'niko' },
+  cemal:{ n:'Kaptan Turan', u:'Huysuz kaptan', f:'cemal' }, niko:{ n:'Acente Niko', u:'Kurnaz acente', f:'niko' },
   ebru:{ n:'Ebru Tan', u:'Denizcilik gazetecisi', f:'ebru' }, hasan:{ n:'Hasan Usta', u:'Sendika temsilcisi', f:'hasan' },
 };
 const KRKO = [
