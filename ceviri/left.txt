@@ -102,6 +102,16 @@ SÖZ precision highp float;uniform vec3 sun,sunC,top,hor,fogC;uniform float uw,t
       gl_FragColor=vec4(c*gain,1.);
       #include
 scene.js: precision highp float;uniform vec3 sun,sunC,top,hor,fogC;uniform float uw,t,cloud,aur,night,fogD,flash,dusk,gain;varying
+SÖZ { vec3 n=abs(vDn); vec2 q=n.y>.72?vDp.xz:n.x>n.z?vDp.zy:vDp.xy; float sac=step(roughness,.84), g=smoothstep(.15,.5,roughness);
+        vec3 a=texture2D(uDk,q/mix(14.,9.,sac)).rgb, b=texture2D(uDk,q/83.+.37).rgb;
+        dkD=mix(a.g,a.r,sac)-.5; float yan=1.-smoothstep(.4,.8,n.y); dkP=a.b*sac*yan*smoothstep(.44,.6,b.g)*g;
+        diffuseColor.rgb*=1.+g*(dkD*mix(1.5,1.9,sac)+(b.g-.5)*.8)-a.b*(1.-sac)*.4*yan;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.06,.022),dkP*.62);
+        // güneş gölgesi: scene19.js, dört komşu okuma yumuşak kenar verir. Yapıların dibi biraz koyudur
+        if (uGs>0.){ vec2 u=vDs.xy; if (u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){ vec2 t=u*vec2(1024.,512.)-.5, f=fract(t); ivec2 i=ivec2(floor(t)); dkS=mix(1.,mix(mix(dkT(i,vDs.z),dkT(i+ivec2(1,0),vDs.z),f.x),mix(dkT(i+ivec2(0,1),vDs.z),dkT(i+ivec2(1,1),vDs.z),f.x),f.y),uGs); } }
+        if (vDw.y>3.9&&n.y<.7&&vDw.z<uGy.z) diffuseColor.rgb*=mix(.72,1.,smoothstep(4.,9.,vDw.y)); }
+scene.js: #include <color_fragment>
+      { vec3 n=abs(vDn); vec2 q=n.y>.72?vDp.xz:n.x>n.z?vDp.zy:vDp.xy; float sac=step(roughness
 SÖZ uniform sampler2D a,b;uniform float t,wet,asp,night,kop;uniform vec3 gs,gc;
         float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
         // mercekteki damlalar: küçük duranlar ve aşağı süzülenler

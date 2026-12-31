@@ -70,7 +70,7 @@
     cam(g,r){ const l=[]; for (let i=0;i<150;i++){ const h=10+r()*12; l.push([-900+r()*1800,4+h/2,-125-r()*260,3.6,h,3.6]); } X.agac(g,l,['#274a35','#2f5a3e','#1f3f2d'],'cam'); },
   };
   X.place=id=>{ const k=X.themeOf(id); if (X.gun) X.mevsim(id,X.gun()); if (!Scene3D.ok||!k||id===now) return; now=id; if (G){ C.port.remove(G); G.traverse(o=>{ if (o.geometry&&o.geometry!==C.BOX) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.isMesh||o.isSprite) for (const m of [].concat(o.material||[])) m.map?.dispose(); }); } ships.forEach(q=>sea().remove(q)); ships=[]; ani=[]; const K=X.kart(id), t={...(TH[K.t]||TH[k]),...K,ex:K.ex||(TH[K.t]||TH[k]).ex}, r=rng('liman',id); t.id=id; G=new T.Group(); C.port.add(G); G.userData.t=t; const ts=(X.tesisSil?.(),X.tesis?.(id)); if (ts) t.ex=t.ex.filter(e=>e!=='vinc');
-    if (!X.land.userData.k){ X.land.userData.k=1; X.karli(X.land); } X.land.color.set(t.land); X.hills.forEach(([h,y],i)=>{ h.scale.y=Math.max(1,y*t.hill); h.visible=t.hill>.02; if (t.hill>2&&i%2) h.scale.y*=1.35; });
+    if (!X.land.userData.k){ X.land.userData.k=X.land.userData.orman=1; X.karli(X.land); } X.land.color.set(t.land); X.hills.forEach(([h,y],i)=>{ h.scale.y=Math.max(1,y*t.hill); h.visible=t.hill>.02; if (t.hill>2&&i%2) h.scale.y*=1.35; });
     const cv=X.cevre(G,t,TH[K.t]?K.t:k,t.ex), hs=cv.ev; G.userData.city=cv.city;
     const n0=G.children.length; for (const e of t.ex) EX[e]?.(G,r); if (K.fuji){ const f=new T.Group(); EX.fuji(f); f.scale.set(.6,.6,1); G.add(f); } const yk=X.yerKur(G,id,r); lights(k,t,hs,n0); X.yerAda(G,id); X.tesisKur?.(G,id); G.userData.need=1; };
   // gece: simge yapılar aydınlatılır, evlerin pencereleri yanar, rüzgâr türbinlerinde kırmızı uyarı lambası olur
