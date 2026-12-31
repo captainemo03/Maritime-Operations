@@ -18,7 +18,7 @@ const limNot = id => LNOT[id] ? `<p class="lnt"><b>About this port:</b> ${LNOT[i
 // Her hizmet bir limanda bir kez alınır ve işin ilk %60'ında istenebilir. Masraf seferin diğer giderlerine yazılır.
 const HZ = [
   { k:'mesai', n:"Overtime", t:"The cranes work at full strength at night too. The remaining work gets 25% shorter.", yok:v=>cat(v.cls)==='pax' },
-  { k:'acente', n:"Experienced agent", t:"Paperwork and customs finish 0.4 days sooner. Accident and inspection risk in this port falls by 30%." },
+  { k:'acente', n:"Protective agent", t:"A second agent beside the port agent who looks after only your interests. Paperwork and customs finish 0.4 days sooner. Accident and inspection risk in this port falls by 30%." },
   { k:'tekne', n:"Hull cleaning", t:"Divers clean off weed and mussels under water. Condition rises by 6 points, and the ship burns less fuel on later voyages.", yok:(v,s)=>s.cond>=96||s.bb?.tc },
   { k:'izin', n:"Shore leave", t:"The crew go ashore in turns. Fatigue falls by 12 points and morale rises by 6. Changing the watch takes 0.2 days.", yok:(v,s)=>s.bb?.tc },
 ];

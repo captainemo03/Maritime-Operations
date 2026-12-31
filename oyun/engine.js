@@ -64,7 +64,7 @@ const monthOf = day => Math.floor(day/30)%12;
 /* ---------- Rota ---------- */
 function routes(a,b){
   if (a===b) return [{ nm:60, eca:0, fl:0, pts:[[PORT[a].lon,PORT[a].lat],[PORT[a].lon,PORT[a].lat]] }];
-  const f = ROUTES[a+b], raw = f || ROUTES[b+a];
+  const f = ROUTES[a+b], raw = f || ROUTES[b+a]; if (!raw) return dnRota(a,b);
   const K = kutupYol(a,b), R = raw.map(([nm,eca,fl,g]) => { let p=[]; for (let i=0;i<g.length;i+=2) p.push([g[i]/10,g[i+1]/10]); if (!f) p.reverse(); return { nm, eca, fl, pts:p }; });
   return K ? [...R,K] : R;
 }
@@ -107,6 +107,7 @@ function intake(sh, cg, load, disch){
 function handling(clsId, cg, port, disch){ return SHIPS[clsId].hand*CARGOS[cg].h*PORT[port].rate*(disch?.75:1); }
 
 /* ---------- Sefer hesabı ---------- */
+const ACF={u:-.05,n:0,i:.06}; // acente seçiminin liman masrafına etkisi
 function calc(s, cg, terms, opt, m, act){
   // act verilirse gerçekleşen değerlerle (süre, fiyat) hesaplar
   const sh=cls(s), A=act||{}, P=PORT;
@@ -135,7 +136,7 @@ function calc(s, cg, terms, opt, m, act){
   const covT=(tB*cov(s.port,cg.load)+tL*cov(cg.load,cg.disch)+tPL*P[cg.load].eu+tPD*P[cg.disch].eu);
   const co2e=F.ets*covT, ets=co2e*m.eua, feu=covT*F.feu;
   // liman, kanal ve sigorta
-  const pk=p=>m.own?.[p]?.25:m.his?.[p]??1, da=(P[cg.load].da*pk(cg.load)+P[cg.disch].da*pk(cg.disch))*1e3*sh.dk*(m.pc||1);
+  const pk=p=>m.own?.[p]?.25:m.his?.[p]??1, aco=opt.ac||{}, da=(P[cg.load].da*pk(cg.load)*(1+(ACF[aco.load]||0))+P[cg.disch].da*pk(cg.disch)*(1+(ACF[aco.dis]||0)))*1e3*sh.dk*(m.pc||1)+(A.dax||0);
   const can=(r,k)=>(r.fl&1?sh.suez*k:0)+(r.fl&2?sh.panama*k:0)+(r.fl&4?sh.nt*6.7:0)+(r.fl&16?sh.gt*5:0);
   const canal=can(b,.85)+can(l,1);
   const wr=x=>(x.fl&1?1:0)+(x.fl&8?1:0), war=(wr(b)+wr(l))*shipValue(s,m)*m.war/100;
@@ -167,17 +168,17 @@ const rstep = v => v>=400?5:v>=100?1:.05, rnd = v => { const s=rstep(v); return 
 /* ---------- Yük havuzu ---------- */
 function makeCargoes(seed,q,m,n=18,classes=[0,1,2,3]){
   const out=[];
-  for (const c of classes) for (let i=0;i<n;i++){
-    const r=rng(seed,'cg',q,c,i), [cg,load,disch]=pick(r,TRADES[c]).split(' ');
+  for (const c of classes) for (let i=0;i<n;i++){ const r=rng(seed,'cg',q,c,i), [cg,load,disch]=pick(r,TRADES[c]).split(' '); out.push(yukYap(r,`${q}-${c}-${i}`,q,i/n,c,cg,load,disch,m)); }
+  return out;
+}
+function yukYap(r,id,q,u,c,cg,load,disch,m){
     const sh=SHIPS[c], it=intake(sh,cg,load,disch), g=it.q>9000?500:it.q>2500?100:it.q>600?10:5, qty=Math.max(g,Math.floor(it.q*(.93+r()*.05)/g)*g);
-    const a=Math.round(q*DAYQ-4+i/n*92+r()*8), t={cg,load,disch,qty};
+    const a=Math.round(q*DAYQ-4+u*92+r()*8), t={cg,load,disch,qty};
     const mr=solveRate(c,t,m,m.tc[c]*((SHIPS[c].prem??1.13)*1.08+.25)*(1+norm(r)*.09));
     const pe=Math.floor(r()*PERSONAS.length), P=PERSONAS[pe], resv=mr*(1.02+r()*.09);
     const r2=v=>Math.round(v/500)*500, r3=v=>Math.max(g,Math.round(v/g)*g), liq=isTank(c);
-    out.push({ id:`${q}-${c}-${i}`, c, ...t, lay:[a,a+10+Math.floor(r()*6)], lr:liq?r3(qty/1.3):r3(handling(c,cg,load)*.88), dr:liq?r3(qty/1.7):r3(handling(c,cg,disch,1)*.88),
-      pe, mkt:mr, resv, open:{ rate:rnd(resv*(P.open+r()*.04)), dem:r2(m.tc[c]*(.85+r()*.15)), comm:3.75 } });
-  }
-  return out;
+    return { id, c, ...t, lay:[a,a+10+Math.floor(r()*6)], lr:liq?r3(qty/1.3):r3(handling(c,cg,load)*.88), dr:liq?r3(qty/1.7):r3(handling(c,cg,disch,1)*.88),
+      pe, mkt:mr, resv, open:{ rate:rnd(resv*(P.open+r()*.04)), dem:r2(m.tc[c]*(.85+r()*.15)), comm:3.75 } };
 }
 function fits(s,cg){
   const sh=cls(s);
@@ -209,7 +210,7 @@ const owned = G => G.ships.filter(s=>!s.bb), valOf = (G,m) => owned(G).reduce((a
 function cargoesFor(G,s){
   G._c = G._c&&G._c.q===G.q ? G._c : {q:G.q,c:{}};
   const t=cls(s).types, near=SHIPS.filter(c=>c.types.some(x=>t.includes(x))).map(c=>c.id), l=near.flatMap(c=>G._c.c[c]??=(x=>G.solo?rkApply(G,c,x):x)(makeCargoes(G.seed,G.q,mk(G),G.pool,[c])));
-  return [...coaDue(G),...l].filter(c=>!G.taken[c.id]&&c.lay[1]>=s.avail&&(c.coa||!G.zor||rng(G.seed,c.id,'kapan')()>.3));
+  return [...coaDue(G),...l,...dnYukler(G,s,near)].filter(c=>!G.taken[c.id]&&c.lay[1]>=s.avail&&(c.coa||!G.zor||rng(G.seed,c.id,'kapan')()>.3));
 }
 const defOpt = s => { const v=s?cls(s).def:12.5; return {kb:v,kl:v,rb:0,rl:0,...(s?.up?.lng?{fu:'lng'}:{})}; };
 
@@ -281,7 +282,7 @@ function planEvents(G,s,cg,c){
   // liman devleti denetimi: bakımsız gemide daha sık ve daha sert
   { const z=rng(G.seed,cg.id,'psc'), leg=z()<.5?'load':'dis', P=PORT[leg==='load'?cg.load:cg.disch], strict=P.eu||['med','nwe','bal','use','usg','nop'].includes(P.basin)?1:.55; if (z()<(.06+clamp((84-s.cond)/60,0,.4))*strict*(M.psc||1)&&!ev.some(e=>e.leg===leg)) ev.push({id:'psc',leg,t:.35,pos:[P.lon,P.lat]}); }
   // konteyner gemisine tehlikeli yük: istif planı
-  if (cat(s.cls)==='cont'&&(!G.ez||G.q>1)&&!ev.some(e=>e.leg==='load')&&rng(G.seed,cg.id,'imdg-v')()<.5){ const P=PORT[cg.load]; ev.push({id:'imdg',leg:'load',t:.3,pos:[P.lon,P.lat]}); }
+  if (cat(s.cls)==='cont'&&!kapali(G,'eks',2)&&!ev.some(e=>e.leg==='load')&&rng(G.seed,cg.id,'imdg-v')()<.5){ const P=PORT[cg.load]; ev.push({id:'imdg',leg:'load',t:.3,pos:[P.lon,P.lat]}); }
   // Kuzey Deniz Rotası’nda buz sıkışması
   if (c.l.fl&16){ const z=rng(G.seed,cg.id,'buz'); if (z()<.8){ const t=.42+z()*.14; ev.push({id:'buz',leg:'lad',t,pos:along(c.l.pts,t)}); } }
   const o={bal:0,load:1,lad:2,dis:3}; return ev.sort((a,b)=>o[a.leg]-o[b.leg]||a.t-b.t);
@@ -301,6 +302,7 @@ function startVoyage(G,s,cg,terms,opt){
   if (est.l.fl&16) v.kut=1;
   if (est.bk) v.bkn=Math.round(est.tce-calc(s,cg,terms,{...opt,bk:undefined},m).tce);
   if (v.strike){ v.A.load+=3; (G.notes??=[]).push(`${s.name} mürettebatı düşük moral nedeniyle iş yavaşlattı. Yükleme üç gün uzadı.`); }
+  if (typeof acBas==='function') acBas(G,v);
   G.active=v; return v;
 }
 // Konşimento: güverte zabitinin makbuzunda şerh varsa üç yol vardır
@@ -321,7 +323,7 @@ function resolveEvent(G,oi){
 }
 function finishVoyage(G){
   if (G.active.fs&&G.active.fs.r!=='dev') return fesBitir(G);
-  signBL(G,'claused');
+  signBL(G,'claused'); if (typeof acKes==='function') acKes(G,G.active);
   const v=G.active, s=G.ships.find(x=>x.id===v.ship), m=v.m||G.market[v.q];
   let c=calc(s,v.cg,v.terms,v.opt,m,v.A);
   v.late=c.arrive>v.cg.lay[1]&&c.arrive>v.est.arrive; if (c.arrive>v.cg.lay[1]) { const pc=v.lpc=v.fs?.pc??.03; v.late=true; v.A.claim+=c.gross*pc; v.rep-=pc?3:1; addErr(G,'laycan',c.gross*pc,`${v.ship} ${PORT[v.cg.load].name} limanına geç vardı`); c=calc(s,v.cg,v.terms,v.opt,m,v.A); }
@@ -360,7 +362,7 @@ const coaDue = G => (G.coa||[]).filter(c=>G.q>=c.from&&G.q<c.from+c.n).map(c=>{ 
 
 /* ---------- Hukuk ve sigorta ---------- */
 const DED = [70e3,190e3], INSC = (G,s) => ((G.ins?.ded??1)?0:16e3*scale(s.cls))+(G.ins?.fdd?7e3*scale(s.cls):0);
-function newCase(G,v,s){ G.cases??=[]; if (G.ez&&G.q<2) return; const r=rng(G.seed,v.cg.id,'law'); if (G.cases.filter(c=>c.st==='open').length>=3||r()>.17+(v.inc?.4:0)) return;
+function newCase(G,v,s){ G.cases??=[]; if (kapali(G,'law',2)) return; const r=rng(G.seed,v.cg.id,'law'); if (G.cases.filter(c=>c.st==='open').length>=3||r()>.17+(v.inc?.4:0)) return;
   const pool=CASES.filter(c=>(!c.fam||c.fam.includes(cat(v.cls)))&&!c.no?.includes(v.cls)&&(!c.inc||v.inc)&&!(c.id==='ga'&&v.ga)&&!(c.id==='wet'&&v.cls===21)); let u=r()*pool.reduce((a,c)=>a+c.w*(c.inc?2.5:1),0); const C=pool.find(c=>(u-=c.w*(c.inc?2.5:1))<=0)||pool[0], sc=scale(v.cls);
   G.cases.push({ id:v.id, k:C.id, vr:Math.floor(r()*C.v.length), ship:v.ship, cls:v.cls, q:G.q, rt:[v.cg.load,v.cg.disch], amt:Math.round(C.amt*sc*(.7+r()*.6)/1e4)*1e4, st:'open' }); }
 function caseCost(G,c,oi){ const C=CASES.find(x=>x.id===c.k), ok=C.v[c.vr][1]===oi, o=C.o[oi], pay=c.amt*(ok?o[1]:o[2]), sc=scale(c.cls), ded=DED[G.ins?.ded??1]*sc, cov=C.cov&&!o[3]; return { ok, cov, pay, own:cov?Math.min(pay,ded):pay, fee:G.ins?.fdd?0:22e3*sc }; }
@@ -426,7 +428,7 @@ function ciiRef(c,yr){ const d=SHIPS[c]; return (c<4 ? 4745*Math.pow(d.dwt,-.622
 const ciiLetter = x => x<.86?'A':x<.94?'B':x<1.06?'C':x<1.18?'D':'E';
 function closeQuarter(G,profits){
   for (const c of G.cases||[]) if (c.st==='open'){ const C=CASES.find(x=>x.id===c.k), w=[0,1,2].sort((a,b)=>caseCost(G,c,b).own-caseCost(G,c,a).own)[0]; resolveCase(G,c.id,w); c.auto=1; }
-  if (typeof avKapat==='function') avKapat(G); if (typeof whKapat==='function') whKapat(G);
+  if (typeof avKapat==='function') avKapat(G); if (typeof whKapat==='function') whKapat(G); if (typeof acKapat==='function') acKapat(G);
   if (G.crisis){ autoRescue(G); if (G.bust) return null; }
   if (typeof fkKapat==='function') fkKapat(G);
   if (G.solo) rkShut(G);

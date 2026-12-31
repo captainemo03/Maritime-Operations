@@ -52,6 +52,7 @@ const ERRS = {
   evrak:['Hatalı konşimento imzalamak','İmzadan önce belgeyi draft survey, sözleşme ve tutanakla karşılaştırın. Hatalı alanı düzelttirin.'],
   loi:['Garanti mektubuyla temiz konşimento','Şerhi belgeye yazın. LOI çoğu mahkemede geçersizdir ve P&I sigortasını da düşürür.'],
   soz:['Yerine getirilmeyen sözleşme','İmzaladığınız taşımayı zamanında yükleyin, uzun vadeli sözleşmeye gemi ayırın.'],
+  acente:['Kontrol edilmeyen liman hesabı','Final hesabı olaylar tutanağı ve fişlerle karşılaştırın, belgeye uymayan kaleme itiraz edin.'],
   hukuk:['Yanlış savunma','Önce olguları okuyun. Aynı hasarda geminin denize elverişliliği sonucu değiştirir.'],
   nakit:['Nakit sıkışması ve pahalı borç','En az bir çeyreklik gideri kasada tutun, tefeciye gitmeden önce gemi satışını düşünün.'],
   denetim:['Limanda tutulan gemi','Bakım düzeyini yükseltin, eksikleri denetçiyle tartışmadan giderin.'],

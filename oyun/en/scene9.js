@@ -7,12 +7,14 @@ const Kalite=(() => {
   const D={ dusuk:{pr:.8,g:0,p:0,y:0,e:0}, ort:{pr:1.5,g:2048,p:1,y:0,e:1}, yuksek:{pr:2,g:4096,p:1,y:1,e:1} };
   let k='oto', lv='ort', up=0, fall=0, ready=false, wet=0;
   try { const q=localStorage.getItem(KEY); if (q&&L.some(x=>x[0]===q)) k=q; } catch(e){}
-  const guess=()=>matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||4)<=4?'dusuk':'ort';
-  X.prMax=()=>Math.min(devicePixelRatio||1,D[lv].pr);
-  function uygula(){ const R=C.R, d=D[lv]; if (!R) return; X.shS=d.g||2048; Scene3D.shadows(false); if (d.g) Scene3D.shadows(true); R.setPixelRatio(X.prMax()); C.size(); if (!d.e&&C.sea.environment){ C.sea.environment=null; envS=''; } if (!d.y) U.rfl.value=0; if (!d.p&&rt) at(); }
+  const guess=()=>X.dok||(navigator.hardwareConcurrency||4)<=4?'dusuk':'ort';
+  X.prMax=()=>Math.min(devicePixelRatio||1,X.dok&&k==='oto'?1.25:D[lv].pr);
+  X.geri=()=>{ at(); bek=[]; ortu(false); C.sea.environment=null; envS=''; if (k==='oto') lv='dusuk'; uygula(); };
+  function uygula(){ const R=C.R, d=D[lv]; if (!R) return; X.shS=Math.min(d.g||2048,X.dok?2048:4096); Scene3D.shadows(false); if (d.g) Scene3D.shadows(true); R.setPixelRatio(X.prMax()); C.size(); if (!d.e&&C.sea.environment){ C.sea.environment=null; envS=''; } if (!d.y) U.rfl.value=0; if (!d.p&&rt) at(); }
   X.kur=()=>{ ready=true; lv=k==='oto'?guess():k; uygula(); };
+  // Telefon ve tablette kendiliğinden ayar hep düşük düzeyde kalır, yalnız çözünürlük oynar: gölge ve ışık katmanları bu cihazların belleğini doldurup görüntüyü donduruyordu
   // Kendiliğinden ayar: bilgisayar zorlanırsa bir düzey iner, rahatsa bir düzey çıkar, ama düştüğü düzeye geri dönmez
-  X.oto=f=>{ if (k!=='oto') return false; const S=['dusuk','ort','yuksek'], i=S.indexOf(lv); if (f<27&&i>0){ if (++fall<2) return false; fall=0; up=-1e9; lv=S[i-1]; uygula(); return true; } if (f>=27) fall=0; if (f>54&&i<2&&++up>5){ up=0; lv=S[i+1]; uygula(); return true; } if (f<50) up=Math.min(up,0); return false; };
+  X.oto=f=>{ if (k!=='oto'||X.dok) return false; const S=['dusuk','ort','yuksek'], i=S.indexOf(lv); if (f<27&&i>0){ if (++fall<2) return false; fall=0; up=-1e9; lv=S[i-1]; uygula(); return true; } if (f>=27) fall=0; if (f>54&&i<2&&++up>5){ up=0; lv=S[i+1]; uygula(); return true; } if (f<50) up=Math.min(up,0); return false; };
   function sec(q){ if (!D[q]&&q!=='oto') return; k=q; up=fall=0; try { localStorage.setItem(KEY,q); } catch(e){} if (ready){ lv=k==='oto'?guess():k; uygula(); } }
 
   /* ---------- Çizim zinciri ---------- */
@@ -55,10 +57,21 @@ const Kalite=(() => {
       for (let i=0;i<22;i++){ const s=new T.Sprite(new T.SpriteMaterial({map:tx,transparent:true,depthWrite:false,fog:false})); s.scale.set(260+i%5*70,46+i%4*18,1); s.userData={x:(i*173)%1300-650,z:(i%2?1:-1)*(60+(i*97)%420),y:9+i%4*7,v:4+i%3*3}; C.sea.add(s); sis.push(s); } }
     sis.forEach((s,i)=>{ s.visible=a>0; if (!s.visible) return; const u=s.userData; u.x-=dt*(u.v+cur.spd*11*(C.calm?.3:1)); if (u.x<-700) u.x+=1400; s.position.set(u.x,u.y+Math.sin(C.time*.2+i)*3,u.z); const d=s.position.distanceTo(C.cam.position); s.material.color.copy(U.fogC.value).multiplyScalar(1.05); s.material.opacity=a*.75*Math.min(1,Math.max(0,(d-60)/160))*Math.min(1,(700-Math.abs(u.x))/160); }); }
 
+  // Telefonda yeni sahne: gölgelendiriciler arka planda derlenir, hazır olan parçalar her karede birkaç tane çizime katılır.
+  // Hepsi tek karede çizilirse iPhone saniyelerce takılıyor. Bekleyen parça layers.mask ile gizlenir, visible oyunun kendisine kalır.
+  const gor=new WeakMap(), cizildi=new WeakSet(); let bek=[], bekT=0;
+  function hazirla(R,sea,cam){ const yeni=new Map();
+    sea.traverseVisible(o=>{ if (!o.material||!o.layers.mask) return; for (const m of [].concat(o.material)){ const k=(o.isInstancedMesh?1:0)+(o.instanceColor?2:0)+(o.isPoints?4:0)+(o.geometry?.attributes.color?8:0); let s=gor.get(m); if (!s) gor.set(m,s=new Set()); let q=yeni.get(m)?.[k]; if (!s.has(k)){ s.add(k); q={m,o:[]}; yeni.set(m,{...yeni.get(m),[k]:q}); } q?.o.push(o); } });
+    const now=performance.now(); if (yeni.size&&!bek.length) bekT=now;
+    for (const z of yeni.values()) for (const q of Object.values(z)){ const o=q.o[0]; try { R.compile(o,cam,sea); } catch(e){ continue; } q.p=R.properties.get(q.m).currentProgram; if (!q.p||cizildi.has(q.p)) continue; for (const x of q.o) if (x.layers.mask){ x.userData.lm=x.layers.mask; x.layers.mask=0; } bek.push(q); }
+    if (bek.length){ let n=2; const gec=now-bekT>8000; bek=bek.filter(q=>{ if (!cizildi.has(q.p)){ if (!n||!gec&&!q.p.isReady()) return true; n--; cizildi.add(q.p); } for (const x of q.o) if (x.userData.lm){ x.layers.mask=x.userData.lm; delete x.userData.lm; } return false; }); }
+    ortu(bek.length>3); }
+  let ort_=null; function ortu(a){ X.hazir=!a; if (!a){ ort_?.remove(); ort_=null; return; } if (!ort_){ ort_=document.createElement('div'); ort_.id='gl-ortu'; ort_.setAttribute('role','status'); ort_.textContent="Preparing the scene"; C.R.domElement.after(ort_); } }
+  X.ortu=ortu;
   X.draw=(dt,night)=>{ const R=C.R, sea=C.sea, cam=C.cam, d=D[lv]; if (!oc){ [sk,oc]=sea.children; } sisAdim(dt);
     if (d.e) cevre(); wet=lerp(wet,C.orbit.mode==='sualti'||C.calm?0:Math.min(1,cur.rain*1.1),1-Math.exp(-dt*.8));
     okHF??=!!(R.capabilities.isWebGL2&&(R.extensions.has('EXT_color_buffer_float')||R.extensions.has('EXT_color_buffer_half_float')));
-    if (!d.p||!okHF){ R.setRenderTarget(null); return R.render(sea,cam); }
+    if (!d.p||!okHF){ R.setRenderTarget(null); if (X.dok) hazirla(R,sea,cam); return R.render(sea,cam); }
     if (!M) kur(); boy(); if (d.y) yansi(); R.setRenderTarget(rt); R.render(sea,cam);
     const px=(m,s)=>m.uniforms.px.value.set(1/s.width,1/s.height); M.br.uniforms.a.value=rt.texture; px(M.br,rt); ciz(M.br,B[0]); for (let i=1;i<5;i++){ M.dn.uniforms.a.value=B[i-1].texture; px(M.dn,B[i-1]); ciz(M.dn,B[i]); }
     let last=B[4]; for (let i=3;i>=0;i--){ M.up.uniforms.a.value=last.texture; M.up.uniforms.b.value=B[i].texture; px(M.up,last); ciz(M.up,B[i].u); last=B[i].u; }

@@ -26,7 +26,7 @@ function fesBitir(G){ const v=G.active, s=G.ships.find(x=>x.id===v.ship), F=v.fs
 const FSV = [["The charterer paid all earlier instalments on time. The bank confirmed in writing that the transfer was held up at a correspondent bank.",0],["This is the third late instalment. The charterer also owes other owners. It wrote “We will pay when the market recovers” and gives no date.",1]];
 const fkAc = G => (G.fsk||[]).filter(x=>x.st==='open'&&G.voyages.some(v=>v.id===x.id&&v.end>G.q*DAYQ+20)&&G.ships.some(s=>s.id===x.ship));
 // yeni çeyrek açılırken en çok bir kiracı ödemeyi aksatır, piyasanın üstünde kalan kirada olasılık artar
-function fkYeni(G){ if (G.over||G.bust||G.ez&&G.q<3||fkAc(G).length) return; const q0=G.q*DAYQ;
+function fkYeni(G){ if (G.over||G.bust||kapali(G,'con',3)||fkAc(G).length) return; const q0=G.q*DAYQ;
   for (const v of G.voyages) if (v.tc&&!v.bare&&!v.hat&&v.n>1&&v.start<q0-20&&v.end>q0+40&&!(G.fsk||[]).some(x=>x.id===v.id)){ const s=G.ships.find(x=>x.id===v.ship); if (!s) continue; const r=rng(G.seed,'kira',v.id,G.q), pah=v.rate/Math.max(1,tcRate(G,s,1)); if (r()<.24+(pah>1.15?.22:0)){ (G.fsk??=[]).push({ id:v.id, ship:v.ship, q:G.q, vr:r()<(pah>1.15?.62:.42)?1:0, st:'open' }); return; } } }
 function fkKes(v,s,end){ const k=(end-v.start)/(v.end-v.start), a=v.act, o=a.gross-a.comm-a.net; v.end=s.avail=end; a.gross*=k; a.comm*=k; a.days=end-v.start; a.net=a.gross-a.comm-o; a.tce=a.net/a.days; }
 function fkGider(G,c){ G.cash-=c; G.qx.law=(G.qx.law||0)+c; if (G.cash<0&&!G.crisis) G.crisis={ need:-G.cash, q:G.q }; }

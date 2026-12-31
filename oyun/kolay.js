@@ -1,8 +1,11 @@
 // Kolay mod: bölümler çeyrek çeyrek açılır. Gerçek piyasa verisi: eğitmenin girdiği rakamlar oyunun başlangıcı olur.
 const EZQ = { con:1, gem:1, al:1, rel:2, hiz:1, law:2, eks:2, bor:2, ter:1, trm:3, yol:2 }; // hangi bölüm kaçıncı çeyrekte açılır
 const EZT = ['', 'Diğer menüsündeki Sözleşme ile Şirket içindeki Gemiler, Al sat ve Tersane bölümleri açıldı. Artık filoyu büyütebilir, geliri uzun vadeyle sabitleyebilirsiniz.','Diğer menüsünde Hukuk ve Rakipler açıldı. Bundan sonra telsiz çağrıları, belge hataları ve hukuk dosyaları da karşınıza çıkar. Şirket içinde yolcu hatlarını ve borsayı da deneyebilirsiniz.','Şirket içinde Rıhtım açıldı. Oyunun bütün bölümleri artık elinizin altında.'];
-const acik = k => !G?.ez||G.over||G.q>=(EZQ[k]??0);
-const ezNote = () => !G.ez||G.q>3||G.over?'':`<div class="note"><b>${G.q?'Yeni bölümler açıldı':'Kolay mod'}</b><br>${G.q?EZT[G.q]:'Bu çeyrek yalnız yük bulmayı, hesabı ve pazarlığı öğrenirsiniz. Diğer bölümler sonraki çeyreklerde sırayla açılır.'}${G.q<3&&!R?' <button class="lnk" data-a="ez-x">Hepsini şimdi aç</button>':''}</div>`;
+const acik = k => G?.hk?!hkKapali(G,k):!G?.ez||G.over||G.q>=(EZQ[k]??0);
+// k kısmı hikâyede bölüme, kolay modda n. çeyreğe kadar kapalıdır
+const kapali = (G,k,n) => G.hk?hkKapali(G,k):!!G.ez&&G.q<n;
+const ezMsg = t => G.hk?`${t} hikâyenin sonraki bölümlerinde açılır`:`${t} kolay modda sonraki çeyreklerde açılır`;
+const ezNote = () => !G.ez||G.hk||G.q>3||G.over?'':`<div class="note"><b>${G.q?'Yeni bölümler açıldı':'Kolay mod'}</b><br>${G.q?EZT[G.q]:'Bu çeyrek yalnız yük bulmayı, hesabı ve pazarlığı öğrenirsiniz. Diğer bölümler sonraki çeyreklerde sırayla açılır.'}${G.q<3&&!R?' <button class="lnk" data-a="ez-x">Hepsini şimdi aç</button>':''}</div>`;
 
 /* ---------- Gerçek piyasa verisi ---------- */
 const PXK = 'navlun-piyasa', PXY = { v:['VLSFO, $/ton',600,150,3000], h:['HSFO, $/ton',500,100,2500], m:['MGO, $/ton',880,200,4000], e:['AB karbon izni, €/ton',98,5,400], p:['Liman masrafı, oyundakinin yüzdesi',100,30,400] };
