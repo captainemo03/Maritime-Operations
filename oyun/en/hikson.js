@@ -3,7 +3,7 @@
 const HKYK = 'navlun-hikaye-k', HKYS = 'navlun-hikaye-son', HKI = 10; // final öncesi kayıt, görülen sonlar, son perdenin ilk bölümü
 const hkSen = G => clamp(Math.round(equity(G)*.04/5e4)*5e4,3e5,8e5), hkMor = (G,d) => { for (const s of G.ships) s.mor=clamp((s.mor??70)+d,0,100); }, hkRep = (G,d) => { G.rep=clamp(G.rep+d,5,100); };
 const hkYon = (G,y) => [HKI,HKI+1].filter(i=>G.hk.k?.[i]===y).length;
-const hkFilo = G => { const s=newShip(5,'MV Zeytin',8,G.ships[0].port,G.q*DAYQ+12); s.price=Math.round(shipValue(s,mk(G))*.7/1e5)*1e5; return s; };
+const hkFilo = G => { const s=newShip(5,'MV Racon',8,G.ships[0].port,G.q*DAYQ+12); s.price=Math.round(shipValue(s,mk(G))*.7/1e5)*1e5; return s; };
 // Karar: k yön, b düğme, a açıklama, c bedel, y [konuşan, yüz, söz], f etki, no engel. on: karardan önce bitmesi gereken hedef sırası
 const HKK = {
   [HKI]:{ t:"What will you do about the note?", o:[
@@ -15,7 +15,7 @@ const HKK = {
     { k:'dost', b:"Help his broken-down ship", a:()=>`One of Mr Korkut's ships has lost its engine in the Bay of Biscay. A tug and spare parts cost ${usd(15e4)}.`, c:()=>15e4, y:['korkut','saskin',"I undercut you and you sent me a tug. That is not business. I have dropped the discount, I will thank you later."], f:G=>{ G.hk.nv=[]; hkRep(G,2); } },
     { k:'aile', b:"Invest in your clients and crew", a:()=>`You spend ${usd(2e5)}. Reputation rises 4 points, morale 8 points, and most clients stay with you.`, c:()=>2e5, y:['ece','iyi',"The charterers filled in the survey! They wrote “Not the cheapest, but the cargo arrives dry”. I am putting it on the wall."], f:G=>{ G.hk.nv=[{f:.98,a:G.q,b:G.q+2}]; hkRep(G,4); hkMor(G,8); } } ] },
   [HKI+2]:{ t:"Mr Korkut is at the table. What is your final word?", on:0, o:[
-    { k:'dev', b:"Take over his fleet", a:G=>{ const p=hkFilo(G).price; return `You pay ${usd(p*.15)} down and the rest is a loan. MV Zeytin joins your fleet and Mr Korkut leaves the sea.`; }, c:G=>hkFilo(G).price*.15, no:G=>hkYon(G,'sert')?G.ships.length>=8?"There is no room in your fleet.":'':"You need to have stood up to Mr Korkut in one of the two earlier decisions.", f:G=>{ const s=hkFilo(G), p=s.price; delete s.price; s.book=p; G.loan+=p*.85; G.ships.push(s); hkRep(G,3); return 1; } },
+    { k:'dev', b:"Take over his fleet", a:G=>{ const p=hkFilo(G).price; return `You pay ${usd(p*.15)} down and the rest is a loan. MV Racon joins your fleet and Mr Korkut leaves the sea.`; }, c:G=>hkFilo(G).price*.15, no:G=>hkYon(G,'sert')?G.ships.length>=8?"There is no room in your fleet.":'':"You need to have stood up to Mr Korkut in one of the two earlier decisions.", f:G=>{ const s=hkFilo(G), p=s.price; delete s.price; s.book=p; G.loan+=p*.85; G.ships.push(s); hkRep(G,3); return 1; } },
     { k:'ort', b:"Become partners", a:()=>`You receive ${usd(15e5)}. The two companies share offices in port and your reputation rises 5 points.`, no:G=>hkYon(G,'dost')?'':"You need to have reached out to Mr Korkut in one of the two earlier decisions.", f:G=>{ G.cash+=15e5; G.qx.gain=(G.qx.gain||0)+15e5; hkRep(G,5); } },
     { k:'bag', b:"Stay on your own course", a:()=>"You say no to both his fleet and his partnership. Reputation rises 8 points and crew morale 12 points.", f:G=>{ hkRep(G,8); hkMor(G,12); } } ] },
 };
@@ -26,7 +26,7 @@ HKB.push(
   { n:"The reckoning", w:'cemal', m:'dusun', s:"I found your father's letter in the cover of the logbook. “Korkut and I started out in the same bunk”, he wrote. Now the man is deep in debt and selling his fleet.", b:"If your father had seen this day he would have ordered two teas. One for Mr Korkut.", ac:"Once you finish three voyages, Mr Korkut sits down at the table and the final decision is yours.", h:[["Complete three voyages",3,(G,z)=>hkSef(G).length-z.n],["Make your final decision",1,G=>G.hk.k?.[HKI+2]?1:0]], p:0 } );
 // n: ad, w ve m: konuşan, t: söz
 const HKF = {
-  dev:{ n:"Head of the table", w:'korkut', m:'uzgun', t:"The table is yours now. I left the olive plate too. There is one left in it. Don't touch it, it means a lot to me.", e:"Mr Korkut opened a small tea garden by the sea. Every time MV Zeytin enters port, he stands up and salutes." },
+  dev:{ n:"Head of the table", w:'korkut', m:'uzgun', t:"The table is yours now. I am leaving you my prayer beads too. Whoever carries them keeps their word first and talks second.", e:"Mr Korkut opened a small tea garden by the sea. Every time MV Racon enters port, he stands up and salutes." },
   ort:{ n:"Two signatures", w:'korkut', m:'iyi', t:"I had two names put on the sign, with yours on top. Your father and I should have done this thirty years ago.", e:"There are two chairs at the same desk. You still argue every morning, but now over the same balance sheet." },
   bag:{ n:"Father's course", w:'cemal', m:'iyi', t:"Your father used to say it too: “A small fleet is fine, as long as we hold the wheel.” I am weighing anchor, the course is yours.", e:"Your father's sign still hangs on the company door. Captain Turan polishes it every Sunday." },
 };

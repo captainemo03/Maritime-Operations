@@ -3,7 +3,7 @@
 const HKYK = 'navlun-hikaye-k', HKYS = 'navlun-hikaye-son', HKI = 10; // final öncesi kayıt, görülen sonlar, son perdenin ilk bölümü
 const hkSen = G => clamp(Math.round(equity(G)*.04/5e4)*5e4,3e5,8e5), hkMor = (G,d) => { for (const s of G.ships) s.mor=clamp((s.mor??70)+d,0,100); }, hkRep = (G,d) => { G.rep=clamp(G.rep+d,5,100); };
 const hkYon = (G,y) => [HKI,HKI+1].filter(i=>G.hk.k?.[i]===y).length;
-const hkFilo = G => { const s=newShip(5,'MV Zeytin',8,G.ships[0].port,G.q*DAYQ+12); s.price=Math.round(shipValue(s,mk(G))*.7/1e5)*1e5; return s; };
+const hkFilo = G => { const s=newShip(5,'MV Racon',8,G.ships[0].port,G.q*DAYQ+12); s.price=Math.round(shipValue(s,mk(G))*.7/1e5)*1e5; return s; };
 // Karar: k yön, b düğme, a açıklama, c bedel, y [konuşan, yüz, söz], f etki, no engel. on: karardan önce bitmesi gereken hedef sırası
 const HKK = {
   [HKI]:{ t:'Senet için ne yapacaksınız?', o:[
@@ -15,7 +15,7 @@ const HKK = {
     { k:'dost', b:'Arızalı gemisine yardım et', a:()=>`Korkut Bey’in bir gemisi Biskay Körfezi’nde makinesiz kaldı. Römorkör ve yedek parça ${usd(15e4)} tutar.`, c:()=>15e4, y:['korkut','saskin','Ben size fiyat kırdım, siz bana römorkör yolladınız. Bu ticarete sığmaz. İndirimi kaldırdım, teşekkürü sonra ederim.'], f:G=>{ G.hk.nv=[]; hkRep(G,2); } },
     { k:'aile', b:'Müşteriye ve ekibe yatırım yap', a:()=>`${usd(2e5)} harcarsınız. İtibarınız 4 puan, moral 8 puan artar, müşterilerin çoğu sizde kalır.`, c:()=>2e5, y:['ece','iyi','Kiracılar anketi doldurdu! “En ucuz değiller ama yük kuru geliyor” yazmışlar. Bunu duvara asıyorum.'], f:G=>{ G.hk.nv=[{f:.98,a:G.q,b:G.q+2}]; hkRep(G,4); hkMor(G,8); } } ] },
   [HKI+2]:{ t:'Korkut Bey masada. Son sözünüz ne?', on:0, o:[
-    { k:'dev', b:'Filosunu devral', a:G=>{ const p=hkFilo(G).price; return `${usd(p*.15)} peşin ödersiniz, kalanı kredi olur. MV Zeytin filonuza katılır, Korkut Bey denizden çekilir.`; }, c:G=>hkFilo(G).price*.15, no:G=>hkYon(G,'sert')?G.ships.length>=8?'Filonuzda yer yok.':'':'Önceki iki karardan birinde Korkut Bey’e karşı durmuş olmanız gerekir.', f:G=>{ const s=hkFilo(G), p=s.price; delete s.price; s.book=p; G.loan+=p*.85; G.ships.push(s); hkRep(G,3); return 1; } },
+    { k:'dev', b:'Filosunu devral', a:G=>{ const p=hkFilo(G).price; return `${usd(p*.15)} peşin ödersiniz, kalanı kredi olur. MV Racon filonuza katılır, Korkut Bey denizden çekilir.`; }, c:G=>hkFilo(G).price*.15, no:G=>hkYon(G,'sert')?G.ships.length>=8?'Filonuzda yer yok.':'':'Önceki iki karardan birinde Korkut Bey’e karşı durmuş olmanız gerekir.', f:G=>{ const s=hkFilo(G), p=s.price; delete s.price; s.book=p; G.loan+=p*.85; G.ships.push(s); hkRep(G,3); return 1; } },
     { k:'ort', b:'Ortaklık kur', a:()=>`Kasaya ${usd(15e5)} girer. İki şirket limanlarda aynı ofisi kullanır, itibarınız 5 puan artar.`, no:G=>hkYon(G,'dost')?'':'Önceki iki karardan birinde Korkut Bey’e el uzatmış olmanız gerekir.', f:G=>{ G.cash+=15e5; G.qx.gain=(G.qx.gain||0)+15e5; hkRep(G,5); } },
     { k:'bag', b:'Kendi yolunda kal', a:()=>'Filosuna da ortaklığına da hayır dersiniz. İtibarınız 8 puan, mürettebatın morali 12 puan artar.', f:G=>{ hkRep(G,8); hkMor(G,12); } } ] },
 };
@@ -26,7 +26,7 @@ HKB.push(
   { n:'Hesaplaşma', w:'cemal', m:'dusun', s:'Babanızın mektubunu seyir defterinin kapağında buldum. “Korkut’la aynı ranzada başladık” yazmış. Adam şimdi borç içinde, filosunu satıyor.', b:'Babanız bu günü görse iki çay söylerdi. Biri Korkut Bey’e.', ac:'Üç seferi bitirince Korkut Bey masaya oturur ve son kararı siz verirsiniz.', h:[['Üç sefer tamamlayın',3,(G,z)=>hkSef(G).length-z.n],['Son kararınızı verin',1,G=>G.hk.k?.[HKI+2]?1:0]], p:0 } );
 // n: ad, w ve m: konuşan, t: söz
 const HKF = {
-  dev:{ n:'Masanın başı', w:'korkut', m:'uzgun', t:'Masa artık sizin. Zeytin tabağını da bıraktım. İçinde bir tane kaldı, ona dokunmayın, hatırası büyük.', e:'Korkut Bey sahilde küçük bir çay bahçesi açtı. MV Zeytin limana her girdiğinde ayağa kalkıp selam veriyor.' },
+  dev:{ n:'Masanın başı', w:'korkut', m:'uzgun', t:'Masa artık sizin. Tespihimi de bırakıyorum. Onu taşıyan önce sözünü tutar, sonra konuşur.', e:'Korkut Bey sahilde küçük bir çay bahçesi açtı. MV Racon limana her girdiğinde ayağa kalkıp selam veriyor.' },
   ort:{ n:'İki imza', w:'korkut', m:'iyi', t:'Tabelaya iki isim yazdırdım, sizinki üstte. Babanızla bunu otuz yıl önce yapmalıydık.', e:'Aynı masada iki koltuk var. Hâlâ her sabah kavga ediyorsunuz, ama artık aynı bilanço için.' },
   bag:{ n:'Babanın rotası', w:'cemal', m:'iyi', t:'Babanız da böyle derdi: “Filo küçük olsun, dümen bizde olsun.” Demiri alıyorum, rota sizin.', e:'Şirketin kapısında hâlâ babanızın tabelası asılı. Kaptan Turan onu her pazar parlatıyor.' },
 };
