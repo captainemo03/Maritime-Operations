@@ -14,6 +14,10 @@ final class OyunTesti: XCTestCase {
         kur.tap()
         sleep(12); resim(u, "oyun")
         XCTAssertFalse(kur.exists, "Şirket kurulmadı")
+        let basla = u.webViews.buttons["Oyuna başla"]
+        if basla.exists { basla.tap(); sleep(3); resim(u, "masa") }
+        XCUIDevice.shared.orientation = .landscapeLeft; sleep(4); resim(u, "yatay")
+        XCUIDevice.shared.orientation = .portrait; sleep(2)
         XCUIDevice.shared.press(.home); sleep(3)
         u.terminate(); u.launch()
         let devam = u.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Devam et'")).firstMatch
